@@ -6,7 +6,7 @@ import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, BASE_URL, placeStub, jsonLdGra
 
 const SLUG = 'buying-north-idaho-buy-now-or-wait'
 const PAGE_URL = `${BASE_URL}/articles/${SLUG}`
-const HERO_IMAGE = `${BASE_URL}/images/${SLUG}.png`
+const HERO_IMAGE = `${BASE_URL}/images/buying-north-idaho-buy-now-or-wait.png`
 const HERO_WIDTH = 1672
 const HERO_HEIGHT = 941
 const linkClass = 'text-[#8B5416] hover:underline'
@@ -303,7 +303,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
       </section>
       <div className="border-t border-[#E8DDD0]" />
       <Image
-        src={`/images/${SLUG}.png`}
+        src="/images/buying-north-idaho-buy-now-or-wait.png"
         alt="A couple reviewing paperwork with their REALTOR at a kitchen island in a North Idaho home overlooking the lake"
         className="w-full h-auto block"
       width={1672} height={941} sizes="100vw" preload />
