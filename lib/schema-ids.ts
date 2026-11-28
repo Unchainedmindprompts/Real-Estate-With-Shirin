@@ -347,6 +347,16 @@ export const JACKLIN_NODE = {
   url: BROKERAGE_URL,
   telephone: BROKERAGE_PHONE,
   address: BROKERAGE_ADDRESS,
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'real estate brokerage office',
+      telephone: BROKERAGE_PHONE,
+      email: EMAIL,
+      url: `${BASE_URL}/contact`,
+      availableLanguage: ['English'],
+    },
+  ],
   logo: JACKLIN_LOGO,
   sameAs: [
     BROKERAGE_URL,

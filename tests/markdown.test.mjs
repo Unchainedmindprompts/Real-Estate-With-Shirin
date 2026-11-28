@@ -81,6 +81,8 @@ test('llms.txt, llms-full.txt, next.config.ts rewrites, proxy.ts, and /privacy m
   const nextCfg = fs.readFileSync('next.config.ts', 'utf8')
   assert.match(nextCfg, /\/\.well-known\/agent\.json/)
   assert.match(nextCfg, /\/agents\.json/)
+  assert.match(nextCfg, /async headers\(\)/)
+  assert.match(nextCfg, /Accept/)
 
   const proxy = fs.readFileSync('proxy.ts', 'utf8')
   assert.match(proxy, /export function proxy/)

@@ -40,6 +40,11 @@ test('3-entity real estate graph cleanly separates #business, #agent, and #jackl
   assert.equal(JACKLIN_NODE['@type'], 'Organization')
   assert.equal(JACKLIN_NODE['@id'], JACKLIN_ID)
   assert.equal(JACKLIN_NODE.brand['@id'], BHHS_BRAND_ID)
+  assert.equal(JACKLIN_NODE.address['@type'], 'PostalAddress')
+  assert.ok(Array.isArray(JACKLIN_NODE.contactPoint) && JACKLIN_NODE.contactPoint.length >= 1)
+  assert.equal(JACKLIN_NODE.contactPoint[0]['@type'], 'ContactPoint')
+  assert.ok(JACKLIN_NODE.contactPoint[0].contactType.length > 0)
+  assert.ok(JACKLIN_NODE.contactPoint[0].telephone.length > 0)
 })
 
 test('#business includes 512x512 square #brand-logo, PostalAddress, and ContactPoint', () => {

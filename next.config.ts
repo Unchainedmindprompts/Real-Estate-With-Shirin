@@ -1,9 +1,32 @@
 import type { NextConfig } from "next";
 
+const DISCOVERY_LINK =
+  '<https://www.realestatewithshirin.com/llms.txt>; rel="llms-txt", <https://www.realestatewithshirin.com/.well-known/agent.json>; rel="service-desc"';
+const HTML_VARY =
+  'rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept';
+
 const nextConfig: NextConfig = {
   images: {
     qualities: [75, 85, 92],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560, 3840],
+  },
+  async headers() {
+    return [
+      {
+        source: '/',
+        headers: [
+          { key: 'Vary', value: HTML_VARY },
+          { key: 'Link', value: DISCOVERY_LINK },
+        ],
+      },
+      {
+        source: '/:path((?!api/|api$|_next/|\\.well-known/|.*\\.(?:png|jpe?g|webp|avif|svg|gif|ico|xml|json|txt|css|js|mjs|woff2?|map)$).+)',
+        headers: [
+          { key: 'Vary', value: HTML_VARY },
+          { key: 'Link', value: DISCOVERY_LINK },
+        ],
+      },
+    ];
   },
   async rewrites() {
     return [
