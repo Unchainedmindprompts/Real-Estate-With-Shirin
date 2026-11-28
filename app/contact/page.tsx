@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { heroMetadata, riverfrontCard } from '@/lib/hero-share'
-import { BASE_URL, WEBSITE_ID, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { BASE_URL, WEBSITE_ID, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import EditorialContactForm from '@/components/editorial/EditorialContactForm'
 
 export const metadata = heroMetadata(
@@ -37,7 +37,7 @@ export default function ContactPage() {
     <div className="ed-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([jsonLd, jsonLdBreadcrumb])) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([jsonLd, jsonLdBreadcrumb])) }}
       />
 
       {/* Deep Forest-Green Editorial Hero */}

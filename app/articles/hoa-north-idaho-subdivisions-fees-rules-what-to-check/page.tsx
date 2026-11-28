@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check'
 const sources = [
   { label: 'Idaho Legislature, Idaho Code Title 55, Chapter 32, the Homeowner’s Association Act, sections 55-3201 to 55-3213 (chapter index checked November 3, 2026): the Act was created in 2022 and amended since; older secondary sources citing sections 55-115 and 55-116 describe rules that now live in Chapter 32, principally sections 55-3205 and 55-3206', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/' },
@@ -146,22 +146,22 @@ const checkRows = [
 export default function HoaNorthIdahoSubdivisionsPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">HOAs in North Idaho</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">12 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             HOAs in North Idaho Subdivisions: Fees, Rules, and What to Check Before You Buy
@@ -176,7 +176,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 3, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 3, 2026</p>
 </div>
 </div>
 </div>
@@ -188,22 +188,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">5 business days</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Statement of Account</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Free and binding on the HOA, 55-3205(1), checked November 3, 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Free and binding on the HOA, 55-3205(1), checked November 3, 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">January 1</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Fee Disclosure Caps the Year</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Fees may not exceed the disclosed amounts, 55-3205(2)</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Fees may not exceed the disclosed amounts, 55-3205(2)</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">30 days</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Written Notice Before a Fine Vote</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Plus a majority board vote, 55-3206</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Plus a majority board vote, 55-3206</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">10 years</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Minutes Must Be Kept</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">All HOA meetings, 55-3204, checked November 3, 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">All HOA meetings, 55-3204, checked November 3, 2026</p>
 </div>
 </div>
 </div>
@@ -215,7 +215,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Short answer: do not ask what HOAs charge in North Idaho in general, because Idaho law does not set that number and no primary source publishes one. Ask what this subdivision’s documents say, and use the rights the Homeowner’s Association Act gives you to verify them before closing. The Act, Title 55, Chapter 32, sections 55-3201 to 55-3213, checked November 3, 2026 on the Idaho Legislature site, governs Idaho HOAs. It was created in 2022 and amended since. Older guides that cite sections 55-115 and 55-116 are describing rules that now live in Chapter 32, principally sections 55-3205 and 55-3206, so cite Chapter 32 when you check.
 </p>
-<p className="mb-10">This guide pairs with{' '}<a href="/articles/new-construction-north-idaho-builders-costs-process" className="text-[#C4842A] hover:underline">the new construction guide</a>{' '}for buyers in brand new subdivisions, and with{' '}<a href="/articles/short-term-rental-rules-north-idaho-cities" className="text-[#C4842A] hover:underline">the short term rental rules guide</a>, because HOA covenants are a private layer that sits on top of the city and county rules that guide covers. Nothing in the state law limiting local rental permits removed HOA covenants. Keep those two layers separate as you read.</p>
+<p className="mb-10">This guide pairs with{' '}<a href="/articles/new-construction-north-idaho-builders-costs-process" className="text-[#8B5416] hover:underline">the new construction guide</a>{' '}for buyers in brand new subdivisions, and with{' '}<a href="/articles/short-term-rental-rules-north-idaho-cities" className="text-[#8B5416] hover:underline">the short term rental rules guide</a>, because HOA covenants are a private layer that sits on top of the city and county rules that guide covers. Nothing in the state law limiting local rental permits removed HOA covenants. Keep those two layers separate as you read.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 What HOA Fees Usually Cover
 </h2>
@@ -245,7 +245,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.detail}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Rights checked November 3, 2026 against the Idaho Legislature published text of Idaho Code 55-3205 and 55-3206. The statement of account is requested by the seller as the member, or the seller’s agent, so build the request into the purchase timeline early.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Rights checked November 3, 2026 against the Idaho Legislature published text of Idaho Code 55-3205 and 55-3206. The statement of account is requested by the seller as the member, or the seller’s agent, so build the request into the purchase timeline early.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Transfer Fees and the January 1 Disclosure That Caps the Year
@@ -304,7 +304,7 @@ width={40} height={40} sizes="40px" />
                 Under section 55-3211, an HOA may not add, amend, or enforce a covenant that limits or prohibits renting a property, for any length of time, unless the affected owner expressly agreed in writing at the time of the addition or amendment. Restrictions that already applied to the property when the owner acquired it remain enforceable. Section 55-3212 applies the same structure to accessory dwelling units: no added or amended ban without the owner’s written agreement, though reasonable design and use rules are allowed.
 </p>
 <p className="mb-10">
-                Keep the layers separate. The October 26 guide on{' '}<a href="/articles/short-term-rental-rules-north-idaho-cities" className="text-[#C4842A] hover:underline">short term rental rules</a>{' '}covered city and county permits under Idaho Code 67-6539. That public layer was limited by state law. HOA covenants are a private layer and were not preempted by it. A home can be perfectly legal to rent under city and county law and still be restricted by covenants that applied when the seller bought it, so read the rental clause in the recorded CC&amp;Rs and date it against the seller’s purchase.
+                Keep the layers separate. The October 26 guide on{' '}<a href="/articles/short-term-rental-rules-north-idaho-cities" className="text-[#8B5416] hover:underline">short term rental rules</a>{' '}covered city and county permits under Idaho Code 67-6539. That public layer was limited by state law. HOA covenants are a private layer and were not preempted by it. A home can be perfectly legal to rent under city and county law and still be restricted by covenants that applied when the seller bought it, so read the rental clause in the recorded CC&amp;Rs and date it against the seller’s purchase.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 New Subdivisions: Developer Control Has Deadlines, With a Date Limit
@@ -313,7 +313,7 @@ width={40} height={40} sizes="40px" />
                 Section 55-3204A adds handover deadlines, but only for HOAs formed after July 1, 2025. Within 180 days after 75 percent of lots are conveyed to owners other than the declarant, at least one third of board seats must be offered to members elected by owners. Once 95 percent of the development is built and occupied, the declarant must begin handing over full control to the owners and complete the process within twelve months.
 </p>
 <p className="mb-10">
-                The declarant keeps architectural review authority during declarant control unless the declaration says otherwise. Do not apply these deadlines to older subdivisions: a Post Falls or Rathdrum subdivision whose HOA was formed before July 1, 2025 is governed by its own declaration on handover, not by 55-3204A. For a new build, ask for the HOA formation date and the conveyance percentage in writing, and read{' '}<a href="/articles/new-construction-north-idaho-builders-costs-process" className="text-[#C4842A] hover:underline">the new construction guide</a>{' '}alongside the declaration.
+                The declarant keeps architectural review authority during declarant control unless the declaration says otherwise. Do not apply these deadlines to older subdivisions: a Post Falls or Rathdrum subdivision whose HOA was formed before July 1, 2025 is governed by its own declaration on handover, not by 55-3204A. For a new build, ask for the HOA formation date and the conveyance percentage in writing, and read{' '}<a href="/articles/new-construction-north-idaho-builders-costs-process" className="text-[#8B5416] hover:underline">the new construction guide</a>{' '}alongside the declaration.
 </p>
 <p className="mb-10">
                 One line covers the remaining owner protections: sections 55-3208 to 55-3210 and 55-3213 address solar panels, political signs, flags, and family daycare homes. If one of those topics is decisive for your purchase, read that section’s current text on the Legislature site before you rely on a summary, including this one.
@@ -332,7 +332,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.desc}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Checklist built November 3, 2026 from Idaho Code 55-3204, 55-3204A, 55-3205, 55-3211, and 55-3212. Nothing in Chapter 32 as checked November 3, 2026 imposes a reserve study mandate or caps special assessments, so the budget, the reconciled disclosure, and the minutes are the buyer’s evidence on reserves, not a statutory guarantee.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Checklist built November 3, 2026 from Idaho Code 55-3204, 55-3204A, 55-3205, 55-3211, and 55-3212. Nothing in Chapter 32 as checked November 3, 2026 imposes a reserve study mandate or caps special assessments, so the budget, the reconciled disclosure, and the minutes are the buyer’s evidence on reserves, not a statutory guarantee.</p>
 </div>
 <p className="mb-10">
                 None of these checks requires a lawyer to start. They require asking for named documents early enough that the five and ten business day clocks in 55-3205 fit inside your closing timeline. If a document contradicts the listing, or an HOA will not produce a disclosure the Act requires, that is the moment to slow down and get advice before you remove contingencies.
@@ -378,7 +378,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -388,7 +388,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Code Title 55, Chapter 32, sections 55-3204, 55-3204A, 55-3205, 55-3206, 55-3207, 55-3211, and 55-3212, checked November 3, 2026 on the Idaho Legislature site. Statutes and subdivision governing documents change, so confirm the current documents for the specific lot with the HOA and your title company before you buy.
 </p>
 </article>
@@ -413,43 +413,43 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through a Subdivision Purchase
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/short-term-rental-rules-north-idaho-cities" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Short-Term Rental Rules in North Idaho Cities</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The public permit layer, separate from private HOA covenants</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Short-Term Rental Rules in North Idaho Cities</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The public permit layer, separate from private HOA covenants</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/new-construction-north-idaho-builders-costs-process" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">New Construction in North Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Builders, costs, and process in new subdivisions</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">New Construction in North Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Builders, costs, and process in new subdivisions</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Post Falls buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Post Falls buyers</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d’Alene Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Coeur d’Alene buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d’Alene Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Coeur d’Alene buyers</p>
 </a>
 </div>
 </div>
@@ -470,7 +470,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Send me the address early, and we will request the statement of account, the fee disclosure, and the CC&amp;Rs while the closing timeline still leaves room to act on them.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

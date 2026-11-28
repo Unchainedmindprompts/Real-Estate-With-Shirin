@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 export const metadata: Metadata = {
 title: 'Post Falls, ID Housing Market 2026: Trends & Forecast',
 description: "Buyer's or seller's market in Post Falls for 2026? Inventory, days on market, and where prices are heading — from a REALTOR who works it daily.",
@@ -156,24 +156,24 @@ const breadcrumbSchema = {
 export default function PostFallsHousingMarket2026Page() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 {/* Hero */}
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
 {/* Breadcrumbs */}
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Post Falls Housing Market 2026</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Market Reports</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">8 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">Data: March 2026</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Market Reports</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">8 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">Data: March 2026</span>
 </div>
 {/* H1 */}
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
@@ -190,7 +190,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · March 18, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · March 18, 2026</p>
 </div>
 </div>
 </div>
@@ -233,7 +233,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 The Post Falls housing market in 2026 is balanced, measured, and meaningfully different from the frenzy of 2021 and 2022. Median home prices are up 7.5% year-over-year at $521,138 as of February 2026, but homes are taking longer to sell and most are closing under list price. For buyers and sellers who understand what&apos;s actually happening, this market offers real opportunities on both sides.
 </p>
-<p className="mb-10">Post Falls market data is the current snapshot. For out-of-state buyers building the full picture, the{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">North Idaho relocation guide</a>{' '}covers everything from cost of living to the buying process.</p>
+<p className="mb-10">Post Falls market data is the current snapshot. For out-of-state buyers building the full picture, the{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">North Idaho relocation guide</a>{' '}covers everything from cost of living to the buying process.</p>
 {/* H2: Current Home Prices */}
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Current Home Prices in Post Falls (2026)
@@ -245,11 +245,11 @@ width={40} height={40} sizes="40px" />
                 The gap between list and sale price tells a more nuanced story. The median list price is sitting at $583,300, which means many homes are entering the market priced above where they ultimately sell. About 60.2% of homes closed under list price in recent months, and on average homes are selling for roughly 1% below asking. Sellers who price correctly from the start are getting offers. Sellers who don&apos;t are sitting.
 </p>
 <p className="mb-8">
-                Post Falls remains more affordable than the broader Kootenai County median of $558,000, which is part of what continues to draw buyers who&apos;ve been priced out of Coeur d&apos;Alene proper. For the budget-by-budget price breakdown, see{' '}<a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="text-[#C4842A] hover:underline">what homes actually cost in Post Falls in 2026</a>{' '}— and for neighborhood-level context,{' '}<a href="/areas/post-falls-idaho" className="text-[#C4842A] hover:underline">the Post Falls living guide</a>.
+                Post Falls remains more affordable than the broader Kootenai County median of $558,000, which is part of what continues to draw buyers who&apos;ve been priced out of Coeur d&apos;Alene proper. For the budget-by-budget price breakdown, see{' '}<a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="text-[#8B5416] hover:underline">what homes actually cost in Post Falls in 2026</a>{' '}— and for neighborhood-level context,{' '}<a href="/areas/post-falls-idaho" className="text-[#8B5416] hover:underline">the Post Falls living guide</a>.
 </p>
 {/* Chart 1: Price Comparison */}
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Median Sale Price — Post Falls vs Kootenai County (February 2026)
 </h3>
 <div className="space-y-4">
@@ -290,7 +290,7 @@ width={40} height={40} sizes="40px" />
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Sources: Redfin, Zillow — February 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Sources: Redfin, Zillow — February 2026</p>
 </div>
 {/* H2: Days on Market */}
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -303,11 +303,11 @@ width={40} height={40} sizes="40px" />
                 That said, the market hasn&apos;t gone cold — it&apos;s gone normal. Hot homes that are priced correctly and show well are still going pending in around 9 days. The median days to pending across all homes is 35 days. What&apos;s stretching the average is overpriced inventory that sits until sellers adjust.
 </p>
 <p className="mb-8">
-                <a href="/buyers" className="text-[#C4842A] hover:underline">For buyers</a>, this means more time to think, more room to negotiate, and fewer situations where you&apos;re making a decision in 48 hours or losing out entirely. For sellers, it means pricing strategy matters more than it has in years.
+                <a href="/buyers" className="text-[#8B5416] hover:underline">For buyers</a>, this means more time to think, more room to negotiate, and fewer situations where you&apos;re making a decision in 48 hours or losing out entirely. For sellers, it means pricing strategy matters more than it has in years.
 </p>
 {/* Chart 2: Days on Market */}
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Days on Market — Post Falls Idaho (March 2026)
 </h3>
 <div className="space-y-4">
@@ -348,7 +348,7 @@ width={40} height={40} sizes="40px" />
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Source: Redfin — February 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Source: Redfin — February 2026</p>
 </div>
 {/* H2: Buyer vs Seller */}
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -358,11 +358,11 @@ width={40} height={40} sizes="40px" />
                 2026 is as close to a balanced market as Post Falls has seen since before the pandemic. It&apos;s not a buyer&apos;s market in the traditional sense — inventory is still relatively tight, with 677 active listings across Kootenai County as of January 2026, down 9.31% year-over-year. But new listings are up 50% year-over-year, which means more options are coming online regularly.
 </p>
 <p className="mb-8">
-                Well-priced, move-in ready homes in desirable neighborhoods still attract strong interest and occasionally multiple offers. Overpriced homes or homes with deferred maintenance are sitting, sometimes for months. For buyers, this is genuinely <a href="/articles/north-idaho-housing-market-update" className="text-[#C4842A] hover:underline">one of the better entry windows in several years</a>. For sellers who are realistic about pricing, the market is still functioning well.
+                Well-priced, move-in ready homes in desirable neighborhoods still attract strong interest and occasionally multiple offers. Overpriced homes or homes with deferred maintenance are sitting, sometimes for months. For buyers, this is genuinely <a href="/articles/north-idaho-housing-market-update" className="text-[#8B5416] hover:underline">one of the better entry windows in several years</a>. For sellers who are realistic about pricing, the market is still functioning well.
 </p>
 {/* Chart 3: Market Conditions Scorecard */}
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Market Conditions Scorecard — Post Falls (March 2026)
 </h3>
 <div className="space-y-3">
@@ -376,7 +376,7 @@ width={40} height={40} sizes="40px" />
 <div key={item.label} className="flex items-center gap-4">
 <div className="w-40 flex-shrink-0">
 <p className="font-dm-sans text-sm font-semibold text-[#1C1A17]">{item.label}</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">{item.note}</p>
+<p className="font-dm-sans text-xs text-[#66605A]">{item.note}</p>
 </div>
 <div className="flex-1">
 <div className="w-full bg-[#E8DDD0] h-6 rounded-none overflow-hidden">
@@ -395,15 +395,15 @@ style={{ width: `${item.indicator}%`, backgroundColor: item.color }}
 <div className="flex items-center gap-6 mt-5 pt-4 border-t border-[#E8DDD0]">
 <div className="flex items-center gap-2">
 <div className="w-3 h-3 rounded-full bg-[#C4842A]" />
-<span className="font-dm-sans text-xs text-[#9A9590]">Favors sellers</span>
+<span className="font-dm-sans text-xs text-[#66605A]">Favors sellers</span>
 </div>
 <div className="flex items-center gap-2">
 <div className="w-3 h-3 rounded-full bg-[#6B7A8D]" />
-<span className="font-dm-sans text-xs text-[#9A9590]">Balanced</span>
+<span className="font-dm-sans text-xs text-[#66605A]">Balanced</span>
 </div>
 <div className="flex items-center gap-2">
 <div className="w-3 h-3 rounded-full bg-[#9A9590]" />
-<span className="font-dm-sans text-xs text-[#9A9590]">Favors buyers</span>
+<span className="font-dm-sans text-xs text-[#66605A]">Favors buyers</span>
 </div>
 </div>
 </div>
@@ -441,7 +441,7 @@ style={{ width: `${item.indicator}%`, backgroundColor: item.color }}
                 For buyers: the case for moving forward in 2026 is stronger than it was in 2022 or 2023. You have more options, more time, and more leverage than at any point in the last four years. Waiting for rates to drop significantly before buying is a gamble — if rates do fall, demand will surge and prices will follow. Buying now and refinancing later has become a legitimate strategy for buyers who find the right home at the right price.
 </p>
 <p className="mb-10">
-                For sellers: the market rewards preparation and honest pricing. Homes that are clean, updated, and priced within 3–5% of comparable sales are moving. Homes that are overpriced based on what a neighbor got in 2022 are sitting. A realistic <a href="/sellers" className="text-[#C4842A] hover:underline">comparative market analysis before listing</a> is more important in this market than it&apos;s been in years.
+                For sellers: the market rewards preparation and honest pricing. Homes that are clean, updated, and priced within 3–5% of comparable sales are moving. Homes that are overpriced based on what a neighbor got in 2022 are sitting. A realistic <a href="/sellers" className="text-[#8B5416] hover:underline">comparative market analysis before listing</a> is more important in this market than it&apos;s been in years.
 </p>
 {/* H2: FAQ */}
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -509,7 +509,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -520,7 +520,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 {/* Data sources note */}
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Redfin Post Falls Market Data, Zillow Post Falls Home Values, JVM Lending Idaho Market Forecast. Data current as of February–March 2026. Market conditions change — contact Shirin for the most current figures.
 </p>
 </article>
@@ -552,50 +552,50 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 {/* Agent Card */}
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Get Current Market Data
 </a>
 </div>
 {/* Related */}
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/areas/post-falls-idaho/new-construction" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">New Construction Homes in Post Falls, Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All 10 communities, 7 builders, 55+ &amp; RV-garage options</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">New Construction Homes in Post Falls, Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All 10 communities, 7 builders, 55+ &amp; RV-garage options</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Homes with Shops &amp; RV Garages in Post Falls &amp; Rathdrum</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">12–14 ft door heights, shop-lot builders &amp; MLS audit</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Homes with Shops &amp; RV Garages in Post Falls &amp; Rathdrum</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">12–14 ft door heights, shop-lot builders &amp; MLS audit</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls Idaho Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Neighborhoods, market overview</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Idaho Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Neighborhoods, market overview</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/buyers" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What to expect from search to close</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What to expect from search to close</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/sellers" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Selling Your Home in Post Falls</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Pricing strategy and execution</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Selling Your Home in Post Falls</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Pricing strategy and execution</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/best-realtor-north-idaho-how-to-choose" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Best Realtor in North Idaho: How to Choose One</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What to look for before you hire anyone</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Best Realtor in North Idaho: How to Choose One</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What to look for before you hire anyone</p>
 </a>
 </div>
 </div>
@@ -617,7 +617,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Market data tells the general story. Your situation is specific. Let&apos;s talk about what&apos;s happening in your price range, your neighborhood, and what that means for your next move.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#C4BDB4] hover:text-[#FAFAF8] font-dm-sans font-semibold py-4 px-8 transition-colors">

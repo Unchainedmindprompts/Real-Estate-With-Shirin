@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/new-construction-north-idaho-builders-costs-process'
 const sources = [
   { label: 'National Association of Home Builders: Cost of Constructing a Home, 2024 Construction Cost Survey (average construction cost $428,215, about $162 per finished square foot on a 2,647 square foot home; construction is 64.4% of the average final sales price of $665,298; stage shares: interior finishes 24.1%, major systems rough-ins 19.2%, framing 16.6%, exterior finishes 13.4%, foundations 10.5%, site work 7.6%, final steps 6.5%; checked October 27, 2026)', url: 'https://www.nahb.org/-/media/AB4EFC742624475A97A0A62189986FF8.ashx?utm_medium=blog&utm_source=houseplans&utm_campaign=how-much-does-it-cost-to-build-a-small-house' },
@@ -168,22 +168,22 @@ const costStages = [
 export default function NewConstructionNorthIdahoPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">New Construction in North Idaho</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">12 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">October 2026</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">October 2026</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             New Construction in North Idaho: Builders, Costs, and Process
@@ -198,7 +198,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 27, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 27, 2026</p>
 </div>
 </div>
 </div>
@@ -210,22 +210,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$429,950</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Lowest Community Starting Price Checked</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Crown Reserve, Post Falls · Homes.com, Oct 27, 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Crown Reserve, Post Falls · Homes.com, Oct 27, 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$459,900</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Rathdrum Community Starting Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Thayer Farms North · Homes.com, Oct 27, 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Thayer Farms North · Homes.com, Oct 27, 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$162</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Construction Cost Per Square Foot</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">NAHB 2024 survey · Construction only, lot excluded</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">NAHB 2024 survey · Construction only, lot excluded</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$525,000</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Post Falls Median Sale Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Homes.com · Last 12 months, checked Oct 27, 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Homes.com · Last 12 months, checked Oct 27, 2026</p>
 </div>
 </div>
 </div>
@@ -237,7 +237,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 New construction in North Idaho starts, on paper, below the median existing home. In the new construction listings checked on Homes.com on October 27, 2026, Crown Reserve in Post Falls, built by Lennar, is listed from $429,950 to $509,950 for 3 to 4 bedroom homes of 1,526 square feet and up, and Thayer Farms North in Rathdrum, built by Monogram Homes, is listed from $459,900 to $599,900. Against that, the median sale price for all homes is $525,000 in Post Falls and $520,000 in Rathdrum over the last 12 months (Homes.com, checked October 27, 2026). The gap between a starting price and a median is the whole subject of this article: a starting price is a base plan on a standard lot, and the finished price is what you actually pay.
 </p>
-<p className="mb-10">For the existing home prices this article compares against, start with{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">the flagship North Idaho city comparison</a>{' '}and the Post Falls and Rathdrum cost guides linked in the sidebar, then use this guide for the builders, the cost structure, and the process.</p>
+<p className="mb-10">For the existing home prices this article compares against, start with{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship North Idaho city comparison</a>{' '}and the Post Falls and Rathdrum cost guides linked in the sidebar, then use this guide for the builders, the cost structure, and the process.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Three Ways to Buy New in North Idaho
 </h2>
@@ -275,7 +275,7 @@ width={40} height={40} sizes="40px" />
                 Locally, the structure shows up in the spread. The Post Falls median single-family sale price is $540,000 and the average price is $302 per square foot across all homes sold in the last 12 months (Homes.com, checked October 27, 2026). Rathdrum&apos;s median single-family sale price is $547,435 in our cost guide, published October 17, 2026. A new home at the Crown Reserve or Thayer Farms starting price sits below those medians only until the lot premium and the options list are added, which is normal and not a trick. It is simply how the price is assembled, and it is why the comparison that matters is finished price against finished price.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Where the Construction Money Goes (NAHB 2024)
 </h3>
 <div className="space-y-4">
@@ -291,7 +291,7 @@ width={40} height={40} sizes="40px" />
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Source: NAHB Construction Cost Survey, 2024, checked October 27, 2026. Shares are of construction cost only and exclude the finished lot. The remaining share is other costs at 2.1%. Interior finishes are the largest single stage, which is why design center choices move the final price more than any other decision after the lot.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Source: NAHB Construction Cost Survey, 2024, checked October 27, 2026. Shares are of construction cost only and exclude the finished lot. The remaining share is other costs at 2.1%. Interior finishes are the largest single stage, which is why design center choices move the final price more than any other decision after the lot.</p>
 </div>
 <p className="mb-10">
                 Read the chart as a buyer, not as trivia. Interior finishes, at 24.1% of construction cost, are the largest stage and the one you control most directly through options and upgrades. Site work, at 7.6%, is the stage that varies most between a subdivision lot, where it is already done and priced into the lot, and raw prairie land, where it is yours to pay for separately.
@@ -306,7 +306,7 @@ width={40} height={40} sizes="40px" />
                 Rathdrum is the growth rate story. Our Rathdrum cost guide records it as the fastest growing of the five cities in the flagship comparison, at 6.2% annual population growth, and the Rathdrum Prairie north and west of Post Falls is where much of that growth lands. Thayer Farms North, with its mix of traditional homesites and shop lots, is the current example in the listings checked October 27, 2026.
 </p>
 <p className="mb-10">
-                The prairie has conditions a city buyer never has to price. Some properties are on a well and septic rather than city water and sewer, winter wind and temperature swings are stronger than in town, and road and access questions matter on the rural edge. Our{' '}<a href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#C4842A] hover:underline">guide to buying property on the prairie</a>{' '}covers wells, septic, and roads, and our{' '}<a href="/articles/buying-land-north-idaho-cost-per-acre-perc-power-access" className="text-[#C4842A] hover:underline">guide to buying land in North Idaho</a>{' '}covers cost per acre, perc tests, and power access for the on-your-land route.
+                The prairie has conditions a city buyer never has to price. Some properties are on a well and septic rather than city water and sewer, winter wind and temperature swings are stronger than in town, and road and access questions matter on the rural edge. Our{' '}<a href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#8B5416] hover:underline">guide to buying property on the prairie</a>{' '}covers wells, septic, and roads, and our{' '}<a href="/articles/buying-land-north-idaho-cost-per-acre-perc-power-access" className="text-[#8B5416] hover:underline">guide to buying land in North Idaho</a>{' '}covers cost per acre, perc tests, and power access for the on-your-land route.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Process, Step by Step
@@ -399,7 +399,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -409,7 +409,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Homes.com new construction listings and city market data, the NAHB Construction Cost Survey 2024, builder sites, and Kootenai County Community Development, as detailed in Sources and Scope above, all checked October 27, 2026. Prices and availability change as communities sell, so confirm the current finished price with the builder for any specific home.
 </p>
 </article>
@@ -434,55 +434,55 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Thinking of Building New?
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/rathdrum-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Rathdrum Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for the prairie growth market</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Rathdrum Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for the prairie growth market</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho/new-construction" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls New Construction Communities</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All active Post Falls subdivisions, builders, 55+ Trutina &amp; live specs</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls New Construction Communities</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All active Post Falls subdivisions, builders, 55+ Trutina &amp; live specs</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for the volume new construction market</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for the volume new construction market</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-rathdrum-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Rathdrum Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What the same budget buys in existing Rathdrum homes</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Rathdrum Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What the same budget buys in existing Rathdrum homes</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The existing home prices new construction competes with</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The existing home prices new construction competes with</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/buying-land-north-idaho-cost-per-acre-perc-power-access" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying Land in North Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Cost per acre, perc, power, and access for the build route</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying Land in North Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Cost per acre, perc, power, and access for the build route</p>
 </a>
 </div>
 </div>
@@ -503,7 +503,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Let&apos;s compare the finished price of the new home you are picturing against what the same money buys in an existing home nearby, before you sign a builder contract.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/buying-land-north-idaho-cost-per-acre-perc-power-access'
 const sources = [
   { label: 'Land.com: land market insights for Kootenai County, Idaho (median price per acre, median list price, and median lot size for current listings, checked October 2026)', url: 'https://www.land.com/Kootenai-County-ID/all-land/sort-price-low/' },
@@ -223,22 +223,22 @@ const comparisonRows = [
 export default function BuyingLandNorthIdahoPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Buying Land in North Idaho</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">12 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Buying Land in North Idaho: Cost Per Acre, Perc, Power, and Access
@@ -253,7 +253,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 23, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 23, 2026</p>
 </div>
 </div>
 </div>
@@ -265,22 +265,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$57,500</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Kootenai Median Price Per Acre</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Land.com listings · Oct 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Land.com listings · Oct 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$37,063</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Bonner Median Price Per Acre</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Land.com listings · Oct 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Land.com listings · Oct 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$879,000</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Kootenai Median List Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">15 acre median lot · Land.com</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">15 acre median lot · Land.com</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$745,000</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Bonner Median List Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">17.8 acre median lot · Land.com</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">17.8 acre median lot · Land.com</p>
 </div>
 </div>
 </div>
@@ -292,7 +292,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Land in North Idaho lists at a $57,500 median price per acre in Kootenai County and a $37,063 median price per acre in Bonner County, according to Land.com listing data checked October 2026. The same source puts the median list price at $879,000 in Kootenai County, on a 15 acre median lot size, and $745,000 in Bonner County, on a 17.8 acre median lot size. Those are listing medians, not sale prices, and they blend prairie, timber, lake, and in-town parcels into one county number. They are a starting point for comparison, not a price for any single parcel. What decides whether a specific parcel is worth its asking price is the work this guide covers: whether the soils pass a site evaluation for septic, what a well will cost at that location, what the serving utility will charge in writing to bring in power, whether recorded legal access actually exists, and whether the zoning and setbacks leave a buildable site where you want to live.
 </p>
-<p className="mb-10">This guide extends, and does not repeat, our detailed prairie infrastructure guide. For well depths, septic system costs, and private road rules in Kootenai County, read{' '}<a href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#C4842A] hover:underline">buying property on wells, septic, and rural roads</a>{' '}alongside this one, and use the{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">North Idaho city comparison</a>{' '}for the improved home markets in the same counties.</p>
+<p className="mb-10">This guide extends, and does not repeat, our detailed prairie infrastructure guide. For well depths, septic system costs, and private road rules in Kootenai County, read{' '}<a href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#8B5416] hover:underline">buying property on wells, septic, and rural roads</a>{' '}alongside this one, and use the{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">North Idaho city comparison</a>{' '}for the improved home markets in the same counties.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Cost Per Acre: Kootenai vs Bonner, With the Labels Kept Honest
 </h2>
@@ -303,7 +303,7 @@ width={40} height={40} sizes="40px" />
                 Two cautions belong with these numbers. First, they are list figures. A parcel that sits for months at a high per acre ask is inside the median until it sells or is repriced, so use closed land sales in the same area for an offer, not this chart alone. Second, do not compare these land figures with the home medians elsewhere on this site. A $619,080 median sale price in Sandpoint or a $600,000 median in Hayden describes improved homes on lots, not raw land, and mixing the two produces a number that means nothing.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Land Listing Medians by County, October 2026
 </h3>
 <div className="space-y-4">
@@ -322,7 +322,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Source: Land.com market insights for Kootenai County and Bonner County, checked October 2026. All figures are medians of current listings, not closed sales. Bonner County metrics on that page are calculated from listings over 10 acres, excluding commercial properties, per the source&apos;s own methodology note.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Source: Land.com market insights for Kootenai County and Bonner County, checked October 2026. All figures are medians of current listings, not closed sales. Bonner County metrics on that page are calculated from listings over 10 acres, excluding commercial properties, per the source&apos;s own methodology note.</p>
 </div>
 <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
 <div className="grid grid-cols-3 bg-[#1C1A17] px-6 py-4">
@@ -337,7 +337,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.bonner}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Sources: Land.com for prices, lot sizes, and days context, checked October 2026; Panhandle Health District, Kootenai County Code, Bonner County, and Kootenai Electric Cooperative for the permit and power rows. Full source links are in Sources and Scope below.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Sources: Land.com for prices, lot sizes, and days context, checked October 2026; Panhandle Health District, Kootenai County Code, Bonner County, and Kootenai Electric Cooperative for the permit and power rows. Full source links are in Sources and Scope below.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Perc, in North Idaho Terms: The Site Evaluation Is the Contingency
@@ -352,7 +352,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
                 Wells: Use the Neighbor Logs Before You Price the Parcel
 </h2>
 <p className="mb-6">
-                The well facts from our prairie guide carry across a land purchase, and they are location facts, not county averages you can bank on. Most residential wells on the Rathdrum Prairie hit water at 150 to 400 feet from the Spokane Valley-Rathdrum Prairie Aquifer. In the foothills around Athol, Spirit Lake, and Twin Lakes, depths rise to 300 to 600 feet and yields are less predictable. A typical turnkey well runs $8,000 to $15,000. The <a href="https://idwr.idaho.gov/wells/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho Department of Water Resources</a> requires a drilling permit for any well deeper than 18 feet, requires a licensed driller, and treats a domestic single-family well under 13,000 gallons per day as needing no separate water-right approval.
+                The well facts from our prairie guide carry across a land purchase, and they are location facts, not county averages you can bank on. Most residential wells on the Rathdrum Prairie hit water at 150 to 400 feet from the Spokane Valley-Rathdrum Prairie Aquifer. In the foothills around Athol, Spirit Lake, and Twin Lakes, depths rise to 300 to 600 feet and yields are less predictable. A typical turnkey well runs $8,000 to $15,000. The <a href="https://idwr.idaho.gov/wells/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho Department of Water Resources</a> requires a drilling permit for any well deeper than 18 feet, requires a licensed driller, and treats a domestic single-family well under 13,000 gallons per day as needing no separate water-right approval.
 </p>
 <p className="mb-10">
                 Before you offer, pull the IDWR well logs for neighboring parcels. Depth and yield next door are the best public predictor for your parcel, and a pattern of deep or low-yield wells is a pricing fact, not a detail to discover after closing. In Bonner County, do not carry prairie depths north. The aquifer framing is a Kootenai prairie fact, Bonner geology and well depths are their own local question, and the neighbor-log method, not a borrowed depth range, is how you answer it there.
@@ -361,7 +361,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
                 Power: Distance Is Priced by the Utility, in Writing, Per Parcel
 </h2>
 <p className="mb-6">
-                Power is the land cost buyers most often guess at, and it is the one with no honest generic range. The serving utility prices the actual distance, terrain, and equipment for the specific parcel. What can be verified is the process and the entry fees for the main Kootenai County cooperative. <a href="https://www.kec.com/account-services/start-stop-transfer-service/new-construction/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Kootenai Electric Cooperative</a> charges a $750 engineering fee, applied towards the project, for low-density new construction where transformers have not been installed, and an $840 high density fee that includes extending service from an existing transformer to a meter base, checked October 2026. Its assigned technician provides a construction proposal approximately 2 to 4 weeks after the on-site meeting, the proposal must be paid before construction, and any required easements must be obtained before construction.
+                Power is the land cost buyers most often guess at, and it is the one with no honest generic range. The serving utility prices the actual distance, terrain, and equipment for the specific parcel. What can be verified is the process and the entry fees for the main Kootenai County cooperative. <a href="https://www.kec.com/account-services/start-stop-transfer-service/new-construction/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Kootenai Electric Cooperative</a> charges a $750 engineering fee, applied towards the project, for low-density new construction where transformers have not been installed, and an $840 high density fee that includes extending service from an existing transformer to a meter base, checked October 2026. Its assigned technician provides a construction proposal approximately 2 to 4 weeks after the on-site meeting, the proposal must be paid before construction, and any required easements must be obtained before construction.
 </p>
 <p className="mb-10">
                 The practical steps are the same in both counties. First, confirm which utility serves the parcel, because territory lines do not follow the listing description and Bonner County parcels are not automatically on the Kootenai cooperative. Second, ask how far the building site is from the nearest transformer, in the utility&apos;s terms, not the seller&apos;s. Third, get the utility&apos;s written construction proposal, or at least a written estimate with its conditions, inside your contingency period. A parcel that looks $20,000 cheaper than its neighbor stops looking cheaper if its power proposal is $25,000 higher, and that comparison is only possible with both proposals in hand.
@@ -370,7 +370,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
                 Access and Easements: Legal Access Is a Recorded Fact
 </h2>
 <p className="mb-6">
-                A road you can drive is not the same as legal access you own. Before closing, confirm a recorded easement or public road frontage that runs with the parcel, read its width and maintenance terms, and check whether it crosses the land of one owner or several. In Kootenai County, the county does not maintain private roads, a recorded road maintenance agreement is essential before closing, and <a href="https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-5876" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Kootenai County Code 8.6.705</a> sets a minimum 60-foot private road easement and 40 feet for a common driveway on new parcels. Those widths matter when a lender, a future buyer, or a fire truck needs the access to be more than a handshake.
+                A road you can drive is not the same as legal access you own. Before closing, confirm a recorded easement or public road frontage that runs with the parcel, read its width and maintenance terms, and check whether it crosses the land of one owner or several. In Kootenai County, the county does not maintain private roads, a recorded road maintenance agreement is essential before closing, and <a href="https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-5876" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Kootenai County Code 8.6.705</a> sets a minimum 60-foot private road easement and 40 feet for a common driveway on new parcels. Those widths matter when a lender, a future buyer, or a fire truck needs the access to be more than a handshake.
 </p>
 <p className="mb-10">
                 Then read the title report for the easements that burden the parcel, not just the one that benefits it. Utility easements, access easements for neighbors, and irrigation or ditch easements can cross the exact flat spot you pictured for the house. Map every recorded easement against your intended building site, well, and drainfield before you remove contingencies. If an easement is described but not clearly located, a survey is cheaper than moving a foundation plan after closing.
@@ -379,7 +379,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
                 Zoning and Buildability: Bonner Is Not Kootenai With a Different Sign
 </h2>
 <p className="mb-6">
-                Septic authority is shared, through the Panhandle Health District, but land use permission is county by county. Bonner County regulates development through Building Location Permits, and its own published guidance states that Building Location Permits are required for all structures over 400 square feet, and that Floodplain Development Permits are required for any man-made change in designated Special Flood Hazard Areas or floodways. A Bonner parcel near a creek, a lake outlet, or low ground therefore carries a second permit question that has nothing to do with septic, and it should be asked of <a href="https://www.bonnercountyid.gov/frequently-asked-questions-1" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Bonner County</a> before closing, not after design work starts.
+                Septic authority is shared, through the Panhandle Health District, but land use permission is county by county. Bonner County regulates development through Building Location Permits, and its own published guidance states that Building Location Permits are required for all structures over 400 square feet, and that Floodplain Development Permits are required for any man-made change in designated Special Flood Hazard Areas or floodways. A Bonner parcel near a creek, a lake outlet, or low ground therefore carries a second permit question that has nothing to do with septic, and it should be asked of <a href="https://www.bonnercountyid.gov/frequently-asked-questions-1" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Bonner County</a> before closing, not after design work starts.
 </p>
 <p className="mb-10">
                 In both counties, finish the same buildability pass: confirm the zoning district and that a single-family home is an allowed use, get the setbacks for that district and apply them to the actual lot shape, check floodplain and wetland mapping, confirm any shoreline or stream setbacks, and verify there is a legal building site that fits the house, the well separation, the drainfield, and its replacement area at the same time. A five acre parcel can be buildable on paper and tight in practice once setbacks, slope, water, and septic separations are drawn on the same map. Draw them on the same map.
@@ -410,7 +410,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </h2>
 <div className="my-8 grid md:grid-cols-2 gap-4">
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     Before you offer
 </h3>
 <ul className="space-y-2">
@@ -424,14 +424,14 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 'Search IDWR records for any water right on the parcel',
                     ].map((item) => (
 <li key={item} className="flex items-start gap-2">
-<span className="text-[#C4842A] font-semibold mt-0.5 flex-shrink-0">✓</span>
+<span className="text-[#8B5416] font-semibold mt-0.5 flex-shrink-0">✓</span>
 <span className="font-dm-sans text-sm text-[#5C5650]">{item}</span>
 </li>
                     ))}
 </ul>
 </div>
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     Before you close
 </h3>
 <ul className="space-y-2">
@@ -445,7 +445,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 'Read the title commitment for mineral reservations and confirm the assessor classification for your use',
                     ].map((item) => (
 <li key={item} className="flex items-start gap-2">
-<span className="text-[#C4842A] font-semibold mt-0.5 flex-shrink-0">✓</span>
+<span className="text-[#8B5416] font-semibold mt-0.5 flex-shrink-0">✓</span>
 <span className="font-dm-sans text-sm text-[#5C5650]">{item}</span>
 </li>
                     ))}
@@ -496,7 +496,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -506,7 +506,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Land.com county land listing insights, Kootenai Electric Cooperative, the Panhandle Health District, the Idaho Department of Water Resources, Kootenai County Code, and Bonner County, as detailed in Sources and Scope above. Market conditions change, so contact Shirin for the most current figures specific to your search.
 </p>
 </article>
@@ -531,49 +531,49 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through a Land Purchase
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/kootenai-county" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Kootenai County Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">County overview and market context</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Kootenai County Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">County overview and market context</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/bonner-county" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Bonner County Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">County overview and market context</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Bonner County Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">County overview and market context</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/buying-property-prairie-wells-septic-roads" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Wells, Septic, and Rural Roads</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The detailed Kootenai infrastructure cost guide this article extends</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Wells, Septic, and Rural Roads</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The detailed Kootenai infrastructure cost guide this article extends</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-rathdrum-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Rathdrum Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Prairie growth and new construction context</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Rathdrum Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Prairie growth and new construction context</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-sandpoint-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Sandpoint Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Bonner County improved home medians, kept separate from land</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Sandpoint Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Bonner County improved home medians, kept separate from land</p>
 </a>
 </div>
 </div>
@@ -594,7 +594,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Send the listing before the deadline pressure starts. The site evaluation, well logs, power proposal, and easement read are quick to start early and expensive to rush late.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

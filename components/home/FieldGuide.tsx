@@ -3,7 +3,18 @@ import Image from 'next/image'
 import LakesideOpening from './LakesideOpening'
 import TownAtlas from './TownAtlas'
 import { Reviews, Weekend } from './LifeAndReviews'
-import { BROKERAGE_NAME, PHONE, PHONE_DISPLAY } from '@/lib/schema-ids'
+import {
+  BROKERAGE_NAME,
+  LICENSE_SHORT_LABEL,
+  PHONE,
+  PHONE_DISPLAY,
+  CAREER_YEARS_STAT,
+  CAREER_YEARS_LABEL,
+  CAREER_TRANSACTIONS_STAT,
+  CAREER_TRANSACTIONS_LABEL,
+  CAREER_TOP_PRODUCER_STAT,
+  CAREER_TOP_PRODUCER_LABEL,
+} from '@/lib/business'
 import { KVCORE_BASE } from '@/lib/idx-search'
 import s from './Home.module.css'
 
@@ -48,14 +59,14 @@ export default function FieldGuide({ reviews }: { reviews: { name:string; contex
           </div><div className={s.portraitCaption}><span>Shirin Abplanalp</span><span>REALTOR® · SRES®</span></div></div>
           <div className={s.storyCopy}><p className={s.kicker}><span className={s.shortRule}/>Meet Shirin</p>
             <h2 id="story-title">I made the<br/><i>move, too.</i></h2>
-            <p>When I moved from Bend to Post Falls, I wanted to know what life here would feel like on an ordinary day. Which town would fit? What would the drive be like in February?</p>
+            <p>When my family relocated to Post Falls, I wanted to know what life here would feel like on an ordinary day. Which town would fit? What would the drive be like in February?</p>
             <p>Those are the conversations I love having with people who are looking here. Tell me what an ordinary Tuesday looks like for you. That’s where we’ll start.</p>
             <div className={s.signature}>Shirin</div>
             <Link href="/about" className={s.darkTextLink}>More of my story <span aria-hidden="true">→</span></Link>
-            <p className={s.broker}>{BROKERAGE_NAME} · Idaho license #1371861</p>
+            <p className={s.broker}>{BROKERAGE_NAME} · {LICENSE_SHORT_LABEL}</p>
           </div>
         </section>
-        <div className={s.credentials}><p><strong>11</strong> years in real estate</p><p><strong>100+</strong> personal transactions in Bend</p><p><strong>5×</strong> Top Producer at Bend Premier Real Estate</p></div>
+        <div className={s.credentials}><p><strong>{CAREER_YEARS_STAT}</strong> {CAREER_YEARS_LABEL}</p><p><strong>{CAREER_TRANSACTIONS_STAT}</strong> {CAREER_TRANSACTIONS_LABEL}</p><p><strong>{CAREER_TOP_PRODUCER_STAT}</strong> {CAREER_TOP_PRODUCER_LABEL}</p></div>
       </div>
     </div>
     <Reviews reviews={reviews}/>

@@ -1,7 +1,7 @@
 import { heroMetadata, lakeHouseCard } from '@/lib/hero-share'
 import Image from 'next/image'
 import Link from 'next/link'
-import { BASE_URL, AGENT_ID, BUSINESS_ID, WEBSITE_ID, MARKET_AREA_SERVED, jsonLdGraph } from '@/lib/schema-ids'
+import { BASE_URL, AGENT_ID, BUSINESS_ID, WEBSITE_ID, MARKET_AREA_SERVED, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import SellersStrategyClient from '@/components/editorial/SellersStrategyClient'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
 
@@ -89,7 +89,7 @@ export default function SellersPage() {
     <div className="ed-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([jsonLdWebPage, jsonLdService, jsonLdBreadcrumb, jsonLdFaq])) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([jsonLdWebPage, jsonLdService, jsonLdBreadcrumb, jsonLdFaq])) }}
       />
 
       {/* Dedicated Dusk Lakehouse Hero */}

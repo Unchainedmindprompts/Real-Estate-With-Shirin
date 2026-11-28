@@ -8,11 +8,11 @@
   --color-text-primary: #1C1A17;
   --color-text-secondary: #5C5650;
   --color-text-light: #F5EFE6;
-  --color-accent-honey: #C4842A;
+  --color-accent-honey: #8B5416;
   --color-accent-cognac: #8B4F2A;
-  --color-accent-slate: #6B7A8D;
+  --color-accent-slate: #4E5D70;
   --color-border: #E8DDD0;
-  --color-mid-grey: #9A9590;
+  --color-mid-grey: #66605A;
 }
 
 :root {
@@ -22,11 +22,11 @@
   --color-text-primary: #1C1A17;
   --color-text-secondary: #5C5650;
   --color-text-light: #F5EFE6;
-  --color-accent-honey: #C4842A;
+  --color-accent-honey: #8B5416;
   --color-accent-cognac: #8B4F2A;
-  --color-accent-slate: #6B7A8D;
+  --color-accent-slate: #4E5D70;
   --color-border: #E8DDD0;
-  --color-mid-grey: #9A9590;
+  --color-mid-grey: #66605A;
 }
 
 html,
@@ -63,7 +63,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: #C4842A;
+  color: #8B5416;
 }
 
 /* Section padding */

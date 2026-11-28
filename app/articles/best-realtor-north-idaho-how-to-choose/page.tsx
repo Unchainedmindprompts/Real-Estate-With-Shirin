@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 export const metadata: Metadata = {
 title: "Best Realtor in North Idaho: How to Choose One (2026)",
 description:
@@ -177,23 +177,23 @@ const criteria = [
 export default function BestRealtorNorthIdahoPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 {/* Hero */}
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Best Realtor in North Idaho: How to Choose One</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">10 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">10 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Best Realtor in North Idaho: How to Choose One
@@ -208,7 +208,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 18, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 18, 2026</p>
 </div>
 </div>
 </div>
@@ -221,22 +221,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">11 yrs</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Experience</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Career total, Shirin Abplanalp</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Career total, Shirin Abplanalp</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">100+</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Transactions Closed</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Career total</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Career total</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">SRES®</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Designation</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Seniors Real Estate Specialist</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Seniors Real Estate Specialist</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">#1371861</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Idaho License</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Shirin Abplanalp, REALTOR®</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Shirin Abplanalp, REALTOR®</p>
 </div>
 </div>
 </div>
@@ -249,7 +249,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 The best realtor in North Idaho is not a title anyone can hand out, and any list that names one without explaining its criteria is marketing, not information. What you can do is check an agent the way you would check any professional you are about to trust with a large purchase: verify the license, look at experience that matches your situation, read reviews where they actually live, and ask direct questions before you sign anything. Shirin Abplanalp is a licensed REALTOR® at Berkshire Hathaway HomeServices Jacklin Real Estate (Idaho License #1371861) with 11 years of real estate experience and 100+ transactions closed over her career. This article uses her published record as the worked example, so you can see exactly how each check is done and then run the same checks on any agent, including her.
 </p>
-<p className="mb-10">If you are still deciding where in North Idaho you want to be,{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">the North Idaho city comparison</a>{' '}puts all five cities side by side on price, taxes, and daily life, and{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">the complete North Idaho relocation guide</a>{' '}covers the move itself.</p>
+<p className="mb-10">If you are still deciding where in North Idaho you want to be,{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the North Idaho city comparison</a>{' '}puts all five cities side by side on price, taxes, and daily life, and{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">the complete North Idaho relocation guide</a>{' '}covers the move itself.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Start With the License and the Brokerage
 </h2>
@@ -266,13 +266,13 @@ width={40} height={40} sizes="40px" />
                 Years and transaction counts only mean something in context, so state them plainly. Shirin&apos;s figures are career totals: 11 years in real estate and 100+ transactions closed. They are not North Idaho production rankings, and you should be cautious with any agent who presents career numbers as if they were local ones. Ask instead where the recent work actually is: which cities, which price ranges, and what kind of property.
 </p>
 <p className="mb-6">
-                For North Idaho, the useful follow-up questions are specific. Does the agent work regularly in Post Falls, Coeur d&apos;Alene, Hayden, Rathdrum, or Sandpoint, or only list one city on a website? Do they know the difference between a home on city water and sewer and one on a well and septic? Can they explain what a budget buys in your target city right now, from recent sales rather than list prices? Our cost guides for{' '}<a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="text-[#C4842A] hover:underline">Post Falls</a>,{' '}<a href="/articles/how-much-do-homes-cost-coeur-dalene-idaho" className="text-[#C4842A] hover:underline">Coeur d&apos;Alene</a>,{' '}<a href="/articles/how-much-do-homes-cost-hayden-idaho" className="text-[#C4842A] hover:underline">Hayden</a>, and{' '}<a href="/articles/how-much-do-homes-cost-rathdrum-idaho" className="text-[#C4842A] hover:underline">Rathdrum</a>{' '}show the level of local price detail a buyer should expect an agent to be able to talk through.
+                For North Idaho, the useful follow-up questions are specific. Does the agent work regularly in Post Falls, Coeur d&apos;Alene, Hayden, Rathdrum, or Sandpoint, or only list one city on a website? Do they know the difference between a home on city water and sewer and one on a well and septic? Can they explain what a budget buys in your target city right now, from recent sales rather than list prices? Our cost guides for{' '}<a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="text-[#8B5416] hover:underline">Post Falls</a>,{' '}<a href="/articles/how-much-do-homes-cost-coeur-dalene-idaho" className="text-[#8B5416] hover:underline">Coeur d&apos;Alene</a>,{' '}<a href="/articles/how-much-do-homes-cost-hayden-idaho" className="text-[#8B5416] hover:underline">Hayden</a>, and{' '}<a href="/articles/how-much-do-homes-cost-rathdrum-idaho" className="text-[#8B5416] hover:underline">Rathdrum</a>{' '}show the level of local price detail a buyer should expect an agent to be able to talk through.
 </p>
 <p className="mb-10">
                 Designations are a smaller, checkable signal in the same category. Shirin holds the SRES® designation, Seniors Real Estate Specialist, which is training focused on buyers and sellers over 50 and on the financial and family decisions that come with a later-life move. A designation does not make an agent good, but a relevant one tells you the agent has invested in your kind of transaction. For a downsizing or retirement move, that relevance is worth weighing. For a first purchase, relocation experience may matter more.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   The Checks That Matter Most, in Order
 </h3>
 <div className="space-y-4">
@@ -291,7 +291,7 @@ style={{ width: `${item.width}%`, backgroundColor: '#C4842A' }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">A practical order for evaluating any North Idaho agent, October 2026. Run every check on every agent you interview.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">A practical order for evaluating any North Idaho agent, October 2026. Run every check on every agent you interview.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 If You Are Relocating, Ask Who Has Done It Themselves
@@ -393,7 +393,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -403,7 +403,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Credential sources: Shirin Abplanalp&apos;s published record on this site, including Idaho License #1371861, Berkshire Hathaway HomeServices Jacklin Real Estate affiliation, SRES® designation, and the 5-time Top Producer award at Bend Premier Real Estate, checked October 2026. Verify any Idaho license with the Idaho Real Estate Commission.
 </p>
 </article>
@@ -425,46 +425,46 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
                     ))}
 </div>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-4">From this site&apos;s published city comparison and cost guides. Ask any agent to explain these figures from recent sales.</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-4">From this site&apos;s published city comparison and cost guides. Ask any agent to explain these figures from recent sales.</p>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Interview Shirin
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls Idaho Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Neighborhoods and market overview</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Idaho Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Neighborhoods and market overview</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d&apos;Alene Idaho Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Neighborhoods and market overview</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Idaho Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Neighborhoods and market overview</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls Idaho Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Neighborhoods and market overview</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Idaho Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Neighborhoods and market overview</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/buyers" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What to expect from search to close</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What to expect from search to close</p>
 </a>
 </div>
 </div>
@@ -485,7 +485,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Start with one honest conversation. Ask the five questions in this guide, check the answers, and choose the agent whose record holds up.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

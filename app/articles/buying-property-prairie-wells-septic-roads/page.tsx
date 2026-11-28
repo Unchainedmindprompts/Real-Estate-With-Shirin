@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
   title: 'Buying Property on the Prairie: Wells, Septic, and Road Rights-of-Way | Shirin Abplanalp',
@@ -269,24 +269,24 @@ const faqs = [
 export default function PrairiePropertyArticlePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
-            <a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+            <a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">Buying Property on the Prairie</span>
           </nav>
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">North Idaho Buyer Guides</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">13 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">May 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">North Idaho Buyer Guides</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">13 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">May 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Buying Property on the Prairie: Well Depths, Septic Systems, and County Road Rights-of-Way
@@ -302,7 +302,7 @@ export default function PrairiePropertyArticlePage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 19, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 19, 2026</p>
             </div>
           </div>
         </div>
@@ -315,22 +315,22 @@ export default function PrairiePropertyArticlePage() {
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$8–15K</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Typical Well Cost</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Drilled, permitted, pumped</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Drilled, permitted, pumped</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$8–18K</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Typical Septic Cost</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Installed + $950 permit fee</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Installed + $950 permit fee</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">5 acres</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Min. for Aquifer Septic</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Panhandle Health District rule</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Panhandle Health District rule</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">250 mi²</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Aquifer Coverage</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">EPA Sole Source designation</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">EPA Sole Source designation</p>
             </div>
           </div>
         </div>
@@ -356,13 +356,13 @@ export default function PrairiePropertyArticlePage() {
 
               <p className="mb-6">
                 If you&apos;re shopping rural acreage in Athol, Harrison, Worley, or the unincorporated stretches outside Post Falls because you want to escape HOA restrictions, the freedom is real — but so are the line items most relocation buyers don&apos;t see coming. A typical residential well in North Idaho&apos;s rural communities runs <strong className="text-[#1C1A17]">$8,000 to $15,000</strong> drilled, permitted, and pumped, with depths usually between 150 and 400 feet depending on where you sit relative to the{' '}
-                <a href="https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Spokane Valley-Rathdrum Prairie Aquifer</a>.
+                <a href="https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Spokane Valley-Rathdrum Prairie Aquifer</a>.
                 A standard septic system permitted through the{' '}
-                <a href="https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Panhandle Health District</a>{' '}
+                <a href="https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Panhandle Health District</a>{' '}
                 adds another <strong className="text-[#1C1A17]">$8,000 to $18,000</strong> installed, plus a non-refundable <strong className="text-[#1C1A17]">$950 subsurface sewage permit fee</strong>. And if the parcel is on a private road or unimproved county right-of-way, you may be responsible for grading, gravel, snow plowing, and dust abatement — none of which the county does for you.
               </p>
 
-              <p className="mb-10">Rural properties have unique infrastructure considerations. If you&rsquo;re still deciding between rural and neighborhood living, the{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">full North Idaho relocation guide</a>{' '}covers what each area of the region actually looks like on the ground.</p>
+              <p className="mb-10">Rural properties have unique infrastructure considerations. If you&rsquo;re still deciding between rural and neighborhood living, the{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">full North Idaho relocation guide</a>{' '}covers what each area of the region actually looks like on the ground.</p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The First Thing to Verify: Is This Parcel on the Aquifer?
@@ -378,7 +378,7 @@ export default function PrairiePropertyArticlePage() {
                   { point: 'Permitting scrutiny is higher', detail: 'than it would be for the same project off-aquifer.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <span className="text-[#C4842A] font-semibold mt-1 flex-shrink-0">→</span>
+                    <span className="text-[#8B5416] font-semibold mt-1 flex-shrink-0">→</span>
                     <span><strong className="text-[#1C1A17]">{item.point}</strong> — {item.detail}</span>
                   </div>
                 ))}
@@ -392,24 +392,24 @@ export default function PrairiePropertyArticlePage() {
               </h2>
               <p className="mb-6">
                 The{' '}
-                <a href="https://idwr.idaho.gov/wells/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho Department of Water Resources (IDWR)</a>{' '}
+                <a href="https://idwr.idaho.gov/wells/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho Department of Water Resources (IDWR)</a>{' '}
                 regulates well construction statewide. Before any well is drilled — including a domestic well on private acreage — the well owner or licensed driller must obtain a drilling permit from IDWR. All wells deeper than <strong className="text-[#1C1A17]">18 vertical feet below land surface</strong>{' '}require a permit, and every well must be drilled by a contractor holding a valid IDWR driller&apos;s license.
               </p>
 
               <div className="my-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm overflow-hidden">
                 <div className="px-6 py-4 border-b border-[#E8DDD0]">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">Typical Kootenai County Well — Cost Stack</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416]">Typical Kootenai County Well — Cost Stack</p>
                 </div>
                 <div className="divide-y divide-[#E8DDD0]">
                   {wellCosts.map((row) => (
                     <div key={row.line} className="px-6 py-4 flex justify-between items-center gap-4">
                       <span className={`font-dm-sans text-sm ${row.line.includes('Total') ? 'font-semibold text-[#1C1A17]' : 'text-[#5C5650]'}`}>{row.line}</span>
-                      <span className={`font-dm-sans text-sm font-semibold flex-shrink-0 ${row.line.includes('Total') ? 'text-[#C4842A]' : 'text-[#1C1A17]'}`}>{row.cost}</span>
+                      <span className={`font-dm-sans text-sm font-semibold flex-shrink-0 ${row.line.includes('Total') ? 'text-[#8B5416]' : 'text-[#1C1A17]'}`}>{row.cost}</span>
                     </div>
                   ))}
                 </div>
                 <div className="px-6 py-3 bg-[#EDE6DA]">
-                  <p className="font-dm-sans text-xs text-[#9A9590]">Deeper or lower-yield wells run higher. Source: WellDrillingCosts.com Idaho 2026; IDWR.</p>
+                  <p className="font-dm-sans text-xs text-[#66605A]">Deeper or lower-yield wells run higher. Source: WellDrillingCosts.com Idaho 2026; IDWR.</p>
                 </div>
               </div>
 
@@ -432,7 +432,7 @@ export default function PrairiePropertyArticlePage() {
               </h2>
               <p className="mb-6">
                 The{' '}
-                <a href="https://panhandlehealthdistrict.org/licensing-and-permitting/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Panhandle Health District</a>{' '}
+                <a href="https://panhandlehealthdistrict.org/licensing-and-permitting/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Panhandle Health District</a>{' '}
                 handles all onsite sewage permits for Kootenai, Bonner, Boundary, Benewah, and Shoshone counties. Their Kootenai County office at 8500 N. Atlas Road in Hayden is where every septic permit for prairie acreage flows through.
               </p>
               <p className="mb-4">Here&apos;s the actual process, in order:</p>
@@ -487,7 +487,7 @@ export default function PrairiePropertyArticlePage() {
                 {septicCosts.map((row) => (
                   <div key={row.system} className={`px-6 py-3 border-b border-[#E8DDD0] last:border-0 flex justify-between gap-4 ${row.highlight ? 'bg-[#EDE6DA]' : ''}`}>
                     <span className={`font-dm-sans text-sm ${row.highlight ? 'font-semibold text-[#1C1A17]' : 'text-[#5C5650]'}`}>{row.system}</span>
-                    <span className={`font-dm-sans text-sm font-semibold flex-shrink-0 ${row.highlight ? 'text-[#C4842A]' : 'text-[#1C1A17]'}`}>{row.cost}</span>
+                    <span className={`font-dm-sans text-sm font-semibold flex-shrink-0 ${row.highlight ? 'text-[#8B5416]' : 'text-[#1C1A17]'}`}>{row.cost}</span>
                   </div>
                 ))}
               </div>
@@ -500,13 +500,13 @@ export default function PrairiePropertyArticlePage() {
               </h2>
               <p className="mb-6">
                 The third infrastructure reality buyers underestimate is <strong className="text-[#1C1A17]">road access</strong>.{' '}
-                <a href="https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-5876" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Kootenai County Code 8.6.705</a>{' '}
+                <a href="https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-5876" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Kootenai County Code 8.6.705</a>{' '}
                 establishes minimum easement widths for new parcels:
               </p>
 
               <div className="my-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm overflow-hidden mb-6">
                 <div className="px-6 py-3 border-b border-[#E8DDD0]">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">Kootenai County Code 8.6.705 — Minimum Easement Widths</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416]">Kootenai County Code 8.6.705 — Minimum Easement Widths</p>
                 </div>
                 {roadEasements.map((row) => (
                   <div key={row.type} className="px-6 py-3 border-b border-[#E8DDD0] last:border-0 flex justify-between gap-4">
@@ -527,7 +527,7 @@ export default function PrairiePropertyArticlePage() {
                   'Who actually plows it in February, and what does that cost per year?',
                 ].map((q, i) => (
                   <div key={i} className="flex items-start gap-4">
-                    <span className="font-cormorant text-xl text-[#C4842A] font-semibold flex-shrink-0">{i + 1}.</span>
+                    <span className="font-cormorant text-xl text-[#8B5416] font-semibold flex-shrink-0">{i + 1}.</span>
                     <span>{q}</span>
                   </div>
                 ))}
@@ -549,7 +549,7 @@ export default function PrairiePropertyArticlePage() {
                   { num: '03', check: 'Who maintains the access road, and is there a recorded road maintenance agreement?' },
                 ].map((item) => (
                   <div key={item.num} className="border-l-2 border-[#C4842A] pl-5 flex gap-4 items-start">
-                    <span className="font-cormorant text-xl text-[#C4842A] font-semibold flex-shrink-0">{item.num}</span>
+                    <span className="font-cormorant text-xl text-[#8B5416] font-semibold flex-shrink-0">{item.num}</span>
                     <span>{item.check}</span>
                   </div>
                 ))}
@@ -603,7 +603,7 @@ export default function PrairiePropertyArticlePage() {
                       { label: 'Private road easement min.', value: '60 ft' },
                     ].map((item) => (
                       <div key={item.label} className="border-t border-[#2C2A27] pt-3 first:border-0 first:pt-0">
-                        <p className="font-dm-sans text-xs text-[#6B7A8D] uppercase tracking-wide mb-0.5">{item.label}</p>
+                        <p className="font-dm-sans text-xs text-[#96A5B8] uppercase tracking-wide mb-0.5">{item.label}</p>
                         <p className="font-dm-sans text-xs text-[#C4842A] font-semibold">{item.value}</p>
                       </div>
                     ))}
@@ -612,7 +612,7 @@ export default function PrairiePropertyArticlePage() {
 
                 {/* Key Agencies */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Key Agencies</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Key Agencies</p>
                   <div className="space-y-4">
                     {[
                       { name: 'IDWR — Well Permits', url: 'https://idwr.idaho.gov/wells/', desc: 'Drilling permits, well log database' },
@@ -621,8 +621,8 @@ export default function PrairiePropertyArticlePage() {
                       { name: 'Kootenai County Code', url: 'https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-5876', desc: 'Easement width requirements' },
                     ].map((agency) => (
                       <div key={agency.name} className="border-t border-[#E8DDD0] pt-3 first:border-0 first:pt-0">
-                        <a href={agency.url} target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm font-semibold text-[#C4842A] hover:underline">{agency.name}</a>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-0.5">{agency.desc}</p>
+                        <a href={agency.url} target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm font-semibold text-[#8B5416] hover:underline">{agency.name}</a>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-0.5">{agency.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -630,42 +630,42 @@ export default function PrairiePropertyArticlePage() {
 
                 {/* About Shirin */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Agent</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Agent</p>
                   <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp, Licensed REALTOR® at Berkshire Hathaway HomeServices Jacklin Real Estate" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                   <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                  <p className="font-dm-sans text-xs text-[#9A9590] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                  <p className="font-dm-sans text-xs text-[#66605A] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
                   <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed mb-4">
                     Shirin pulls IDWR well logs and Panhandle Health records before showing rural acreage. She reads the recorded easements before getting out of the truck.
                   </p>
-                  <a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+                  <a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Ask Shirin
                   </a>
                 </div>
 
                 {/* Related Articles */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Articles</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Articles</p>
                   <div className="space-y-4">
                     <a href="/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Micro-Climates: Rathdrum Prairie vs. Sandpoint Snowfall</p>
-                      <p className="font-dm-sans text-xs text-[#9A9590] mt-1">What winter actually looks like at each address</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Micro-Climates: Rathdrum Prairie vs. Sandpoint Snowfall</p>
+                      <p className="font-dm-sans text-xs text-[#66605A] mt-1">What winter actually looks like at each address</p>
                     </a>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/areas/rathdrum-idaho" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Rathdrum Idaho Real Estate</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Market overview and area guide</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Rathdrum Idaho Real Estate</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Market overview and area guide</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Price breakdown by budget, 2026</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Price breakdown by budget, 2026</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/best-places-to-live-north-idaho-leaving-california" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Best Places to Live in North Idaho</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">For people leaving California</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Best Places to Live in North Idaho</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">For people leaving California</p>
                       </a>
                     </div>
                   </div>
@@ -691,7 +691,7 @@ export default function PrairiePropertyArticlePage() {
             I&apos;ll pull the IDWR well logs, check the septic history with Panhandle Health, read the recorded easements, and tell you who plows the road in February.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+            <a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Get in Touch
             </a>
             <a href="/areas/rathdrum-idaho" className="border border-[#5C5650] hover:border-[#9A9590] text-[#C4BDB4] hover:text-[#FAFAF8] font-dm-sans font-semibold py-4 px-8 transition-colors">

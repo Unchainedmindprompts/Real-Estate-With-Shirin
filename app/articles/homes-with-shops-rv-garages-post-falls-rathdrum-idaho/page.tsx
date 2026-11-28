@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import {
   IDX_SHOP_LOT_CANDIDATES_POST_FALLS,
   IDX_SHOP_LOT_CANDIDATES_RATHDRUM,
@@ -234,7 +234,7 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])),
+          __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])),
         }}
       />
 
@@ -331,22 +331,22 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">12–14 ft</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">True Sprinter &amp; RV Doors</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Vs. 7–8 ft standard residential</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Vs. 7–8 ft standard residential</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$539,999+</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Rathdrum Shop-Lot Start</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Thayer Farms North · 24×32×12 opt.</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Thayer Farms North · 24×32×12 opt.</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$659,000</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Post Falls RV-Bay Spec</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Millsap Landing · Checked Nov 23</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Millsap Landing · Checked Nov 23</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">100+ Tags</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Fractured MLS Shop Strings</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Why public portal checkboxes fail</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Why public portal checkboxes fail</p>
             </div>
           </div>
         </div>
@@ -362,11 +362,11 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
               </p>
               <p className="mb-10">
                 Yet finding a home that actually fits your rig online is maddening. Either you get buried in standard tract subdivisions with strict HOA driveway bans, or you tick an “RV Garage” filter and watch the map drop to zero pins. Here is what is actually happening inside our local MLS database — and how to find the real inventory across{' '}
-                <Link href="/areas/post-falls-idaho" className="text-[#C4842A] hover:underline font-medium">
+                <Link href="/areas/post-falls-idaho" className="text-[#8B5416] hover:underline font-medium">
                   Post Falls
                 </Link>{' '}
                 and{' '}
-                <Link href="/areas/rathdrum-idaho" className="text-[#C4842A] hover:underline font-medium">
+                <Link href="/areas/rathdrum-idaho" className="text-[#8B5416] hover:underline font-medium">
                   Rathdrum
                 </Link>.
               </p>
@@ -439,7 +439,7 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                     </tbody>
                   </table>
                 </div>
-                <p className="font-dm-sans text-xs text-[#9A9590] px-5 py-3.5 bg-[#F5EFE6] border-t border-[#E8DDD0]">
+                <p className="font-dm-sans text-xs text-[#66605A] px-5 py-3.5 bg-[#F5EFE6] border-t border-[#E8DDD0]">
                   Planning guidelines only — measure your exact rig on level pavement from ground to highest roof fixture (A/C shroud, Starlink dish, cargo box, or wake tower) and tongue-to-tail before writing an offer.
                 </p>
               </div>
@@ -453,13 +453,13 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
               <ul className="list-disc pl-6 space-y-3 mb-8">
                 <li>
                   <strong className="text-[#1C1A17]">Choose Post Falls</strong> when you want an <strong>attached RV super-bay</strong> on municipal water and sewer, minimal yard mowing, and the quickest 22-to-28-minute I-90 commute into Spokane. (See all 10 active Post Falls subdivisions on our{' '}
-                  <Link href="/areas/post-falls-idaho/new-construction" className="text-[#C4842A] hover:underline">
+                  <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">
                     Post Falls New Construction Hub
                   </Link>.)
                 </li>
                 <li>
                   <strong className="text-[#1C1A17]">Choose Rathdrum</strong> when you want a <strong>detached 24×32, 30×40, or 40×60 shop</strong>, wider side-yard trailer access, or 0.5 to 5 acres on the Prairie — trading roughly 7 to 10 extra commute minutes for far more shop-friendly zoning and CC&amp;Rs. (Compare daily life head-to-head in{' '}
-                  <Link href="/articles/post-falls-vs-rathdrum-which-is-right-for-you" className="text-[#C4842A] hover:underline">
+                  <Link href="/articles/post-falls-vs-rathdrum-which-is-right-for-you" className="text-[#8B5416] hover:underline">
                     Post Falls vs. Rathdrum
                   </Link>.)
                 </li>
@@ -479,7 +479,7 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                         <h3 className="font-dm-sans font-semibold text-[#1C1A17] text-base">{p.name}</h3>
                         <span className="font-dm-sans text-sm font-semibold text-[#96601A]">{p.priceBand}</span>
                       </div>
-                      <p className="font-dm-sans text-xs uppercase tracking-wider text-[#6B7A8D] mb-2">{p.setup}</p>
+                      <p className="font-dm-sans text-xs uppercase tracking-wider text-[#4E5D70] mb-2">{p.setup}</p>
                       <p className="font-dm-sans text-sm text-[#5C5650] leading-relaxed">{p.notes}</p>
                     </div>
                   ))}
@@ -499,7 +499,7 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                 </p>
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed">
                   <strong className="text-[#F5EFE6]">1. Pull the Panhandle Health septic &amp; reserve-drainfield map:</strong> On rural Rathdrum and Post Falls acreage over the Spokane Valley–Rathdrum Prairie Aquifer, every septic permit designates both a primary drainfield and a 100% replacement reserve area. You cannot pour a shop slab or pave an RV pad over that reserve zone — read our{' '}
-                  <Link href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#C4842A] hover:underline">
+                  <Link href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#8B5416] hover:underline">
                     Prairie wells &amp; septic guide
                   </Link>.
                 </p>
@@ -511,7 +511,7 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                 </p>
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed">
                   <strong className="text-[#F5EFE6]">4. Read HOA CC&amp;Rs on exterior materials, eave height &amp; driveway clocks:</strong> Some subdivisions allow detached shops only if roof pitch, siding, and paint match the primary residence and stay below a strict ridge-height cap — and most ban outdoor RV parking beyond 24–72 hours (see our{' '}
-                  <Link href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="text-[#C4842A] hover:underline">
+                  <Link href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="text-[#8B5416] hover:underline">
                     North Idaho HOA guide
                   </Link>).
                 </p>
@@ -582,7 +582,7 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                   <Link
                     href="/contact"
-                    className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+                    className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
                   >
                     Send Shirin Your Rig &amp; Shop Specs
                   </Link>
@@ -631,54 +631,54 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                 </div>
 
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     Related Prairie &amp; Build Guides
                   </p>
                   <div className="space-y-4">
                     <Link href="/areas/post-falls-idaho/new-construction" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                         Post Falls New Construction Hub
                       </p>
-                      <p className="font-dm-sans text-xs text-[#9A9590] mt-1">
+                      <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                         All 10 active Post Falls subdivisions, builders &amp; 2026 prices
                       </p>
                     </Link>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/post-falls-vs-rathdrum-which-is-right-for-you" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                           Post Falls vs. Rathdrum (2026 Guide)
                         </p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                           Lot sizes, commutes, snow &amp; school districts compared
                         </p>
                       </Link>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/buying-property-prairie-wells-septic-roads" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                           Prairie Wells, Septic &amp; Road Rules
                         </p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                           Essential checks before building a shop on 1–5 acres
                         </p>
                       </Link>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                           HOAs in North Idaho Subdivisions
                         </p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                           RV driveway rules, outbuilding caps &amp; disclosure rights
                         </p>
                       </Link>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/areas/rathdrum-idaho" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                           Rathdrum Real Estate &amp; Living Guide
                         </p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                           Thayer Farms, Radiant Lake, Twin Lakes &amp; Prairie acreage
                         </p>
                       </Link>

@@ -5,6 +5,18 @@ const nextConfig: NextConfig = {
     qualities: [75, 85, 92],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560, 3840],
   },
+  async rewrites() {
+    return [
+      {
+        source: '/.well-known/agent.json',
+        destination: '/agent.json',
+      },
+      {
+        source: '/agents.json',
+        destination: '/agent.json',
+      },
+    ];
+  },
   async redirects() {
     return [
       // Articles retired November 13, 2026 (content audit cleanup: 8 removed, 3 folded into parents)

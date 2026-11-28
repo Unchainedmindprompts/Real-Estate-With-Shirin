@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 const SLUG = 'when-to-move-coeur-dalene-month-by-month-buyer-guide'
 const BASE_URL = 'https://www.realestatewithshirin.com'
@@ -264,29 +264,29 @@ const stats = [
 
 const faqs = faqSchema.mainEntity.map((q) => ({ q: q.name, a: q.acceptedAnswer.text }))
 
-const linkClass = 'text-[#C4842A] hover:underline'
+const linkClass = 'text-[#8B5416] hover:underline'
 
 export default function WhenToMoveCdAPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
-            <a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+            <a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">When to Move to Coeur d&rsquo;Alene</span>
           </nav>
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">North Idaho Buyer Guides</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">18 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">June 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">North Idaho Buyer Guides</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">18 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">June 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             When to Move to Coeur d&rsquo;Alene: A Month-by-Month Honest Guide for Buyers
@@ -302,7 +302,7 @@ export default function WhenToMoveCdAPage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR&reg; · SRES&reg; · Berkshire Hathaway HomeServices Jacklin Real Estate · June 10, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR&reg; · SRES&reg; · Berkshire Hathaway HomeServices Jacklin Real Estate · June 10, 2026</p>
             </div>
           </div>
         </div>
@@ -316,7 +316,7 @@ export default function WhenToMoveCdAPage() {
               <div key={s.label} className="text-center">
                 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">{s.value}</p>
                 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">{s.label}</p>
-                <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">{s.sub}</p>
+                <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">{s.sub}</p>
               </div>
             ))}
           </div>
@@ -494,7 +494,7 @@ export default function WhenToMoveCdAPage() {
               <p className="mb-6">
                 If you&rsquo;re trying to figure out how to time your move &mdash; the school calendar, the real estate window, the season you want to arrive in &mdash; I&rsquo;d be glad to walk through it with you. I&rsquo;ll give you the honest version. If you&rsquo;re newer to the process, here&rsquo;s how the out-of-state{' '}<a href="/buyers" className={linkClass}>buying process</a>{' '}actually works.{' '}<a href="/contact" className={linkClass}>Schedule a call with Shirin &rarr;</a>
               </p>
-              <p className="mb-2 text-[15px] text-[#9A9590]">
+              <p className="mb-2 text-[15px] text-[#66605A]">
                 Shirin Abplanalp is a licensed Idaho REALTOR&reg; (IREC License #SP-1371861) and SRES (Seniors Real Estate Specialist) with Berkshire Hathaway HomeServices Jacklin Real Estate, serving Coeur d&rsquo;Alene, Post Falls, Hayden, Rathdrum, and Sandpoint. Brokerage office: 1927 W. Riverstone Drive, Coeur d&rsquo;Alene, ID 83814 · (208) 758-7474.
               </p>
 

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/short-term-rental-rules-north-idaho-cities'
 const sources = [
   { label: 'Idaho Legislature: House Bill 583 (2026), amending Idaho Code 67-6539 and 63-1804 (67-6539(5): no county or city shall require a license, fee, permit, certification, or registration to operate a short-term rental; 67-6539(3): the five safety items a city may still require; Section 3: effective July 1, 2026; checked October 26, 2026)', url: 'https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0583.pdf' },
@@ -161,22 +161,22 @@ const safetyItems = [
 export default function ShortTermRentalRulesNorthIdahoPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Short-Term Rental Rules in North Idaho</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">11 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">October 2026</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">11 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">October 2026</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Short-Term Rental Rules in North Idaho Cities: What Changed July 1, 2026
@@ -191,7 +191,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 26, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 26, 2026</p>
 </div>
 </div>
 </div>
@@ -203,22 +203,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">July 1, 2026</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">HB 583 Took Effect</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Idaho Code 67-6539</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Idaho Code 67-6539</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">None</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">City Permit, License, or Fee</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">67-6539(5)</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">67-6539(5)</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">5 items</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Safety Rules a City May Require</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">67-6539(3), the complete list</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">67-6539(3), the complete list</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">6% + 2%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Sales Tax + Travel and Convention Tax</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Stays of 30 days or less</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Stays of 30 days or less</p>
 </div>
 </div>
 </div>
@@ -230,7 +230,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Since July 1, 2026, no city or county in Idaho can require a license, fee, permit, certification, or registration to operate a short-term rental. That sentence is Idaho Code 67-6539(5), as amended by House Bill 583 in 2026, checked October 26, 2026 in the bill text on the Idaho Legislature site. It applies the same way in Coeur d&apos;Alene, Post Falls, Hayden, and Sandpoint. If you are reading an older guide that walks you through a city permit application, a renewal date, or a cap on the number of rentals, you are reading the rules as they stood before July 1, 2026.
 </p>
-<p className="mb-10">This article is general information about the current state law, not legal advice for a specific property. For the city by city picture, start with{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">the flagship North Idaho city comparison</a>{' '}and the area guides linked in the sidebar, then use this guide for what you must, and must not, do before your first guest.</p>
+<p className="mb-10">This article is general information about the current state law, not legal advice for a specific property. For the city by city picture, start with{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship North Idaho city comparison</a>{' '}and the area guides linked in the sidebar, then use this guide for what you must, and must not, do before your first guest.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The State Law Is Now the Whole Permit Story
 </h2>
@@ -250,7 +250,7 @@ width={40} height={40} sizes="40px" />
                 Section 67-6539(3) is the complete list of short-term rental specific requirements a city or county may still impose, and it is a short list focused on life safety. Treat it as your pre-listing checklist whether or not your city has adopted an ordinance using it, because it is also simply what a careful host should have in place before guests sleep in the home.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   The Complete 67-6539(3) Safety List
 </h3>
 <div className="space-y-4">
@@ -261,7 +261,7 @@ width={40} height={40} sizes="40px" />
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Source: Idaho House Bill 583 (2026), Idaho Code 67-6539(3), checked October 26, 2026. This is the only list in the statute of requirements a city or county may impose specifically on a short-term rental.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Source: Idaho House Bill 583 (2026), Idaho Code 67-6539(3), checked October 26, 2026. This is the only list in the statute of requirements a city or county may impose specifically on a short-term rental.</p>
 </div>
 <p className="mb-10">
                 Beyond that list, 67-6539(6) keeps every short-term rental subject to the ordinances that apply to other residential uses, including noise, parking, nuisance, curfew, and traffic rules. A guest who blocks a driveway or holds a loud party past quiet hours is still a code issue. It is just handled under the same rules that apply to any home on the street, not under a special rental permit.
@@ -366,7 +366,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -376,7 +376,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho House Bill 583 (2026) and Idaho Code 67-6539 and 63-1804, and the Idaho State Tax Commission travel and convention tax guidance, as detailed in Sources and Scope above, all checked October 26, 2026. Laws and city documents change, so confirm the current text for your property before you list.
 </p>
 </article>
@@ -401,49 +401,49 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Thinking of Buying a Rental?
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/sandpoint-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Sandpoint Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for the city where the old cap applied</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Sandpoint Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for the city where the old cap applied</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d&apos;Alene Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for the largest of the five markets</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for the largest of the five markets</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying Lakefront Property in North Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Frontage, docks, and septic for the homes guests want most</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying Lakefront Property in North Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Frontage, docks, and septic for the homes guests want most</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-housing-market-update" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Housing Market Update</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Median sale prices for all five cities, October 2026</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Housing Market Update</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Median sale prices for all five cities, October 2026</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-sandpoint-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Sandpoint Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What a Sandpoint purchase looks like at each budget</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Sandpoint Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What a Sandpoint purchase looks like at each budget</p>
 </a>
 </div>
 </div>
@@ -464,7 +464,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Let&apos;s look at a specific home together: its HOA documents, its neighborhood, and whether the numbers make sense at the price, before you count on rental income.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

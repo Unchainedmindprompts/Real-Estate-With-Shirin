@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/north-idaho-housing-market-update'
 const sources = [
   { label: 'Homes.com: Coeur d\'Alene, ID city guide and housing trends (median sale price $575,000 over the last 12 months, down 2%; median list price $649,000; median single-family sale price $649,000; $407 average price per square foot; 1,010 sales; 4.6 months of supply; 46 days on market on average; checked October 25, 2026)', url: 'https://www.homes.com/local-guide/coeur-dalene-id/' },
@@ -175,22 +175,22 @@ const daysData = [
 export default function NorthIdahoHousingMarketUpdatePage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">North Idaho Housing Market Update</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Market Updates</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">10 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">October 2026 · Issue 1</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Market Updates</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">10 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">October 2026 · Issue 1</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             North Idaho Housing Market Update: October 2026
@@ -205,7 +205,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 25, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 25, 2026</p>
 </div>
 </div>
 </div>
@@ -217,22 +217,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$616,050</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Highest Median Sale: Sandpoint</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Last 12 months · Down 9%</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Last 12 months · Down 9%</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$520,000</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Lowest Median Sale: Rathdrum</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Last 12 months · Up 11%</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Last 12 months · Up 11%</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">32 days</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Fastest Average Pace: Hayden</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Average days on market</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Average days on market</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">2,574</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Total Sales, Five Cities</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Last 12 months · Homes.com</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Last 12 months · Homes.com</p>
 </div>
 </div>
 </div>
@@ -244,7 +244,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 The median sale price across North Idaho&apos;s five cities runs from $520,000 in Rathdrum to $616,050 in Sandpoint over the last 12 months (Homes.com, checked October 25, 2026). In between sit Post Falls at $525,000, up 4% year-over-year, Coeur d&apos;Alene at $575,000, down 2%, and Hayden at $600,000, up 4%, all from the same Homes.com 12-month window. The headline is the split: the two most affordable cities and Hayden are still rising, Rathdrum fastest at up 11%, while the two highest priced readings include the only declines, Sandpoint down 9% and Coeur d&apos;Alene down 2%. Every figure in this update comes from that one source and one window, pulled on the same day, so the five cities can be compared directly.
 </p>
-<p className="mb-10">For the deeper picture behind any one city, start with{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">the flagship North Idaho city comparison</a>{' '}and the individual price guides linked in the sidebar, then use this update for the current, comparable snapshot across all five. This is the first issue of a monthly series, and its closing section explains exactly how the next issue will be measured against it.</p>
+<p className="mb-10">For the deeper picture behind any one city, start with{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship North Idaho city comparison</a>{' '}and the individual price guides linked in the sidebar, then use this update for the current, comparable snapshot across all five. This is the first issue of a monthly series, and its closing section explains exactly how the next issue will be measured against it.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Five Cities at a Glance
 </h2>
@@ -252,17 +252,17 @@ width={40} height={40} sizes="40px" />
                 Read the table as three stories. First, affordability is concentrated in two cities: Rathdrum at $520,000 and Post Falls at $525,000 sit about $50,000 below the next city. Second, the top of the market is no longer rising in this window: Sandpoint holds the highest median at $616,050 and the steepest decline at down 9%. Third, pace follows price in reverse. The affordable Kootenai County cities sell in 32 to 36 days on average, Coeur d&apos;Alene takes 46 days, and Sandpoint takes 62 days, with 9.0 months of supply against 2.3 to 4.6 months everywhere else.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Median Sale Price by City: North Idaho, Last 12 Months (Homes.com, October 2026)
 </h3>
 <div className="space-y-3">
 {marketComparisons.map((market) => (
 <div key={market.city}>
 <div className="flex justify-between mb-1">
-<span className={`font-dm-sans text-sm ${market.highlight ? 'font-semibold text-[#C4842A]' : 'text-[#1C1A17]'}`}>
+<span className={`font-dm-sans text-sm ${market.highlight ? 'font-semibold text-[#8B5416]' : 'text-[#1C1A17]'}`}>
 {market.city} {market.highlight && '← Highest median'}
 </span>
-<span className={`font-dm-sans text-sm font-semibold ${market.highlight ? 'text-[#C4842A]' : 'text-[#1C1A17]'}`}>
+<span className={`font-dm-sans text-sm font-semibold ${market.highlight ? 'text-[#8B5416]' : 'text-[#1C1A17]'}`}>
                           ${market.median.toLocaleString()}
 </span>
 </div>
@@ -278,10 +278,10 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Source: Homes.com city guides, median sale price over the last 12 months, checked October 25, 2026. Sale prices only; list prices are labeled separately in the city sections below.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Source: Homes.com city guides, median sale price over the last 12 months, checked October 25, 2026. Sale prices only; list prices are labeled separately in the city sections below.</p>
 </div>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Average Days on Market and Months of Supply by City (Homes.com, Last 12 Months)
 </h3>
 <div className="space-y-4">
@@ -300,7 +300,7 @@ style={{ width: `${row.width}%`, backgroundColor: '#6B7A8D' }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Metric note: Homes.com reports average days on market. That is a different metric from median days to pending, which this site&apos;s flagship comparison published, and the two are never mixed in one column here.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Metric note: Homes.com reports average days on market. That is a different metric from median days to pending, which this site&apos;s flagship comparison published, and the two are never mixed in one column here.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Rathdrum: $520,000, Up 11%, the Fastest Rise at the Lowest Price
@@ -411,7 +411,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -421,7 +421,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Homes.com city guides for Coeur d&apos;Alene, Post Falls, Hayden, Rathdrum, and Sandpoint (last 12 months, checked October 25, 2026), and this site&apos;s flagship North Idaho city comparison for Zillow ZHVI typical values, as detailed in Sources and Scope above. Market conditions change, so contact Shirin for the most current figures specific to your price range.
 </p>
 </article>
@@ -446,49 +446,49 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     What Do These Numbers Mean for Me?
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d&apos;Alene Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for the largest of the five markets</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for the largest of the five markets</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/sandpoint-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Sandpoint Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for the Bonner County premium market</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Sandpoint Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for the Bonner County premium market</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-rathdrum-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Rathdrum Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The fastest rising city in this update, in depth</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Rathdrum Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The fastest rising city in this update, in depth</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/priest-river-idaho-real-estate-guide" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Priest River Real Estate Guide</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">$409,000 median sale, the affordable Bonner County option outside the five</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Priest River Real Estate Guide</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">$409,000 median sale, the affordable Bonner County option outside the five</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/sellers" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Selling a Home in Northern Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What your home is worth and how pricing works here</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Selling a Home in Northern Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What your home is worth and how pricing works here</p>
 </a>
 </div>
 </div>
@@ -509,7 +509,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             City medians set the frame. Let&apos;s talk about what is actually happening in your price range, in the city you are watching, this month.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille'
 const sources = [
   { label: 'Idaho Department of Lands: navigable waterways, the Lake Protection Act, and dock and encroachment permits', url: 'https://www.idl.idaho.gov/lakes-rivers/' },
@@ -242,23 +242,23 @@ const comparisonRows = [
 export default function BuyingLakefrontNorthIdahoPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 {/* Hero */}
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Buying Lakefront Property in North Idaho</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">12 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Buying Lakefront Property in North Idaho: Lake Coeur d&apos;Alene, Hayden Lake, and Lake Pend Oreille
@@ -273,7 +273,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 22, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 22, 2026</p>
 </div>
 </div>
 </div>
@@ -286,22 +286,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$946,500</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Sanders Beach Median List Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">List median · Lake Coeur d&apos;Alene</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">List median · Lake Coeur d&apos;Alene</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$1,372,500</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Hayden Lake Median List Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">List median · Shoreline community</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">List median · Shoreline community</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$1,203,461</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Sandpoint Average Sale Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Homes.com · Last 12 months · Waterfront tail</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Homes.com · Last 12 months · Waterfront tail</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$575,000</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Coeur d&apos;Alene Median Sale Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Jan 2026 · Redfin · Citywide, off water</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Jan 2026 · Redfin · Citywide, off water</p>
 </div>
 </div>
 </div>
@@ -314,7 +314,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Lakefront property in North Idaho is not priced off the city medians. Near Lake Coeur d&apos;Alene, Sanders Beach lists at a $946,500 median and the 83814 zip code at $894,900, against a Coeur d&apos;Alene citywide median sale price of $575,000 as of January 2026 (Redfin). Hayden Lake, the shoreline community on the lake north of Hayden, lists at a $1,372,500 median, against a $600,000 median sale price in the city of Hayden over the last 12 months (Homes.com). On Lake Pend Oreille, Sandpoint recorded a $619,080 median sale price and a $1,203,461 average sale price over the last 12 months (Homes.com), and the distance between those two numbers is the waterfront market showing up in the math. On all three lakes, frontage, dock rights, water quality, and view drive pricing more than the house itself does, and true waterfront trades in the $1,200,000 and above band this site publishes for waterfront and estates. Every price figure in this guide is already published on this site, with list medians and sale medians kept labeled as what they are. The permit, septic, and lake level facts come from the Idaho Department of Lands, the Panhandle Health District, the U.S. Army Corps of Engineers, and the National Academies, checked October 2026.
 </p>
-<p className="mb-10">Home prices are one input into the relocation decision. For the full picture &mdash; taxes, cost of living, neighborhoods, and schools &mdash;{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">the complete North Idaho relocation guide</a>{' '}is the starting point, and the{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">North Idaho city comparison</a>{' '}puts the off-water city markets in one table.</p>
+<p className="mb-10">Home prices are one input into the relocation decision. For the full picture &mdash; taxes, cost of living, neighborhoods, and schools &mdash;{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">the complete North Idaho relocation guide</a>{' '}is the starting point, and the{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">North Idaho city comparison</a>{' '}puts the off-water city markets in one table.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Why City Medians Do Not Price Waterfront
 </h2>
@@ -325,7 +325,7 @@ width={40} height={40} sizes="40px" />
                 The Sandpoint figures make the point with published numbers. The median sale price is $619,080 and the average sale price is $1,203,461 over the same 12 months (Homes.com). Both are correct. They describe different slices of one small market: the median is the typical in-town buyer experience, and the average is what happens when lakefront and Schweitzer sales at $1,000,000 and above enter the same dataset. The practical rule from our Sandpoint cost guide applies on every lake in this article: price your own slice. An in-town home is priced against the city median. A waterfront home is priced against its own comparable waterfront sales.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Lake Anchors: List Medians at the Shore vs Sale Medians in Town
 </h3>
 <div className="space-y-4">
@@ -344,7 +344,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">List medians and sale medians are labeled separately and are not averaged. Near-water figures (83814, Sanders Beach, Hayden Lake) are median list prices as published in this site&apos;s Coeur d&apos;Alene and Hayden cost guides. Citywide figures are median sale prices: Coeur d&apos;Alene as of January 2026 (Redfin), Hayden and Sandpoint over the last 12 months (Homes.com), checked October 2026.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">List medians and sale medians are labeled separately and are not averaged. Near-water figures (83814, Sanders Beach, Hayden Lake) are median list prices as published in this site&apos;s Coeur d&apos;Alene and Hayden cost guides. Citywide figures are median sale prices: Coeur d&apos;Alene as of January 2026 (Redfin), Hayden and Sandpoint over the last 12 months (Homes.com), checked October 2026.</p>
 </div>
 <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
 <div className="grid grid-cols-4 bg-[#1C1A17] px-6 py-4">
@@ -361,7 +361,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.pend}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Sources: this site&apos;s Coeur d&apos;Alene, Hayden, and Sandpoint cost guides for prices; National Academies for Lake Coeur d&apos;Alene size and levels; U.S. Geological Survey naming records via Wikipedia for Hayden Lake size; Northwest Power and Conservation Council and the U.S. Army Corps of Engineers for Lake Pend Oreille size and levels. Full source links are in Sources and Scope below.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Sources: this site&apos;s Coeur d&apos;Alene, Hayden, and Sandpoint cost guides for prices; National Academies for Lake Coeur d&apos;Alene size and levels; U.S. Geological Survey naming records via Wikipedia for Hayden Lake size; Northwest Power and Conservation Council and the U.S. Army Corps of Engineers for Lake Pend Oreille size and levels. Full source links are in Sources and Scope below.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Lake Coeur d&apos;Alene: The Resort Shoreline
@@ -409,10 +409,10 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
                 Docks and Encroachment Permits: The Paperwork That Comes With the Water
 </h2>
 <p className="mb-6">
-                A dock in Idaho is a permitted structure, not just a feature of the house. The <a href="https://www.idl.idaho.gov/lakes-rivers/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho Department of Lands</a> administers the Idaho Lake Protection Act and regulates encroachments on, in, or above the navigable lakes of the state. Its published examples of encroachments include docks, marinas, bridges, utility lines, mooring buoys, and float homes, and only a littoral owner, someone who owns waterfront property on a navigable waterbody, can apply for an encroachment permit. Portions of Lake Pend Oreille are also navigable waters for the U.S. Army Corps of Engineers under federal law, so a Corps permit can be required there in addition to the state permit, as the Department&apos;s dock guidance notes.
+                A dock in Idaho is a permitted structure, not just a feature of the house. The <a href="https://www.idl.idaho.gov/lakes-rivers/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho Department of Lands</a> administers the Idaho Lake Protection Act and regulates encroachments on, in, or above the navigable lakes of the state. Its published examples of encroachments include docks, marinas, bridges, utility lines, mooring buoys, and float homes, and only a littoral owner, someone who owns waterfront property on a navigable waterbody, can apply for an encroachment permit. Portions of Lake Pend Oreille are also navigable waters for the U.S. Army Corps of Engineers under federal law, so a Corps permit can be required there in addition to the state permit, as the Department&apos;s dock guidance notes.
 </p>
 <p className="mb-10">
-                The closing rule is the one buyers miss. When waterfront property is sold, existing encroachment permits stay with the parcel, but the permit must be formally assigned to the new owner, and the Department states that the property must be in compliance before a permit can be assigned. Compliance means all encroachments, including docks, boat lifts, buoys, riprap or bank stabilization, waterlines, and boat garages, are permitted and match the permitted design. The Department <a href="https://content.govdelivery.com/accounts/IDLANDS/bulletins/426f346" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">urges buyers and sellers to review encroachment permits before closing</a>, because noncompliance is fixed by bringing a structure back into its permitted design or removing an unpermitted encroachment, and neither belongs in the week after closing. Ask for the recorded permit and its drawings early, compare them against what is actually built, and confirm the assignment is part of the closing paperwork.
+                The closing rule is the one buyers miss. When waterfront property is sold, existing encroachment permits stay with the parcel, but the permit must be formally assigned to the new owner, and the Department states that the property must be in compliance before a permit can be assigned. Compliance means all encroachments, including docks, boat lifts, buoys, riprap or bank stabilization, waterlines, and boat garages, are permitted and match the permitted design. The Department <a href="https://content.govdelivery.com/accounts/IDLANDS/bulletins/426f346" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">urges buyers and sellers to review encroachment permits before closing</a>, because noncompliance is fixed by bringing a structure back into its permitted design or removing an unpermitted encroachment, and neither belongs in the week after closing. Ask for the recorded permit and its drawings early, compare them against what is actually built, and confirm the assignment is part of the closing paperwork.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Shoreline and Dock Rules: Two Properties, One Purchase
@@ -436,17 +436,17 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
                 Water, Sewer, and Septic: Verify the Parcel, Not the Lake
 </h2>
 <p className="mb-6">
-                There is no lake-wide answer for water and sewer. One shoreline parcel may be on a sewer district and community water, and the next may run on a well and an individual septic system. The governing facts are parcel facts. The <a href="https://panhandlehealthdistrict.org/wp-content/uploads/2026/07/2026-Septic-Application-Guidelines-3.pdf" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Panhandle Health District</a> issues septic permits for the five northern counties, permits are required for subsurface sewage disposal systems in Idaho, and any person who constructs, alters, or extends an individual sewage disposal system must hold a valid permit from the district, with the work done by a licensed installer. The district&apos;s permit for a parcel lists the site-specific conditions for that system, which is why the record for the specific parcel, not a general rule, is the document that matters.
+                There is no lake-wide answer for water and sewer. One shoreline parcel may be on a sewer district and community water, and the next may run on a well and an individual septic system. The governing facts are parcel facts. The <a href="https://panhandlehealthdistrict.org/wp-content/uploads/2026/07/2026-Septic-Application-Guidelines-3.pdf" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Panhandle Health District</a> issues septic permits for the five northern counties, permits are required for subsurface sewage disposal systems in Idaho, and any person who constructs, alters, or extends an individual sewage disposal system must hold a valid permit from the district, with the work done by a licensed installer. The district&apos;s permit for a parcel lists the site-specific conditions for that system, which is why the record for the specific parcel, not a general rule, is the document that matters.
 </p>
 <p className="mb-10">
-                On a lakefront purchase, pull the septic permit record, confirm the permitted system size against the home&apos;s bedroom count, ask whether a replacement drainfield area is identified, and verify the drinking water source and any sewer district connection or fees in writing. Older shoreline parcels can be small, and setbacks from the water shape what can be built, repaired, or expanded, so treat the health district record and a septic inspection as part of the purchase, not an afterthought. Our{' '}<a href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#C4842A] hover:underline">guide to buying property on wells, septic, and rural roads</a>{' '}covers the inspection pattern in detail, and it applies on the shoreline as much as on the prairie.
+                On a lakefront purchase, pull the septic permit record, confirm the permitted system size against the home&apos;s bedroom count, ask whether a replacement drainfield area is identified, and verify the drinking water source and any sewer district connection or fees in writing. Older shoreline parcels can be small, and setbacks from the water shape what can be built, repaired, or expanded, so treat the health district record and a septic inspection as part of the purchase, not an afterthought. Our{' '}<a href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#8B5416] hover:underline">guide to buying property on wells, septic, and rural roads</a>{' '}covers the inspection pattern in detail, and it applies on the shoreline as much as on the prairie.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Lakefront Due Diligence Checklist
 </h2>
 <div className="my-8 grid md:grid-cols-2 gap-4">
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     Before you offer
 </h3>
 <ul className="space-y-2">
@@ -459,14 +459,14 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 'Check water depth at the dock at winter pool',
                     ].map((item) => (
 <li key={item} className="flex items-start gap-2">
-<span className="text-[#C4842A] font-semibold mt-0.5 flex-shrink-0">✓</span>
+<span className="text-[#8B5416] font-semibold mt-0.5 flex-shrink-0">✓</span>
 <span className="font-dm-sans text-sm text-[#5C5650]">{item}</span>
 </li>
                     ))}
 </ul>
 </div>
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     Before you close
 </h3>
 <ul className="space-y-2">
@@ -479,7 +479,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 'Walk the shoreline in the season you are buying',
                     ].map((item) => (
 <li key={item} className="flex items-start gap-2">
-<span className="text-[#C4842A] font-semibold mt-0.5 flex-shrink-0">✓</span>
+<span className="text-[#8B5416] font-semibold mt-0.5 flex-shrink-0">✓</span>
 <span className="font-dm-sans text-sm text-[#5C5650]">{item}</span>
 </li>
                     ))}
@@ -530,7 +530,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -540,7 +540,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: this site&apos;s Coeur d&apos;Alene, Hayden, Sandpoint, and Rathdrum cost guides and buy-now-or-wait guide, as detailed in Sources and Scope above, with external corroboration from the Idaho Department of Lands, the Panhandle Health District, the U.S. Army Corps of Engineers, the National Academies, and the Northwest Power and Conservation Council. Market conditions change, so contact Shirin for the most current figures specific to your price range.
 </p>
 </article>
@@ -566,55 +566,55 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through a Lakefront Purchase
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d&apos;Alene Idaho Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Neighborhoods and market overview</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Idaho Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Neighborhoods and market overview</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/hayden-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Hayden Idaho Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Neighborhoods and market overview</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Hayden Idaho Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Neighborhoods and market overview</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/sandpoint-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Sandpoint Idaho Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Neighborhoods and market overview</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Sandpoint Idaho Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Neighborhoods and market overview</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d&apos;Alene Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What each budget buys, including the waterfront band</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What each budget buys, including the waterfront band</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-hayden-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Hayden Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Hayden vs Hayden Lake, priced separately</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Hayden Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Hayden vs Hayden Lake, priced separately</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-sandpoint-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Sandpoint Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">In-town medians vs the Lake Pend Oreille average</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Sandpoint Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">In-town medians vs the Lake Pend Oreille average</p>
 </a>
 </div>
 </div>
@@ -635,7 +635,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Resort shoreline, quiet shoreline, or big water: the right lake depends on how you will actually use it, and the right parcel depends on its frontage, permits, and systems. Let&apos;s talk through both before you offer.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

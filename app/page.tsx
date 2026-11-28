@@ -8,6 +8,7 @@ import {
   PLACE_ID,
   BUSINESS_BASE_NODE,
   jsonLdGraph,
+  serializeJsonLd,
 } from '@/lib/schema-ids'
 
 // Homepage page-scoped copy. Single source; both metadata AND the WebPage
@@ -21,12 +22,12 @@ export const metadata = heroMetadata('', HOMEPAGE_TITLE, HOMEPAGE_DESCRIPTION, r
 const googleReviews = [
   {
     name: 'Justine Kingston',
-    context: 'Home sale and rental purchase · Bend, Oregon',
+    context: 'Past Seller & Investor Client',
     quote: "I've worked with Shirin twice in Bend, Oregon, once to list my home and once to buy a rental property, and she was fantastic both times. She is incredibly organized, friendly, and efficient, and she kept every step clear and on track.",
   },
   {
     name: 'Paul Weaver',
-    context: 'Two home purchases',
+    context: 'Repeat Buyer Client',
     quote: 'We have had the pleasure of working with Shirin on two home purchases. Shirin’s professionalism, attention to detail, communication and follow-up are second to none. Shirin carefully guided us through every step of our recent transaction.',
   },
 ]
@@ -34,7 +35,7 @@ const googleReviews = [
 const testimonials = [
   {
     name: 'Koval Dan',
-    location: 'Buyer — Mountain View, Bend OR · Zillow',
+    location: 'First-Time Buyer Client · Zillow',
     source: 'Zillow',
     quote:
       "Shirin was able to help me locate the perfect house. As a first time buyer I really didn't know much about the whole process but Shirin was there to help with any concerns. She is very pro active in searching for a home for her clients. She seems to enjoy what she does. Well done, Shirin.",
@@ -42,7 +43,7 @@ const testimonials = [
   },
   {
     name: 'Verified Buyer',
-    location: 'Bend, OR · Zillow',
+    location: 'Verified Buyer Client · Zillow',
     source: 'Zillow',
     quote:
       "Shirin went above and beyond for us and blew us away. Her responsiveness is lightning fast and she took the time to call several counties to look into state zoning and property laws — we had no idea a realtor even did that. What we appreciated most was how genuine Shirin was. It was so apparent she cared about what was best for us. We can't recommend Shirin enough.",
@@ -51,7 +52,7 @@ const testimonials = [
   },
   {
     name: 'Jacque Martini Roberts',
-    location: 'Facebook Recommendation',
+    location: 'Verified Client · Facebook',
     source: 'Facebook',
     quote:
       "Shirin is an amazing real estate broker. She always goes above and beyond and she definitely knows her stuff. On a scale from 1–10, Shirin is a 10!",
@@ -100,7 +101,7 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([homepageWebPage, homepageBusiness])) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([homepageWebPage, homepageBusiness])) }}
       />
       <FieldGuide reviews={[
         ...googleReviews.map(r => ({ ...r, context: r.context + ' · Google' })),

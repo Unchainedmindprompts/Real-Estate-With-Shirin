@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { heroMetadata, riverfrontCard } from '@/lib/hero-share'
-import { BASE_URL, BUSINESS_ID, WEBSITE_ID, jsonLdGraph } from '@/lib/schema-ids'
+import { BASE_URL, BUSINESS_ID, WEBSITE_ID, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata = heroMetadata(
   '/areas',
@@ -95,7 +95,7 @@ export default function AreasIndexPage() {
     <div className="ed-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([jsonLdCollection, jsonLdBreadcrumb])) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([jsonLdCollection, jsonLdBreadcrumb])) }}
       />
 
       <section className="ed-forest-hero" style={{ paddingBottom: '78px' }} aria-labelledby="areas-hub-title">

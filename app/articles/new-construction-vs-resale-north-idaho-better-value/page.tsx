@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/new-construction-vs-resale-north-idaho-better-value'
 const sources = [
   { label: 'Lennar, Crown Reserve community page, Post Falls (checked November 9, 2026 on Lennar’s own site): actively selling, community price range $416,950 to $492,950, Willow plan 3 bed, 2 bath, 1,526 square feet starting at $439,950; the page invites buyers to ask about special promotions when financing through Lennar Mortgage and publishes no incentive amount or expiration date for Crown Reserve in the page checked', url: 'https://www.lennar.com/new-homes/idaho/inland-northwest/post-falls/crown-reserve' },
@@ -146,22 +146,22 @@ const lifespanRows = [
 export default function NewVsResalePage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">New Construction vs. Resale</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">11 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">11 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             New Construction vs. Resale in North Idaho: Where Are Buyers Finding Better Value?
@@ -176,7 +176,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 9, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 9, 2026</p>
 </div>
 </div>
 </div>
@@ -188,22 +188,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$416,950</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Crown Reserve Range Starts</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">To $492,950 · Lennar own site · Nov 9, 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">To $492,950 · Lennar own site · Nov 9, 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$459,900</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Thayer Farms North Lowest Plan</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Sheridan · Monogram own site · Nov 9, 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Sheridan · Monogram own site · Nov 9, 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$539,900</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Post Falls Median Sale Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Up 6% · Last 12 months · Homes.com, Nov 9</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Up 6% · Last 12 months · Homes.com, Nov 9</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$551,000</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Rathdrum Median Sale Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Up 9% · Last 12 months · Homes.com, Nov 9</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Up 9% · Last 12 months · Homes.com, Nov 9</p>
 </div>
 </div>
 </div>
@@ -215,7 +215,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Start with what changed since this site last published these numbers, because honest comparisons date their figures. In October 2026 this site published Post Falls and Rathdrum median sale prices of $525,000 and $520,000 from Homes.com. Checked again on November 9, 2026, Homes.com’s last 12 months figures are $539,900 for Post Falls and $551,000 for Rathdrum. The window rolled forward and the medians moved. This guide uses the November 9 figures, dated, and does not blend them with the older ones. The Crown Reserve starting point moved too: Homes.com listings in October showed Crown Reserve from $429,950, while Lennar’s own community page on November 9 lists the range at $416,950 to $492,950. The builder’s own site is the source used here.
 </p>
-<p className="mb-10">This guide extends{' '}<a href="/articles/new-construction-north-idaho-builders-costs-process" className="text-[#C4842A] hover:underline">New Construction in North Idaho: Builders, Costs, and Process</a>, which covers the builders, the permit steps, and the build process, and it does not repeat that material. It is built from published data and this site’s published figures only. It adds no firsthand anecdotes about specific buyers choosing new over resale, because no notes from Shirin were on file for this article when it was built, and none have been invented. For the surrounding context, see{' '}<a href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="text-[#C4842A] hover:underline">the HOA guide</a>,{' '}<a href="/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage" className="text-[#C4842A] hover:underline">the homeowners insurance guide</a>, and{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">the flagship city comparison</a>.</p>
+<p className="mb-10">This guide extends{' '}<a href="/articles/new-construction-north-idaho-builders-costs-process" className="text-[#8B5416] hover:underline">New Construction in North Idaho: Builders, Costs, and Process</a>, which covers the builders, the permit steps, and the build process, and it does not repeat that material. It is built from published data and this site’s published figures only. It adds no firsthand anecdotes about specific buyers choosing new over resale, because no notes from Shirin were on file for this article when it was built, and none have been invented. For the surrounding context, see{' '}<a href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="text-[#8B5416] hover:underline">the HOA guide</a>,{' '}<a href="/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage" className="text-[#8B5416] hover:underline">the homeowners insurance guide</a>, and{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship city comparison</a>.</p>
 <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
 <div className="grid grid-cols-3 bg-[#1C1A17] px-6 py-4">
 <span className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">Comparison Point</span>
@@ -229,7 +229,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.source}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Table built November 9, 2026 from the sources in Sources and Scope below. A starting price and a median sale price are different kinds of figures. Do not subtract one from the other or call the difference savings. The comparison that counts is the finished price of a specific new home against the price of a specific resale home.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Table built November 9, 2026 from the sources in Sources and Scope below. A starting price and a median sale price are different kinds of figures. Do not subtract one from the other or call the difference savings. The comparison that counts is the finished price of a specific new home against the price of a specific resale home.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Finished Price vs. Finished Price Is the Only Honest Comparison
@@ -257,7 +257,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.typical}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Source: NAHB and Bank of America Home Equity Study of Life Expectancy of Home Components, 2007, checked November 9, 2026. Guidelines only. This guide publishes no North Idaho replacement dollar costs for a roof, furnace, or water heater, because none were verified from a named, dated local source for this article. Budget a reserve for the components nearest the end of their typical life, and get local quotes for the specific home.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Source: NAHB and Bank of America Home Equity Study of Life Expectancy of Home Components, 2007, checked November 9, 2026. Guidelines only. This guide publishes no North Idaho replacement dollar costs for a roof, furnace, or water heater, because none were verified from a named, dated local source for this article. Budget a reserve for the components nearest the end of their typical life, and get local quotes for the specific home.</p>
 </div>
 <p className="mb-10">
                 Read the clock this way. A resale home with a 15 year old roof and a 12 year old furnace is not a bad home, and this guide does not call it one. It is a home whose next owner should expect replacement timing a new home does not carry, and should hold a reserve for it instead of spending every dollar at closing. A resale home with a newer roof and systems, confirmed by the inspection and by permits or receipts where they exist, narrows that gap a great deal, which is exactly why the comparison has to be run home by home.
@@ -353,7 +353,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -363,7 +363,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Lennar and Monogram Homes builder sites (community and plan prices and incentives, checked November 9, 2026), Homes.com city guides for Post Falls and Rathdrum (median sale prices, last 12 months, checked November 9, 2026), NAHB Construction Cost Survey 2024 and the NAHB and Bank of America life expectancy study from 2007, Idaho Code and the U.S. Department of Energy Building Energy Codes Program (Idaho energy code), and Freddie Mac Primary Mortgage Market Survey (national, as of November 5, 2026), as detailed in Sources and Scope above. Confirm the finished price, warranty, and any incentive with the builder for a specific home before you act on any figure here.
 </p>
 </article>
@@ -388,49 +388,49 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Compare a New and Resale Pair
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/new-construction-north-idaho-builders-costs-process" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">New Construction in North Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Builders, costs, and the build process this guide extends</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">New Construction in North Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Builders, costs, and the build process this guide extends</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho/new-construction" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls New Construction Communities</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Every active Post Falls subdivision, builder &amp; 2026 price band</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls New Construction Communities</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Every active Post Falls subdivision, builder &amp; 2026 price band</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for the Crown Reserve market</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for the Crown Reserve market</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/rathdrum-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Rathdrum Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for the Thayer Farms North market</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Rathdrum Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for the Thayer Farms North market</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">HOAs in North Idaho Subdivisions</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Fees, rules, and what to check on either side</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">HOAs in North Idaho Subdivisions</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Fees, rules, and what to check on either side</p>
 </a>
 </div>
 </div>
@@ -451,7 +451,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             One new home at its finished price, one resale home at its real age, and the cash each needs in its first year. That is the comparison that tells you where the better value is.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

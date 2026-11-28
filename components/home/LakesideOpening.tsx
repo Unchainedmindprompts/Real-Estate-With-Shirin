@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import waterfront from '@/public/images/field-guide/waterfront-homes.webp'
-import evening from '@/IMG_3712.jpeg'
-import boardwalk from '@/IMG_1627.jpeg'
-import marina from '@/IMG_2343.jpeg'
+import evening from '@/public/images/field-guide/cda-lake-evening.jpeg'
+import boardwalk from '@/public/images/field-guide/cda-timber-boardwalk.jpeg'
+import marina from '@/public/images/field-guide/cda-marina-still-water.jpeg'
 import s from './Home.module.css'
 
 const scenes = [

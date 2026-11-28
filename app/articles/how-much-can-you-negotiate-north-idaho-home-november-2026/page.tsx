@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/how-much-can-you-negotiate-north-idaho-home-november-2026'
 const sources = [
   { label: 'Fannie Mae Selling Guide B3-4.1-02, Interested Party Contributions, dated May 7, 2025 (checked November 6, 2026): on a conventional loan, maximum financing concessions for a principal residence or second home are 3% when loan to value is above 90%, 6% at 75.01% to 90%, and 9% at 75% or less, and 2% for an investment property at all ratios, calculated on the lower of the sales price or appraised value; contributions cannot fund the down payment, reserves, or minimum borrower contribution, cannot exceed the borrower actual closing costs, and a seller funded rate buydown counts toward the same maximum', url: 'https://selling-guide.fanniemae.com/sel/b3-4.1-02/interested-party-contributions-ipcs' },
@@ -138,22 +138,22 @@ const capRows = [
 export default function NegotiateNovemberPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">How Much Can You Negotiate?</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">9 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">9 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             How Much Can You Negotiate on a North Idaho Home in November 2026?
@@ -168,7 +168,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 6, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 6, 2026</p>
 </div>
 </div>
 </div>
@@ -180,22 +180,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">20.5%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Listings With a Price Cut</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">October 2026 · Realtor.com, national only</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">October 2026 · Realtor.com, national only</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">3% / 6% / 9%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Conventional Seller Credit Caps</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">By loan to value · Fannie Mae B3-4.1-02</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">By loan to value · Fannie Mae B3-4.1-02</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$569,900</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Kootenai Median Sale Price, YTD</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Up 4.3% · Sales up 4.0% · CRR September</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Up 4.3% · Sales up 4.0% · CRR September</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">7.18%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">30-Year Fixed Average</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">As of November 5, 2026 · Freddie Mac</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">As of November 5, 2026 · Freddie Mac</p>
 </div>
 </div>
 </div>
@@ -207,7 +207,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Start with the two facts that frame every November negotiation here. The first is national and October dated: homes under contract fell 10.5% year over year, new listings fell 7.5%, delistings stayed flat at 4.4% of active listings compared with 4.6% a year earlier, and about 43% of current active listings have had a price reduction at some point (Realtor.com, published November 4, 2026, checked November 6, 2026). Sellers nationally are pausing and trimming, not panicking. The second fact is local and September dated: closed sales and the closed median both rose year to date in Kootenai County (Coeur d’Alene Regional REALTORS). The October local snapshot had not been published in the sources checked for this guide at build time on November 6, 2026, so no local October figure is claimed here.
 </p>
-<p className="mb-10">This guide is built from published data and this site published figures only. It adds no firsthand offer or negotiation anecdotes, and it promises no discount, credit, or outcome. For the city baseline behind it, see{' '}<a href="/articles/north-idaho-housing-market-update" className="text-[#C4842A] hover:underline">the North Idaho housing market update</a>,{' '}<a href="/articles/are-north-idaho-buyers-pulling-back-housing-market" className="text-[#C4842A] hover:underline">the buyers pulling back analysis</a>, and{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">the flagship city comparison</a>.</p>
+<p className="mb-10">This guide is built from published data and this site published figures only. It adds no firsthand offer or negotiation anecdotes, and it promises no discount, credit, or outcome. For the city baseline behind it, see{' '}<a href="/articles/north-idaho-housing-market-update" className="text-[#8B5416] hover:underline">the North Idaho housing market update</a>,{' '}<a href="/articles/are-north-idaho-buyers-pulling-back-housing-market" className="text-[#8B5416] hover:underline">the buyers pulling back analysis</a>, and{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship city comparison</a>.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Cleanest Local Signal Is Days on Market
 </h2>
@@ -227,7 +227,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.dom}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Homes.com, last 12 months, baseline published October 25, 2026 and re-verified October 28, 2026. Average days on market is labeled as an average throughout this guide and is never mixed with median days to pending.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Homes.com, last 12 months, baseline published October 25, 2026 and re-verified October 28, 2026. Average days on market is labeled as an average throughout this guide and is never mixed with median days to pending.</p>
 </div>
 <p className="mb-10">
                 One warning belongs here, because a negotiation article is exactly where this error wants to happen. The gap between a city median list price and its median sale price is not a discount. This site selling guide established that the two medians describe different sets of homes, and Homes.com does not publish a sale to list ratio for these five cities, so none is derived or published here. Do not take a list median, subtract a sale median, and call the result what sellers accept. It does not measure that.
@@ -251,7 +251,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.example}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Fannie Mae B3-4.1-02, principal residence or second home tiers, checked November 6, 2026. Dollar figures are arithmetic on the $569,900 Kootenai County median sale price (Coeur d’Alene Regional REALTORS, year to date through September 2026), labeled as an example, not a quote. Credits also cannot exceed the buyer actual closing costs.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Fannie Mae B3-4.1-02, principal residence or second home tiers, checked November 6, 2026. Dollar figures are arithmetic on the $569,900 Kootenai County median sale price (Coeur d’Alene Regional REALTORS, year to date through September 2026), labeled as an example, not a quote. Credits also cannot exceed the buyer actual closing costs.</p>
 </div>
 <p className="mb-10">
                 Two limits matter as much as the percentages. First, a seller credit cannot be used for the down payment, for financial reserves, or for the minimum borrower contribution, so a bigger credit does not substitute for cash to close. Second, these are conventional loan rules. FHA, VA, and USDA loans set their own contribution limits, and this guide does not print a percentage for those programs from a secondary explainer. Have your lender confirm the ceiling for your exact program, in writing, before the credit goes into an offer. A buyer who asks for more than the program allows has not negotiated harder. They have written an offer the lender will trim at underwriting.
@@ -269,7 +269,7 @@ width={40} height={40} sizes="40px" />
                 Inspection and Terms Are Contract Questions, Not Market Statistics
 </h2>
 <p className="mb-6">
-                Price and credits are only part of a negotiation. Inspection requests, closing timelines, and earnest money structure are terms of the Idaho RE-21 purchase agreement the parties sign, and there is no verified standard inspection period or standard concession amount to publish here. What has been verified and published on this site is the earnest money framework: how much is negotiated rather than set by law, when it is due, and when it is refundable. Read{' '}<a href="/articles/earnest-money-idaho-how-much-when-due-refundable" className="text-[#C4842A] hover:underline">Earnest Money in Idaho</a>{' '}before treating any term as routine, and put every agreed term in the signed agreement, not in a side conversation.
+                Price and credits are only part of a negotiation. Inspection requests, closing timelines, and earnest money structure are terms of the Idaho RE-21 purchase agreement the parties sign, and there is no verified standard inspection period or standard concession amount to publish here. What has been verified and published on this site is the earnest money framework: how much is negotiated rather than set by law, when it is due, and when it is refundable. Read{' '}<a href="/articles/earnest-money-idaho-how-much-when-due-refundable" className="text-[#8B5416] hover:underline">Earnest Money in Idaho</a>{' '}before treating any term as routine, and put every agreed term in the signed agreement, not in a side conversation.
 </p>
 <p className="mb-10">
                 The practical order of operations follows from all of the above. First, check the home against its city: days on market, any price reduction in its history, and closed sales nearby at a comparable size. Second, check the ask against the loan: the credit ceiling for your program and tier, and whether a buydown or a price change serves you better on your own numbers. Third, write the offer so its evidence travels with it. An offer that shows its reasoning is harder to dismiss than one that only shows a lower number.
@@ -329,7 +329,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -339,7 +339,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Fannie Mae Selling Guide B3-4.1-02 (conventional loan contribution limits), Realtor.com Economic Research (national, October 2026), Freddie Mac Primary Mortgage Market Survey (national, as of November 5, 2026), Coeur d’Alene Regional REALTORS September 2026 Market Snapshot (Kootenai County, data as of October 5, 2026), and this site published market update, as detailed in Sources and Scope above. Confirm your lender ceiling and the current local snapshot before you act on any figure here.
 </p>
 </article>
@@ -364,43 +364,43 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through an Offer
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/earnest-money-idaho-how-much-when-due-refundable" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Earnest Money in Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">How much, when it is due, and when you get it back</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Earnest Money in Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">How much, when it is due, and when you get it back</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/are-north-idaho-buyers-pulling-back-housing-market" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Are North Idaho Homebuyers Pulling Back?</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The national October pullback, checked against local data</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Are North Idaho Homebuyers Pulling Back?</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The national October pullback, checked against local data</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-housing-market-update" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Housing Market Update</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The five city baseline this guide builds on</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Housing Market Update</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The five city baseline this guide builds on</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d’Alene Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for the largest of the five markets</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d’Alene Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for the largest of the five markets</p>
 </a>
 </div>
 </div>
@@ -421,7 +421,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Bring the home you are watching, and we will check its days on market, its price history, and your credit ceiling together. That is where a sound offer starts.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

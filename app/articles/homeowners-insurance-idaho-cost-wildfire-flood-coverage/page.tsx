@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage'
 const sources = [
   { label: 'Idaho Department of Insurance, Disasters page (checked October 30, 2026): homeowner and renter policies usually do not provide coverage for damages caused by flooding; not all policies provide earthquake coverage and carriers that offer it typically require a separate, higher deductible; wildfire preparation guidance for rural homeowners; Consumer Affairs (208) 334-4319 and Consumer Hotline 1-800-721-3272', url: 'https://doi.idaho.gov/consumers/home-renters-insurance/disasters/' },
@@ -161,22 +161,22 @@ const medianBars = [
 export default function HomeownersInsuranceIdahoPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Homeowners Insurance in Idaho</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">11 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">11 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Homeowners Insurance in Idaho: What It Costs and What It Covers
@@ -191,7 +191,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 30, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 30, 2026</p>
 </div>
 </div>
 </div>
@@ -203,22 +203,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$884 per year</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Actually Paid on Average</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">NAIC HO-3 average, most recent data published</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">NAIC HO-3 average, most recent data published</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$1,400 to $2,500</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Current Quote Averages</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">By source and sample, $300,000 to $350,000 dwelling</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">By source and sample, $300,000 to $350,000 dwelling</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Fire covered</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Wildfire Is a Covered Peril</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">In a standard policy, per the III</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">In a standard policy, per the III</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$250,000 cap</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">NFIP Building Coverage Limit</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Flood is excluded from a standard policy</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Flood is excluded from a standard policy</p>
 </div>
 </div>
 </div>
@@ -230,7 +230,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Short answer: do not trust any guide that gives you one bare average for homeowners insurance in Idaho. The honest answer is a labeled range. Idaho policyholders actually paid $884 a year on average in the most recent NAIC data, as compiled by MonitorBankRates on a page updated October 29, 2026 and rechecked October 30, 2026, across all homes and coverage levels. Quotes for a fixed sample policy run higher, because they price a set amount of dwelling coverage on a set sample home: roughly $1,400 to $2,500 a year for a $300,000 to $350,000 dwelling policy, depending on the source. A standard policy covers fire, including wildfire. It does not cover flood. The rest of this guide keeps every figure attached to its basis, then walks through what is covered, what is not, and the two North Idaho risks, wildfire and water, that decide what else you may need.
 </p>
-<p className="mb-10">Insurance belongs in the full cost of buying, alongside{' '}<a href="/articles/closing-costs-idaho-what-buyers-pay" className="text-[#C4842A] hover:underline">closing costs in Idaho</a>{' '}and the prices in{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">the flagship North Idaho city comparison</a>. This article covers the policy itself: its cost, its coverage, and its gaps.</p>
+<p className="mb-10">Insurance belongs in the full cost of buying, alongside{' '}<a href="/articles/closing-costs-idaho-what-buyers-pay" className="text-[#8B5416] hover:underline">closing costs in Idaho</a>{' '}and the prices in{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship North Idaho city comparison</a>. This article covers the policy itself: its cost, its coverage, and its gaps.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 What It Costs: A Labeled Range, Not a Single Average
 </h2>
@@ -250,7 +250,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.figure}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Each figure checked October 29 to 30, 2026, on the source named. These are different metrics on different bases. They are shown together only to show the spread, never as one combined average. Your own quote will differ with your home, location, coverage, deductible, and claims history.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Each figure checked October 29 to 30, 2026, on the source named. These are different metrics on different bases. They are shown together only to show the spread, never as one combined average. Your own quote will differ with your home, location, coverage, deductible, and claims history.</p>
 </div>
 <p className="mb-6">
                 The clearest proof that the basis is the story sits inside one source. ValuePenguin puts Idaho at $1,437 a year in its national state table, and at $1,759 a year on its own Idaho page, both for $350,000 of dwelling coverage, because the two pages price different sample homes. Neither page is lying. They are answering slightly different questions, which is exactly why a single stripped number misleads.
@@ -262,10 +262,10 @@ width={40} height={40} sizes="40px" />
                 What a Standard Policy Covers, and What It Leaves Out
 </h2>
 <p className="mb-6">
-                The <a href="https://www.iii.org/article/what-is-homeowners-insurance" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Insurance Information Institute</a> describes a standard policy this way: it insures the structure of your home and your belongings against a destructive event such as fire, it covers your liability for injuries and property damage to others caused by you or members of your family, and every form provides additional living expenses coverage for the extra cost of living away from home if damage from an insured disaster makes it uninhabitable.
+                The <a href="https://www.iii.org/article/what-is-homeowners-insurance" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Insurance Information Institute</a> describes a standard policy this way: it insures the structure of your home and your belongings against a destructive event such as fire, it covers your liability for injuries and property damage to others caused by you or members of your family, and every form provides additional living expenses coverage for the extra cost of living away from home if damage from an insured disaster makes it uninhabitable.
 </p>
 <p className="mb-10">
-                The exclusions matter as much. The III states that flood insurance and earthquake insurance are both separate types of policies. The <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-homeowners-insurance-why-is-homeowners-insurance-required-en-162/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Consumer Financial Protection Bureau</a> says the same in plainer terms: standard homeowner insurance does not cover damage from earthquakes or floods, though it may be possible to add that coverage. The next two sections take the two exclusions and the one covered peril that North Idaho buyers ask about most: flood, earthquake, and wildfire.
+                The exclusions matter as much. The III states that flood insurance and earthquake insurance are both separate types of policies. The <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-homeowners-insurance-why-is-homeowners-insurance-required-en-162/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Consumer Financial Protection Bureau</a> says the same in plainer terms: standard homeowner insurance does not cover damage from earthquakes or floods, though it may be possible to add that coverage. The next two sections take the two exclusions and the one covered peril that North Idaho buyers ask about most: flood, earthquake, and wildfire.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Wildfire: Covered as a Peril, Harder to Keep in the Interface
@@ -277,7 +277,7 @@ width={40} height={40} sizes="40px" />
                 Availability is the separate question, and this guide will not blur it. In higher-risk parts of the wildland-urban interface, where homes sit in or beside forest and brush, a carrier can charge more, require mitigation work, or decline or non-renew a policy. Covered if you have a policy and easy to get a policy are different claims. The practical move is to price insurance early in a purchase, before contingencies expire, and to treat a hard-to-insure property as a real cost of that property.
 </p>
 <p className="mb-10">
-                The <a href="https://doi.idaho.gov/consumers/home-renters-insurance/disasters/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho Department of Insurance Disasters page</a>, checked October 30, 2026, publishes its own preparation guidance, and rural homeowners in particular are its audience. In DOI&apos;s published guidance: clear a safety zone of at least 200 to 500 feet around the home by removing trees, leaves, brush, and pine needles, quoted here as DOI&apos;s guidance and not as a universal standard; store propane or fuel tanks at least 30 feet from all structures; use fire-resistant materials, especially on the roof; keep the entrance road accessible and the street address visible so fire equipment is not delayed. DOI consumer guidance also recommends keeping a home inventory and your policy documents accessible, and notes that an evacuation can trigger coverage for additional food and lodging costs under additional living expenses. If you are turned down or non-renewed and do not know where to go next, start with DOI Consumer Affairs at (208) 334-4319 or the Consumer Hotline at 1-800-721-3272. Readers in that position can also shop other carriers, ask an agent about the specialty or surplus lines market, and mitigate the property&apos;s wildfire risk before reapplying.
+                The <a href="https://doi.idaho.gov/consumers/home-renters-insurance/disasters/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho Department of Insurance Disasters page</a>, checked October 30, 2026, publishes its own preparation guidance, and rural homeowners in particular are its audience. In DOI&apos;s published guidance: clear a safety zone of at least 200 to 500 feet around the home by removing trees, leaves, brush, and pine needles, quoted here as DOI&apos;s guidance and not as a universal standard; store propane or fuel tanks at least 30 feet from all structures; use fire-resistant materials, especially on the roof; keep the entrance road accessible and the street address visible so fire equipment is not delayed. DOI consumer guidance also recommends keeping a home inventory and your policy documents accessible, and notes that an evacuation can trigger coverage for additional food and lodging costs under additional living expenses. If you are turned down or non-renewed and do not know where to go next, start with DOI Consumer Affairs at (208) 334-4319 or the Consumer Hotline at 1-800-721-3272. Readers in that position can also shop other carriers, ask an agent about the specialty or surplus lines market, and mitigate the property&apos;s wildfire risk before reapplying.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Flood: Excluded, and the Separate Policy Has Its Own Limits
@@ -289,7 +289,7 @@ width={40} height={40} sizes="40px" />
                 Know the NFIP terms before you rely on them. Residential building coverage caps at $250,000 and contents coverage at $100,000. Contents are paid at actual cash value, not replacement cost. NFIP pays no additional living expenses, so a flood that puts you out of the home does not come with the lodging help a standard fire claim can include. A new policy typically has a 30-day waiting period before coverage takes effect, with narrow exceptions, including a purchase tied to a mortgage closing, a FEMA map revision within 13 months, and post-wildfire flooding from federal land within 60 days of containment. You cannot buy flood coverage the week the water rises and expect it to respond.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   The NFIP Building Cap Against North Idaho Median Sale Prices
 </h3>
 <div className="space-y-4">
@@ -308,7 +308,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Computed comparison. Medians are Homes.com median sale prices over the last 12 months, checked October 28, 2026, as published in this site&apos;s selling and market update guides. The point is scale only: the $250,000 NFIP residential building cap sits below the median sale price in all five cities, so most North Idaho homes cannot be fully covered for flood by an NFIP policy alone. Sale price is not rebuild cost, and this is not a coverage recommendation for any specific home.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Computed comparison. Medians are Homes.com median sale prices over the last 12 months, checked October 28, 2026, as published in this site&apos;s selling and market update guides. The point is scale only: the $250,000 NFIP residential building cap sits below the median sale price in all five cities, so most North Idaho homes cannot be fully covered for flood by an NFIP policy alone. Sale price is not rebuild cost, and this is not a coverage recommendation for any specific home.</p>
 </div>
 <p className="mb-6">
                 Flood risk is not limited to the mapped high-risk zones. FloodSmart, the NFIP consumer site, notes that nearly one-third of NFIP flood insurance claims come from outside high-risk flood areas, a figure rechecked on FloodSmart on October 30, 2026. The Idaho DOI made the same point for Idaho in its March 19, 2026 Flood Awareness Month release: floods can occur anywhere, from overflowing rivers to heavy rainfall or rapid snowmelt, and NFIP data shows just over 5,600 flood policies in effect statewide, a small count against the number of Idaho homes near water, on slopes, or in snowmelt paths.
@@ -395,7 +395,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -405,7 +405,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Department of Insurance Disasters page and March 2026 flood release; Consumer Financial Protection Bureau homeowner and force-placed insurance guidance; Insurance Information Institute coverage and disaster pages; FloodSmart and NFIP terms; NAIC data as compiled by MonitorBankRates, and quote averages from ValuePenguin, Insurify, LendingTree, and InsuranceQuotes, each checked October 29 to 30, 2026 with its basis stated; and Homes.com median sale prices as published on this site, checked October 28, 2026, for the NFIP cap comparison. Rates, program terms, and authorizations change, so confirm current terms with your agent.
 </p>
 </article>
@@ -431,43 +431,43 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through Your Purchase
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/closing-costs-idaho-what-buyers-pay" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Closing Costs in Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What buyers actually pay, and who pays what</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Closing Costs in Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What buyers actually pay, and who pays what</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/earnest-money-idaho-how-much-when-due-refundable" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Earnest Money in Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">How much, when it is due, and when you get it back</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Earnest Money in Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">How much, when it is due, and when you get it back</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Post Falls buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Post Falls buyers</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d&apos;Alene Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Coeur d&apos;Alene buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Coeur d&apos;Alene buyers</p>
 </a>
 </div>
 </div>
@@ -488,7 +488,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Tell me the area and the kind of property you are looking at, and I will help you build the list of coverage questions to take to an agent while you still have time to act on the answers.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

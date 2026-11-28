@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
   title: "The Honest Answer About Moving to North Idaho | Shirin Abplanalp",
@@ -212,29 +212,29 @@ const panhandlePrices = [
 
 const faqs = faqSchema.mainEntity.map((q) => ({ q: q.name, a: q.acceptedAnswer.text }))
 
-const linkClass = 'text-[#C4842A] hover:underline'
+const linkClass = 'text-[#8B5416] hover:underline'
 
 export default function MovingToNorthIdahoArticlePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
-            <a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+            <a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">Moving to North Idaho</span>
           </nav>
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">North Idaho Buyer Guides</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">14 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">May 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">North Idaho Buyer Guides</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">14 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">May 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             The Honest Answer About Moving to North Idaho: What&apos;s Cheap, What&apos;s Not, and Why People Keep Coming
@@ -250,7 +250,7 @@ export default function MovingToNorthIdahoArticlePage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · Published May 27, 2026 · Income-tax reference reviewed October 1, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · Published May 27, 2026 · Income-tax reference reviewed October 1, 2026</p>
             </div>
           </div>
         </div>
@@ -264,7 +264,7 @@ export default function MovingToNorthIdahoArticlePage() {
               <div key={s.label} className="text-center">
                 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">{s.value}</p>
                 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">{s.label}</p>
-                <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">{s.sub}</p>
+                <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">{s.sub}</p>
               </div>
             ))}
           </div>
@@ -297,7 +297,7 @@ export default function MovingToNorthIdahoArticlePage() {
                 The honest answers are not what most relocation websites tell you. So let me give you the real version — backed by Census data, U-Haul migration numbers, Zillow values, and my own daily on-the-ground reality as someone who works this market. Some of this is going to surprise you. Some of it might disappoint you. All of it is true.
               </p>
 
-              <p className="mb-10">If you&rsquo;re still in the research phase, the full relocation guide covers costs, taxes, neighborhoods, schools, and the buying process in one place:{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">Relocating to North Idaho: The Complete Local Guide for Out-of-State Buyers</a>.</p>
+              <p className="mb-10">If you&rsquo;re still in the research phase, the full relocation guide covers costs, taxes, neighborhoods, schools, and the buying process in one place:{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">Relocating to North Idaho: The Complete Local Guide for Out-of-State Buyers</a>.</p>
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">First: North Idaho is not the cheapest part of Idaho</h2>
               <p className="mb-6">
                 Almost every &ldquo;cheapest places in Idaho&rdquo; article quietly pretends North Idaho doesn&apos;t exist — and there&apos;s a reason. When{' '}
@@ -307,15 +307,15 @@ export default function MovingToNorthIdahoArticlePage() {
                 <table className="w-full text-sm border-collapse">
                   <thead>
                     <tr style={{ backgroundColor: '#2A2722' }}>
-                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#C4842A]">Rank</th>
-                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#C4842A]">City</th>
-                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#C4842A]">Median Home Value</th>
+                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#8B5416]">Rank</th>
+                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#8B5416]">City</th>
+                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#8B5416]">Median Home Value</th>
                     </tr>
                   </thead>
                   <tbody>
                     {cheapestIdaho.map((r, i) => (
                       <tr key={r.rank} style={{ backgroundColor: i % 2 === 0 ? '#F5EFE6' : '#EDE6DA' }}>
-                        <td className="px-4 py-3 text-[#C4842A] font-semibold font-dm-sans">{r.rank}</td>
+                        <td className="px-4 py-3 text-[#8B5416] font-semibold font-dm-sans">{r.rank}</td>
                         <td className="px-4 py-3 font-semibold text-[#1C1A17] font-dm-sans">{r.city}</td>
                         <td className="px-4 py-3 text-[#5C5650] font-dm-sans">{r.value}</td>
                       </tr>
@@ -346,14 +346,14 @@ export default function MovingToNorthIdahoArticlePage() {
               </p>
 
               <h3 className="font-cormorant text-2xl text-[#1C1A17] mt-10 mb-2 font-semibold">Post Falls — the value play in Kootenai County</h3>
-              <p className="text-sm text-[#9A9590] mb-3">ZHVI $530,937 · +1.5% YoY · 10 days to pending</p>
+              <p className="text-sm text-[#66605A] mb-3">ZHVI $530,937 · +1.5% YoY · 10 days to pending</p>
               <p className="mb-6">
                 Post Falls is hands-down the most affordable major city in Kootenai County and the smartest entry point for most first-time North Idaho buyers I work with. You&apos;re still close to everything — minutes to I-90, 30 minutes to Spokane International Airport, 15 minutes to downtown Coeur d&apos;Alene — but the lake-adjacent premium isn&apos;t there yet. It&apos;s also growing fast, with new construction everywhere and the brand-new{' '}
                 <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className={linkClass}>Prairie Medical Campus being built right now</a> — the biggest infrastructure announcement Kootenai County has seen in a decade.
               </p>
 
               <h3 className="font-cormorant text-2xl text-[#1C1A17] mt-10 mb-2 font-semibold">Rathdrum — the smart-money play, if you can stomach the commute</h3>
-              <p className="text-sm text-[#9A9590] mb-3">ZHVI $578,248 · +2.7% YoY · +6.19% population since 2020</p>
+              <p className="text-sm text-[#66605A] mb-3">ZHVI $578,248 · +2.7% YoY · +6.19% population since 2020</p>
               <p className="mb-6">
                 Rathdrum is the <strong className="text-[#1C1A17]">fastest-growing city in Kootenai County</strong>, and most relocation buyers haven&apos;t heard of it. It sits on the Rathdrum Prairie about 20–25 minutes northwest of CdA. You get a true small-town feel, real space, and prices still ~10% below CdA. The catch is the commute — if you drive to downtown Spokane or CdA daily, Rathdrum adds time. If you&apos;re remote or hybrid, that&apos;s irrelevant, and it becomes one of the smartest moves in the region.
               </p>
@@ -480,7 +480,7 @@ export default function MovingToNorthIdahoArticlePage() {
               <p className="mb-6">
                 I&apos;ll tell you what&apos;s affordable. I&apos;ll tell you what&apos;s not. I&apos;ll tell you whether what you&apos;re picturing actually exists at your budget — and if it doesn&apos;t, I&apos;ll tell you that too. The buyers who succeed in this market are the ones who came in with realistic expectations and made informed decisions, not the ones who got sold a fantasy. You don&apos;t need a sales pitch. You need someone who knows the market and will tell you the truth.
               </p>
-              <p className="mb-2 text-[15px] text-[#9A9590]">
+              <p className="mb-2 text-[15px] text-[#66605A]">
                 Shirin Abplanalp is a licensed Idaho REALTOR® and SRES® (Seniors Real Estate Specialist) at Berkshire Hathaway HomeServices Jacklin Real Estate, serving Coeur d&apos;Alene, Post Falls, Hayden, Rathdrum, and Sandpoint.
               </p>
 
@@ -520,29 +520,29 @@ export default function MovingToNorthIdahoArticlePage() {
 
                 {/* Related */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Reading</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Reading</p>
                   <div className="space-y-4">
                     <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">CdA vs Post Falls vs Hayden vs Rathdrum vs Sandpoint</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">CdA vs Post Falls vs Hayden vs Rathdrum vs Sandpoint</p>
                     </a>
                     <a href="/articles/north-idaho-cost-of-living-comparison" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Cost of Living Comparison</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Cost of Living Comparison</p>
                     </a>
                     <a href="/articles/north-idaho-property-taxes-county-comparison" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Property Taxes: County Comparison</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Property Taxes: County Comparison</p>
                     </a>
                     <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
                     </a>
                   </div>
                 </div>
 
                 {/* About Shirin */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Agent</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Agent</p>
                   <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp, Licensed REALTOR® at Berkshire Hathaway HomeServices Jacklin Real Estate" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                   <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                  <p className="font-dm-sans text-xs text-[#9A9590] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate</p>
+                  <p className="font-dm-sans text-xs text-[#66605A] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate</p>
                   <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed">
                     Relocated from Bend, Oregon — she gives buyers the honest picture of what&apos;s affordable across North Idaho, not a sales pitch.
                   </p>

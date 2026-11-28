@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/first-time-home-buyer-north-idaho-idaho-housing-down-payment'
 const sources = [
   { label: 'Idaho Housing and Finance Association: down payment and closing cost assistance (up to 8% of the sales price as a second mortgage, $500 minimum own funds, $170,000 income limit, Finally Home! education)', url: 'https://www.idahohousing.com/homebuyers/down-payment-closing-cost-assistance/' },
@@ -137,23 +137,23 @@ const downPaymentRows = [
 export default function FirstTimeBuyerNorthIdahoPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 {/* Hero */}
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">First-Time Home Buyer in North Idaho: Idaho Housing Programs and Down Payment Help</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">10 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">10 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             First-Time Home Buyer in North Idaho: Idaho Housing Programs and Down Payment Help
@@ -168,7 +168,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 21, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 21, 2026</p>
 </div>
 </div>
 </div>
@@ -181,22 +181,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">8%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Maximum Down Payment Assistance</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Idaho Housing · share of the sales price</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Idaho Housing · share of the sales price</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$500</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Minimum Own Funds With Assistance</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Idaho Housing · toward the loan transaction</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Idaho Housing · toward the loan transaction</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$170,000</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Household Income Limit, Main Products</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Idaho Housing · some programs lower</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Idaho Housing · some programs lower</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">3% to 3.5%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Typical Minimum Down Payment</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Conventional and FHA · VA can be 0%</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Conventional and FHA · VA can be 0%</p>
 </div>
 </div>
 </div>
@@ -207,9 +207,9 @@ width={40} height={40} sizes="40px" />
 <div className="lg:grid lg:grid-cols-3 lg:gap-12">
 <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
 <p className="mb-6">
-                Short answer: you may not need to save the full down payment before you can buy in North Idaho. <a href="https://www.idahohousing.com/homebuyers/down-payment-closing-cost-assistance/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho Housing and Finance Association</a>, the state’s housing finance agency, will finance up to 8 percent of the sales price toward your down payment and closing costs, structured as a second mortgage, and your own contribution can be as little as $500. The assistance is open to repeat buyers as well as first-time buyers, it runs through participating local lenders rather than a state office, and it comes with homework: a homebuyer education course called Finally Home! This guide lays out the numbers on North Idaho medians, how the assistance actually works, the loans it pairs with, and the eight steps Idaho Housing itself publishes for getting from renter to owner.
+                Short answer: you may not need to save the full down payment before you can buy in North Idaho. <a href="https://www.idahohousing.com/homebuyers/down-payment-closing-cost-assistance/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho Housing and Finance Association</a>, the state’s housing finance agency, will finance up to 8 percent of the sales price toward your down payment and closing costs, structured as a second mortgage, and your own contribution can be as little as $500. The assistance is open to repeat buyers as well as first-time buyers, it runs through participating local lenders rather than a state office, and it comes with homework: a homebuyer education course called Finally Home! This guide lays out the numbers on North Idaho medians, how the assistance actually works, the loans it pairs with, and the eight steps Idaho Housing itself publishes for getting from renter to owner.
 </p>
-<p className="mb-10">Two companion guides fill in the rest of the money picture: what the closing bill itself looks like is covered in our guide to{' '}<a href="/articles/closing-costs-idaho-what-buyers-pay" className="text-[#C4842A] hover:underline">closing costs in Idaho</a>, and what each city’s homes cost is in the{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">North Idaho city comparison</a>. This article is about the front door: the down payment, the programs that shrink it, and the order the steps actually happen in.</p>
+<p className="mb-10">Two companion guides fill in the rest of the money picture: what the closing bill itself looks like is covered in our guide to{' '}<a href="/articles/closing-costs-idaho-what-buyers-pay" className="text-[#8B5416] hover:underline">closing costs in Idaho</a>, and what each city’s homes cost is in the{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">North Idaho city comparison</a>. This article is about the front door: the down payment, the programs that shrink it, and the order the steps actually happen in.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Cash Barrier, in Numbers
 </h2>
@@ -217,7 +217,7 @@ width={40} height={40} sizes="40px" />
                 Without assistance, the minimum down payment on a typical loan is a percentage of the price: 3 percent for a conventional loan, 3.5 percent for FHA, and as low as 0 percent for eligible veterans using VA. On the median sale prices published in this site’s city guides, 3 percent is $17,250 in Coeur d’Alene, $15,634 in Post Falls, and $15,600 in Rathdrum, before closing costs. Idaho Housing’s own example makes the same point at a rounder price: on a $400,000 home bought with an Idaho Housing conventional loan, the minimum down payment out of pocket is $12,000, and with Idaho Housing assistance the buyer’s own contribution drops to $500 while Idaho Housing finances the rest. The table below runs the same arithmetic on the three Kootenai County medians this site publishes.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Minimum Down Payment at 3% of the Published Median Sale Price
 </h3>
 <div className="space-y-4">
@@ -236,7 +236,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Computed estimates. Medians are this site’s published figures: Coeur d’Alene as of January 2026, Post Falls as of February 2026, Rathdrum over the last 12 months (Homes.com), each as published in its city cost guide. Percentages are Idaho Housing’s published minimums for conventional (3%) loans.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Computed estimates. Medians are this site’s published figures: Coeur d’Alene as of January 2026, Post Falls as of February 2026, Rathdrum over the last 12 months (Homes.com), each as published in its city cost guide. Percentages are Idaho Housing’s published minimums for conventional (3%) loans.</p>
 </div>
 <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
 <div className="grid grid-cols-5 bg-[#1C1A17] px-6 py-4">
@@ -255,7 +255,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.assist}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Computed estimates: each city’s published median sale price multiplied by Idaho Housing’s published percentages, the 3% and 3.5% minimum down payments and the 8% maximum assistance. The 8% column is assistance toward down payment and closing costs combined, delivered as a repayable second mortgage, not a grant. Your own minimum contribution with assistance is $500, not the full down payment.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Computed estimates: each city’s published median sale price multiplied by Idaho Housing’s published percentages, the 3% and 3.5% minimum down payments and the 8% maximum assistance. The 8% column is assistance toward down payment and closing costs combined, delivered as a repayable second mortgage, not a grant. Your own minimum contribution with assistance is $500, not the full down payment.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 How the Assistance Actually Works
@@ -267,7 +267,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
                 Eligibility, as Idaho Housing publishes it, has three gates. First, income: household income at or below $170,000 for the main products, with some loan programs requiring lower, and product and county charts that your lender reads for your exact situation. Second, education: you must complete Finally Home!, Idaho Housing’s homebuyer education course, which covers the buying process, budgeting, credit, and the costs of owning. Third, the channel: the loan has to come from a participating lender approved by Idaho Housing, because Idaho Housing does not lend to buyers directly, and its loans are afterward serviced by HomeLoanServ. One more point that surprises people: none of these gates requires you to be a first-time buyer. The assistance is open to any eligible Idaho homebuyer; the first-time rule attaches only to one product, covered below.
 </p>
 <p className="mb-10">
-                The $500 figure deserves a precise reading, because it is easy to over-read. It is the minimum contribution of your own funds toward the loan transaction, and Idaho Housing counts the transaction broadly: earnest money, the appraisal, a home inspection, and the education course fee can all count toward it. It is not a promise that $500 is the only cash a purchase takes. You still need to be ready for the costs assistance does not reach, and your lender will map those on the Loan Estimate. For the full inventory of what buyers pay at closing in Idaho, see our{' '}<a href="/articles/closing-costs-idaho-what-buyers-pay" className="text-[#C4842A] hover:underline">closing costs guide</a>.
+                The $500 figure deserves a precise reading, because it is easy to over-read. It is the minimum contribution of your own funds toward the loan transaction, and Idaho Housing counts the transaction broadly: earnest money, the appraisal, a home inspection, and the education course fee can all count toward it. It is not a promise that $500 is the only cash a purchase takes. You still need to be ready for the costs assistance does not reach, and your lender will map those on the Loan Estimate. For the full inventory of what buyers pay at closing in Idaho, see our{' '}<a href="/articles/closing-costs-idaho-what-buyers-pay" className="text-[#8B5416] hover:underline">closing costs guide</a>.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Loans It Pairs With, and Two Special Cases
@@ -277,7 +277,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </p>
 <div className="my-8 grid md:grid-cols-2 gap-4">
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     The First Loan exception
 </h3>
 <p className="font-dm-sans text-sm text-[#5C5650] leading-relaxed">
@@ -285,7 +285,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </p>
 </div>
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     Idaho Heroes
 </h3>
 <p className="font-dm-sans text-sm text-[#5C5650] leading-relaxed">
@@ -294,7 +294,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
 </div>
 <p className="mb-10">
-                How much you put down still matters, assistance or not. The CFPB’s down payment guidance makes the trade plain: a larger down payment lowers the loan amount and the monthly payment, and putting less down preserves your reserves for the costs and surprises of the first year. Neither pole is automatically right. The decision belongs in the same conversation as your closing cost budget, which is why this guide and the{' '}<a href="/articles/closing-costs-idaho-what-buyers-pay" className="text-[#C4842A] hover:underline">closing costs guide</a>{' '}are written to be read together.
+                How much you put down still matters, assistance or not. The CFPB’s down payment guidance makes the trade plain: a larger down payment lowers the loan amount and the monthly payment, and putting less down preserves your reserves for the costs and surprises of the first year. Neither pole is automatically right. The decision belongs in the same conversation as your closing cost budget, which is why this guide and the{' '}<a href="/articles/closing-costs-idaho-what-buyers-pay" className="text-[#8B5416] hover:underline">closing costs guide</a>{' '}are written to be read together.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Step-by-Step Path, Start to Keys
@@ -306,7 +306,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
                 Step three is the Finally Home! course, and it is better taken early, while its lessons on budgeting, credit, and closing costs can still shape your decisions. Step four is choosing among the loan options with your lender. Step five is the part buyers imagine first: shopping. Your Realtor submits your offer with the pre-approval letter attached, negotiates the terms, and finalizes the purchase agreement. What makes an assistance-backed offer competitive is the strength of that package, not the source of the down payment; as the FAQ below notes, 3,230 Idahoans bought with this assistance in 2021, a multiple offer year.
 </p>
 <p className="mb-10">
-                Steps six through eight happen after the offer is accepted. Your lender orders the appraisal, verifies income, assets, debt, and credit, and confirms your assistance eligibility, which is the moment the program’s paperwork becomes real. At least three business days before closing you receive the Closing Disclosure; the CFPB advises comparing it against your Loan Estimate line by line, because the rules limit how far final fees can drift from the estimate. Then closing day: sign the documents, pay the required funds, and take the keys. If you want help judging agents for step five, our{' '}<a href="/articles/best-realtor-north-idaho-how-to-choose" className="text-[#C4842A] hover:underline">guide to choosing a realtor in North Idaho</a>{' '}lays out the criteria.
+                Steps six through eight happen after the offer is accepted. Your lender orders the appraisal, verifies income, assets, debt, and credit, and confirms your assistance eligibility, which is the moment the program’s paperwork becomes real. At least three business days before closing you receive the Closing Disclosure; the CFPB advises comparing it against your Loan Estimate line by line, because the rules limit how far final fees can drift from the estimate. Then closing day: sign the documents, pay the required funds, and take the keys. If you want help judging agents for step five, our{' '}<a href="/articles/best-realtor-north-idaho-how-to-choose" className="text-[#8B5416] hover:underline">guide to choosing a realtor in North Idaho</a>{' '}lays out the criteria.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Renting While You Save, or Buying Now?
@@ -358,7 +358,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -368,7 +368,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Housing and Finance Association program pages (down payment assistance, home loans, the eight-step homebuyer path, and the Idaho Heroes Loan) and Consumer Financial Protection Bureau guidance on down payments and Closing Disclosure review; and this site’s Coeur d’Alene, Post Falls, and Rathdrum cost guides for the median sale prices. Program terms and limits change, so confirm the current figures with a participating lender for your situation.
 </p>
 </article>
@@ -391,37 +391,37 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through Your Numbers
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/closing-costs-idaho-what-buyers-pay" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Closing Costs in Idaho: What Buyers Actually Pay</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The other half of the cash-to-close picture</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Closing Costs in Idaho: What Buyers Actually Pay</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The other half of the cash-to-close picture</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/best-realtor-north-idaho-how-to-choose" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Best Realtor in North Idaho: How to Choose One</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Criteria for picking the agent on step five</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Best Realtor in North Idaho: How to Choose One</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Criteria for picking the agent on step five</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d’Alene Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What each budget buys in Coeur d’Alene</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d’Alene Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What each budget buys in Coeur d’Alene</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What each budget buys in Post Falls</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What each budget buys in Post Falls</p>
 </a>
 </div>
 </div>
@@ -442,7 +442,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Tell me where you are in the process, saving, pre-approval, or already shopping, and I will help you line up the lender conversation and the home search in the right order.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

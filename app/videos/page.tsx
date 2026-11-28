@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import VideoPlayer from '@/components/VideoPlayer'
 import { videos } from '@/lib/videos'
 import { riverfrontCard, shareImage } from '@/lib/hero-share'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 const BASE_URL = 'https://www.realestatewithshirin.com'
 const PAGE_URL = `${BASE_URL}/videos`
@@ -78,7 +78,7 @@ export default function VideosPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([collectionSchema, breadcrumbSchema, ...videoSchemas])) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([collectionSchema, breadcrumbSchema, ...videoSchemas])) }}
       />
 
       {/* Hero */}

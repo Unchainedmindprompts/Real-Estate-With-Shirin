@@ -3,20 +3,9 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
-import ts from 'typescript'
+import * as schema from '../lib/schema-ids.ts'
 
 const project = resolve(import.meta.dirname, '..')
-const compile = (relPath) =>
-  ts.transpileModule(readFileSync(resolve(project, relPath), 'utf8'), {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2022,
-      jsx: ts.JsxEmit.ReactJSX,
-    },
-  }).outputText
-
-const schema = {}
-new Function('exports', compile('lib/schema-ids.ts'))(schema)
 
 function walkFiles(dir, suffix, acc = []) {
   if (!existsSync(dir)) return acc
@@ -75,10 +64,11 @@ test('homepage omits hidden FAQPage and Footer visibly displays Brokerage Office
   assert(!homeSrc.includes('FAQPage'), 'app/page.tsx must not emit a hidden FAQPage node')
 
   assert.equal(schema.BROKERAGE_PHONE_DISPLAY, '(208) 758-7474')
+  assert.equal(schema.PHONE_DISPLAY, '(208) 660-7468')
   const footerSrc = readFileSync(resolve(project, 'components/Footer.tsx'), 'utf8')
   assert(footerSrc.includes('Brokerage Office:'), 'components/Footer.tsx must render Brokerage Office label')
   assert(footerSrc.includes('BROKERAGE_PHONE_DISPLAY'), 'components/Footer.tsx must render BROKERAGE_PHONE_DISPLAY')
-  assert(footerSrc.includes('(208) 660-7468'), 'components/Footer.tsx must keep Shirin direct phone prominent')
+  assert(footerSrc.includes('PHONE_DISPLAY'), 'components/Footer.tsx must keep Shirin direct phone prominent')
 
   const layoutSrc = readFileSync(resolve(project, 'app/layout.tsx'), 'utf8')
   assert(!layoutSrc.includes('application/ld+json'), 'app/layout.tsx must not emit split global JSON-LD script tags')

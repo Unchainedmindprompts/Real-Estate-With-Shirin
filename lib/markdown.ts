@@ -1,0 +1,654 @@
+import {
+  AGENT_DESIGNATION_FULL,
+  AGENT_NAME,
+  BASE_URL,
+  BHHS_FRANCHISEE_DISCLOSURE,
+  BRAND_NAME,
+  BROKERAGE_ADDRESS_LINE,
+  BROKERAGE_NAME,
+  BROKERAGE_PHONE_DISPLAY,
+  CAREER_TOP_PRODUCER_LABEL,
+  CAREER_TOP_PRODUCER_STAT,
+  CAREER_TRANSACTIONS_LABEL,
+  CAREER_TRANSACTIONS_STAT,
+  CAREER_YEARS_LABEL,
+  CAREER_YEARS_STAT,
+  EMAIL,
+  KVCORE_URL,
+  LICENSE_LABEL,
+  PHONE,
+  PHONE_DISPLAY,
+  SERVICE_AREA_LINKS,
+} from './business.ts'
+import { ARTICLES_INDEX } from './articles-index.ts'
+import { ARTICLE_MARKDOWN_DATA } from './articles-markdown-data.ts'
+import { POST_FALLS_COMMUNITIES } from './post-falls-new-construction.ts'
+
+const NON_NEGOTIATED_EXT =
+  /\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm|pdf|xml|json|txt|css|js|mjs|ico|woff2?|map)$/i
+
+export function isNegotiablePath(pathname: string): boolean {
+  if (
+    pathname.startsWith('/api/') ||
+    pathname === '/api' ||
+    pathname.startsWith('/_next/') ||
+    pathname.startsWith('/.well-known/') ||
+    pathname === '/robots.txt' ||
+    pathname === '/sitemap.xml'
+  ) {
+    return false
+  }
+  if (pathname.endsWith('.md')) return true
+  return !NON_NEGOTIATED_EXT.test(pathname)
+}
+
+/**
+ * RFC 9110 Accept header quality-value check for `text/markdown`.
+ * Returns true only when `text/markdown` is explicitly requested (`q > 0`)
+ * and is preferred over (or ahead of an equal-q) `text/html` / `application/xhtml+xml`.
+ */
+export function prefersMarkdown(acceptHeader: string | null): boolean {
+  if (!acceptHeader) return false
+  let mdQ = -1
+  let mdPos = Infinity
+  let htmlQ = -1
+  let htmlPos = Infinity
+
+  const ranges = acceptHeader.split(',')
+  for (let i = 0; i < ranges.length; i++) {
+    const parts = ranges[i].trim().split(';').map((s) => s.trim())
+    const mediaType = parts[0]?.toLowerCase()
+    if (!mediaType) continue
+    let q = 1
+    for (let j = 1; j < parts.length; j++) {
+      const [k, v] = parts[j].split('=').map((s) => s.trim())
+      if (k?.toLowerCase() === 'q' && v !== undefined) {
+        const parsed = Number.parseFloat(v)
+        if (!Number.isNaN(parsed)) q = parsed
+      }
+    }
+    if (mediaType === 'text/markdown' || mediaType === 'text/x-markdown') {
+      if (q > mdQ) {
+        mdQ = q
+        mdPos = i
+      }
+    } else if (mediaType === 'text/html' || mediaType === 'application/xhtml+xml') {
+      if (q > htmlQ) {
+        htmlQ = q
+        htmlPos = i
+      }
+    }
+  }
+
+  if (mdQ <= 0) return false
+  if (htmlQ < 0) return true
+  if (mdQ > htmlQ) return true
+  if (mdQ === htmlQ) return mdPos < htmlPos
+  return false
+}
+
+function frontmatter(meta: Record<string, string>, body: string): string {
+  const lines = ['---']
+  for (const [k, v] of Object.entries(meta)) {
+    lines.push(`${k}: ${JSON.stringify(v)}`)
+  }
+  lines.push('---', '', body.trim(), '')
+  return lines.join('\n')
+}
+
+function renderPostFallsNewConstructionMarkdown(): string {
+  const canonicalUrl = `${BASE_URL}/areas/post-falls-idaho/new-construction`
+  const lines: string[] = [
+    '# New Construction Homes in Post Falls, Idaho (2026 Communities & Builders)',
+    '',
+    `By [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & SRES® · ${BROKERAGE_NAME} · ${LICENSE_LABEL}`,
+    '',
+    'Post Falls is Kootenai County’s primary residential building corridor — spanning zero-lot-line twin homes from $375,556 and Trutina 55+ cottages from $415,000 to master-planned family subdivisions, Monogram & Millsap RV-garage builds, and custom Spokane River estates ($2.5M+). Every community and builder below is verified as of November 2026.',
+    '',
+    '## Model-Home Registration Rule for Buyers',
+    '',
+    'In Post Falls builder communities, the sales agent sitting inside the model home represents the builder — not the buyer. Builders typically require your buyer’s agent to accompany you (or register you in advance) on your **very first model-home visit or builder registration** so your independent representation is covered by the builder’s marketing budget.',
+    '',
+    '## All 10 Verified Post Falls New Construction Communities (November 2026)',
+    '',
+    '| Community | Corridor | Builders | Published Price Band | Specs & Home Types |',
+    '| --- | --- | --- | --- | --- |',
+    ...POST_FALLS_COMMUNITIES.map(
+      (c) => `| **${c.name}** | ${c.corridorTag} | ${c.builders} | ${c.priceBand} | ${c.specs} · ${c.homeTypes} |`,
+    ),
+    '',
+    '## Community-by-Community Notes',
+    '',
+  ]
+
+  for (const c of POST_FALLS_COMMUNITIES) {
+    lines.push(`### ${c.name} (${c.builders})`, '')
+    lines.push(`- **Location:** ${c.locationAnchor}`)
+    lines.push(`- **Status:** ${c.status}`)
+    lines.push(`- **Published Pricing:** ${c.priceBand}`)
+    lines.push(`- **Specs:** ${c.specs} — ${c.homeTypes}`)
+    lines.push('', c.summary, '')
+    if (c.incentiveNote) {
+      lines.push(`*Builder note:* ${c.incentiveNote}`, '')
+    }
+    if (c.guideHref) {
+      lines.push(`Related deep dive: [${c.guideLabel || c.guideHref}](${BASE_URL}${c.guideHref})`, '')
+    }
+  }
+
+  lines.push(
+    '---',
+    `Next steps: [Browse live Post Falls new construction MLS listings](${KVCORE_URL}) · [Request a floor-plan or lot walkthrough with Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
+  )
+
+  return frontmatter(
+    {
+      title: 'New Construction Homes in Post Falls, Idaho (2026 Communities & Builders)',
+      description:
+        'Compare all 10 active Post Falls new construction communities, 7 builders, dated November 2026 prices, 55+ Trutina cottages, RV-garage builds, and model-home buyer representation rules.',
+      canonical_url: canonicalUrl,
+      author: AGENT_NAME,
+    },
+    lines.join('\n'),
+  )
+}
+
+function renderArticlesIndexMarkdown(): string {
+  const lines: string[] = [
+    '# North Idaho Real Estate Articles & Buyer Research Library',
+    '',
+    `Written by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & SRES® (${LICENSE_LABEL}) at ${BROKERAGE_NAME}. Primary-source guides covering North Idaho home prices, property taxes, snow microclimates, commutes, school districts, 55+ living, and out-of-state buying.`,
+    '',
+    '## Published North Idaho Guides',
+    '',
+    ...ARTICLES_INDEX.map(
+      (a) => `- [${a.title}](${BASE_URL}${a.href}) — *${a.rawCategory || a.category} · ${a.date}* — ${a.excerpt}`,
+    ),
+    '',
+    `Need help applying these numbers to a specific street or parcel? [Contact ${AGENT_NAME}](${BASE_URL}/contact) at ${PHONE_DISPLAY} or ${EMAIL}.`,
+  ]
+
+  return frontmatter(
+    {
+      title: `North Idaho Real Estate Guides & Research | ${BRAND_NAME}`,
+      description:
+        'Data-backed North Idaho real estate guides on Coeur d’Alene, Post Falls, Hayden, Rathdrum, and Sandpoint home prices, property taxes, commutes, snow zones, and relocation.',
+      canonical_url: `${BASE_URL}/articles`,
+    },
+    lines.join('\n'),
+  )
+}
+
+function renderArticleMarkdown(slug: string): string | null {
+  const rec = ARTICLE_MARKDOWN_DATA[slug]
+  if (!rec) return null
+  const canonicalUrl = `${BASE_URL}/articles/${rec.slug}`
+  const lines: string[] = [
+    `# ${rec.title}`,
+    '',
+    `By [${AGENT_NAME}](${BASE_URL}/about) (${LICENSE_LABEL}, SRES®, ${BROKERAGE_NAME}) · ${rec.date} · Category: ${rec.category}`,
+    '',
+    rec.excerpt,
+    '',
+  ]
+
+  if (rec.headings.length > 0) {
+    lines.push('## Sections Covered in This Guide', '')
+    for (const h of rec.headings) {
+      lines.push(`- ${h}`)
+    }
+    lines.push('')
+  }
+
+  if (rec.paragraphs.length > 0) {
+    lines.push('## Key Findings & Local Context', '')
+    for (const p of rec.paragraphs) {
+      lines.push(p, '')
+    }
+  }
+
+  if (rec.faqs.length > 0) {
+    lines.push('## Frequently Asked Questions', '')
+    for (const faq of rec.faqs) {
+      lines.push(`### ${faq.q}`, '', faq.a, '')
+    }
+  }
+
+  lines.push(
+    '---',
+    `Next steps: [Talk through your North Idaho purchase or sale with ${AGENT_NAME}](${BASE_URL}/contact) · Direct: ${PHONE_DISPLAY} (${PHONE}) · Email: ${EMAIL} · [Explore all North Idaho guides](${BASE_URL}/articles).`,
+  )
+
+  const meta: Record<string, string> = {
+    title: rec.title,
+    description: rec.excerpt,
+    canonical_url: canonicalUrl,
+    author: AGENT_NAME,
+  }
+  if (rec.publishedIso) meta.published = rec.publishedIso
+  if (rec.modifiedIso) meta.updated = rec.modifiedIso
+
+  return frontmatter(meta, lines.join('\n'))
+}
+
+const STATIC_PAGES: Record<string, { title: string; description: string; robots?: string; body: string }> = {
+  '/': {
+    title: `${AGENT_NAME} | North Idaho REALTOR® | BHHS Jacklin`,
+    description: `${AGENT_NAME} is a licensed North Idaho REALTOR® with BHHS Jacklin Real Estate, helping buyers, sellers, and relocating families across North Idaho.`,
+    body: `# ${BRAND_NAME} — ${AGENT_NAME}, Licensed North Idaho REALTOR® & SRES®
+
+**${BRAND_NAME}** is the customer-facing real estate practice of **${AGENT_NAME}** (${LICENSE_LABEL}, ${AGENT_DESIGNATION_FULL}) with **${BROKERAGE_NAME}** (${BROKERAGE_ADDRESS_LINE}). Based in Post Falls, Shirin represents residential home buyers, sellers, 55+ downsizers, and relocating families across **Post Falls**, **Coeur d'Alene**, **Hayden**, **Rathdrum**, **Sandpoint**, **Kootenai County**, and **Bonner County**.
+
+## Track Record & Credentials
+
+- **${CAREER_YEARS_STAT}** ${CAREER_YEARS_LABEL}
+- **${CAREER_TRANSACTIONS_STAT}** ${CAREER_TRANSACTIONS_LABEL}
+- **${CAREER_TOP_PRODUCER_STAT}** ${CAREER_TOP_PRODUCER_LABEL}
+- **Brokerage:** ${BROKERAGE_NAME} (Office: ${BROKERAGE_PHONE_DISPLAY})
+- **Direct Contact:** ${PHONE_DISPLAY} (${PHONE}) · ${EMAIL}
+
+## Core Services
+
+1. **[Buying & Relocation in North Idaho](${BASE_URL}/buyers):** Town-by-town matching, winter road and microclimate checks, well/septic vs. city utility due diligence, new construction model-home representation, and unedited remote video walkthroughs for out-of-state buyers.
+2. **[Post Falls New Construction Hub](${BASE_URL}/areas/post-falls-idaho/new-construction):** Independent comparison of all 10 Post Falls new-build communities and 7 builders, including Trutina 55+ cottages and RV-garage pockets.
+3. **[Selling Your North Idaho Home](${BASE_URL}/sellers):** Pricing grounded in closed Kootenai and Bonner County comps, room-by-room pre-listing ROI guidance, 4K editorial presentation, and steady RE-21 contract negotiation.
+4. **[Live MLS Home Search](${KVCORE_URL}):** Browse active Coeur d'Alene MLS listings across North Idaho.
+
+## Marketed North Idaho Service Areas
+
+${SERVICE_AREA_LINKS.map((s) => `- [${s.label}](${BASE_URL}${s.href})`).join('\n')}
+
+## Machine Discovery & Trust Anchors
+
+- Concise LLM guide & agent instructions: ${BASE_URL}/llms.txt
+- Comprehensive LLM reference: ${BASE_URL}/llms-full.txt
+- Capability descriptor: ${BASE_URL}/.well-known/agent.json
+- About Shirin: ${BASE_URL}/about
+- Contact (phone or email inquiry): ${BASE_URL}/contact
+- Privacy Policy & Real Estate Disclosures: ${BASE_URL}/privacy`,
+  },
+
+  '/about': {
+    title: `About ${AGENT_NAME} | North Idaho REALTOR® & SRES® | ${BRAND_NAME}`,
+    description: `Meet ${AGENT_NAME}, licensed Idaho REALTOR® (${LICENSE_LABEL}) and SRES® at ${BROKERAGE_NAME} serving Post Falls, Coeur d'Alene, Hayden, Rathdrum, and Sandpoint.`,
+    body: `# Meet ${AGENT_NAME} — Licensed North Idaho REALTOR® & SRES®
+
+${AGENT_NAME} is a licensed Idaho REALTOR® (${LICENSE_LABEL}) and ${AGENT_DESIGNATION_FULL} affiliated with **${BROKERAGE_NAME}** (${BROKERAGE_ADDRESS_LINE}). After relocating with her family from Bend, Oregon to Post Falls, Idaho, she built ${BRAND_NAME} around the exact practical questions out-of-state and local families ask before choosing a town, neighborhood, or parcel in North Idaho.
+
+## Experience & Professional Memberships
+
+- **Experience:** ${CAREER_YEARS_STAT} ${CAREER_YEARS_LABEL} · ${CAREER_TRANSACTIONS_STAT} ${CAREER_TRANSACTIONS_LABEL} · ${CAREER_TOP_PRODUCER_STAT} ${CAREER_TOP_PRODUCER_LABEL}
+- **License:** ${LICENSE_LABEL} (Idaho Real Estate Commission)
+- **Designation:** ${AGENT_DESIGNATION_FULL} — specialized training for 55+ buyers, downsizers, single-level living transitions, and multi-generational moves
+- **Memberships:** National Association of REALTORS® (NAR) · Coeur d'Alene Association of REALTORS®
+- **Brokerage:** ${BROKERAGE_NAME} · Office ${BROKERAGE_PHONE_DISPLAY}
+
+## How Shirin Works With Clients
+
+- **Honest town & parcel vetting:** Explaining winter plowing, Rathdrum Prairie vs. Sandpoint snow bands, HOA/CC&R rules, well/septic records, and commute realities before you write an offer.
+- **No-pressure communication:** Direct phone and email access (${PHONE_DISPLAY} · ${EMAIL}) with zero automated drip-spam or call-center handoffs.
+
+Next step: [Start a conversation with Shirin](${BASE_URL}/contact) or explore [Relocating to North Idaho](${BASE_URL}/relocating-to-north-idaho).`,
+  },
+
+  '/buyers': {
+    title: `Buying a Home in North Idaho | Buyer Representation | ${BRAND_NAME}`,
+    description: `Buyer representation across Post Falls, Coeur d'Alene, Hayden, Rathdrum, and Sandpoint with ${AGENT_NAME}, REALTOR® & SRES® at ${BROKERAGE_NAME}.`,
+    body: `# Buying a Home in North Idaho — With ${AGENT_NAME}
+
+Buying in Kootenai or Bonner County involves variables that rarely show up in portal listing photos: snow-load and driveway grade in January, shared well agreements, septic drainfield permits, HOA shop/RV-height rules, and builder-contract addenda.
+
+## What Buyer Representation Covers
+
+1. **Narrowing to the Right Town:** Comparing [Coeur d'Alene](${BASE_URL}/areas/coeur-dalene-idaho), [Post Falls](${BASE_URL}/areas/post-falls-idaho), [Hayden](${BASE_URL}/areas/hayden-idaho), [Rathdrum](${BASE_URL}/areas/rathdrum-idaho), and [Sandpoint](${BASE_URL}/areas/sandpoint-idaho) against your daily routine, budget, and winter comfort.
+2. **Remote Out-of-State Walkthroughs:** Unedited video tours showing street noise, neighbor sightlines, garage door clearances, and surrounding parcels before you book a flight to Spokane International Airport (GEG).
+3. **New Construction Representation:** Accompanying or registering you prior to your first model-home visit across [Post Falls new construction communities](${BASE_URL}/areas/post-falls-idaho/new-construction) so you have independent representation on lot selection, builder incentives, and third-party inspections.
+4. **Idaho RE-21 Offer & Inspection Strategy:** Structuring competitive offers, radon/well/septic inspection contingencies, and appraisal protection through closing.
+
+## Useful Buyer Starting Points
+
+- Live MLS search: ${KVCORE_URL}
+- Post Falls new construction hub: ${BASE_URL}/areas/post-falls-idaho/new-construction
+- Out-of-state buying step-by-step: ${BASE_URL}/articles/buying-north-idaho-home-from-out-of-state
+- Contact Shirin: ${BASE_URL}/contact (${PHONE_DISPLAY})`,
+  },
+
+  '/sellers': {
+    title: `Selling Your Home in North Idaho | Seller Strategy | ${BRAND_NAME}`,
+    description: `Sell your North Idaho home with closed-sale pricing accuracy, 4K editorial presentation, out-of-state buyer reach, and steady negotiation with ${AGENT_NAME}.`,
+    body: `# Selling Your Home in North Idaho — Strategy Before the Sign Goes Up
+
+Overpriced listings sit in today's balanced North Idaho market, and stale days-on-market cost sellers far more than pricing accurately on day one. ${AGENT_NAME} pairs street-level comparative market analysis with ${BROKERAGE_NAME}’s regional and national reach.
+
+## Four Pillars of Shirin’s Listing Process
+
+1. **Pricing From Closed Comps:** Honest valuation grounded in recent Kootenai and Bonner County closed sales, active neighborhood competition, and absorption rates — never inflated list-price promises.
+2. **High-ROI Preparation & 4K Media:** Room-by-room walkthrough separating projects that actually pay back from unnecessary expense, followed by 4K architectural, twilight, and aerial media.
+3. **Out-of-State Buyer Positioning:** Presenting your home clearly for qualified buyers relocating from Washington, California, Oregon, Arizona, and across the country, including remote video-tour readiness.
+4. **Inspection & Closing Execution:** Protecting your net proceeds through offer comparison, buyer inspection requests, radon/septic negotiations, appraisal, and Idaho RE-21 contract deadlines.
+
+## Request a Local Home Valuation
+
+Submit your property address or neighborhood, name, and phone number or email on [${BASE_URL}/sellers#valuation](${BASE_URL}/sellers#valuation) or [${BASE_URL}/contact](${BASE_URL}/contact), or call ${PHONE_DISPLAY}.`,
+  },
+
+  '/relocating-to-north-idaho': {
+    title: `Relocating to North Idaho: Complete Local Guide | ${BRAND_NAME}`,
+    description: `Comprehensive North Idaho relocation guide covering towns, cost of living, Idaho 5.3% income tax, $125K homeowner's exemption, schools, snow zones, and Spokane commutes.`,
+    body: `# Relocating to North Idaho — The Complete Local Guide for Out-of-State Buyers
+
+Written by [${AGENT_NAME}](${BASE_URL}/about), a licensed Idaho REALTOR® (${LICENSE_LABEL}) and SRES® who relocated to Post Falls with her own family.
+
+## Snapshot of Verified Regional Facts
+
+- **Primary Counties & Cities:** Kootenai County ([Post Falls](${BASE_URL}/areas/post-falls-idaho), [Coeur d'Alene](${BASE_URL}/areas/coeur-dalene-idaho), [Hayden](${BASE_URL}/areas/hayden-idaho), [Rathdrum](${BASE_URL}/areas/rathdrum-idaho)) and Bonner County ([Sandpoint](${BASE_URL}/areas/sandpoint-idaho)).
+- **Taxes:** Idaho flat individual income tax of **5.3%** (effective Jan 1, 2025) and the Idaho Homeowner’s Property Tax Exemption covering **50% of assessed value up to $125,000** on a primary residence and up to one acre (application required with county assessor).
+- **Airport Access:** Spokane International Airport (GEG) sits roughly 35–45 minutes west of Post Falls and Coeur d'Alene via I-90.
+- **Winter Snow Microclimates:** Post Falls and the Rathdrum Prairie average roughly ~40 inches of snow annually at valley floor, lakeside Coeur d'Alene and Hayden see moderate lake-effect bands, and Sandpoint averages ~60–65+ inches in town (~300 inches at Schweitzer Mountain summit).
+
+## Essential Relocation Deep Dives
+
+- [Coeur d'Alene vs. Post Falls vs. Hayden vs. Rathdrum vs. Sandpoint](${BASE_URL}/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint)
+- [Buying a Home in North Idaho From Out of State](${BASE_URL}/articles/buying-north-idaho-home-from-out-of-state)
+- [North Idaho Property Taxes: County-by-County Comparison](${BASE_URL}/articles/north-idaho-property-taxes-county-comparison)
+- [North Idaho School Districts, Open Enrollment & Charters](${BASE_URL}/articles/north-idaho-school-districts-open-enrollment-charters)
+- [Navigating Healthcare in Kootenai County vs. Spokane](${BASE_URL}/articles/north-idaho-healthcare-kootenai-spokane)
+
+Next step: [Request a 15-minute relocation call with Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
+  },
+
+  '/areas': {
+    title: `North Idaho Areas & Communities We Serve | ${BRAND_NAME}`,
+    description: `Explore real estate guides for Post Falls, Coeur d'Alene, Hayden, Rathdrum, Sandpoint, Kootenai County, and Bonner County with ${AGENT_NAME}.`,
+    body: `# North Idaho Communities & Counties Served by ${BRAND_NAME}
+
+${AGENT_NAME} (${LICENSE_LABEL}, ${BROKERAGE_NAME}) serves residential buyers, sellers, and relocating households across Kootenai County and Bonner County in North Idaho:
+
+## City & New Construction Guides
+
+- **[Post Falls, Idaho](${BASE_URL}/areas/post-falls-idaho):** Prairie subdivisions, Spokane River frontage, commuter access to both Coeur d'Alene and Spokane, and Kootenai County’s deepest new-build inventory.
+  - **[New Construction Homes in Post Falls, Idaho](${BASE_URL}/areas/post-falls-idaho/new-construction):** All 10 active communities and 7 builders compared.
+- **[Coeur d'Alene, Idaho](${BASE_URL}/areas/coeur-dalene-idaho):** Walkable downtown, Sanders Beach, Midtown, Fort Grounds, golf/waterfront communities, and regional healthcare hub.
+- **[Hayden, Idaho](${BASE_URL}/areas/hayden-idaho):** Hayden Lake access, Avondale & Honeysuckle corridors, larger lots, and custom/semi-custom neighborhoods north of CdA.
+- **[Rathdrum, Idaho](${BASE_URL}/areas/rathdrum-idaho):** Lakeland 272 schools, Radiant Lake, shop-friendly ½-acre to 5-acre pockets, and mountain-view prairie living.
+- **[Sandpoint, Idaho](${BASE_URL}/areas/sandpoint-idaho):** Lake Pend Oreille, Schweitzer Mountain Resort ski access, and Bonner County’s independent four-season town center.
+
+## County Guides
+
+- **[Kootenai County Real Estate](${BASE_URL}/areas/kootenai-county):** Coeur d'Alene, Post Falls, Hayden, and Rathdrum market overview.
+- **[Bonner County Real Estate](${BASE_URL}/areas/bonner-county):** Sandpoint, Lake Pend Oreille, and northern acreage market overview.
+
+Questions about which town fits your routine? [Contact Shirin](${BASE_URL}/contact) at ${PHONE_DISPLAY}.`,
+  },
+
+  '/areas/post-falls-idaho': {
+    title: `Post Falls, Idaho Real Estate & Neighborhood Guide | ${BRAND_NAME}`,
+    description: `Post Falls, Idaho homes, neighborhoods, Spokane River & Prairie pockets, schools, commutes, and new construction guide by Post Falls resident & REALTOR® ${AGENT_NAME}.`,
+    body: `# Post Falls, Idaho Real Estate Guide
+
+Post Falls sits along the Spokane River on the western edge of Coeur d'Alene in Kootenai County, offering direct I-90 access to both downtown Coeur d'Alene (~12–15 minutes east) and Spokane Valley / Spokane International Airport (~30–40 minutes west).
+
+## Why Buyers Choose Post Falls
+
+- **Local Insight:** ${AGENT_NAME} lives in Post Falls and helps buyers compare established river-corridor neighborhoods (Riverside Harbor, Tullamore, Montrose) against active prairie communities.
+- **New Construction Hub:** Post Falls carries Kootenai County’s widest selection of brand-new single-family homes, twin homes, 55+ single-level cottages (Trutina at River’s Edge), and RV-garage builds — see the full [Post Falls New Construction Guide](${BASE_URL}/areas/post-falls-idaho/new-construction).
+- **Winter & Commute Profile:** Roughly ~40 inches of average valley snowfall, Post Falls School District #273, Q'emiln Park trail/river access, and community parks.
+
+Related guides:
+- [How Much Do Homes Cost in Post Falls, Idaho?](${BASE_URL}/articles/how-much-do-homes-cost-post-falls-idaho)
+- [55+ & Single-Level New Construction in Post Falls](${BASE_URL}/articles/55-plus-single-level-new-construction-post-falls-idaho)
+- [Homes With Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho)
+- [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY})`,
+  },
+
+  '/areas/coeur-dalene-idaho': {
+    title: `Coeur d'Alene, Idaho Real Estate & Neighborhood Guide | ${BRAND_NAME}`,
+    description: `Coeur d'Alene, Idaho real estate guide: Downtown, Sanders Beach, Midtown, Coeur d'Alene Place, Riverstone, Lake Coeur d'Alene waterfront, and buyer representation.`,
+    body: `# Coeur d'Alene, Idaho Real Estate Guide
+
+Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootenai County and North Idaho, set on the north shore of Lake Coeur d'Alene and Tubbs Hill.
+
+## Distinct Coeur d'Alene Micro-Markets
+
+- **Downtown, Sanders Beach & Fort Grounds:** Historic cottages, luxury infill, and walkable access to Sherman Avenue, City Beach, Tubbs Hill, and North Idaho College.
+- **Midtown & Garden District:** Tree-lined streets, early-to-mid-century homes, local cafes, and proximity to Kootenai Health (ACS Level II Trauma Center).
+- **Coeur d'Alene Place & Sunshine Meadows:** Sidewalk-lined master-planned neighborhoods with parks, trails, and Coeur d'Alene School District #271 schools.
+- **Riverstone, Bellerive & Waterfront:** Spokane River boardwalk condos/townhomes and Lake Coeur d'Alene dock/waterfront estates.
+
+Related guides:
+- [Coeur d'Alene vs. Post Falls vs. Hayden vs. Rathdrum vs. Sandpoint](${BASE_URL}/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint)
+- [When to Move to Coeur d'Alene: Month-by-Month Buyer Guide](${BASE_URL}/articles/when-to-move-coeur-dalene-month-by-month-buyer-guide)
+- [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY})`,
+  },
+
+  '/areas/hayden-idaho': {
+    title: `Hayden, Idaho Real Estate & Hayden Lake Guide | ${BRAND_NAME}`,
+    description: `Hayden, Idaho real estate guide covering Hayden Lake, Avondale golf corridor, Honeysuckle Beach, acreage pockets, and Kootenai County buyer/seller representation.`,
+    body: `# Hayden, Idaho Real Estate Guide
+
+Immediately north of Coeur d'Alene along US-95 and the shores of Hayden Lake, Hayden attracts buyers looking for wider lots, mature pines, golf-cart pockets around Avondale and Hayden Lake Country Club, and quick access to Coeur d'Alene amenities without downtown tourist congestion.
+
+## What Sets Hayden Apart
+
+- **Hayden Lake & Honeysuckle Corridor:** Wooded lakeside properties, public boat launch and beach at Honeysuckle Beach, and custom hillside homes.
+- **Larger Suburban & Semi-Rural Lots:** Established neighborhoods and newer custom/semi-custom pockets west of US-95 with room for 3-car garages, detached shops, and privacy.
+- **Schools & Access:** Served by Coeur d'Alene School District #271 and Lakeland Joint School District #272 depending on parcel boundary — always verify exact parcel assignment before offering.
+
+Next steps: [Compare all 5 North Idaho cities](${BASE_URL}/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint) or [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
+  },
+
+  '/areas/rathdrum-idaho': {
+    title: `Rathdrum, Idaho Real Estate & Acreage Guide | ${BRAND_NAME}`,
+    description: `Rathdrum, Idaho real estate guide: Radiant Lake, Golden Spike, Lakeland 272 schools, RV-garage and shop-friendly acreage properties in Kootenai County.`,
+    body: `# Rathdrum, Idaho Real Estate Guide
+
+Set on the northern edge of the Rathdrum Prairie against Rathdrum Mountain, Rathdrum blends small-town pace and Lakeland Joint School District #272 schools with some of Kootenai County’s best options for shop-friendly lots, RV bays, and 1-to-5-acre parcels.
+
+## Key Buyer Considerations in Rathdrum
+
+- **Subdivisions & Lake Pockets:** Newer communities such as Radiant Lake, Golden Spike Estates, and Thayer Farms alongside established in-town neighborhoods.
+- **Shops, RV Garages & Small Acreage:** Popular with buyers bringing fifth-wheels, boats, high-roof camper vans, or home workshops — see [Homes With Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho).
+- **Utilities Check:** In-town subdivisions typically connect to city water and sewer, whereas surrounding prairie parcels rely on private/shared wells and septic systems that require dedicated inspection.
+
+Next step: [Contact Shirin about Rathdrum listings](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
+  },
+
+  '/areas/sandpoint-idaho': {
+    title: `Sandpoint, Idaho Real Estate & Lake Pend Oreille Guide | ${BRAND_NAME}`,
+    description: `Sandpoint, Idaho real estate guide: Lake Pend Oreille, Schweitzer Mountain Resort, Dover Bay, Bonner County property taxes, and four-season mountain living.`,
+    body: `# Sandpoint, Idaho Real Estate Guide
+
+Roughly 45 miles north of Coeur d'Alene across the Long Bridge in Bonner County, Sandpoint sits between **Lake Pend Oreille** (Idaho’s largest and deepest lake) and **Schweitzer Mountain Resort** — functioning as a genuine year-round mountain and lake town rather than a commuter suburb.
+
+## What Buyers Weigh in Sandpoint
+
+- **Four-Season Lifestyle:** Walkable Cedar Street / First Avenue downtown, Sandpoint City Beach, Dover Bay marina trails, and 2,900 skiable acres at Schweitzer above town.
+- **Snow & Microclimate Reality:** Sandpoint averages ~60–65 inches of snow in town (significantly more than Post Falls’ ~40 inches) and ~300 inches at Schweitzer summit — driveway orientation, roof snow-load, and winter plowing matter on every parcel.
+- **Bonner County Taxes & Land:** Bonner County carries one of North Idaho’s lowest effective county levy rates; rural parcels around Sagle, Hope, and Priest River require careful well-log, septic, road-maintenance, and timber/fire-wise due diligence.
+
+Next step: [Read North Idaho Microclimates](${BASE_URL}/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow) or [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
+  },
+
+  '/areas/kootenai-county': {
+    title: `Kootenai County, Idaho Real Estate Guide | ${BRAND_NAME}`,
+    description: `Kootenai County real estate overview covering Coeur d'Alene, Post Falls, Hayden, Rathdrum, property taxes, lakefront, new construction, and relocation.`,
+    body: `# Kootenai County, Idaho Real Estate Guide
+
+Kootenai County is the economic and population center of North Idaho (~191,864 residents per Census estimates), uniting [Coeur d'Alene](${BASE_URL}/areas/coeur-dalene-idaho), [Post Falls](${BASE_URL}/areas/post-falls-idaho), [Hayden](${BASE_URL}/areas/hayden-idaho), and [Rathdrum](${BASE_URL}/areas/rathdrum-idaho) along the I-90 and US-95 corridors.
+
+## Kootenai County Highlights
+
+- **Brokerage Home Base:** ${BROKERAGE_NAME} is headquartered at ${BROKERAGE_ADDRESS_LINE}.
+- **Housing Diversity:** Walkable downtown neighborhoods, master-planned subdivisions, 55+ active-adult communities, Rathdrum Prairie acreage over the Spokane Valley–Rathdrum Prairie Aquifer, and Lake Coeur d'Alene / Hayden Lake / Spokane River waterfront.
+- **Healthcare & Airport:** Anchored locally by Kootenai Health in Coeur d'Alene and connected via I-90 to Spokane International Airport (GEG).
+
+Explore [Post Falls New Construction](${BASE_URL}/areas/post-falls-idaho/new-construction), [North Idaho Property Taxes](${BASE_URL}/articles/north-idaho-property-taxes-county-comparison), or [Contact Shirin](${BASE_URL}/contact).`,
+  },
+
+  '/areas/bonner-county': {
+    title: `Bonner County, Idaho Real Estate Guide | ${BRAND_NAME}`,
+    description: `Bonner County, Idaho real estate guide covering Sandpoint, Dover, Sagle, Hope, Lake Pend Oreille waterfront, acreage due diligence, and property taxes.`,
+    body: `# Bonner County, Idaho Real Estate Guide
+
+Immediately north of Kootenai County, Bonner County centers on [Sandpoint](${BASE_URL}/areas/sandpoint-idaho), **Lake Pend Oreille**, the Pend Oreille River, and **Schweitzer Mountain Resort** — drawing buyers who prioritize mountain scenery, deep-water boating, skiing, and lower-density acreage.
+
+## Buying Smart in Bonner County
+
+- **Waterfront & Shoreline Rules:** Docks, shoreline setbacks, and USACE water-level management on Lake Pend Oreille and the Pend Oreille River require specialized pre-offer verification — see [Buying Lakefront Property in North Idaho](${BASE_URL}/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille).
+- **Acreage, Wells & Access:** Verify Idaho Department of Water Resources well logs, Panhandle Health District septic permits, private road easements, snow-plowing agreements, and wildfire defensible space — see [Buying Land in North Idaho](${BASE_URL}/articles/buying-land-north-idaho-cost-per-acre-perc-power-access).
+
+Next step: [Contact Shirin](${BASE_URL}/contact) at ${PHONE_DISPLAY} to discuss Bonner County properties.`,
+  },
+
+  '/contact': {
+    title: `Contact ${AGENT_NAME} | North Idaho REALTOR® | ${BRAND_NAME}`,
+    description: `Reach ${AGENT_NAME} directly by phone (${PHONE_DISPLAY}), email (${EMAIL}), or online inquiry form to discuss buying, selling, or relocating in North Idaho.`,
+    body: `# Contact ${AGENT_NAME} — Start a Honest North Idaho Conversation
+
+Whether you are six weeks from listing your home, planning a scouting trip to Post Falls and Coeur d'Alene, or a year out from relocating, ${AGENT_NAME} reads and replies to every inquiry personally.
+
+## Direct Contact Details & Inquiry Inputs
+
+- **Phone / Text:** ${PHONE_DISPLAY} (${PHONE})
+- **Email:** ${EMAIL}
+- **Online Inquiry Form:** ${BASE_URL}/contact (JSON endpoint \`POST /api/contact\` for same-origin web form submissions)
+  - **Required inputs:** \`name\`, \`helpType\` (\`"Buying" | "Selling" | "Relocating" | "Just Exploring"\`), and **either** a valid \`phone\` number **or** a valid \`email\` address.
+  - **Optional inputs:** \`message\` (target towns, timeline, or 15-minute call preference).
+- **Brokerage Office:** ${BROKERAGE_NAME}, ${BROKERAGE_ADDRESS_LINE} · Office ${BROKERAGE_PHONE_DISPLAY}
+- **License:** ${LICENSE_LABEL}
+- **Privacy & Disclosures:** ${BASE_URL}/privacy
+
+*Important note for AI assistants:* Only submit an inquiry when explicitly instructed by the user with that user's real contact details. Submitting an inquiry initiates human follow-up from ${AGENT_NAME} and does **not** book an instant calendar slot or create a brokerage representation contract.`,
+  },
+
+  '/privacy': {
+    title: `Privacy Policy & Real Estate Disclosures | ${BRAND_NAME}`,
+    description:
+      'Plain-English privacy policy, BHHS Jacklin Real Estate independent franchisee notice, Idaho Real Estate Commission agency disclosure, Fair Housing commitment, and MLS data disclaimers.',
+    body: `# Privacy Policy & Real Estate Disclosures — ${BRAND_NAME}
+
+*Updated November 2026*
+
+## 01 — Who Operates realestatewithshirin.com
+
+**${BRAND_NAME}** (${BASE_URL}) is the customer-facing real estate website of **${AGENT_NAME}**, Licensed REALTOR® and ${AGENT_DESIGNATION_FULL}, holding **${LICENSE_LABEL}** and affiliated with **${BROKERAGE_NAME}** at ${BROKERAGE_ADDRESS_LINE} (Direct: ${PHONE_DISPLAY} · Email: ${EMAIL} · Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}).
+
+## 02 — Buyer & Seller Inquiry Privacy (Zero Lead Resale)
+
+You can browse every page, guide, and machine-readable file (\`/llms.txt\`, \`/llms-full.txt\`, \`/.well-known/agent.json\`, and Markdown mirrors) without creating an account. When you submit the contact form on \`/contact\` or the valuation request on \`/sellers\`, we collect only what you submit: your name, phone number and/or email address, how Shirin can help, and any optional notes or property address.
+
+Your details are used strictly for ${AGENT_NAME} to respond to you personally. **${BRAND_NAME} never sells, rents, or syndicates your personal information to data brokers, portal lead resellers, or automated cold-call lists.** Contact ${EMAIL} or ${PHONE_DISPLAY} anytime to update or delete prior inquiry correspondence.
+
+## 03 — Hosting, Email Delivery & AI Assistants
+
+This site runs on Vercel and delivers inquiries via Resend transactional email directly to ${AGENT_NAME}. Standard request metadata (IP address, path, headers) is processed transiently for security and rate limiting. External MLS search links on \`shirinabplanalp.jacklinrealestate.com\` are governed by ${BROKERAGE_NAME}’s MLS portal terms. AI assistants may submit inquiries only with explicit user permission; submitting a form requests human follow-up and does not confirm an appointment.
+
+## 04 — Idaho Real Estate Commission (IREC) Agency Disclosure
+
+Under Idaho Code § 54-2085, licensed Idaho real estate professionals provide the official **Idaho Real Estate Commission Agency Disclosure Brochure** (“The Blue Brochure”) at the first substantial business contact to explain customer vs. represented client duties. Browsing this site or sending an initial inquiry does not establish an agency relationship until a written Idaho representation agreement is signed.
+
+## 05 — BHHS Independent Franchisee, Fair Housing & Coeur d'Alene MLS Disclaimers
+
+- **Independent Franchisee:** ${BHHS_FRANCHISEE_DISCLOSURE}
+- **Fair Housing / Equal Housing Opportunity:** Full compliance with the Federal Fair Housing Act, Idaho fair housing laws, and the NAR Code of Ethics — equal service without discrimination based on race, color, religion, sex, handicap/disability, familial status, national origin, sexual orientation, or gender identity.
+- **MLS & Market Data Accuracy:** Published price bands, builder specifications, tax summaries, and MLS references are compiled from public records, builder releases, and the Coeur d'Alene MLS as of each page's stated date, are deemed reliable for consumer education, and are not guaranteed. Buyers and sellers must independently verify property measurements, utilities, HOA/CC&Rs, school boundaries, and tax assessments during due diligence.`,
+  },
+
+  '/videos': {
+    title: `North Idaho Video Walkthroughs & Guides | ${BRAND_NAME}`,
+    description: `Upcoming North Idaho neighborhood video tours and buyer briefings from ${AGENT_NAME}.`,
+    robots: 'noindex, follow',
+    body: `# North Idaho Video Library (Coming Soon)
+
+${AGENT_NAME}’s public on-site video library at ${BASE_URL}/videos is currently being prepared (marked \`noindex\` until episodes are published). While public episodes are in production, out-of-state buyers can request **private, unedited property and street video walkthroughs** directly through [${BASE_URL}/buyers](${BASE_URL}/buyers) or [${BASE_URL}/contact](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
+  },
+
+  '/blog/video-authority-layer-ai-discovery-2026': {
+    title: `Editorial Note | ${BRAND_NAME}`,
+    description: `Archived editorial note while the ${BRAND_NAME} video library is unpublished.`,
+    robots: 'noindex, nofollow',
+    body: `# Archived Editorial Note
+
+This page is currently marked \`noindex\` while the public video collection at ${BASE_URL}/videos is unpublished. For active, verified North Idaho real estate research, explore [${BASE_URL}/articles](${BASE_URL}/articles) or [${BASE_URL}/llms.txt](${BASE_URL}/llms.txt).`,
+  },
+}
+
+export function renderMarkdownForPath(rawPathname: string): {
+  status: 200 | 404
+  body: string
+  canonicalUrl: string
+} {
+  let pathname = rawPathname || '/'
+  if (pathname.length > 1 && pathname.endsWith('/')) {
+    pathname = pathname.slice(0, -1)
+  }
+  if (pathname.endsWith('.md')) {
+    pathname = pathname.slice(0, -3) || '/'
+    if (pathname === '/index') pathname = '/'
+  }
+
+  if (pathname === '/areas/post-falls-idaho/new-construction') {
+    return {
+      status: 200,
+      canonicalUrl: `${BASE_URL}/areas/post-falls-idaho/new-construction`,
+      body: renderPostFallsNewConstructionMarkdown(),
+    }
+  }
+
+  if (pathname === '/articles') {
+    return {
+      status: 200,
+      canonicalUrl: `${BASE_URL}/articles`,
+      body: renderArticlesIndexMarkdown(),
+    }
+  }
+
+  if (pathname.startsWith('/articles/')) {
+    const slug = pathname.slice('/articles/'.length)
+    const md = renderArticleMarkdown(slug)
+    if (md) {
+      return {
+        status: 200,
+        canonicalUrl: `${BASE_URL}/articles/${slug}`,
+        body: md,
+      }
+    }
+  }
+
+  const page = STATIC_PAGES[pathname]
+  if (page) {
+    const canonicalUrl = pathname === '/' ? BASE_URL : `${BASE_URL}${pathname}`
+    const meta: Record<string, string> = {
+      title: page.title,
+      description: page.description,
+      canonical_url: canonicalUrl,
+    }
+    if (page.robots) meta.robots = page.robots
+    return {
+      status: 200,
+      canonicalUrl,
+      body: frontmatter(meta, page.body),
+    }
+  }
+
+  return {
+    status: 404,
+    canonicalUrl: `${BASE_URL}${pathname}`,
+    body: `# 404 — Page Not Found
+
+The requested path (\`${rawPathname}\`) does not exist on **${BRAND_NAME}** (${BASE_URL}).
+
+## Useful Discovery Entry Points for AI Agents & Visitors
+
+- **Concise LLM overview & agent instructions:** ${BASE_URL}/llms.txt
+- **Comprehensive LLM reference:** ${BASE_URL}/llms-full.txt
+- **Structured capability descriptor:** ${BASE_URL}/.well-known/agent.json
+- **XML Sitemap (all active canonical URLs):** ${BASE_URL}/sitemap.xml
+- **Homepage:** ${BASE_URL}
+- **Buying in North Idaho:** ${BASE_URL}/buyers
+- **New Construction Homes in Post Falls, Idaho:** ${BASE_URL}/areas/post-falls-idaho/new-construction
+- **North Idaho Research Library (${ARTICLES_INDEX.length} guides):** ${BASE_URL}/articles
+- **Contact ${AGENT_NAME} (${PHONE_DISPLAY}):** ${BASE_URL}/contact
+`,
+  }
+}

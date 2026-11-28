@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 export const metadata: Metadata = {
 title: "Sandpoint Home Prices 2026: What Buyers Actually Pay",
 description:
@@ -191,23 +191,23 @@ const marketComparisons = [
 export default function HomesPricesSandpointPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 {/* Hero */}
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">How Much Do Homes Cost in Sandpoint Idaho?</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">9 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">9 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             What Homes Actually Cost in Sandpoint, Idaho (2026)
@@ -222,7 +222,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 20, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 20, 2026</p>
 </div>
 </div>
 </div>
@@ -235,22 +235,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$619K</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Median Sale Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Last 12 months · Down 3%</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Last 12 months · Down 3%</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$635K</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Typical Home Value</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Zillow ZHVI</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Zillow ZHVI</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$554</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Average Price Per Sq Ft</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Homes.com · Last 12 months</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Homes.com · Last 12 months</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">5.3%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Idaho State Income Tax</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">vs 13.3% CA / 9.9% OR</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">vs 13.3% CA / 9.9% OR</p>
 </div>
 </div>
 </div>
@@ -263,7 +263,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 The median sale price for a home in Sandpoint, Idaho is $619,080 over the last 12 months, down 3% year-over-year (Homes.com, checked October 2026). The typical home value is $634,657 (Zillow), and the median single-family sale price is $730,000 (Homes.com, last 12 months). What that buys is a mountain and lake town: Sandpoint sits on Lake Pend Oreille in Bonner County, with Schweitzer Mountain Resort about 11 miles up the road, and it is the slowest and most premium market of the five cities in our North Idaho comparison, at 39 median days to pending.
 </p>
-<p className="mb-10">Home prices are one input into the relocation decision. For the full picture &mdash; taxes, cost of living, neighborhoods, and schools &mdash;{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">the complete North Idaho relocation guide</a>{' '}is the starting point.</p>
+<p className="mb-10">Home prices are one input into the relocation decision. For the full picture &mdash; taxes, cost of living, neighborhoods, and schools &mdash;{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">the complete North Idaho relocation guide</a>{' '}is the starting point.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Sandpoint Price Landscape at a Glance
 </h2>
@@ -277,7 +277,7 @@ width={40} height={40} sizes="40px" />
                 List prices need the same care. Homes.com puts the median list price at $779,000, within about $12,000 of the $791,417 median list price published in our five-city comparison, so those two figures sit in the same zone. This article uses one source per metric: Homes.com for sale prices, Zillow for typical value, and the site comparison for days to pending. Homes in Sandpoint sell after about 57 days on market on average (Homes.com), and supply sits at 10.0 months (Homes.com, last 12 months), the loosest of the five cities, which is why patient buyers often have more room to negotiate here.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   What Each Price Range Typically Gets You in Sandpoint (2026)
 </h3>
 <div className="space-y-4">
@@ -296,7 +296,7 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Based on active listing and 12-month sale data for Sandpoint, Idaho, October 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Based on active listing and 12-month sale data for Sandpoint, Idaho, October 2026</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 What Does $500,000–$650,000 Get You in Sandpoint?
@@ -365,17 +365,17 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                 Portland sits at $507,333, below Sandpoint on price, but Oregon has a progressive income tax with a top rate of 9.9%, while Idaho has a flat 5.3%. Sacramento is the closest California comparison at $483,502, but California&apos;s 13.3% top income tax rate changes the full ownership math. Sandpoint is not the value play in North Idaho. Rathdrum and Post Falls are. Sandpoint is the lifestyle play, and its prices should be read that way.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Median Home Price Comparison: Sandpoint vs Western Markets (2026)
 </h3>
 <div className="space-y-3">
 {marketComparisons.map((market) => (
 <div key={market.city}>
 <div className="flex justify-between mb-1">
-<span className={`font-dm-sans text-sm ${market.highlight ? 'font-semibold text-[#C4842A]' : 'text-[#1C1A17]'}`}>
+<span className={`font-dm-sans text-sm ${market.highlight ? 'font-semibold text-[#8B5416]' : 'text-[#1C1A17]'}`}>
 {market.city} {market.highlight && '← You are here'}
 </span>
-<span className={`font-dm-sans text-sm font-semibold ${market.highlight ? 'text-[#C4842A]' : 'text-[#1C1A17]'}`}>
+<span className={`font-dm-sans text-sm font-semibold ${market.highlight ? 'text-[#8B5416]' : 'text-[#1C1A17]'}`}>
                           ${market.median.toLocaleString()}
 </span>
 </div>
@@ -391,7 +391,7 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Sources: Homes.com Sandpoint 12-month median sale price; Redfin and Zillow medians for comparison cities, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Sources: Homes.com Sandpoint 12-month median sale price; Redfin and Zillow medians for comparison cities, 2026</p>
 </div>
 <div className="my-8 p-6 bg-[#1C1A17] rounded-sm">
 <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
@@ -401,17 +401,17 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 <div className="text-center p-4 bg-[#2C2A27] rounded-sm">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">5.3%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Idaho</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D]">Flat Rate</p>
+<p className="font-dm-sans text-xs text-[#96A5B8]">Flat Rate</p>
 </div>
 <div className="text-center p-4 bg-[#2C2A27] rounded-sm">
 <p className="font-cormorant text-3xl text-[#9A9590] font-semibold">9.9%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Oregon</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D]">Top Rate</p>
+<p className="font-dm-sans text-xs text-[#96A5B8]">Top Rate</p>
 </div>
 <div className="text-center p-4 bg-[#2C2A27] rounded-sm">
 <p className="font-cormorant text-3xl text-[#9A9590] font-semibold">13.3%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1">California</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D]">Top Rate</p>
+<p className="font-dm-sans text-xs text-[#96A5B8]">Top Rate</p>
 </div>
 </div>
 <div className="border-t border-[#2C2A27] pt-4">
@@ -422,7 +422,7 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 </div>
 <div className="my-8 grid grid-cols-2 gap-4">
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     $750K in Sandpoint
 </h3>
 <ul className="space-y-2">
@@ -436,14 +436,14 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 '5.3% flat state income tax',
                     ].map((item) => (
 <li key={item} className="flex items-start gap-2">
-<span className="text-[#C4842A] font-semibold mt-0.5 flex-shrink-0">✓</span>
+<span className="text-[#8B5416] font-semibold mt-0.5 flex-shrink-0">✓</span>
 <span className="font-dm-sans text-sm text-[#5C5650]">{item}</span>
 </li>
                     ))}
 </ul>
 </div>
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#9A9590] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#66605A] mb-4">
                     $750K in Los Angeles
 </h3>
 <ul className="space-y-2">
@@ -457,8 +457,8 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 'Ocean 30+ min in traffic',
                     ].map((item) => (
 <li key={item} className="flex items-start gap-2">
-<span className="text-[#9A9590] font-semibold mt-0.5 flex-shrink-0">—</span>
-<span className="font-dm-sans text-sm text-[#9A9590]">{item}</span>
+<span className="text-[#66605A] font-semibold mt-0.5 flex-shrink-0">—</span>
+<span className="font-dm-sans text-sm text-[#66605A]">{item}</span>
 </li>
                     ))}
 </ul>
@@ -528,7 +528,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -538,7 +538,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Homes.com Sandpoint market data (median sale price, last 12 months, checked October 2026), Zillow home values, and Realtor.com Economic Research (August 2026) cited only in the boundary discussion. Market conditions change, so contact Shirin for the most current figures specific to your price range.
 </p>
 </article>
@@ -563,37 +563,37 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     What Does My Budget Get Me?
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d&apos;Alene Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What the same budget buys about 90 minutes south</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What the same budget buys about 90 minutes south</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/sandpoint-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Sandpoint Idaho Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Neighborhoods and market overview</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Sandpoint Idaho Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Neighborhoods and market overview</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/buyers" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What to expect from search to close</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What to expect from search to close</p>
 </a>
 </div>
 </div>
@@ -614,7 +614,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             The numbers above give you the framework. Let&apos;s talk about what&apos;s actually available right now in your price range, in the parts of the Sandpoint area that match how you want to live.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

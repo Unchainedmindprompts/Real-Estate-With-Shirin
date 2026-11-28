@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
   title: "North Idaho Property Taxes: All 5 Counties Compared",
@@ -202,7 +202,7 @@ const countyDetails = [
     url: 'https://kcgov.us/958/Kootenai-County-Property-Tax-Rates',
     content: (
       <>
-        <a href="https://kcgov.us/958/Kootenai-County-Property-Tax-Rates" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Kootenai County</a> covers Coeur d&apos;Alene, Post Falls, Hayden, Rathdrum, and the surrounding Rathdrum Prairie — the largest population center in North Idaho at 180,000+ residents. That broad tax base is the single biggest reason the overall rate sits 31% below the statewide average. The county itself levies roughly $126 per $100,000 of value; the larger share of your bill comes from school, city, fire, and library levies layered on top. School districts 271 (Coeur d&apos;Alene), 273 (Post Falls), and 272 (Lakeland) each carry their own voter-approved bond and supplemental levy — covered in the companion article on <a href="/articles/north-idaho-school-districts-open-enrollment-charters" className="text-[#C4842A] hover:underline">North Idaho school districts</a>.
+        <a href="https://kcgov.us/958/Kootenai-County-Property-Tax-Rates" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Kootenai County</a> covers Coeur d&apos;Alene, Post Falls, Hayden, Rathdrum, and the surrounding Rathdrum Prairie — the largest population center in North Idaho at 180,000+ residents. That broad tax base is the single biggest reason the overall rate sits 31% below the statewide average. The county itself levies roughly $126 per $100,000 of value; the larger share of your bill comes from school, city, fire, and library levies layered on top. School districts 271 (Coeur d&apos;Alene), 273 (Post Falls), and 272 (Lakeland) each carry their own voter-approved bond and supplemental levy — covered in the companion article on <a href="/articles/north-idaho-school-districts-open-enrollment-charters" className="text-[#8B5416] hover:underline">North Idaho school districts</a>.
       </>
     ),
   },
@@ -212,7 +212,7 @@ const countyDetails = [
     url: 'https://www.bonnercountyid.gov/',
     content: (
       <>
-        Bonner County — Sandpoint, Priest River, Ponderay, Hope, Clark Fork, and the Priest Lake area — has the <strong className="text-[#1C1A17]">lowest overall rate in the five-county panhandle</strong>. Its 0.350% rural average is the lowest rural rate in North Idaho. Buyers should request the specific taxing district levy list from the county assessor for any parcel, because rates vary considerably between the City of Sandpoint and unincorporated rural zones. For buyers considering Bonner County&apos;s lake-adjacent market alongside the snowfall data, the <a href="/articles/snowiest-cities-north-idaho-ranking" className="text-[#C4842A] hover:underline">snowiest cities ranking</a> covers what the property tax savings come with in terms of winter management.
+        Bonner County — Sandpoint, Priest River, Ponderay, Hope, Clark Fork, and the Priest Lake area — has the <strong className="text-[#1C1A17]">lowest overall rate in the five-county panhandle</strong>. Its 0.350% rural average is the lowest rural rate in North Idaho. Buyers should request the specific taxing district levy list from the county assessor for any parcel, because rates vary considerably between the City of Sandpoint and unincorporated rural zones. For buyers considering Bonner County&apos;s lake-adjacent market alongside the snowfall data, the <a href="/articles/snowiest-cities-north-idaho-ranking" className="text-[#8B5416] hover:underline">snowiest cities ranking</a> covers what the property tax savings come with in terms of winter management.
       </>
     ),
   },
@@ -242,7 +242,7 @@ const countyDetails = [
     url: 'https://shoshonecounty.id.gov/treasurer/',
     content: (
       <>
-        Shoshone County — Kellogg, Wallace, Pinehurst, Mullan, Smelterville — carries the <strong className="text-[#1C1A17]">highest overall rate in the panhandle</strong>, with the 0.842% urban average reflecting Silver Valley municipal levies for fire, EMS, and the hospital district. Rural Shoshone at 0.544% remains competitive with state averages. Buyers comparing in-town Kellogg or Wallace inventory against unincorporated parcels near <a href="/articles/snowiest-cities-north-idaho-ranking" className="text-[#C4842A] hover:underline">Silver Mountain and Lookout Pass</a> should specifically price in the urban-rural rate gap — on a $500,000 home it can be $1,000 or more per year.
+        Shoshone County — Kellogg, Wallace, Pinehurst, Mullan, Smelterville — carries the <strong className="text-[#1C1A17]">highest overall rate in the panhandle</strong>, with the 0.842% urban average reflecting Silver Valley municipal levies for fire, EMS, and the hospital district. Rural Shoshone at 0.544% remains competitive with state averages. Buyers comparing in-town Kellogg or Wallace inventory against unincorporated parcels near <a href="/articles/snowiest-cities-north-idaho-ranking" className="text-[#8B5416] hover:underline">Silver Mountain and Lookout Pass</a> should specifically price in the urban-rural rate gap — on a $500,000 home it can be $1,000 or more per year.
       </>
     ),
   },
@@ -286,24 +286,24 @@ const faqs = [
 export default function PropertyTaxesArticlePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
-            <a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+            <a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">Property Taxes in North Idaho</span>
           </nav>
           <div className="flex items-center gap-3 mb-6 flex-wrap">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">North Idaho Buyer Guides</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">13 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">May 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">North Idaho Buyer Guides</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">13 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">May 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Property Taxes in North Idaho: Kootenai vs Bonner vs Boundary vs Shoshone vs Benewah (2025 Data)
@@ -319,7 +319,7 @@ export default function PropertyTaxesArticlePage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 20, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 20, 2026</p>
             </div>
           </div>
         </div>
@@ -332,22 +332,22 @@ export default function PropertyTaxesArticlePage() {
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">0.398%</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Bonner Co. — lowest</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">2025 overall avg rate</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">2025 overall avg rate</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">0.452%</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Kootenai Co.</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">31% below state avg</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">31% below state avg</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$125K</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Homeowner&apos;s exemption</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Removed from taxable value</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Removed from taxable value</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">1.02%</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">National median</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">All 5 counties far below</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">All 5 counties far below</p>
             </div>
           </div>
         </div>
@@ -375,10 +375,10 @@ export default function PropertyTaxesArticlePage() {
               </p>
               <p className="mb-10">
                 The rates below come from the{' '}
-                <a href="https://tax.idaho.gov/document-mngr/reports_epb00129/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho State Tax Commission&apos;s 2025 Average Property Tax Rates report (EPB00129)</a>, published November 25, 2025, based on actual levied amounts. These are official figures — not estimates or third-party data aggregations.
+                <a href="https://tax.idaho.gov/document-mngr/reports_epb00129/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho State Tax Commission&apos;s 2025 Average Property Tax Rates report (EPB00129)</a>, published November 25, 2025, based on actual levied amounts. These are official figures — not estimates or third-party data aggregations.
               </p>
 
-              <p className="mb-10">Property taxes are one part of the cost picture. For the full breakdown &mdash; income taxes, cost of living, home prices, and how North Idaho compares to California and Washington &mdash; see:{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">Relocating to North Idaho: The Complete Local Guide for Out-of-State Buyers</a>.</p>
+              <p className="mb-10">Property taxes are one part of the cost picture. For the full breakdown &mdash; income taxes, cost of living, home prices, and how North Idaho compares to California and Washington &mdash; see:{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">Relocating to North Idaho: The Complete Local Guide for Out-of-State Buyers</a>.</p>
 
               {/* How it works */}
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -406,7 +406,7 @@ export default function PropertyTaxesArticlePage() {
                   },
                 ].map((item) => (
                   <div key={item.num} className="flex gap-4 border-l-2 border-[#C4842A] pl-5">
-                    <span className="font-cormorant text-2xl text-[#C4842A] font-semibold flex-shrink-0 leading-none mt-0.5">{item.num}</span>
+                    <span className="font-cormorant text-2xl text-[#8B5416] font-semibold flex-shrink-0 leading-none mt-0.5">{item.num}</span>
                     <div>
                       <p className="font-dm-sans text-base font-semibold text-[#1C1A17] mb-1">{item.label}</p>
                       <p className="font-dm-sans text-sm text-[#5C5650] leading-relaxed">{item.desc}</p>
@@ -429,7 +429,7 @@ export default function PropertyTaxesArticlePage() {
               <div className="my-8 bg-[#1C1A17] rounded-sm overflow-hidden">
                 <div className="px-6 py-4 border-b border-[#2C2A27] flex items-center justify-between flex-wrap gap-2">
                   <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">Overall Average Rate — Scaled to National Median</p>
-                  <p className="font-dm-sans text-xs text-[#6B7A8D]">Source: Idaho STC Report EPB00129 (2025)</p>
+                  <p className="font-dm-sans text-xs text-[#96A5B8]">Source: Idaho STC Report EPB00129 (2025)</p>
                 </div>
                 <div className="px-6 py-5 space-y-5">
                   {countyRates.map((row) => {
@@ -444,8 +444,8 @@ export default function PropertyTaxesArticlePage() {
                           <div className="h-full rounded-full bg-[#C4842A]" style={{ width: `${pct}%` }} />
                         </div>
                         <div className="flex justify-between mt-1">
-                          <span className="font-dm-sans text-xs text-[#6B7A8D]">Urban: {row.urban.toFixed(3)}% · Rural: {row.rural.toFixed(3)}%</span>
-                          <span className="font-dm-sans text-xs text-[#6B7A8D]">{pct}% of national median</span>
+                          <span className="font-dm-sans text-xs text-[#96A5B8]">Urban: {row.urban.toFixed(3)}% · Rural: {row.rural.toFixed(3)}%</span>
+                          <span className="font-dm-sans text-xs text-[#96A5B8]">{pct}% of national median</span>
                         </div>
                       </div>
                     )
@@ -480,21 +480,21 @@ export default function PropertyTaxesArticlePage() {
               </p>
               <div className="my-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm overflow-hidden">
                 <div className="px-6 py-4 border-b border-[#E8DDD0]">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">Estimated Annual Tax — $600K Home, Homeowner&apos;s Exemption Applied</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416]">Estimated Annual Tax — $600K Home, Homeowner&apos;s Exemption Applied</p>
                 </div>
                 <div className="divide-y divide-[#E8DDD0]">
                   {countyRates.map((row) => (
                     <div key={row.name} className="px-6 py-3.5 flex items-center justify-between">
                       <span className="font-dm-sans text-sm text-[#1C1A17] font-semibold">{row.name} County</span>
                       <div className="text-right">
-                        <span className="font-cormorant text-xl text-[#C4842A] font-semibold">~${row.est600k.toLocaleString()}</span>
-                        <span className="font-dm-sans text-xs text-[#9A9590] ml-2">/ yr</span>
+                        <span className="font-cormorant text-xl text-[#8B5416] font-semibold">~${row.est600k.toLocaleString()}</span>
+                        <span className="font-dm-sans text-xs text-[#66605A] ml-2">/ yr</span>
                       </div>
                     </div>
                   ))}
                 </div>
                 <div className="px-6 py-3 border-t border-[#E8DDD0]">
-                  <p className="font-dm-sans text-xs text-[#9A9590]">Before senior or veteran reductions. Estimates based on overall average rates; actual bills vary by taxing district.</p>
+                  <p className="font-dm-sans text-xs text-[#66605A]">Before senior or veteran reductions. Estimates based on overall average rates; actual bills vary by taxing district.</p>
                 </div>
               </div>
 
@@ -511,7 +511,7 @@ export default function PropertyTaxesArticlePage() {
                   <div key={county.name} className="border-l-2 border-[#C4842A] pl-5">
                     <div className="flex items-baseline gap-3 mb-2">
                       <p className="font-cormorant text-2xl text-[#1C1A17] font-semibold">{county.name}</p>
-                      <span className="font-dm-sans text-sm text-[#C4842A] font-semibold">{county.rate}</span>
+                      <span className="font-dm-sans text-sm text-[#8B5416] font-semibold">{county.rate}</span>
                     </div>
                     <p className="font-dm-sans text-[16px] text-[#5C5650] leading-relaxed">{county.content}</p>
                   </div>
@@ -524,11 +524,11 @@ export default function PropertyTaxesArticlePage() {
               </h2>
               <p className="mb-6">
                 The homeowner&apos;s exemption is the single largest property tax break available to Idaho residents. From the{' '}
-                <a href="https://tax.idaho.gov/taxes/property/homeowners/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho State Tax Commission</a>:
+                <a href="https://tax.idaho.gov/taxes/property/homeowners/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho State Tax Commission</a>:
               </p>
               <div className="my-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm overflow-hidden">
                 <div className="px-6 py-4 border-b border-[#E8DDD0]">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">Homeowner&apos;s Exemption — Key Terms</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416]">Homeowner&apos;s Exemption — Key Terms</p>
                 </div>
                 <div className="divide-y divide-[#E8DDD0]">
                   {[
@@ -540,7 +540,7 @@ export default function PropertyTaxesArticlePage() {
                     { label: 'Annual savings at Shoshone 0.673%', value: '~$840 on a $600K home' },
                   ].map((item) => (
                     <div key={item.label} className="px-6 py-3.5 flex gap-4">
-                      <span className="font-dm-sans text-xs font-semibold text-[#9A9590] uppercase tracking-wide w-48 flex-shrink-0 pt-0.5">{item.label}</span>
+                      <span className="font-dm-sans text-xs font-semibold text-[#66605A] uppercase tracking-wide w-48 flex-shrink-0 pt-0.5">{item.label}</span>
                       <span className="font-dm-sans text-sm text-[#5C5650]">{item.value}</span>
                     </div>
                   ))}
@@ -556,7 +556,7 @@ export default function PropertyTaxesArticlePage() {
               </h2>
               <p className="mb-6">
                 Idaho&apos;s{' '}
-                <a href="https://tax.idaho.gov/taxes/property/homeowners/reduction/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Property Tax Reduction program</a>{' '}
+                <a href="https://tax.idaho.gov/taxes/property/homeowners/reduction/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Property Tax Reduction program</a>{' '}
                 — colloquially the &ldquo;Circuit Breaker&rdquo; — reduces taxes for qualifying homeowners by <strong className="text-[#1C1A17]">$250 to $1,500 per year</strong> on a primary residence and up to one acre. Eligibility is income-tested and requires the applicant to meet at least one qualifying status:
               </p>
               <div className="my-6 bg-[#1C1A17] rounded-sm p-6">
@@ -586,7 +586,7 @@ export default function PropertyTaxesArticlePage() {
               </div>
               <p className="mb-10">
                 For senior buyers — a meaningful share of the North Idaho relocation market — this program plus the homeowner&apos;s exemption can drop an effective property tax bill by $2,500 or more annually on a typical $500,000 home. As a{' '}
-                <a href="/about" className="text-[#C4842A] hover:underline">Seniors Real Estate Specialist® (SRES®)</a>,
+                <a href="/about" className="text-[#8B5416] hover:underline">Seniors Real Estate Specialist® (SRES®)</a>,
                 I walk every qualifying client through the Circuit Breaker math before they close, because the deadlines are tight and the program is not automatic.
               </p>
 
@@ -614,7 +614,7 @@ export default function PropertyTaxesArticlePage() {
                   { num: '5', label: 'Check for pending levy elections', desc: 'School bonds and supplemental levies appear on May and November ballots and can shift your rate by 10–20 basis points. Ask the assessor about any upcoming measures.' },
                 ].map((item) => (
                   <div key={item.num} className="flex gap-4 border border-[#E8DDD0] rounded-sm p-5 bg-white">
-                    <span className="font-cormorant text-2xl text-[#C4842A] font-semibold flex-shrink-0 leading-none mt-0.5">{item.num}</span>
+                    <span className="font-cormorant text-2xl text-[#8B5416] font-semibold flex-shrink-0 leading-none mt-0.5">{item.num}</span>
                     <div>
                       <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] mb-1">{item.label}</p>
                       <p className="font-dm-sans text-sm text-[#5C5650] leading-relaxed">{item.desc}</p>
@@ -643,7 +643,7 @@ export default function PropertyTaxesArticlePage() {
                   ].map((source) => (
                     <li key={source.label} className="flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#C4842A] flex-shrink-0 mt-2" />
-                      <a href={source.url} target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm text-[#C4842A] hover:underline leading-relaxed">{source.label}</a>
+                      <a href={source.url} target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm text-[#8B5416] hover:underline leading-relaxed">{source.label}</a>
                     </li>
                   ))}
                 </ul>
@@ -691,20 +691,20 @@ export default function PropertyTaxesArticlePage() {
                           <span className="font-cormorant text-lg text-[#C4842A] font-semibold">{row.overall}</span>
                         </div>
                         <div className="flex gap-3">
-                          <span className="font-dm-sans text-xs text-[#6B7A8D]">Urban: {row.urban}</span>
-                          <span className="font-dm-sans text-xs text-[#6B7A8D]">Rural: {row.rural}</span>
+                          <span className="font-dm-sans text-xs text-[#96A5B8]">Urban: {row.urban}</span>
+                          <span className="font-dm-sans text-xs text-[#96A5B8]">Rural: {row.rural}</span>
                         </div>
                       </div>
                     ))}
                   </div>
-                  <p className="font-dm-sans text-xs text-[#6B7A8D] mt-4 pt-4 border-t border-[#2C2A27]">
+                  <p className="font-dm-sans text-xs text-[#96A5B8] mt-4 pt-4 border-t border-[#2C2A27]">
                     Source: Idaho STC EPB00129, Nov 25, 2025.
                   </p>
                 </div>
 
                 {/* Relief Programs */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Tax Relief Programs</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Tax Relief Programs</p>
                   <div className="space-y-4">
                     {[
                       { name: "Homeowner's Exemption", key: 'Up to $125K off taxable value', sub: 'Apply once at county assessor. Auto-renews.' },
@@ -713,8 +713,8 @@ export default function PropertyTaxesArticlePage() {
                     ].map((prog) => (
                       <div key={prog.name} className="border-t border-[#E8DDD0] pt-4 first:border-0 first:pt-0">
                         <p className="font-dm-sans text-xs font-semibold text-[#1C1A17] mb-0.5">{prog.name}</p>
-                        <p className="font-dm-sans text-sm font-semibold text-[#C4842A]">{prog.key}</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-0.5">{prog.sub}</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#8B5416]">{prog.key}</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-0.5">{prog.sub}</p>
                       </div>
                     ))}
                   </div>
@@ -722,42 +722,42 @@ export default function PropertyTaxesArticlePage() {
 
                 {/* About Shirin */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Agent</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Agent</p>
                   <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp, Licensed REALTOR® at Berkshire Hathaway HomeServices Jacklin Real Estate" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                   <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                  <p className="font-dm-sans text-xs text-[#9A9590] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                  <p className="font-dm-sans text-xs text-[#66605A] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
                   <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed mb-4">
                     Every buyer I work with gets the parcel-level tax history pulled, the homeowner&apos;s exemption status confirmed, and a Circuit Breaker walkthrough if they qualify — before they close.
                   </p>
-                  <a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+                  <a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Ask Shirin
                   </a>
                 </div>
 
                 {/* Related Articles */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Articles</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Articles</p>
                   <div className="space-y-4">
                     <a href="/articles/north-idaho-school-districts-open-enrollment-charters" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho School Districts: Open Enrollment, Charters, and District Boundaries</p>
-                      <p className="font-dm-sans text-xs text-[#9A9590] mt-1">CdA 271, Post Falls 273, and Lakeland 272 compared</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho School Districts: Open Enrollment, Charters, and District Boundaries</p>
+                      <p className="font-dm-sans text-xs text-[#66605A] mt-1">CdA 271, Post Falls 273, and Lakeland 272 compared</p>
                     </a>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/snowiest-cities-north-idaho-ranking" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Snowiest Cities in North Idaho: A Data-Backed Ranking</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">What the winter means for each county</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Snowiest Cities in North Idaho: A Data-Backed Ranking</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">What the winter means for each county</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Price breakdown by budget, 2026</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Price breakdown by budget, 2026</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/about" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">About Shirin Abplanalp</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">SRES® Certified · 100+ Transactions · 11 Years in Real Estate</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">About Shirin Abplanalp</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">SRES® Certified · 100+ Transactions · 11 Years in Real Estate</p>
                       </a>
                     </div>
                   </div>
@@ -783,7 +783,7 @@ export default function PropertyTaxesArticlePage() {
             I&apos;ll pull the parcel-level tax history, confirm the homeowner&apos;s exemption status, and walk through the Circuit Breaker math if you qualify — before you make an offer.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+            <a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Get in Touch
             </a>
             <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="border border-[#5C5650] hover:border-[#9A9590] text-[#C4BDB4] hover:text-[#FAFAF8] font-dm-sans font-semibold py-4 px-8 transition-colors">

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { heroMetadata, riverfrontCard } from '@/lib/hero-share'
-import { BASE_URL, WEBSITE_ID, AGENT_AUTHOR_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { BASE_URL, WEBSITE_ID, AGENT_AUTHOR_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata = heroMetadata(
   '/about',
@@ -37,7 +37,7 @@ export default function AboutPage() {
     <div className="ed-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([jsonLdProfile, jsonLdBreadcrumb])) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([jsonLdProfile, jsonLdBreadcrumb])) }}
       />
 
       {/* Deep Forest-Green Hero with Shirin's Emerald-Blouse Editorial Portrait */}

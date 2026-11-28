@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
   title: 'The Video Authority Layer: How AI Discovery Is Changing Real Estate in 2026 | Shirin Abplanalp',
@@ -128,24 +128,24 @@ export default function VideoAuthorityLayerPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }}
       />
 
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
           {/* Breadcrumbs */}
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">The Video Authority Layer</span>
           </nav>
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Industry Insights</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">7 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">March 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Industry Insights</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">7 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">March 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             The Video Authority Layer: How AI Discovery Is Changing Real Estate in 2026
@@ -161,7 +161,7 @@ export default function VideoAuthorityLayerPage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · March 23, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · March 23, 2026</p>
             </div>
           </div>
         </div>
@@ -224,7 +224,7 @@ export default function VideoAuthorityLayerPage() {
 
               {/* Callout box */}
               <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-3">
+                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-3">
                   What AI Models Look For
                 </h3>
                 <ul className="space-y-2">
@@ -258,7 +258,7 @@ export default function VideoAuthorityLayerPage() {
 
               {/* Visual breakdown */}
               <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Content Signals — AI Discovery Weight (2026 Estimate)
                 </h3>
                 <div className="space-y-4">
@@ -280,7 +280,7 @@ export default function VideoAuthorityLayerPage() {
                     </div>
                   ))}
                 </div>
-                <p className="font-dm-sans text-xs text-[#9A9590] mt-4">Based on observed AI recommendation patterns — not official platform data.</p>
+                <p className="font-dm-sans text-xs text-[#66605A] mt-4">Based on observed AI recommendation patterns — not official platform data.</p>
               </div>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -359,13 +359,13 @@ export default function VideoAuthorityLayerPage() {
                   className="w-16 h-16 rounded-full object-cover mb-4"
                 width={64} height={64} sizes="64px" />
                 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                <p className="font-dm-sans text-xs text-[#9A9590] mb-3">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate<br />Idaho License #1371861</p>
+                <p className="font-dm-sans text-xs text-[#66605A] mb-3">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate<br />Idaho License #1371861</p>
                 <p className="font-dm-sans text-sm text-[#5C5650] leading-relaxed mb-4">
                   Shirin relocated from Bend, Oregon to Northern Idaho and now helps buyers, sellers, and relocating families navigate the Kootenai County market.
                 </p>
                 <Link
                   href="/about"
-                  className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]"
+                  className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416]"
                   style={{ letterSpacing: '0.08em' }}
                 >
                   Full Bio →
@@ -411,7 +411,7 @@ export default function VideoAuthorityLayerPage() {
                   borderRadius: '4px',
                 }}
               >
-                <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#9A9590] mb-4" style={{ letterSpacing: '0.08em' }}>
+                <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#66605A] mb-4" style={{ letterSpacing: '0.08em' }}>
                   Related Reading
                 </p>
                 <ul className="space-y-3">
@@ -423,7 +423,7 @@ export default function VideoAuthorityLayerPage() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="font-dm-sans text-sm text-[#5C5650] hover:text-[#C4842A] transition-colors leading-snug block"
+                        className="font-dm-sans text-sm text-[#5C5650] hover:text-[#8B5416] transition-colors leading-snug block"
                       >
                         {link.label} →
                       </Link>

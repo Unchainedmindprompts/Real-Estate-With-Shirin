@@ -11,6 +11,7 @@ import {
   MARKET_AREA_SERVED,
   placeStub,
   jsonLdGraph,
+  serializeJsonLd,
 } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
@@ -286,7 +287,7 @@ const stats = [
 
 const faqs = faqSchema.mainEntity.map((q) => ({ q: q.name, a: q.acceptedAnswer.text }))
 
-const linkClass = 'text-[#C4842A] hover:underline'
+const linkClass = 'text-[#8B5416] hover:underline'
 
 export default function RelocatingToNorthIdahoPage() {
   return (
@@ -294,7 +295,7 @@ export default function RelocatingToNorthIdahoPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
+          __html: serializeJsonLd(
             jsonLdGraph([webPageSchema, relocationServiceSchema, articleSchema, breadcrumbSchema, faqSchema]),
           ),
         }}
@@ -303,17 +304,17 @@ export default function RelocatingToNorthIdahoPage() {
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">Relocating to North Idaho</span>
           </nav>
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Relocation Guide</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">18 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">Updated October 1, 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Relocation Guide</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">18 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">Updated October 1, 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Relocating to North Idaho: The Complete Local Guide for Out-of-State Buyers
@@ -329,7 +330,7 @@ export default function RelocatingToNorthIdahoPage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR&reg; · SRES&reg; · Berkshire Hathaway HomeServices Jacklin Real Estate · Published May 31, 2026 · Updated October 1, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR&reg; · SRES&reg; · Berkshire Hathaway HomeServices Jacklin Real Estate · Published May 31, 2026 · Updated October 1, 2026</p>
             </div>
           </div>
         </div>
@@ -343,7 +344,7 @@ export default function RelocatingToNorthIdahoPage() {
               <div key={s.label} className="text-center">
                 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">{s.value}</p>
                 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">{s.label}</p>
-                <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">{s.sub}</p>
+                <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">{s.sub}</p>
               </div>
             ))}
           </div>
@@ -710,10 +711,10 @@ export default function RelocatingToNorthIdahoPage() {
               <p className="mb-6">
                 The questions in this guide are the questions I get every week from buyers who are serious about this move. If yours isn&rsquo;t answered here, it&rsquo;s answered in one of the articles linked throughout &mdash; or you can ask me directly.
               </p>
-              <p className="mb-2 text-[15px] text-[#9A9590]">
+              <p className="mb-2 text-[15px] text-[#66605A]">
                 Shirin Abplanalp is a licensed Idaho REALTOR&reg; and SRES&reg; (Seniors Real Estate Specialist) at Berkshire Hathaway HomeServices Jacklin Real Estate, serving Coeur d&rsquo;Alene, Post Falls, Hayden, Rathdrum, and Sandpoint.
               </p>
-              <p className="mt-8 text-[13px] text-[#9A9590] italic">
+              <p className="mt-8 text-[13px] text-[#66605A] italic">
                 Tax, cost-index, and commute sections reviewed October 1, 2026. Earlier market statistics remain historical April–May 2026 snapshots, not current quotes. The cited BEA price index is for 2024. Verify current laws, property costs, and road conditions before making real estate or financial decisions.
               </p>
 

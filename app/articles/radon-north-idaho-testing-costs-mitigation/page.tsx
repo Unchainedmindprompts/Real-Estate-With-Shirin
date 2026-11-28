@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/radon-north-idaho-testing-costs-mitigation'
 const sources = [
   { label: 'Idaho Department of Health and Welfare, What is Radon? page (rechecked November 11, 2026): what radon is and how it enters a home, second leading cause of lung cancer and about 21,000 deaths a year, a reading of 4 pCi/L compared to smoking 8 cigarettes daily, test types and placement, free test for Idaho residents if in stock and one every two years, discounted kits and the library lending program, the action table, all cost ranges, buying and renting guidance, certified professionals through NRPP and NRSB, radon control methods not required by law in Idaho unless a city or county has adopted them, and program contacts 1-800-445-8647 and radon@dhw.idaho.gov', url: 'https://healthandwelfare.idaho.gov/health-wellness/environmental-health/what-radon' },
@@ -140,22 +140,22 @@ const costBars = [
 export default function RadonNorthIdahoPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Radon in North Idaho</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">10 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">10 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Radon in North Idaho: What Buyers Should Test, What It Costs, and How Mitigation Works
@@ -170,7 +170,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 11, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 11, 2026</p>
 </div>
 </div>
 </div>
@@ -182,22 +182,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Zone 1</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">EPA Zone, All Three North Idaho Counties</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Kootenai, Bonner, and Boundary, EPA map checked November 11, 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Kootenai, Bonner, and Boundary, EPA map checked November 11, 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">2 in 5</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Tested Idaho Homes Above 4.0 pCi/L</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Idaho DHW, a share of tested homes, not all homes</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Idaho DHW, a share of tested homes, not all homes</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">4.0 pCi/L</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">EPA Action Level</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Consider fixing between 2.0 and 4.0</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Consider fixing between 2.0 and 4.0</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$1,500 to $3,500</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Professional Mitigation</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Idaho DHW published range, checked November 11, 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Idaho DHW published range, checked November 11, 2026</p>
 </div>
 </div>
 </div>
@@ -209,7 +209,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Short answer: test the home. North Idaho sits on Zone 1 ground, and the state test record backs the map up, but neither one can tell you the level inside a specific house. The Idaho Department of Health and Welfare (DHW) radon page, rechecked November 11, 2026, gives buyers one clear instruction: ask for a radon test during the home inspection, and if levels are high, negotiate to have a mitigation system installed. Testing through DHW can be free for Idaho residents when kits are in stock, and the standard mitigation system is a sealed pipe and fan that vents soil gas above the roof. High potential, cheap certainty, solvable problem. That is the whole shape of radon in North Idaho.
 </p>
-<p className="mb-10">Radon has not appeared on this site before, so this guide stands on its own. Buyers who are building their full pre-purchase check list can pair it with{' '}<a href="/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage" className="text-[#C4842A] hover:underline">the homeowners insurance guide</a>{' '}and{' '}<a href="/articles/earthquake-insurance-idaho-homeowners-policy" className="text-[#C4842A] hover:underline">the earthquake insurance guide</a>, which cover two other quiet line items that surprise people after closing.</p>
+<p className="mb-10">Radon has not appeared on this site before, so this guide stands on its own. Buyers who are building their full pre-purchase check list can pair it with{' '}<a href="/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage" className="text-[#8B5416] hover:underline">the Idaho homeowners insurance guide</a>, which covers wildfire, flood, and earthquake coverage — the other quiet line items that surprise people after closing.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 What Radon Is, and Why It Matters
 </h2>
@@ -248,7 +248,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm font-semibold text-[#1C1A17]">{row.figure}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">From the Idaho DHW radon page action table, rechecked November 11, 2026. To be sure of a level, DHW advises testing again to confirm, or using a long term test for a better yearly average.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">From the Idaho DHW radon page action table, rechecked November 11, 2026. To be sure of a level, DHW advises testing again to confirm, or using a long term test for a better yearly average.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 How to Test, and How a Purchase Test Differs
@@ -288,10 +288,10 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm font-semibold text-[#1C1A17]">{row.figure}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">All three figures are the Idaho DHW radon page published ranges, rechecked November 11, 2026, and DHW notes that costs vary by home. This guide publishes no national aggregator mitigation range; those figures are not Idaho figures and they conflict with the state published range.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">All three figures are the Idaho DHW radon page published ranges, rechecked November 11, 2026, and DHW notes that costs vary by home. This guide publishes no national aggregator mitigation range; those figures are not Idaho figures and they conflict with the state published range.</p>
 </div>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   The Cost Ladder, High End of Each DHW Range
 </h3>
 <div className="space-y-4">
@@ -310,7 +310,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Put against a North Idaho home price, even the high end of the professional range is a small, bounded number. That is the practical reason radon should rarely be the issue that ends a purchase: it can be measured during inspection and fixed for a known range of cost.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Put against a North Idaho home price, even the high end of the professional range is a small, bounded number. That is the practical reason radon should rarely be the issue that ends a purchase: it can be measured during inspection and fixed for a known range of cost.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Building Codes, New Homes, and Renters
@@ -376,7 +376,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -386,7 +386,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Department of Health and Welfare radon page and radon reporting; U.S. Environmental Protection Agency Map of Radon Zones, EPA map for Idaho, and Consumer Guide to Radon Reduction, each checked November 11, 2026, with basis stated in the article.
 </p>
 </article>
@@ -411,43 +411,43 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through Your Purchase
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/areas/coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d&apos;Alene Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Coeur d&apos;Alene and Kootenai County buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Coeur d&apos;Alene and Kootenai County buyers</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/sandpoint-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Sandpoint Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Sandpoint and Bonner County buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Sandpoint Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Sandpoint and Bonner County buyers</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Homeowners Insurance in Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What it costs and what it covers, including flood and wildfire</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Homeowners Insurance in Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What it costs and what it covers, including wildfire, flood, and earthquake endorsements</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
-<a href="/articles/earthquake-insurance-idaho-homeowners-policy" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Earthquake Insurance in Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What a standard homeowners policy leaves out</p>
+<a href="/articles/buying-north-idaho-home-from-out-of-state" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying a Home from Out of State</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Inspections, remote walkthroughs, RE-21 deadlines, and closing steps</p>
 </a>
 </div>
 </div>
@@ -468,7 +468,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Tell me the area and the kind of property you are looking at, and I will help you fit a radon test into your inspection plan while you still have time to act on the result.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

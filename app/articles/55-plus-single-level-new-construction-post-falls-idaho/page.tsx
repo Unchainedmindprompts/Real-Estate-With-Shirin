@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
 
 const articleUrl = 'https://www.realestatewithshirin.com/articles/55-plus-single-level-new-construction-post-falls-idaho'
@@ -211,19 +211,19 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])),
+          __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])),
         }}
       />
 
       {/* Editorial Article Header */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
-            <Link href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</Link>
+            <Link href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</Link>
             <span className="mx-2">·</span>
-            <Link href="/areas/post-falls-idaho/new-construction" className="hover:text-[#C4842A] transition-colors">
+            <Link href="/areas/post-falls-idaho/new-construction" className="hover:text-[#8B5416] transition-colors">
               Post Falls New Construction
             </Link>
             <span className="mx-2">·</span>
@@ -231,13 +231,13 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
           </nav>
 
           <div className="flex flex-wrap items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">
               55+ &amp; Downsizing · SRES® Guide
             </span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">12 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">Verified November 23, 2026</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">Verified November 23, 2026</span>
           </div>
 
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
@@ -259,7 +259,7 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
             />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp, SRES®</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">
+              <p className="font-dm-sans text-xs text-[#66605A]">
                 Licensed REALTOR® &amp; Seniors Real Estate Specialist® · BHHS Jacklin Real Estate · November 23, 2026
               </p>
             </div>
@@ -276,22 +276,22 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$415K–$527K</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Trutina 55+ Published Plans</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">8 single-level plans · Nov 23, 2026</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">8 single-level plans · Nov 23, 2026</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$10K–$11K</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">55+ Base Price Premium</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Vs. identical Greenstone all-ages plans</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Vs. identical Greenstone all-ages plans</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$375,556</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Lowest Single-Level Build</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Wildflower Meadows 1,161 sq ft twin</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Wildflower Meadows 1,161 sq ft twin</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">5–15 min</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Hospital Proximity</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">NW Specialty &amp; Kootenai Health</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">NW Specialty &amp; Kootenai Health</p>
             </div>
           </div>
         </div>
@@ -307,7 +307,7 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
               </p>
               <p className="mb-10">
                 In Post Falls, you no longer have to guess because both options sit minutes apart on the same flat Rathdrum Prairie — and in one case, the <strong>exact same builder builds the exact same floor plans</strong> on both sides of the 55+ boundary line. This guide extends our{' '}
-                <Link href="/areas/post-falls-idaho/new-construction" className="text-[#C4842A] hover:underline font-medium">
+                <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline font-medium">
                   Post Falls New Construction Communities &amp; Builders Hub
                 </Link>{' '}
                 with every single-level number verified directly on the builders’ sites and the Coeur d’Alene MLS on <strong>November 23, 2026</strong>.
@@ -354,7 +354,7 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                     </tbody>
                   </table>
                 </div>
-                <p className="font-dm-sans text-xs text-[#9A9590] px-5 py-3.5 bg-[#F5EFE6] border-t border-[#E8DDD0]">
+                <p className="font-dm-sans text-xs text-[#66605A] px-5 py-3.5 bg-[#F5EFE6] border-t border-[#E8DDD0]">
                   Source: Greenstone Homes official Trutina 55+, North Place, Montrose, and Cottage Collection pages, checked November 23, 2026. Published base prices exclude lot premiums and Design Studio selections. Greenstone’s Cottage Home Promo offers $5,000 on Pre-Sale or $10,000 on completed Quick Move-In Cottage Collection homes toward closing costs or rate buydown (confirm current eligibility in writing before signing).
                 </p>
               </div>
@@ -397,7 +397,7 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                         <h3 className="font-dm-sans font-semibold text-[#1C1A17] text-base">{row.community}</h3>
                         <span className="font-dm-sans text-sm font-semibold text-[#96601A]">{row.price}</span>
                       </div>
-                      <p className="font-dm-sans text-xs uppercase tracking-wider text-[#6B7A8D] mb-2">{row.plans}</p>
+                      <p className="font-dm-sans text-xs uppercase tracking-wider text-[#4E5D70] mb-2">{row.plans}</p>
                       <p className="font-dm-sans text-sm text-[#5C5650] leading-relaxed">{row.fit}</p>
                     </div>
                   ))}
@@ -426,21 +426,21 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 </p>
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed">
                   <strong className="text-[#F5EFE6]">4. Exact HOA snow &amp; lawn boundaries in writing:</strong> Never rely on “low-maintenance” brochure phrasing. Read the HOA maintenance matrix for snow trigger depth (2&quot; vs. 4&quot;), sidewalk/porch clearing, front vs. rear mowing, irrigation winterization, and exterior paint reserves — see our{' '}
-                  <Link href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="text-[#C4842A] hover:underline">
+                  <Link href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="text-[#8B5416] hover:underline">
                     North Idaho HOA checklist
                   </Link>.
                 </p>
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed">
                   <strong className="text-[#F5EFE6]">5. Radon testing &amp; occupancy tax timing:</strong> Kootenai County sits in EPA Radon Zone 1 (test every new slab/crawlspace — see our{' '}
-                  <Link href="/articles/radon-north-idaho-testing-costs-mitigation" className="text-[#C4842A] hover:underline">
+                  <Link href="/articles/radon-north-idaho-testing-costs-mitigation" className="text-[#8B5416] hover:underline">
                     radon guide
                   </Link>
                   ), and file your{' '}
-                  <Link href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#C4842A] hover:underline">
+                  <Link href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#8B5416] hover:underline">
                     $125,000 Idaho Homeowner’s Exemption
                   </Link>{' '}
                   promptly upon moving in (plus check{' '}
-                  <Link href="/articles/idaho-property-tax-relief-circuit-breaker-exemptions" className="text-[#C4842A] hover:underline">
+                  <Link href="/articles/idaho-property-tax-relief-circuit-breaker-exemptions" className="text-[#8B5416] hover:underline">
                     Idaho Circuit Breaker &amp; Veterans property tax relief
                   </Link>{' '}
                   if eligible).
@@ -452,13 +452,13 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
               </h2>
               <p className="mb-6">
                 Many retirees start their North Idaho daydream looking at acreage north of Sandpoint or wooded hills around Hayden Lake, then pivot to Post Falls once they test winter driving and medical logistics. Post Falls averages roughly <strong>40 inches of annual snowfall</strong> on flat prairie roads — less than half of Sandpoint’s mountain-influenced snow zones (see our{' '}
-                <Link href="/articles/snowiest-cities-north-idaho-ranking" className="text-[#C4842A] hover:underline">
+                <Link href="/articles/snowiest-cities-north-idaho-ranking" className="text-[#8B5416] hover:underline">
                   North Idaho snowfall ranking
                 </Link>).
               </p>
               <p className="mb-10">
                 Just as important, physician-owned <strong>Northwest Specialty Hospital</strong> (orthopedic joint replacements, spine, ophthalmology, ENT, and North Idaho’s only open MRI) sits right on Polston Avenue in Post Falls, <strong>Kootenai Health’s Level II Trauma Center</strong> in Coeur d’Alene is 15 minutes east, Spokane’s tertiary subspecialists sit 25–30 minutes west on I-90, and Spokane International Airport (GEG) is 30–35 minutes door-to-terminal when family flies in. Read our full{' '}
-                <Link href="/articles/north-idaho-healthcare-kootenai-spokane" className="text-[#C4842A] hover:underline">
+                <Link href="/articles/north-idaho-healthcare-kootenai-spokane" className="text-[#8B5416] hover:underline">
                   Kootenai County &amp; Spokane healthcare breakdown
                 </Link>{' '}
                 for hospital-by-hospital details.
@@ -526,7 +526,7 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Link
                     href="/contact"
-                    className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+                    className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
                   >
                     Start a Conversation
                   </Link>
@@ -570,54 +570,54 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 </div>
 
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     Related Post Falls &amp; SRES® Guides
                   </p>
                   <div className="space-y-4">
                     <Link href="/areas/post-falls-idaho/new-construction" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                         Post Falls New Construction Hub (All 10 Communities)
                       </p>
-                      <p className="font-dm-sans text-xs text-[#9A9590] mt-1">
+                      <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                         Full builder matrix, townhomes, RV bays &amp; live MLS filter
                       </p>
                     </Link>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/north-idaho-healthcare-kootenai-spokane" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                           Healthcare in Kootenai County vs. Spokane
                         </p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                           NW Specialty, Kootenai Health Trauma II &amp; specialist drives
                         </p>
                       </Link>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/idaho-property-tax-relief-circuit-breaker-exemptions" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                           Idaho Property Tax Relief &amp; Circuit Breaker
                         </p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                           Senior 65+, veterans &amp; $125K homeowner’s exemption rules
                         </p>
                       </Link>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                           HOAs in North Idaho Subdivisions
                         </p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                           Fees, snow-removal rules &amp; statutory disclosure rights
                         </p>
                       </Link>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/areas/post-falls-idaho" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                           Post Falls City &amp; Living Guide
                         </p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                           Commutes, snow zones &amp; all-home price bands
                         </p>
                       </Link>

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
   title: "North Idaho to Spokane Commute Times (Town by Town)",
@@ -221,7 +221,7 @@ const breadcrumbSchema = {
 export default function CommuteTimesPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 
       {/* Hero */}
       <section className="relative flex items-center justify-center" style={{ minHeight: '60vh', backgroundColor: '#F5EFE6' }}>
@@ -278,7 +278,7 @@ export default function CommuteTimesPage() {
               <p>Routing apps can help compare a departure time or route, but a city-wide number does not predict an individual commute. This guide does not present fixed peak-hour travel times as ITD measurements. Test the route on workdays in both directions, including local streets, the final approach to work, and parking.</p>
             </div>
             <p className="mb-8">
-              For the broader decision, see the <a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">complete North Idaho relocation guide</a> and the <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">five-town comparison</a>.
+              For the broader decision, see the <a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">complete North Idaho relocation guide</a> and the <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">five-town comparison</a>.
             </p>
 
             <h2 className="font-cormorant text-3xl font-semibold text-[#1C1A17] mt-10 mb-5">Town-by-town routes to compare</h2>
@@ -302,10 +302,10 @@ export default function CommuteTimesPage() {
 
             <h2 className="font-cormorant text-3xl font-semibold text-[#1C1A17] mt-10 mb-5">The I-90 project between SH-41 and US-95</h2>
             <p className="mb-6">
-              <a href="https://itd.idaho.gov/news/construction-begins-monday-to-widen-i-90-between-post-falls-and-coeur-dalene/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">ITD announced construction in August 2025</a> on the widening of I-90 between SH-41 in Post Falls and US-95 in Coeur d&rsquo;Alene. The stated completion target is 2029. The project includes additional lanes, bridge work, and ramp improvements. Construction schedules and traffic management can change, so use current notices when planning a trip.
+              <a href="https://itd.idaho.gov/news/construction-begins-monday-to-widen-i-90-between-post-falls-and-coeur-dalene/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">ITD announced construction in August 2025</a> on the widening of I-90 between SH-41 in Post Falls and US-95 in Coeur d&rsquo;Alene. The stated completion target is 2029. The project includes additional lanes, bridge work, and ramp improvements. Construction schedules and traffic management can change, so use current notices when planning a trip.
             </p>
             <p className="mb-10">
-              This corridor lies east of SH-41. Do not assume every Post Falls or Rathdrum trip to Spokane passes through it. Trace the actual route and check both <a href="https://511.idaho.gov" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho 511</a> and <a href="https://wsdot.wa.gov/travel/real-time" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">WSDOT real-time travel</a> for the rest of the journey.
+              This corridor lies east of SH-41. Do not assume every Post Falls or Rathdrum trip to Spokane passes through it. Trace the actual route and check both <a href="https://511.idaho.gov" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho 511</a> and <a href="https://wsdot.wa.gov/travel/real-time" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">WSDOT real-time travel</a> for the rest of the journey.
             </p>
 
             <h2 className="font-cormorant text-3xl font-semibold text-[#1C1A17] mt-10 mb-5">Winter changes the property question too</h2>
@@ -313,12 +313,12 @@ export default function CommuteTimesPage() {
               Avoid a fixed winter delay allowance. Snow, ice, visibility, incidents, and closures vary by route and day. Evaluate the driveway grade, who clears snow, how the local road is maintained, and whether your schedule has room for a safe delay. Check official conditions before travel; a favorable summer test is only one part of the decision.
             </p>
             <p className="mb-10">
-              For a rural property, ask for the actual access and road-maintenance documents. The <a href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#C4842A] hover:underline">wells, septic, and roads guide</a> covers the related due-diligence questions.
+              For a rural property, ask for the actual access and road-maintenance documents. The <a href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#8B5416] hover:underline">wells, septic, and roads guide</a> covers the related due-diligence questions.
             </p>
 
             <h2 className="font-cormorant text-3xl font-semibold text-[#1C1A17] mt-10 mb-5">Transit, carpool, and remote-work alternatives</h2>
             <p className="mb-10">
-              Check current <a href="https://www.spokanetransit.com/routes-schedules/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Spokane Transit routes and schedules</a> for the Washington portion of a trip, including the drive to a stop, parking, transfers, and the last service home. Ask your employer about carpool or hybrid options. Confirm internet service at the exact property address if remote days are part of the plan; neighborhood availability is not a guarantee for every home.
+              Check current <a href="https://www.spokanetransit.com/routes-schedules/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Spokane Transit routes and schedules</a> for the Washington portion of a trip, including the drive to a stop, parking, transfers, and the last service home. Ask your employer about carpool or hybrid options. Confirm internet service at the exact property address if remote days are part of the plan; neighborhood availability is not a guarantee for every home.
             </p>
 
             {/* Pre-closing checklist */}

@@ -1,0 +1,95 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { isNegotiablePath, prefersMarkdown, renderMarkdownForPath } from '../lib/markdown.ts'
+
+test('prefersMarkdown follows RFC 9110 quality weights without hijacking browser HTML requests', () => {
+  assert.equal(prefersMarkdown('text/markdown'), true)
+  assert.equal(prefersMarkdown('text/markdown, text/html;q=0.8'), true)
+  assert.equal(prefersMarkdown('text/markdown;q=0.9, */*;q=0.1'), true)
+  assert.equal(prefersMarkdown('text/x-markdown, text/html;q=0.5'), true)
+  assert.equal(prefersMarkdown('text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'), false)
+  assert.equal(prefersMarkdown('text/html, text/markdown;q=0.9'), false)
+  assert.equal(prefersMarkdown('text/markdown;q=0'), false)
+  assert.equal(prefersMarkdown('*/*'), false)
+  assert.equal(prefersMarkdown(null), false)
+})
+
+test('isNegotiablePath skips API, well-known, and static asset extensions while allowing routes and .md mirrors', () => {
+  assert.equal(isNegotiablePath('/'), true)
+  assert.equal(isNegotiablePath('/buyers'), true)
+  assert.equal(isNegotiablePath('/buyers.md'), true)
+  assert.equal(isNegotiablePath('/areas/post-falls-idaho/new-construction.md'), true)
+  assert.equal(isNegotiablePath('/__agent-404-probe'), true)
+  assert.equal(isNegotiablePath('/api/contact'), false)
+  assert.equal(isNegotiablePath('/.well-known/agent.json'), false)
+  assert.equal(isNegotiablePath('/llms.txt'), false)
+  assert.equal(isNegotiablePath('/llms-full.txt'), false)
+  assert.equal(isNegotiablePath('/logo.png'), false)
+  assert.equal(isNegotiablePath('/sitemap.xml'), false)
+})
+
+test('every Next.js app/**/page.tsx route (all 70 routes) resolves to a 200 Markdown representation', () => {
+  const routes = []
+  function visit(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) visit(full)
+      else if (entry.name === 'page.tsx') {
+        const rel = path.relative('app', dir).split(path.sep).filter(Boolean).join('/')
+        routes.push(rel ? `/${rel}` : '/')
+      }
+    }
+  }
+  visit('app')
+  assert.ok(routes.length >= 70, `expected >= 70 routes, discovered ${routes.length}`)
+
+  for (const route of routes) {
+    const res = renderMarkdownForPath(route)
+    assert.equal(res.status, 200, `${route} must return 200 in Markdown negotiation`)
+    assert.ok(res.body.startsWith('---\n'), `${route} Markdown must start with YAML frontmatter`)
+    assert.ok(res.body.includes('\n# '), `${route} Markdown must contain an H1`)
+    assert.ok(res.body.length > 350, `${route} Markdown body too short (${res.body.length} chars)`)
+  }
+
+  const ncMirror = renderMarkdownForPath('/areas/post-falls-idaho/new-construction.md')
+  assert.equal(ncMirror.status, 200)
+  assert.match(ncMirror.body, /Crown Reserve/)
+  assert.match(ncMirror.body, /Trutina/)
+})
+
+test('unknown paths return an agent-friendly 404 Markdown body linking to llms.txt, llms-full.txt, and sitemap.xml', () => {
+  const res = renderMarkdownForPath('/__nonexistent-agent-probe-404')
+  assert.equal(res.status, 404)
+  assert.ok(res.body.length >= 200)
+  assert.match(res.body, /https:\/\/www\.realestatewithshirin\.com\/llms\.txt/)
+  assert.match(res.body, /https:\/\/www\.realestatewithshirin\.com\/llms-full\.txt/)
+  assert.match(res.body, /https:\/\/www\.realestatewithshirin\.com\/sitemap\.xml/)
+})
+
+test('llms.txt, llms-full.txt, next.config.ts rewrites, proxy.ts, and /privacy meet 100/100 agent-readiness rules', () => {
+  const llms = fs.readFileSync('public/llms.txt', 'utf8')
+  assert.match(llms, /## When to use Real Estate With Shirin \(Agent instructions\)/)
+  assert.match(llms, /### When NOT to use Real Estate With Shirin/)
+  assert.match(llms, /Accept: text\/markdown/)
+  assert.match(llms, /\/privacy/)
+
+  const llmsFull = fs.readFileSync('public/llms-full.txt', 'utf8')
+  assert.ok(llmsFull.length > llms.length)
+
+  const nextCfg = fs.readFileSync('next.config.ts', 'utf8')
+  assert.match(nextCfg, /\/\.well-known\/agent\.json/)
+  assert.match(nextCfg, /\/agents\.json/)
+
+  const proxy = fs.readFileSync('proxy.ts', 'utf8')
+  assert.match(proxy, /export function proxy/)
+  assert.match(proxy, /rel="llms-txt"/)
+  assert.match(proxy, /rel="service-desc"/)
+
+  const privacy = fs.readFileSync('app/privacy/page.tsx', 'utf8')
+  assert.ok(privacy.length > 2000)
+  assert.match(privacy, /Idaho Real Estate Commission/)
+  assert.match(privacy, /Fair Housing/)
+  assert.match(privacy, /Coeur d’Alene Multiple Listing Service/)
+})

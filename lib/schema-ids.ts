@@ -1,6 +1,6 @@
 // Single source of truth for JSON-LD @id references, public identity scalars,
-// and the marketed geography. Import from this module in any file that builds
-// schema. Avoids drift when URLs, brokerage identity, or the entity graph change.
+// and the marketed geography. Scalar business facts live in `./business.ts` and
+// are re-exported here so UI, schema, and Markdown modules never drift.
 //
 // Three real-world entities — do not collapse them:
 //   #business  RealEstateAgent "Real Estate With Shirin" (customer-facing practice)
@@ -10,7 +10,61 @@
 // Conceptual relationship: Practice ↔ Shirin ↔ Brokerage.
 // Do not mint https://www.jacklinrealestate.com/#organization — we do not control that domain.
 
-export const BASE_URL = 'https://www.realestatewithshirin.com'
+import {
+  BASE_URL,
+  AGENT_NAME,
+  BRAND_NAME,
+  AGENT_JOB_TITLE,
+  LICENSE_NUMBER,
+  LICENSE_LABEL,
+  BROKERAGE_NAME,
+  BROKERAGE_SHORT_NAME,
+  BROKERAGE_URL,
+  BROKERAGE_PHONE,
+  BROKERAGE_PHONE_DISPLAY,
+  BROKERAGE_ADDRESS,
+  PHONE,
+  PHONE_DISPLAY,
+  EMAIL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  KVCORE_URL,
+  AGENT_IMAGE,
+  LOGO_URL,
+  LOGO_WIDTH,
+  LOGO_HEIGHT,
+  PORTRAIT_2026,
+  PORTRAIT_2026_WIDTH,
+  PORTRAIT_2026_HEIGHT,
+} from './business.ts'
+
+export {
+  BASE_URL,
+  AGENT_NAME,
+  BRAND_NAME,
+  AGENT_JOB_TITLE,
+  LICENSE_NUMBER,
+  LICENSE_LABEL,
+  BROKERAGE_NAME,
+  BROKERAGE_SHORT_NAME,
+  BROKERAGE_URL,
+  BROKERAGE_PHONE,
+  BROKERAGE_PHONE_DISPLAY,
+  BROKERAGE_ADDRESS,
+  PHONE,
+  PHONE_DISPLAY,
+  EMAIL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  KVCORE_URL,
+  AGENT_IMAGE,
+  LOGO_URL,
+  LOGO_WIDTH,
+  LOGO_HEIGHT,
+  PORTRAIT_2026,
+  PORTRAIT_2026_WIDTH,
+  PORTRAIT_2026_HEIGHT,
+}
 
 // Core entity graph anchors. All schema on the site resolves to these.
 export const BUSINESS_ID = `${BASE_URL}/#business`
@@ -25,34 +79,15 @@ export const ORGANIZATION_ID = JACKLIN_ID
 // Model as Brand — never as Jacklin parentOrganization / subsidiary.
 export const BHHS_BRAND_ID = `${BASE_URL}/#bhhs-brand`
 
-// Public names. Rule 1: never re-type these as string literals in schema.
-export const AGENT_NAME = 'Shirin Abplanalp'
-export const BRAND_NAME = 'Real Estate With Shirin'
-export const BROKERAGE_NAME = 'Berkshire Hathaway HomeServices Jacklin Real Estate'
-export const BROKERAGE_URL = 'https://www.jacklinrealestate.com/'
-export const BROKERAGE_SHORT_NAME = 'BHHS Jacklin Real Estate'
-
-export const LICENSE_NUMBER = '1371861'
-export const LICENSE_LABEL = `Idaho Real Estate License #${LICENSE_NUMBER}`
-
-// Contact facts — same real-world values live on both #agent (Person) and
-// #business (RealEstateAgent) for a solo practitioner. Sourcing both nodes from
-// these constants prevents drift. Rule 3 governs sameAs (identity links);
-// telephone/email are contact facts, not identity links — legitimate to share.
-export const PHONE = '+1-208-660-7468'
-export const PHONE_DISPLAY = '(208) 660-7468'
-export const EMAIL = 'dreamlifeinidaho@gmail.com'
-export const INSTAGRAM_HANDLE = '@thisisnorthidaho'
-export const INSTAGRAM_URL = 'https://www.instagram.com/thisisnorthidaho/'
-export const KVCORE_URL = 'https://shirinabplanalp.jacklinrealestate.com/'
-export const AGENT_IMAGE = `${BASE_URL}/images/shirin-abplanalp.jpg`
 export const BRAND_LOGO = {
   '@type': 'ImageObject',
   '@id': `${BASE_URL}/#brand-logo`,
-  url: `${BASE_URL}/images/field-guide/monogram.png`,
-  width: 180,
-  height: 139,
+  url: LOGO_URL,
+  contentUrl: LOGO_URL,
+  width: LOGO_WIDTH,
+  height: LOGO_HEIGHT,
 } as const
+
 export const JACKLIN_LOGO = {
   '@type': 'ImageObject',
   '@id': `${BASE_URL}/#jacklin-logo`,
@@ -60,28 +95,6 @@ export const JACKLIN_LOGO = {
   width: 2937,
   height: 558,
 } as const
-
-// Brokerage (BHHS Jacklin) canonical scalar values, when referenced via the
-// worksFor edge from #agent. The listed office is the Jacklin CDA office
-// used on the public site and GBP — not independently verified as a
-// separately registered brand address.
-export const BROKERAGE_PHONE = '+1-208-758-7474'
-export const BROKERAGE_PHONE_DISPLAY = '(208) 758-7474'
-export const BROKERAGE_ADDRESS = {
-  '@type': 'PostalAddress',
-  streetAddress: '1927 W. Riverstone Drive',
-  addressLocality: "Coeur d'Alene",
-  addressRegion: 'ID',
-  postalCode: '83814',
-  addressCountry: 'US',
-} as const
-
-// Homepage / hero portrait card — landscape framing (1448×1086) used for
-// og:image, twitter card, and homepage primaryImageOfPage. Real file at
-// public/images/shirin-portrait-2026.png.
-export const PORTRAIT_2026 = `${BASE_URL}/images/shirin-portrait-2026.png`
-export const PORTRAIT_2026_WIDTH = 1448
-export const PORTRAIT_2026_HEIGHT = 1086
 
 // Bare @id pointers for subpages and nested edges. Canonical #website,
 // #business, #agent, and #jacklin-real-estate nodes are emitted once per
@@ -122,7 +135,7 @@ export const STATE_SAMEAS = {
 
 // Stable Place @ids. Full definitions live on the matching area page
 // (cities/counties) or the homepage (North Idaho + Idaho). Everywhere else
-// reuses the @id, preferably as an Exception B name stub.
+// reuses the @id as a bare {"@id"} pointer.
 export const PLACE_ID = {
   postFalls: `${BASE_URL}/areas/post-falls-idaho#place`,
   coeurDalene: `${BASE_URL}/areas/coeur-dalene-idaho#place`,
@@ -245,6 +258,17 @@ export const BUSINESS_BASE_NODE = {
   image: AGENT_IMAGE,
   logo: BRAND_LOGO,
   address: BROKERAGE_ADDRESS,
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'real estate buyer and seller inquiries',
+      telephone: PHONE,
+      email: EMAIL,
+      url: `${BASE_URL}/contact`,
+      areaServed: MARKET_AREA_SERVED,
+      availableLanguage: ['English'],
+    },
+  ],
   geo: { '@type': 'GeoCoordinates', latitude: 47.7028, longitude: -116.8093 },
   founder: AGENT_REF,
   memberOf: JACKLIN_REF,
@@ -274,8 +298,8 @@ export const AGENT_NODE = {
   '@type': 'Person',
   '@id': AGENT_ID,
   name: AGENT_NAME,
-  jobTitle: 'Licensed REALTOR®',
-  description: `${AGENT_NAME} is a licensed REALTOR® and SRES® at ${BROKERAGE_NAME}. 11 years in real estate, 100+ transactions closed, 5× Top Producer. She relocated from Bend, Oregon to Post Falls and helps buyers, sellers, and relocating families across North Idaho.`,
+  jobTitle: AGENT_JOB_TITLE,
+  description: `${AGENT_NAME} is a licensed REALTOR® and SRES® at ${BROKERAGE_NAME}. 11+ years in residential real estate, 100+ closed personal transactions, and 5× career Top Producer. Based in Post Falls, she helps buyers, sellers, and relocating families across North Idaho.`,
   telephone: PHONE,
   email: EMAIL,
   url: `${BASE_URL}/about`,
@@ -288,7 +312,6 @@ export const AGENT_NODE = {
   hasCredential: [
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Real Estate License', identifier: LICENSE_NUMBER, recognizedBy: { '@type': 'GovernmentOrganization', name: 'Idaho Real Estate Commission', url: 'https://irec.idaho.gov' } },
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Professional Designation', name: 'Seniors Real Estate Specialist®', abbreviation: 'SRES®', recognizedBy: { '@type': 'Organization', name: 'SRES® Council', url: 'https://sres.realtor', parentOrganization: { '@type': 'Organization', name: 'National Association of REALTORS®', url: 'https://www.nar.realtor', sameAs: 'https://en.wikipedia.org/wiki/National_Association_of_Realtors' } } },
-    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Award', name: '5× Top Producer', recognizedBy: { '@type': 'Organization', name: 'Bend Premier Real Estate' } },
   ],
   knowsAbout: [
     'Post Falls Idaho real estate',
@@ -380,7 +403,6 @@ const CANONICAL_ENTITY_IDS = new Set<string>([
 function normalizeNestedValue(value: unknown): unknown {
   if (Array.isArray(value)) {
     const items = value.map(normalizeNestedValue)
-    // Deduplicate identical bare @id pointers inside arrays
     const seenIds = new Set<string>()
     return items.filter((item) => {
       if (item && typeof item === 'object' && !Array.isArray(item)) {
@@ -492,6 +514,15 @@ export function jsonLdGraph(pageNodes: Record<string, unknown>[]) {
     '@context': 'https://schema.org',
     '@graph': graph,
   }
+}
+
+/**
+ * Safe JSON-LD serializer for inline `<script type="application/ld+json">` tags.
+ * Escapes `<` as `\u003c` so user/editorial copy containing `</script>` or `<!--`
+ * can never break out of the script element.
+ */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c')
 }
 
 export const INFLATED_GEO_NAMES = [

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/idaho-property-tax-relief-circuit-breaker-exemptions'
 const sources = [
   { label: 'Idaho State Tax Commission, Property Tax Reduction page (updated September 23, 2026, rechecked November 12, 2026): the program could reduce property taxes by $250 to $1,500 on a home and up to one acre of land; 2027 eligibility requires total 2026 income after deducting medical expenses of $40,030 or less, a qualifying status as of January 1, 2027, and ownership and primary residence before April 15, 2027 with a current homeowner\'s exemption; applications run January 1 to April 15, 2027 and an approved benefit appears on the December 2027 bill; the program does not reduce solid waste, irrigation, or other fees; program phone (208) 334-7736', url: 'https://tax.idaho.gov/taxes/property/homeowners/reduction/' },
@@ -147,22 +147,22 @@ const bracketBars = [
 export default function IdahoPropertyTaxReliefPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Idaho Property Tax Relief</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">12 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2027 Program Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2027 Program Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Idaho Property Tax Relief: The Circuit Breaker, Exemptions, and Programs That Lower the Bill
@@ -177,7 +177,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 12, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 12, 2026</p>
 </div>
 </div>
 </div>
@@ -189,22 +189,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$250 to $1,500</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Circuit Breaker Benefit, 2027</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">On the home and up to one acre, Tax Commission, checked November 12, 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">On the home and up to one acre, Tax Commission, checked November 12, 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$40,030 or less</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">2026 Income Limit, Reduction</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">After deducting medical expenses, 2027 program</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">After deducting medical expenses, 2027 program</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Jan 1 to Apr 15, 2027</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Apply Every Year</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Benefit appears on the December 2027 bill</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Benefit appears on the December 2027 bill</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Up to $1,500</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Veterans Benefit, No Income Limit</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">100 percent service-connected disability only</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">100 percent service-connected disability only</p>
 </div>
 </div>
 </div>
@@ -216,7 +216,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Short answer: three different levers lower or delay an Idaho property tax bill, and they are not interchangeable. The homeowner&apos;s exemption reduces taxable value for every owner-occupant. The Property Tax Reduction program, called the Circuit Breaker, then reduces the tax that remains by $250 to $1,500 for homeowners who pass an income test and a status test and apply every year. The Property Tax Deferral program reduces nothing at all: it postpones the tax, with interest, as a debt owed to the state. A fourth benefit, for veterans with a 100 percent service-connected disability, pays up to $1,500 with no income limit. Every figure in this guide is the Idaho State Tax Commission&apos;s published 2027 program figure, rechecked November 12, 2026, because the 2026 application window closed on April 15, 2026 and its figures, including the $39,130 income limit still shown on many pages, are no longer current.
 </p>
-<p className="mb-10">This guide is the relief companion to{' '}<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#C4842A] hover:underline">the homestead exemption guide</a>,{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#C4842A] hover:underline">the North Idaho property taxes county comparison</a>, and{' '}<a href="/articles/appeal-property-tax-assessment-idaho-kootenai-bonner" className="text-[#C4842A] hover:underline">the property tax assessment appeal guide</a>. The exemption guide explains exemption mechanics in full. This one states only how the exemption interacts with the application programs, then covers each program on its own terms.</p>
+<p className="mb-10">This guide is the relief companion to{' '}<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#8B5416] hover:underline">the homestead exemption guide</a>,{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#8B5416] hover:underline">the North Idaho property taxes county comparison</a>, and{' '}<a href="/articles/appeal-property-tax-assessment-idaho-kootenai-bonner" className="text-[#8B5416] hover:underline">the property tax assessment appeal guide</a>. The exemption guide explains exemption mechanics in full. This one states only how the exemption interacts with the application programs, then covers each program on its own terms.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Levers, Side by Side
 </h2>
@@ -240,7 +240,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.deferral}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">All 2027 figures checked November 12, 2026 against the Idaho State Tax Commission program pages and 2027 guides cited in the Sources section below.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">All 2027 figures checked November 12, 2026 against the Idaho State Tax Commission program pages and 2027 guides cited in the Sources section below.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 First Lever: The Homeowner&apos;s Exemption Lowers Value First
@@ -249,7 +249,7 @@ width={40} height={40} sizes="40px" />
                 The exemption, under Idaho Code 63-602G, exempts the lesser of 50 percent of assessed value or $125,000, on the home and up to one acre of land, from property taxation. The Tax Commission&apos;s homeowner&apos;s exemption page, rechecked November 12, 2026, puts the same rule plainly: it exempts 50 percent of the value of the home and up to one acre, maximum $125,000, you apply with your county assessor, and once approved it lasts until ownership changes or you no longer use the home as your primary residence. Manufactured homes are included.
 </p>
 <p className="mb-10">
-                The interplay is the point of this section, and it is simple. The exemption lowers taxable value first. Every program below then works on what is left, and every one of them requires that the property already have a current homeowner&apos;s exemption. A buyer who never files the exemption application after closing is not just missing the exemption itself; they have also closed the door to the Circuit Breaker, the veterans benefit, and deferral for that property. Exemption mechanics, including the current application timing rule, are covered in full in{' '}<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#C4842A] hover:underline">the homestead exemption guide</a>{' '}and are not restated here.
+                The interplay is the point of this section, and it is simple. The exemption lowers taxable value first. Every program below then works on what is left, and every one of them requires that the property already have a current homeowner&apos;s exemption. A buyer who never files the exemption application after closing is not just missing the exemption itself; they have also closed the door to the Circuit Breaker, the veterans benefit, and deferral for that property. Exemption mechanics, including the current application timing rule, are covered in full in{' '}<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#8B5416] hover:underline">the homestead exemption guide</a>{' '}and are not restated here.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Second Lever: The Circuit Breaker Pays $250 to $1,500 of What Remains
@@ -258,7 +258,7 @@ width={40} height={40} sizes="40px" />
                 The Property Tax Reduction program, in Idaho Code Title 63, Chapter 7, is the program most people mean by tax relief, and its own 2027 guide, Pub. 135, checked November 12, 2026, confirms the nickname: the program is also known as the Circuit Breaker. The Tax Commission states that it could reduce your property taxes by $250 to $1,500 on your home and up to one acre of land. Idaho Code 63-705(3) adds the cap that keeps that range honest: the benefit is the bracket amount or your actual property taxes, whichever is less. A home with a small tax bill cannot receive more than the bill.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Selected 2027 Brackets: Lower Income, Larger Maximum Benefit
 </h3>
 <div className="space-y-4">
@@ -277,7 +277,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Selected rows from the Tax Commission&apos;s 2027 Property Tax Reduction Income Brackets, EPB00168, revised September 22, 2026 and checked November 12, 2026. The full table has more than 35 brackets between these rows. Each maximum is also capped at your actual property taxes, per Idaho Code 63-705(3).</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Selected rows from the Tax Commission&apos;s 2027 Property Tax Reduction Income Brackets, EPB00168, revised September 22, 2026 and checked November 12, 2026. The full table has more than 35 brackets between these rows. Each maximum is also capped at your actual property taxes, per Idaho Code 63-705(3).</p>
 </div>
 <p className="mb-6">
                 Eligibility for 2027 has three parts, and all three must hold, per the Tax Commission&apos;s reduction page. First, the income test: your total 2026 income, after deducting medical expenses, was $40,030 or less. Second, the status test, measured as of January 1, 2027: you were 65 or older, blind, widowed, disabled, a former POW or hostage, or a motherless or fatherless child under 18 years old. Age is only one item on that list, which is why framing this program as a seniors-only break is wrong. Third, the home test: you owned and lived in a home in Idaho that was your primary residence before April 15, 2027, and the property has a current homeowner&apos;s exemption. A mobile home can qualify, and a person living in a care facility or nursing home in 2027 or 2026 may still qualify, per the Commission; contact the county assessor on that point.
@@ -385,7 +385,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -395,7 +395,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho State Tax Commission Property Tax Reduction, Property Tax Benefit for Disabled Veterans, Property Tax Deferral, and Homeowner&apos;s Exemption pages; the Commission&apos;s 2027 guides Pub. 135 and Pub. 67 and 2027 income brackets EPB00168; and Idaho Code 63-705 and 63-602G, each checked November 12, 2026, with the program year stated in the article.
 </p>
 </article>
@@ -420,43 +420,43 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through Your Purchase
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Idaho&apos;s Homestead Exemption, Explained</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The homeowner&apos;s exemption in full, and the creditor exemption it is not</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Idaho&apos;s Homestead Exemption, Explained</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The homeowner&apos;s exemption in full, and the creditor exemption it is not</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-property-taxes-county-comparison" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Property Taxes, by County</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Rates, the homeowner&apos;s exemption, and relief programs by county</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Property Taxes, by County</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Rates, the homeowner&apos;s exemption, and relief programs by county</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/appeal-property-tax-assessment-idaho-kootenai-bonner" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">How to Appeal Your Property Tax Assessment</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The Kootenai and Bonner county appeal process and deadlines</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">How to Appeal Your Property Tax Assessment</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The Kootenai and Bonner county appeal process and deadlines</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/kootenai-county" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Kootenai County Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Kootenai County buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Kootenai County Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Kootenai County buyers</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 </div>
 </div>
@@ -477,7 +477,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Tell me your situation, and I will help you sort out which program to ask your county assessor about before the January 1 to April 15, 2027 application window runs.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

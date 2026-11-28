@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { heroMetadata, postFallsPrairieCard } from '@/lib/hero-share'
-import { BASE_URL, AGENT_ID, BUSINESS_ID, placeStub, jsonLdGraph } from '@/lib/schema-ids'
+import { BASE_URL, AGENT_ID, BUSINESS_ID, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
 import PostFallsNewConstructionClient from '@/components/editorial/PostFallsNewConstructionClient'
@@ -196,7 +196,7 @@ export default function PostFallsNewConstructionPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
+          __html: serializeJsonLd(
             jsonLdGraph([
               jsonLdWebPage,
               jsonLdService,

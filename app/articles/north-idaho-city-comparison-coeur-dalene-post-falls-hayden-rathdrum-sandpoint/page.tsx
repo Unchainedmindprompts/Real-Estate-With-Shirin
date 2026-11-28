@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
   title: "North Idaho City Comparison: All 5 Towns, Honest Data",
@@ -205,29 +205,29 @@ const stats = [
 
 const faqs = faqSchema.mainEntity.map((q) => ({ q: q.name, a: q.acceptedAnswer.text }))
 
-const linkClass = 'text-[#C4842A] hover:underline'
+const linkClass = 'text-[#8B5416] hover:underline'
 
 export default function CityComparisonArticlePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
-            <a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+            <a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">North Idaho City Comparison</span>
           </nav>
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">North Idaho Buyer Guides</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">15 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">Commute update · October 1, 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">North Idaho Buyer Guides</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">15 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">Commute update · October 1, 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Coeur d&apos;Alene vs Post Falls vs Hayden vs Rathdrum vs Sandpoint: The Honest Comparison
@@ -243,7 +243,7 @@ export default function CityComparisonArticlePage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · Published May 23, 2026 · Commute update October 1, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · Published May 23, 2026 · Commute update October 1, 2026</p>
             </div>
           </div>
         </div>
@@ -257,7 +257,7 @@ export default function CityComparisonArticlePage() {
               <div key={s.label} className="text-center">
                 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">{s.value}</p>
                 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">{s.label}</p>
-                <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">{s.sub}</p>
+                <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">{s.sub}</p>
               </div>
             ))}
           </div>
@@ -298,7 +298,7 @@ export default function CityComparisonArticlePage() {
                 I&apos;m Shirin Abplanalp. I&apos;m a licensed REALTOR® who relocated here from Bend, Oregon two years ago. I&apos;ve shown homes in all five of these cities. I&apos;ll tell you what I tell my own family members when they ask — including the parts most agents won&apos;t.
               </p>
 
-              <p className="mb-10">This article focuses on the city comparison. For the full picture &mdash; including cost of living, taxes, schools, and the buying process &mdash;{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">the complete North Idaho relocation guide</a>{' '}is the place to start.</p>
+              <p className="mb-10">This article focuses on the city comparison. For the full picture &mdash; including cost of living, taxes, schools, and the buying process &mdash;{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">the complete North Idaho relocation guide</a>{' '}is the place to start.</p>
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The comparison at a glance
               </h2>
@@ -306,9 +306,9 @@ export default function CityComparisonArticlePage() {
                 <table className="w-full text-sm border-collapse">
                   <thead>
                     <tr style={{ backgroundColor: '#2A2722' }}>
-                      <th className="text-left px-3 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#C4842A]">Metric</th>
+                      <th className="text-left px-3 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#8B5416]">Metric</th>
                       {cityHeaders.map((c) => (
-                        <th key={c} className="text-left px-3 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#C4842A]">{c}</th>
+                        <th key={c} className="text-left px-3 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#8B5416]">{c}</th>
                       ))}
                     </tr>
                   </thead>
@@ -319,7 +319,7 @@ export default function CityComparisonArticlePage() {
                         {row.values.map((v, ci) => (
                           <td
                             key={ci}
-                            className={`px-3 py-3 font-dm-sans ${ci === row.hi ? 'font-semibold text-[#C4842A]' : 'text-[#5C5650]'}`}
+                            className={`px-3 py-3 font-dm-sans ${ci === row.hi ? 'font-semibold text-[#8B5416]' : 'text-[#5C5650]'}`}
                           >
                             {v}
                           </td>
@@ -329,7 +329,7 @@ export default function CityComparisonArticlePage() {
                   </tbody>
                 </table>
               </div>
-              <p className="mb-10 text-[14px] text-[#9A9590]">
+              <p className="mb-10 text-[14px] text-[#66605A]">
                 Population data from{' '}
                 <a href="https://worldpopulationreview.com/us-cities/idaho" target="_blank" rel="noopener noreferrer" className={linkClass}>World Population Review</a>{' '}
                 (May 2026). Home values from{' '}
@@ -369,7 +369,7 @@ export default function CityComparisonArticlePage() {
               <div className="my-6 p-5 rounded-sm border-l-2 border-[#C4842A] bg-[#F5EFE6] mb-6">
                 <p><strong className="text-[#1C1A17]">The thing nobody tells you:</strong> the summer tourist traffic is real, and it changes the city for three months a year. Coeur d&apos;Alene from June to early September is a different place than from October to May. If you&apos;re a homebody who wants quiet, you&apos;ll love October. If you came here for the lake, you&apos;ll love June. If you wanted both — that&apos;s the trade.</p>
               </div>
-              <p className="mb-10 text-[15px] text-[#9A9590] italic">More on living in the city day-to-day:{' '}<a href="/areas/coeur-dalene-idaho" className={linkClass}>the Coeur d&apos;Alene living guide</a>.</p>
+              <p className="mb-10 text-[15px] text-[#66605A] italic">More on living in the city day-to-day:{' '}<a href="/areas/coeur-dalene-idaho" className={linkClass}>the Coeur d&apos;Alene living guide</a>.</p>
 
               {/* Post Falls */}
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -399,7 +399,7 @@ export default function CityComparisonArticlePage() {
                 <p><strong className="text-[#1C1A17]">The thing nobody tells you:</strong> Post Falls schools are genuinely good, and most people don&apos;t know it. Post Falls School District 273 has been quietly outperforming for years on graduation rates and college matriculation, and the elementary schools (especially Mullan Trail and West Ridge) have strong reputations. If you have school-aged kids and you&apos;ve been talked into thinking you have to live in Coeur d&apos;Alene proper to get good schools, this is worth a closer look. (More in my{' '}
                 <a href="/articles/north-idaho-school-districts-open-enrollment-charters" className={linkClass}>North Idaho school districts article</a>.)</p>
               </div>
-              <p className="mb-10 text-[15px] text-[#9A9590] italic">Deeper read on the city, its neighborhoods, and current pricing:{' '}<a href="/areas/post-falls-idaho" className={linkClass}>the Post Falls living guide</a>.</p>
+              <p className="mb-10 text-[15px] text-[#66605A] italic">Deeper read on the city, its neighborhoods, and current pricing:{' '}<a href="/areas/post-falls-idaho" className={linkClass}>the Post Falls living guide</a>.</p>
 
               {/* Hayden */}
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -430,7 +430,7 @@ export default function CityComparisonArticlePage() {
               <div className="my-6 p-5 rounded-sm border-l-2 border-[#C4842A] bg-[#F5EFE6] mb-6">
                 <p><strong className="text-[#1C1A17]">The thing nobody tells you:</strong> there&apos;s a meaningful difference between <em>Hayden</em> and <em>Hayden Lake</em> (the much smaller unincorporated community of 680 people on the lake&apos;s east shore). When buyers say &ldquo;I want Hayden Lake,&rdquo; they often mean &ldquo;I want a house with a view of Hayden Lake.&rdquo; Those are different properties at different price points. Be specific with your agent about which one you actually mean.</p>
               </div>
-              <p className="mb-10 text-[15px] text-[#9A9590] italic">Neighborhood-level read on the city:{' '}<a href="/areas/hayden-idaho" className={linkClass}>the Hayden living guide</a>.</p>
+              <p className="mb-10 text-[15px] text-[#66605A] italic">Neighborhood-level read on the city:{' '}<a href="/areas/hayden-idaho" className={linkClass}>the Hayden living guide</a>.</p>
 
               {/* Rathdrum */}
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -590,7 +590,7 @@ export default function CityComparisonArticlePage() {
                       </div>
                     ))}
                   </div>
-                  <p className="font-dm-sans text-xs text-[#6B7A8D] mt-5 pt-4 border-t border-[#2C2A27]">Source: Zillow, data through April 30, 2026.</p>
+                  <p className="font-dm-sans text-xs text-[#96A5B8] mt-5 pt-4 border-t border-[#2C2A27]">Source: Zillow, data through April 30, 2026.</p>
                 </div>
 
                 {/* CTA */}
@@ -604,29 +604,29 @@ export default function CityComparisonArticlePage() {
 
                 {/* Related */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Reading</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Reading</p>
                   <div className="space-y-4">
                     <a href="/articles/north-idaho-to-spokane-commute-times" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho to Spokane Commute Times</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho to Spokane Commute Times</p>
                     </a>
                     <a href="/articles/north-idaho-property-taxes-county-comparison" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Property Taxes: County Comparison</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Property Taxes: County Comparison</p>
                     </a>
                     <a href="/articles/north-idaho-school-districts-open-enrollment-charters" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho School Districts</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho School Districts</p>
                     </a>
                     <a href="/articles/snowiest-cities-north-idaho-ranking" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Snowiest Cities in North Idaho</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Snowiest Cities in North Idaho</p>
                     </a>
                   </div>
                 </div>
 
                 {/* About Shirin */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Agent</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Agent</p>
                   <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp, Licensed REALTOR® at Berkshire Hathaway HomeServices Jacklin Real Estate" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                   <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                  <p className="font-dm-sans text-xs text-[#9A9590] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                  <p className="font-dm-sans text-xs text-[#66605A] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
                   <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed">
                     Shirin relocated from Bend, Oregon and works buyers across Coeur d&apos;Alene, Post Falls, Hayden, Rathdrum, and Sandpoint every week.
                   </p>

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/buying-manufactured-home-on-land-north-idaho'
 const sources = [
   { label: 'Idaho Legislature, Idaho Code 63-304 (checked November 2, 2026): a manufactured home may constitute real property if the running gear is removed, it becomes permanently affixed to a foundation on land the owner owns or is purchasing (leased land only when the financing follows Freddie Mac, Fannie Mae, USDA, or similar guidelines), and the owner records a Statement of Intent to Declare the manufactured home as real property with the county recorder; assessors must then treat the home as any other site-built residence and lending institutions may treat it as real property; the Tax Commission form must have the certificate of origin or the original title attached', url: 'https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch3/sect63-304/' },
@@ -152,22 +152,22 @@ const checkRows = [
 export default function BuyingManufacturedHomeOnLandPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Manufactured Home on Land</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">13 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">13 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Buying a Manufactured Home on Land in North Idaho
@@ -182,7 +182,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 2, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 2, 2026</p>
 </div>
 </div>
 </div>
@@ -194,22 +194,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">June 15, 1976</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">The HUD Code Line</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Federal standards took effect; homes built before are mobile homes</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Federal standards took effect; homes built before are mobile homes</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">About 42%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Of Purchase Loans Are Chattel</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">CFPB, May 2021 report on 2019 data</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">CFPB, May 2021 report on 2019 data</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">63-304</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Idaho Real Property Switch</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Recorded Statement of Intent, checked November 2, 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Recorded Statement of Intent, checked November 2, 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">5 acres</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Aquifer Septic Rule</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Rathdrum Prairie Aquifer, Panhandle Health District</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Rathdrum Prairie Aquifer, Panhandle Health District</p>
 </div>
 </div>
 </div>
@@ -221,7 +221,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Short answer: buy the land and the title paper together, or expect a different and more expensive loan. The Consumer Financial Protection Bureau put it plainly in its manufactured housing finance report, May 2021, on 2019 data, checked November 2, 2026: whether the homeowner owns the underlying land plays a key role in whether the manufactured home is titled as personal or real property. A home on owned land, permanently affixed, can often be titled as real property and financed with a mortgage. A home on leased land, a rented lot in a park or community, is usually personal property, and the loan is usually a chattel loan, secured by the home but not the land.
 </p>
-<p className="mb-10">This guide sits alongside{' '}<a href="/articles/buying-land-north-idaho-cost-per-acre-perc-power-access" className="text-[#C4842A] hover:underline">the guide to buying land in North Idaho</a>{' '}and{' '}<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#C4842A] hover:underline">the homestead exemption guide</a>, because a manufactured home on land is both purchases at once. The land checks in that guide still apply. What is different here is the home itself: its build date, its title, and the one recorded form that changes how Idaho and lenders treat it.</p>
+<p className="mb-10">This guide sits alongside{' '}<a href="/articles/buying-land-north-idaho-cost-per-acre-perc-power-access" className="text-[#8B5416] hover:underline">the guide to buying land in North Idaho</a>{' '}and{' '}<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#8B5416] hover:underline">the homestead exemption guide</a>, because a manufactured home on land is both purchases at once. The land checks in that guide still apply. What is different here is the home itself: its build date, its title, and the one recorded form that changes how Idaho and lenders treat it.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 First Check: The June 15, 1976 Line
 </h2>
@@ -250,7 +250,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.mortgage}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Comparison checked November 2, 2026 against the CFPB manufactured housing finance report, May 2021, on 2019 Home Mortgage Disclosure Act data. The CFPB figures are directional and dated by design: there is no live chattel rate index, so this guide publishes no chattel interest rate as a current figure.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Comparison checked November 2, 2026 against the CFPB manufactured housing finance report, May 2021, on 2019 Home Mortgage Disclosure Act data. The CFPB figures are directional and dated by design: there is no live chattel rate index, so this guide publishes no chattel interest rate as a current figure.</p>
 </div>
 <p className="mb-10">
                 One more CFPB finding deserves attention, because it is the quiet trap in dealer arranged financing. The Bureau found that some buyers who owned their land and were eligible for mortgages took chattel loans anyway, the more expensive route. The fact that a seller or dealer can arrange financing on the spot is not a reason to skip the mortgage question. Ask a lender, in writing, which loan this home and this land qualify for, before you accept the first arrangement offered.
@@ -294,7 +294,7 @@ width={40} height={40} sizes="40px" />
                 The Tax Commission manufactured housing guide states the rule in one sentence: if a Statement of Intent was completed, recorded, and filed, the home is taxed as real property; if not, it is taxed as personal property. Either way, the home is assessed at market value as of January 1. That guide states the laws in effect on July 1, 2002, so this article relies on it only where the current code and administrative rule say the same thing. On a specific tax treatment question, including the sales or use tax treatment of a used home purchase, ask your county assessor to confirm before closing rather than relying on a dated guide.
 </p>
 <p className="mb-10">
-                The homeowner exemption is a separate step, and it is worth separating in your mind from the declaration. An owner who occupies a manufactured home as a primary residence may qualify for the exemption on the home and up to one acre, for the lesser of 50 percent of assessed value or $125,000, under Idaho Code 63-602G, applied for with the county assessor. The declaration decides the property type. The exemption application decides whether part of the value is exempt. One does not do the work of the other, and{' '}<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#C4842A] hover:underline">the homestead exemption guide</a>{' '}walks through that application in full.
+                The homeowner exemption is a separate step, and it is worth separating in your mind from the declaration. An owner who occupies a manufactured home as a primary residence may qualify for the exemption on the home and up to one acre, for the lesser of 50 percent of assessed value or $125,000, under Idaho Code 63-602G, applied for with the county assessor. The declaration decides the property type. The exemption application decides whether part of the value is exempt. One does not do the work of the other, and{' '}<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#8B5416] hover:underline">the homestead exemption guide</a>{' '}walks through that application in full.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 FHA Has Two Doors, and They Are Not Interchangeable
@@ -325,10 +325,10 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.desc}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Checklist built November 2, 2026 from Idaho Code 63-304 and 63-305, Idaho Administrative Code rule 35.01.03.304, Fannie Mae Selling Guide B5-2-02, HUD Title I guidance, and Panhandle Health District sewage guidelines. Zoning and placement rules are county specific, so confirm them with the county where the parcel sits.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Checklist built November 2, 2026 from Idaho Code 63-304 and 63-305, Idaho Administrative Code rule 35.01.03.304, Fannie Mae Selling Guide B5-2-02, HUD Title I guidance, and Panhandle Health District sewage guidelines. Zoning and placement rules are county specific, so confirm them with the county where the parcel sits.</p>
 </div>
 <p className="mb-10">
-                Round out the land checks the same way you would for any North Idaho acreage, following{' '}<a href="/articles/buying-land-north-idaho-cost-per-acre-perc-power-access" className="text-[#C4842A] hover:underline">the land buying guide</a>: the well record and any water paperwork, recorded access and easements rather than a neighbor assurance, power and utility connection requirements, and the county zoning and placement rules for a manufactured home on that parcel. None of those checks is glamorous. Together they are the difference between a home you can finance, insure, and resell, and a file that stalls at the lender desk in the final week.
+                Round out the land checks the same way you would for any North Idaho acreage, following{' '}<a href="/articles/buying-land-north-idaho-cost-per-acre-perc-power-access" className="text-[#8B5416] hover:underline">the land buying guide</a>: the well record and any water paperwork, recorded access and easements rather than a neighbor assurance, power and utility connection requirements, and the county zoning and placement rules for a manufactured home on that parcel. None of those checks is glamorous. Together they are the difference between a home you can finance, insure, and resell, and a file that stalls at the lender desk in the final week.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Manufactured, Modular, and Mobile Are Three Different Things
@@ -377,7 +377,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -387,7 +387,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Code 63-304 and 63-305 and Idaho Administrative Code rule 35.01.03.304, checked November 2, 2026; Consumer Financial Protection Bureau manufactured housing finance report, May 2021, on 2019 data; Fannie Mae Selling Guide B5-2-02, checked November 2, 2026; HUD Financing Manufactured Homes (Title I) and Title I Insured Programs, checked November 2, 2026; Panhandle Health District sewage guidelines, checked November 1, 2026; and Kootenai County Code section 8.7.302, checked November 2, 2026. Statutes, program terms, and lender overlays change, so confirm current terms with your county assessor, a title company, or a lender before you buy.
 </p>
 </article>
@@ -412,43 +412,43 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through a Manufactured Home Purchase
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/buying-land-north-idaho-cost-per-acre-perc-power-access" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying Land in North Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Cost per acre, perc, power, and access checks for any parcel</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying Land in North Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Cost per acre, perc, power, and access checks for any parcel</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Idaho Homestead Exemption, Explained</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The homeowner exemption on the home and up to one acre</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Idaho Homestead Exemption, Explained</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The homeowner exemption on the home and up to one acre</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/kootenai-county" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Kootenai County Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Kootenai County buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Kootenai County Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Kootenai County buyers</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/bonner-county" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Bonner County Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Bonner County buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Bonner County Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Bonner County buyers</p>
 </a>
 </div>
 </div>
@@ -469,7 +469,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Send me the address before you write the offer, and we will check the HUD paper, the recorded title status, the septic record, and the loan type first.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

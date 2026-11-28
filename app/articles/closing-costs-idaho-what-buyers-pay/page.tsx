@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/closing-costs-idaho-what-buyers-pay'
 const sources = [
   { label: 'Consumer Financial Protection Bureau (Ask CFPB): what fees or charges are paid when closing on a mortgage and who pays them', url: 'https://www.consumerfinance.gov/ask-cfpb/what-fees-or-charges-are-paid-when-closing-on-a-mortgage-and-who-pays-them-en-1845/' },
@@ -142,23 +142,23 @@ const closingRows = [
 export default function ClosingCostsIdahoPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 {/* Hero */}
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Closing Costs in Idaho: What Buyers Actually Pay</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">9 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">9 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Closing Costs in Idaho: What Buyers Actually Pay
@@ -173,7 +173,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 21, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 21, 2026</p>
 </div>
 </div>
 </div>
@@ -186,22 +186,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">2% to 5%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Buyer Closing Cost Budget</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">CFPB · share of the home price</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">CFPB · share of the home price</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$3,497</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Average Idaho Closing Costs</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Bankrate · LodeStar data · incl. taxes</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Bankrate · LodeStar data · incl. taxes</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">0.70%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Idaho Fee Average as Share of Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Low end of the state table</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Low end of the state table</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$0</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Idaho Real Estate Transfer Tax</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">No state transfer or mortgage tax</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">No state transfer or mortgage tax</p>
 </div>
 </div>
 </div>
@@ -212,20 +212,20 @@ width={40} height={40} sizes="40px" />
 <div className="lg:grid lg:grid-cols-3 lg:gap-12">
 <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
 <p className="mb-6">
-                Short answer: budget 2 to 5 percent of the purchase price for closing costs, in cash, on top of your down payment. That is the budgeting rule the <a href="https://www.consumerfinance.gov/archive/blog/how-decide-how-much-spend-your-down-payment/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Consumer Financial Protection Bureau</a> gives home buyers when they are deciding how much to put down. Applied to the median sale prices published in this site’s city guides, it produces a computed $10,400 to $26,000 in Rathdrum, $10,423 to $26,057 in Post Falls, $11,500 to $28,750 in Coeur d’Alene, $12,000 to $30,000 in Hayden, and $12,382 to $30,954 in Sandpoint. Every one of those is a computed estimate, the published median multiplied by the CFPB range, and the table below shows the arithmetic city by city. There is also a second number you will see quoted for Idaho, an average of $3,497, and it is not a contradiction. It is measuring something narrower, and knowing the difference is what keeps the closing statement from surprising you.
+                Short answer: budget 2 to 5 percent of the purchase price for closing costs, in cash, on top of your down payment. That is the budgeting rule the <a href="https://www.consumerfinance.gov/archive/blog/how-decide-how-much-spend-your-down-payment/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Consumer Financial Protection Bureau</a> gives home buyers when they are deciding how much to put down. Applied to the median sale prices published in this site’s city guides, it produces a computed $10,400 to $26,000 in Rathdrum, $10,423 to $26,057 in Post Falls, $11,500 to $28,750 in Coeur d’Alene, $12,000 to $30,000 in Hayden, and $12,382 to $30,954 in Sandpoint. Every one of those is a computed estimate, the published median multiplied by the CFPB range, and the table below shows the arithmetic city by city. There is also a second number you will see quoted for Idaho, an average of $3,497, and it is not a contradiction. It is measuring something narrower, and knowing the difference is what keeps the closing statement from surprising you.
 </p>
-<p className="mb-10">Closing costs ride on top of the price decision, so if you are still comparing places, start with the{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">North Idaho city comparison</a>{' '}and the{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">complete North Idaho relocation guide</a>. This article picks up where they stop: the money that changes hands at the end, who pays which part of it in Idaho, and how to bring your share down before you are committed.</p>
+<p className="mb-10">Closing costs ride on top of the price decision, so if you are still comparing places, start with the{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">North Idaho city comparison</a>{' '}and the{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">complete North Idaho relocation guide</a>. This article picks up where they stop: the money that changes hands at the end, who pays which part of it in Idaho, and how to bring your share down before you are committed.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Two Numbers, and Why Both Are True
 </h2>
 <p className="mb-6">
-                The smaller number is a measurement. Bankrate’s analysis of closing cost data from <a href="https://www.bankrate.com/mortgages/average-closing-costs-by-state/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">LodeStar Software Solutions</a> puts the average Idaho purchase closing costs at $3,497, including recording fees and taxes, which works out to 0.70 percent of the average Idaho sale price. The same study puts the national average at $4,661. Idaho sits at the low end of the state table for two structural reasons: Idaho charges no real estate transfer tax and no mortgage tax, which are major line items in high cost states, and its title and settlement charges are comparatively modest. What that $3,497 counts is the fee layer of the transaction: lender charges, title search and insurance premiums, settlement and escrow charges, recording, and taxes.
+                The smaller number is a measurement. Bankrate’s analysis of closing cost data from <a href="https://www.bankrate.com/mortgages/average-closing-costs-by-state/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">LodeStar Software Solutions</a> puts the average Idaho purchase closing costs at $3,497, including recording fees and taxes, which works out to 0.70 percent of the average Idaho sale price. The same study puts the national average at $4,661. Idaho sits at the low end of the state table for two structural reasons: Idaho charges no real estate transfer tax and no mortgage tax, which are major line items in high cost states, and its title and settlement charges are comparatively modest. What that $3,497 counts is the fee layer of the transaction: lender charges, title search and insurance premiums, settlement and escrow charges, recording, and taxes.
 </p>
 <p className="mb-8">
-                What the fee tally leaves out is the prepaid layer, and the prepaid layer is real money at closing. The <a href="https://www.consumerfinance.gov/ask-cfpb/what-fees-or-charges-are-paid-when-closing-on-a-mortgage-and-who-pays-them-en-1845/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">CFPB’s own list of closing charges</a> includes prepaid expenses: the first year of homeowners insurance, paid at closing; property tax and insurance escrow deposits, the reserves your lender holds so those bills get paid on time; and prepaid interest, which covers the days between your closing and your first regular payment. Add the prepaid layer, and any discount points you choose to buy, to the fee tally on a median priced North Idaho home, and the total lands inside the CFPB’s 2 to 5 percent budgeting range. The fees are low in Idaho. The cash to close is still a five figure plan, and it is better made in October than discovered at the signing table.
+                What the fee tally leaves out is the prepaid layer, and the prepaid layer is real money at closing. The <a href="https://www.consumerfinance.gov/ask-cfpb/what-fees-or-charges-are-paid-when-closing-on-a-mortgage-and-who-pays-them-en-1845/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">CFPB’s own list of closing charges</a> includes prepaid expenses: the first year of homeowners insurance, paid at closing; property tax and insurance escrow deposits, the reserves your lender holds so those bills get paid on time; and prepaid interest, which covers the days between your closing and your first regular payment. Add the prepaid layer, and any discount points you choose to buy, to the fee tally on a median priced North Idaho home, and the total lands inside the CFPB’s 2 to 5 percent budgeting range. The fees are low in Idaho. The cash to close is still a five figure plan, and it is better made in October than discovered at the signing table.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Computed Buyer Budget by City: 2% to 5% of the Published Median Sale Price
 </h3>
 <div className="space-y-4">
@@ -244,7 +244,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Computed estimates. Medians are this site’s published figures: Coeur d’Alene as of January 2026, Post Falls as of February 2026, Hayden, Rathdrum, and Sandpoint over the last 12 months (Homes.com), each as published in its city cost guide. The range applied is the CFPB’s 2 to 5 percent budgeting rule, not an Idaho specific statistic.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Computed estimates. Medians are this site’s published figures: Coeur d’Alene as of January 2026, Post Falls as of February 2026, Hayden, Rathdrum, and Sandpoint over the last 12 months (Homes.com), each as published in its city cost guide. The range applied is the CFPB’s 2 to 5 percent budgeting rule, not an Idaho specific statistic.</p>
 </div>
 <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
 <div className="grid grid-cols-4 bg-[#1C1A17] px-6 py-4">
@@ -261,17 +261,17 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.budget}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Computed estimates: each city’s published median sale price multiplied by LodeStar’s Idaho fee average of 0.70 percent, and by the CFPB’s 2 to 5 percent range. The 0.70 percent column covers fees only, lender, title, settlement, recording, and tax charges, and excludes prepaid deposits, which is why it is so much lower than the full budget column.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Computed estimates: each city’s published median sale price multiplied by LodeStar’s Idaho fee average of 0.70 percent, and by the CFPB’s 2 to 5 percent range. The 0.70 percent column covers fees only, lender, title, settlement, recording, and tax charges, and excludes prepaid deposits, which is why it is so much lower than the full budget column.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Who Pays What in an Idaho Closing
 </h2>
 <p className="mb-6">
-                Idaho closings run through title companies, and no Idaho statute fixes who pays each charge. The CFPB’s starting point is plain: when you are buying a home, you generally pay the costs of the transaction, unless the contract or state law moves some of them to the seller. What fills in the details locally is custom, and for Idaho the custom is published. <a href="https://media.oldrepublictitle.com/ebook/Real-Estate-Laws-and-Customs/files/basic-html/page16.html" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Old Republic Title’s state by state guide to real estate laws and customs</a> lists the Idaho splits, and <a href="https://www.northidahotitle.com/wp-content/uploads/2022/08/Professionals-Guide-to-Title-and-Escrow-Handbook-NIT-2021_PAGES.pdf" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">North Idaho Title’s who-pays-what chart</a> for closings here shows the same division. Customs are defaults, not entitlements: your purchase agreement can move almost any line, and in a negotiated deal, some lines usually move.
+                Idaho closings run through title companies, and no Idaho statute fixes who pays each charge. The CFPB’s starting point is plain: when you are buying a home, you generally pay the costs of the transaction, unless the contract or state law moves some of them to the seller. What fills in the details locally is custom, and for Idaho the custom is published. <a href="https://media.oldrepublictitle.com/ebook/Real-Estate-Laws-and-Customs/files/basic-html/page16.html" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Old Republic Title’s state by state guide to real estate laws and customs</a> lists the Idaho splits, and <a href="https://www.northidahotitle.com/wp-content/uploads/2022/08/Professionals-Guide-to-Title-and-Escrow-Handbook-NIT-2021_PAGES.pdf" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">North Idaho Title’s who-pays-what chart</a> for closings here shows the same division. Customs are defaults, not entitlements: your purchase agreement can move almost any line, and in a negotiated deal, some lines usually move.
 </p>
 <div className="my-8 grid md:grid-cols-2 gap-4">
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     The buyer typically pays
 </h3>
 <ul className="space-y-2">
@@ -286,14 +286,14 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 'Half of the closing and escrow fee (Idaho custom)',
                     ].map((item) => (
 <li key={item} className="flex items-start gap-2">
-<span className="text-[#C4842A] font-semibold mt-0.5 flex-shrink-0">✓</span>
+<span className="text-[#8B5416] font-semibold mt-0.5 flex-shrink-0">✓</span>
 <span className="font-dm-sans text-sm text-[#5C5650]">{item}</span>
 </li>
                     ))}
 </ul>
 </div>
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     The seller typically pays in Idaho
 </h3>
 <ul className="space-y-2">
@@ -306,7 +306,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 'Any seller credit toward the buyer’s costs that the contract promises',
                     ].map((item) => (
 <li key={item} className="flex items-start gap-2">
-<span className="text-[#C4842A] font-semibold mt-0.5 flex-shrink-0">✓</span>
+<span className="text-[#8B5416] font-semibold mt-0.5 flex-shrink-0">✓</span>
 <span className="font-dm-sans text-sm text-[#5C5650]">{item}</span>
 </li>
                     ))}
@@ -314,7 +314,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
 </div>
 <p className="mb-10">
-                Two Idaho specifics are worth holding onto. First, the owner’s title policy, the one time premium that protects your ownership, is customarily the seller’s charge here, which is not true in every state; the policy you pay for as a buyer is the smaller lender’s policy, priced on the loan rather than the home. Second, agent compensation is negotiated and written into the agreements, not fixed by custom or by this table. How that negotiation works since the 2024 settlement is covered in our guide to{' '}<a href="/articles/buying-home-without-agent-nar-settlement-north-idaho" className="text-[#C4842A] hover:underline">buying a home without an agent</a>.
+                Two Idaho specifics are worth holding onto. First, the owner’s title policy, the one time premium that protects your ownership, is customarily the seller’s charge here, which is not true in every state; the policy you pay for as a buyer is the smaller lender’s policy, priced on the loan rather than the home. Second, agent compensation is negotiated and written into the agreements, not fixed by custom or by this table. How that negotiation works since the 2024 settlement is covered in our guide to{' '}<a href="/articles/buying-home-without-agent-nar-settlement-north-idaho" className="text-[#8B5416] hover:underline">buying a home without an agent</a>.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Cash to Close: The Number That Actually Matters
@@ -381,7 +381,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -391,7 +391,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Consumer Financial Protection Bureau guidance on closing costs, down payment budgeting, and Closing Disclosure review; Bankrate’s average closing costs by state (LodeStar Software Solutions data); Old Republic Title’s state customs guide and North Idaho Title’s who-pays-what chart for the customary Idaho split; and this site’s five city cost guides for the median sale prices. Market conditions and lender pricing change, so contact Shirin for the figures that apply to your price range and loan.
 </p>
 </article>
@@ -416,37 +416,37 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through Your Numbers
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, medians included</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, medians included</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d’Alene Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What each budget buys in Coeur d’Alene</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d’Alene Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What each budget buys in Coeur d’Alene</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What each budget buys in Post Falls</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What each budget buys in Post Falls</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/buying-home-without-agent-nar-settlement-north-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying Without an Agent: The NAR Settlement</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">How agent compensation works now</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying Without an Agent: The NAR Settlement</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">How agent compensation works now</p>
 </a>
 </div>
 </div>
@@ -467,7 +467,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Tell me the city and the price range you are working with, and I will show you what the closing bill and the cash to close look like before you write an offer, not after.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

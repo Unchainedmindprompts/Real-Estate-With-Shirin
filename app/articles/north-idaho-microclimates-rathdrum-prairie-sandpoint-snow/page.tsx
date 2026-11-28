@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
   title: 'North Idaho Micro-Climates: Rathdrum Prairie vs. Sandpoint Snowfall | Shirin Abplanalp',
@@ -252,24 +252,24 @@ const faqs = [
 export default function MicroClimatesArticlePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
-            <a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+            <a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">North Idaho Micro-Climates</span>
           </nav>
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">North Idaho Buyer Guides</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">14 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">May 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">North Idaho Buyer Guides</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">14 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">May 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             North Idaho Micro-Climates: Rathdrum Prairie vs. Sandpoint Snowfall Realities
@@ -285,7 +285,7 @@ export default function MicroClimatesArticlePage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 17, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 17, 2026</p>
             </div>
           </div>
         </div>
@@ -298,22 +298,22 @@ export default function MicroClimatesArticlePage() {
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">40–45&quot;</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Prairie Avg Snowfall</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Post Falls · Rathdrum · Hayden</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Post Falls · Rathdrum · Hayden</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">80–90&quot;</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Sandpoint Avg Snowfall</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">At lake level, town elevation</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">At lake level, town elevation</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">~300&quot;</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Schweitzer Summit</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Annual avg at resort elevation</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Annual avg at resort elevation</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">45 min</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Prairie to Sandpoint</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Two different winters</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Two different winters</p>
             </div>
           </div>
         </div>
@@ -339,13 +339,13 @@ export default function MicroClimatesArticlePage() {
 
               <p className="mb-6">
                 The Rathdrum Prairie — Post Falls, Rathdrum, Hayden, and the flatter parts of Coeur d&apos;Alene — averages roughly <strong className="text-[#1C1A17]">40–45 inches of snow per year</strong>, with most of it melting between storms. Drive 45 minutes north into Bonner County and Sandpoint, and you&apos;re suddenly in a different climate zone: <strong className="text-[#1C1A17]">80 to 90 inches a year</strong> at lake level, snow that often stays on the ground from mid-December through early March, and a{' '}
-                <a href="https://www.schweitzer.com/discover-schweitzer/stats-and-info" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Schweitzer Mountain summit that pulls in roughly 300 inches annually</a>.
+                <a href="https://www.schweitzer.com/discover-schweitzer/stats-and-info" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Schweitzer Mountain summit that pulls in roughly 300 inches annually</a>.
               </p>
               <p className="mb-10">
                 Same state, same general region, completely different winters. As a Realtor who works both sides of this divide every week, the question isn&apos;t whether you&apos;ll see snow — it&apos;s whether the property you&apos;re considering needs a plow, a snowblower, or just a good shovel and a set of decent tires.
               </p>
 
-              <p className="mb-10">If micro-climate is driving your location decision, the{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">full North Idaho relocation guide</a>{' '}maps it to neighborhoods, commutes, and home prices.</p>
+              <p className="mb-10">If micro-climate is driving your location decision, the{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">full North Idaho relocation guide</a>{' '}maps it to neighborhoods, commutes, and home prices.</p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Two North Idahos: Why Rathdrum and Sandpoint Aren&apos;t the Same Winter
@@ -355,7 +355,7 @@ export default function MicroClimatesArticlePage() {
               </p>
               <p className="mb-10">
                 Sandpoint is a different story. The town sits at the north end of Lake Pend Oreille, the deepest lake in Idaho at over 1,150 feet. That body of water acts like a heat reservoir in early winter and a moisture engine all season. Cold Canadian air masses sliding south across the lake pick up moisture and dump it on the north shore — a true lake-effect pattern that the{' '}
-                <a href="https://www.weather.gov/otx/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">National Weather Service Spokane Forecast Office</a>{' '}
+                <a href="https://www.weather.gov/otx/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">National Weather Service Spokane Forecast Office</a>{' '}
                 tracks closely every season. Add the immediate rise of the Selkirk and Cabinet ranges directly behind town, and you have a textbook orographic snow zone. Bonner County&apos;s snow belt reputation isn&apos;t marketing — it&apos;s terrain physics.
               </p>
 
@@ -364,14 +364,14 @@ export default function MicroClimatesArticlePage() {
               </h2>
               <p className="mb-6">
                 For out-of-state buyers, the Rathdrum Prairie is usually the pleasant surprise. According to BestPlaces climate data sourced from NOAA station records,{' '}
-                <a href="https://www.bestplaces.net/climate/city/idaho/rathdrum" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Rathdrum averages about 41 inches of snow per year</a> and{' '}
-                <a href="https://www.bestplaces.net/climate/city/idaho/post_falls" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Post Falls averages roughly 40 inches</a>. For comparison, the U.S. average is 28 inches — so yes, more than most places, but a far cry from Minneapolis or Buffalo.
+                <a href="https://www.bestplaces.net/climate/city/idaho/rathdrum" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Rathdrum averages about 41 inches of snow per year</a> and{' '}
+                <a href="https://www.bestplaces.net/climate/city/idaho/post_falls" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Post Falls averages roughly 40 inches</a>. For comparison, the U.S. average is 28 inches — so yes, more than most places, but a far cry from Minneapolis or Buffalo.
               </p>
               <p className="mb-4">Here&apos;s what that actually looks like on the ground:</p>
 
               <div className="my-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm overflow-hidden">
                 <div className="px-6 py-4 border-b border-[#E8DDD0]">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">Prairie Winter — Month by Month</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416]">Prairie Winter — Month by Month</p>
                 </div>
                 <div className="divide-y divide-[#E8DDD0]">
                   {prairieMonths.map((row) => (
@@ -392,7 +392,7 @@ export default function MicroClimatesArticlePage() {
               </h3>
               <p className="mb-6">
                 For a standard subdivision lot with a two-car driveway, almost never. A good snow shovel and a $400–$800 single-stage electric or gas snowblower handle nearly every storm we get. The City of Coeur d&apos;Alene&apos;s published{' '}
-                <a href="https://www.cdaid.org/files/Engineering/2023-24_Snow_Plan.pdf" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">snow plan</a>{' '}
+                <a href="https://www.cdaid.org/files/Engineering/2023-24_Snow_Plan.pdf" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">snow plan</a>{' '}
                 says crews initiate plowing operations once accumulation reaches 4 to 5 inches on city streets — which gives you a sense of the scale we plan for. Most prairie storms come in under that threshold.
               </p>
               <p className="mb-10">
@@ -437,9 +437,9 @@ export default function MicroClimatesArticlePage() {
               </h2>
               <p className="mb-6">
                 The other thing out-of-state buyers underestimate is how aggressively Idaho maintains its primary winter routes. The{' '}
-                <a href="https://itd.idaho.gov/travel/winter-driving/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho Transportation Department</a>{' '}
+                <a href="https://itd.idaho.gov/travel/winter-driving/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho Transportation Department</a>{' '}
                 runs a fleet of more than 400 snowplows covering roughly 13,000 lane miles statewide, with District 1 handling the entire Panhandle including US-95, I-90, and the major state routes connecting Coeur d&apos;Alene to Sandpoint and beyond. ITD&apos;s{' '}
-                <a href="https://511.idaho.gov/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho 511 system</a>{' '}
+                <a href="https://511.idaho.gov/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho 511 system</a>{' '}
                 — accessible by dialing 511 or visiting the website — gives real-time road conditions, plow camera feeds, and closure alerts. I recommend bookmarking it before your first winter.
               </p>
               <div className="my-6 space-y-4">
@@ -455,7 +455,7 @@ export default function MicroClimatesArticlePage() {
                 ))}
               </div>
               <p className="mb-10">
-                When I show acreage north of Hayden or out past Athol, the first question I ask the listing agent isn&apos;t about <a href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#C4842A] hover:underline">the well or the septic</a>. It&apos;s <em>who plows this road in February?</em>
+                When I show acreage north of Hayden or out past Athol, the first question I ask the listing agent isn&apos;t about <a href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#8B5416] hover:underline">the well or the septic</a>. It&apos;s <em>who plows this road in February?</em>
               </p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -468,7 +468,7 @@ export default function MicroClimatesArticlePage() {
                     desc: (
                       <>
                         Declares a snow emergency once accumulation hits 3 inches in a 24-hour period or when the National Weather Service issues a winter storm warning, per the{' '}
-                        <a href="https://www.rathdrum.gov/pview.aspx?id=273&catid=0" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">city&apos;s published snow removal ordinance</a>. Vehicles must be off the street during a declared emergency or face a $150 citation and possible tow.
+                        <a href="https://www.rathdrum.gov/pview.aspx?id=273&catid=0" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">city&apos;s published snow removal ordinance</a>. Vehicles must be off the street during a declared emergency or face a $150 citation and possible tow.
                       </>
                     ),
                   },
@@ -503,7 +503,7 @@ export default function MicroClimatesArticlePage() {
                 There are a lot of great Realtors in North Idaho. What I bring to climate-sensitive buyers is a road-tested map of which neighborhoods drift, which private roads get reliably plowed, which subdivisions have HOA snow removal built into dues, and which properties have south-facing driveways that melt themselves versus north-facing slopes that don&apos;t see sun until April. That&apos;s the kind of granular, lived-in knowledge you only get from showing homes through five or six full winters, not from a relocation guide.
               </p>
               <p className="mb-10">
-                If you&apos;re planning a move to Kootenai or Bonner County and want a straight answer on what winter actually looks like at the specific address you&apos;re considering, <a href="/contact" className="text-[#C4842A] hover:underline">reach out</a>. I&apos;ll pull the historical snow data for that zip code, tell you who plows the road, and walk you through what equipment the current owners actually use. No pressure, no scripted relocation pitch — just the real picture.
+                If you&apos;re planning a move to Kootenai or Bonner County and want a straight answer on what winter actually looks like at the specific address you&apos;re considering, <a href="/contact" className="text-[#8B5416] hover:underline">reach out</a>. I&apos;ll pull the historical snow data for that zip code, tell you who plows the road, and walk you through what equipment the current owners actually use. No pressure, no scripted relocation pitch — just the real picture.
               </p>
 
               {/* FAQ */}
@@ -545,18 +545,18 @@ export default function MicroClimatesArticlePage() {
                             style={{ width: `${(row.inches / 300) * 100}%` }}
                           />
                         </div>
-                        <p className="font-dm-sans text-xs text-[#6B7A8D] mt-1">{row.note}</p>
+                        <p className="font-dm-sans text-xs text-[#96A5B8] mt-1">{row.note}</p>
                       </div>
                     ))}
                   </div>
-                  <p className="font-dm-sans text-xs text-[#6B7A8D] mt-5 pt-4 border-t border-[#2C2A27]">
+                  <p className="font-dm-sans text-xs text-[#96A5B8] mt-5 pt-4 border-t border-[#2C2A27]">
                     Sources: BestPlaces/NOAA station data; Schweitzer Mountain Resort.
                   </p>
                 </div>
 
                 {/* Quick Facts */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Quick Reference</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Quick Reference</p>
                   <div className="space-y-3">
                     {[
                       { label: 'Prairie ground cover', value: '30–60 days (broken stretches)' },
@@ -568,8 +568,8 @@ export default function MicroClimatesArticlePage() {
                       { label: 'ITD snowplow fleet', value: '400+ statewide' },
                     ].map((item) => (
                       <div key={item.label} className="border-t border-[#E8DDD0] pt-3 first:border-0 first:pt-0">
-                        <p className="font-dm-sans text-xs text-[#9A9590] uppercase tracking-wide mb-0.5">{item.label}</p>
-                        <p className="font-dm-sans text-xs text-[#C4842A] font-semibold">{item.value}</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] uppercase tracking-wide mb-0.5">{item.label}</p>
+                        <p className="font-dm-sans text-xs text-[#8B5416] font-semibold">{item.value}</p>
                       </div>
                     ))}
                   </div>
@@ -577,42 +577,42 @@ export default function MicroClimatesArticlePage() {
 
                 {/* About Shirin */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Agent</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Agent</p>
                   <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp, Licensed REALTOR® at Berkshire Hathaway HomeServices Jacklin Real Estate" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                   <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                  <p className="font-dm-sans text-xs text-[#9A9590] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                  <p className="font-dm-sans text-xs text-[#66605A] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
                   <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed mb-4">
                     Shirin works both the Rathdrum Prairie and Bonner County markets every week. She can tell you who plows the road, which driveways face south, and what the current owners actually use for snow removal.
                   </p>
-                  <a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+                  <a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Ask Shirin
                   </a>
                 </div>
 
                 {/* Related Articles */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Articles</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Articles</p>
                   <div className="space-y-4">
                     <a href="/articles/best-places-to-live-north-idaho-leaving-california" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Best Places to Live in North Idaho for People Leaving California</p>
-                      <p className="font-dm-sans text-xs text-[#9A9590] mt-1">CDA, Post Falls, Hayden, Sandpoint compared</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Best Places to Live in North Idaho for People Leaving California</p>
+                      <p className="font-dm-sans text-xs text-[#66605A] mt-1">CDA, Post Falls, Hayden, Sandpoint compared</p>
                     </a>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/areas/sandpoint-idaho" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Sandpoint Idaho Real Estate</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Market overview and area guide</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Sandpoint Idaho Real Estate</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Market overview and area guide</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/areas/rathdrum-idaho" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Rathdrum Idaho Real Estate</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Prairie living, what to know</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Rathdrum Idaho Real Estate</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Prairie living, what to know</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Price breakdown by budget, 2026</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Price breakdown by budget, 2026</p>
                       </a>
                     </div>
                   </div>
@@ -638,7 +638,7 @@ export default function MicroClimatesArticlePage() {
             I&apos;ll pull the historical snow data for that zip code, tell you who plows the road, and walk you through what equipment the current owners actually use.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+            <a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Get in Touch
             </a>
             <a href="/areas/sandpoint-idaho" className="border border-[#5C5650] hover:border-[#9A9590] text-[#C4BDB4] hover:text-[#FAFAF8] font-dm-sans font-semibold py-4 px-8 transition-colors">

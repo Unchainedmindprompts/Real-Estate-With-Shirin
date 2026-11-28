@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { EMAIL, PHONE, PHONE_DISPLAY } from '@/lib/schema-ids'
+import { EMAIL, PHONE, PHONE_DISPLAY } from '@/lib/business'
+import { hasValidContactMethod } from '@/lib/inquiry-validation'
 
 const TIME_SLOTS = [
   'Morning (9am–12pm PT)',
@@ -41,8 +42,17 @@ export default function EditorialContactForm() {
     if (sending.current || status === 'accepted') return
     setError('')
 
-    if (!formData.name.trim() || !formData.email.trim() || !formData.helpType) {
-      setError('Please enter your name, email, and how Shirin can help.')
+    if (!formData.name.trim() || !formData.helpType) {
+      setError('Please enter your name and select how Shirin can help.')
+      return
+    }
+
+    if (!hasValidContactMethod({ email: formData.email, phone: formData.phone })) {
+      setError(
+        mode === 'call'
+          ? 'Please enter a valid phone number (or email address) so Shirin can reach you.'
+          : 'Please enter a valid phone number or email address so Shirin can reply.',
+      )
       return
     }
 
@@ -120,7 +130,7 @@ export default function EditorialContactForm() {
         </button>
       </div>
 
-      <form method="post" action="/api/contact" onSubmit={handleSubmit} className="ed-form-grid" aria-busy={status === 'sending'}>
+      <form method="post" action="/api/contact" onSubmit={handleSubmit} noValidate className="ed-form-grid" aria-busy={status === 'sending'}>
         <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', overflow: 'hidden' }}>
           <label htmlFor="ed-contact-website">Leave this field empty</label>
           <input id="ed-contact-website" name="website" type="text" autoComplete="off" tabIndex={-1} value={formData.website} onChange={handleChange} maxLength={200} />
@@ -132,13 +142,13 @@ export default function EditorialContactForm() {
         </div>
 
         <div className="ed-field">
-          <label htmlFor="email">Email *</label>
-          <input id="email" name="email" type="email" autoComplete="email" maxLength={254} required value={formData.email} onChange={handleChange} placeholder="you@example.com" disabled={!ready || status === 'sending' || status === 'accepted'} />
+          <label htmlFor="phone">{mode === 'call' ? 'Phone (or Email) *' : 'Phone'}</label>
+          <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} value={formData.phone} onChange={handleChange} placeholder="(208) 555-0199" disabled={!ready || status === 'sending' || status === 'accepted'} />
         </div>
 
         <div className="ed-field">
-          <label htmlFor="phone">Phone</label>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} value={formData.phone} onChange={handleChange} placeholder="(208) 555-0199" disabled={!ready || status === 'sending' || status === 'accepted'} />
+          <label htmlFor="email">{mode === 'call' ? 'Email (optional)' : 'Email (or Phone) *'}</label>
+          <input id="email" name="email" type="email" autoComplete="email" maxLength={254} value={formData.email} onChange={handleChange} placeholder="name@domain.com" disabled={!ready || status === 'sending' || status === 'accepted'} />
         </div>
 
         <div className="ed-field">
@@ -205,7 +215,7 @@ export default function EditorialContactForm() {
 
         {status === 'accepted' && (
           <div role="status" className="ed-field is-full" style={{ color: 'var(--forest)', fontSize: '14px', lineHeight: 1.65 }}>
-            <p>Your inquiry was accepted for email delivery to Shirin. Thank you for reaching out.</p>
+            <p>Your inquiry was accepted for delivery to Shirin. Thank you for reaching out.</p>
             <p style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>Reference: {reference}</p>
           </div>
         )}

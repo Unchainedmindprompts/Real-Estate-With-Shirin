@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/sell-before-holidays-or-wait-until-spring-north-idaho'
 const sources = [
   { label: 'National Association of REALTORS, Economists Outlook, December Market Dynamics: Sales, Inventory, and Buyer Trends (checked November 7, 2026): historical national seasonal averages show December is usually the month with the fewest homes for sale, inventory typically drops about 9.4% from November to December, average existing home sales typically rise about 3.9% from November to December and then fall about 27.2% in January, December prices average about 0.5% higher than November which NAR attributes to fewer listings, first time buyers average about 31.8% of sales and all cash buyers about 21.7%, and NAR attributes December motivated buyers to year end tax incentives, January job relocations, and families wanting a child in a new school for the second term', url: 'https://www.nar.realtor/news/economists-outlook/decembers-market-dynamics-sales-inventory-and-buyer-trends' },
@@ -131,22 +131,22 @@ const cityRows = [
 export default function SellHolidaysOrSpringPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Sell Before the Holidays or Wait?</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Seller Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">9 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Seller Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">9 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Sell Before the Holidays or Wait Until Spring? A North Idaho Seller’s Guide
@@ -161,7 +161,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 7, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 7, 2026</p>
 </div>
 </div>
 </div>
@@ -173,22 +173,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">-9.4%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Typical Inventory Drop, Nov to Dec</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Fewest listings month · NAR, national historical</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Fewest listings month · NAR, national historical</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">+3.9%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Typical Sales Rise, Nov to Dec</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Motivated buyers · NAR, national historical</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Motivated buyers · NAR, national historical</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">+16.7%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">More Views, Best Spring Week</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Vs average week · Realtor.com, national</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Vs average week · Realtor.com, national</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$569,900</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Kootenai Median Sale Price, YTD</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Up 4.3% · Sales up 4.0% · CRR September</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Up 4.3% · Sales up 4.0% · CRR September</p>
 </div>
 </div>
 </div>
@@ -200,7 +200,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Start with what this guide is not. It is not a pitch to list immediately, and it makes no guarantee about the spring 2027 market. No source on file measures a North Idaho seasonal premium or discount, so no such figure appears here. The national seasonal figures below stay national and labeled every time they are used. The local figures are the latest on file, with their windows stated. If your decision needs a number that is not here, that is because it has not been verified, not because it was left out by accident.
 </p>
-<p className="mb-10">This guide is built from published data and this site published figures only. It adds no firsthand showing, offer, or seller anecdotes, because no notes from Shirin were on file for this article when it was built, and none have been invented. For the pricing side, see{' '}<a href="/articles/selling-a-home-north-idaho-what-your-home-is-worth" className="text-[#C4842A] hover:underline">Selling a Home in North Idaho: What Your Home Is Worth</a>,{' '}<a href="/articles/north-idaho-housing-market-update" className="text-[#C4842A] hover:underline">the North Idaho housing market update</a>, and{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">the flagship city comparison</a>.</p>
+<p className="mb-10">This guide is built from published data and this site published figures only. It adds no firsthand showing, offer, or seller anecdotes, because no notes from Shirin were on file for this article when it was built, and none have been invented. For the pricing side, see{' '}<a href="/articles/selling-a-home-north-idaho-what-your-home-is-worth" className="text-[#8B5416] hover:underline">Selling a Home in North Idaho: What Your Home Is Worth</a>,{' '}<a href="/articles/north-idaho-housing-market-update" className="text-[#8B5416] hover:underline">the North Idaho housing market update</a>, and{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship city comparison</a>.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 December Is Not January
 </h2>
@@ -241,7 +241,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.dom}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Homes.com, last 12 months, baseline published October 25, 2026 and re-verified October 28, 2026. Average days on market here is an annual average for each city. It frames how long a listing normally takes in that city. It is not a winter figure and must not be read as one.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Homes.com, last 12 months, baseline published October 25, 2026 and re-verified October 28, 2026. Average days on market here is an annual average for each city. It frames how long a listing normally takes in that city. It is not a winter figure and must not be read as one.</p>
 </div>
 <p className="mb-10">
                 Use the table for pacing, not for seasonality. If you list before the holidays in Hayden or Post Falls, where the annual average is close to a month, a well priced home is working against a normally fast baseline. In Sandpoint, at 62 average days, patience is already part of that market in any season. Neither baseline tells you what winter adds or subtracts in that city, because no verified seasonal split by city exists on file.
@@ -310,7 +310,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -320,7 +320,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: National Association of REALTORS (historical December seasonality, national), Realtor.com Research (best week seasonal research and October 2026 national report), Freddie Mac Primary Mortgage Market Survey (national, as of November 5, 2026), Coeur d’Alene Regional REALTORS September 2026 Market Snapshot (Kootenai County, data as of October 5, 2026), and this site published market update and selling guide, as detailed in Sources and Scope above. Confirm the current local snapshot before you act on any figure here.
 </p>
 </article>
@@ -345,43 +345,43 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through Your Timing
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/selling-a-home-north-idaho-what-your-home-is-worth" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Selling a Home in North Idaho: What Your Home Is Worth</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Pricing from closed sales, city by city</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Selling a Home in North Idaho: What Your Home Is Worth</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Pricing from closed sales, city by city</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/sellers" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Selling a Home in Northern Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The seller hub for North Idaho homeowners</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Selling a Home in Northern Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The seller hub for North Idaho homeowners</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-housing-market-update" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Housing Market Update</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The five city baseline this guide builds on</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Housing Market Update</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The five city baseline this guide builds on</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d’Alene Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for the largest of the five markets</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d’Alene Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for the largest of the five markets</p>
 </a>
 </div>
 </div>
@@ -402,7 +402,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Bring your home and your deadline, and we will weigh December motivated buyers and thin competition against spring views, pace, and seller surge, on your numbers.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

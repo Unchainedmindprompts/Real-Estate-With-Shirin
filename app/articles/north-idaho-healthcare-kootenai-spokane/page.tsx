@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
   title: 'North Idaho Healthcare Guide: Kootenai Health, Northwest Specialty & Spokane Commutes | Shirin Abplanalp',
@@ -295,24 +295,24 @@ const faqs = [
 export default function NorthIdahoHealthcarePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
-            <a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+            <a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">North Idaho Healthcare Guide</span>
           </nav>
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Senior Real Estate</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">14 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">May 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Senior Real Estate</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">14 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">May 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Navigating Healthcare in Kootenai County: Regional Care vs. Spokane Commutes
@@ -328,7 +328,7 @@ export default function NorthIdahoHealthcarePage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 23, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 23, 2026</p>
             </div>
           </div>
         </div>
@@ -341,22 +341,22 @@ export default function NorthIdahoHealthcarePage() {
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">330</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Kootenai Health Beds</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Regional medical center</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Regional medical center</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Level II</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">ACS Trauma Center</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Only one in the region</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Only one in the region</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">40+</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Kootenai Clinic Sites</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Primary &amp; specialty care</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Primary &amp; specialty care</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">~$80</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Life Flight / Year</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Household membership</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Household membership</p>
             </div>
           </div>
         </div>
@@ -382,19 +382,19 @@ export default function NorthIdahoHealthcarePage() {
 
               <p className="mb-6">
                 The honest answer most retirees moving to Dalton Gardens, Hayden Lake, or Post Falls don&apos;t get from a relocation brochure is this: for the overwhelming majority of medical needs — including major trauma, cardiac care, cancer treatment, joint replacement, and complex surgery — <strong className="text-[#1C1A17]">you do not need to drive to Spokane</strong>.{' '}
-                <a href="https://www.kh.org" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Kootenai Health</a>{' '}
+                <a href="https://www.kh.org" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Kootenai Health</a>{' '}
                 in Coeur d&apos;Alene is the only American College of Surgeons-verified Level II Trauma Center in the entire Inland Northwest region of Idaho, and it carries the same Level II designation from the Idaho Time Sensitive Emergency System. Add Northwest Specialty Hospital in Post Falls for elective surgical care and outpatient imaging, multiple specialty clinics across Hayden, Coeur d&apos;Alene, and Post Falls, plus{' '}
-                <a href="https://www.lifeflight.org/newsroom/life-flight-network-to-add-helicopter-critical-care-transport-base-to-coeur-dalene-idaho" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Life Flight Network&apos;s helicopter base now stationed in Coeur d&apos;Alene</a>,
+                <a href="https://www.lifeflight.org/newsroom/life-flight-network-to-add-helicopter-critical-care-transport-base-to-coeur-dalene-idaho" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Life Flight Network&apos;s helicopter base now stationed in Coeur d&apos;Alene</a>,
                 and you have a healthcare ecosystem that&apos;s substantially more capable than most relocating retirees realize.
               </p>
 
-              <p className="mb-10">Healthcare access is a key factor for many relocating families and buyers after 55. The{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">complete North Idaho relocation guide</a>{' '}covers all the major relocation considerations in one place.</p>
+              <p className="mb-10">Healthcare access is a key factor for many relocating families and buyers after 55. The{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">complete North Idaho relocation guide</a>{' '}covers all the major relocation considerations in one place.</p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Kootenai Health: The Anchor of Regional Care
               </h2>
               <p className="mb-6">
-                <a href="https://www.kh.org" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Kootenai Health</a>{' '}
+                <a href="https://www.kh.org" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Kootenai Health</a>{' '}
                 is a <strong className="text-[#1C1A17]">330-bed regional medical center</strong> located at 2003 Kootenai Health Way in Coeur d&apos;Alene. It serves as the primary hospital for Kootenai, Bonner, Boundary, Benewah, and Shoshone counties in Idaho — and pulls patients from eastern Washington and western Montana as well. It&apos;s owned by the city of Coeur d&apos;Alene and operates as a not-for-profit.
               </p>
               <p className="mb-4">The trauma designation is the headline:</p>
@@ -404,7 +404,7 @@ export default function NorthIdahoHealthcarePage() {
                   { bold: 'Level II Trauma Center, Idaho Time Sensitive Emergency (TSE) System designated.', rest: ' The state-level designation administered through the Idaho Department of Health and Welfare.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <span className="text-[#C4842A] font-semibold mt-1 flex-shrink-0">→</span>
+                    <span className="text-[#8B5416] font-semibold mt-1 flex-shrink-0">→</span>
                     <span><strong className="text-[#1C1A17]">{item.bold}</strong>{item.rest}</span>
                   </div>
                 ))}
@@ -419,7 +419,7 @@ export default function NorthIdahoHealthcarePage() {
               <div className="my-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm overflow-hidden mb-8">
                 {kootenaiServices.map((item, i) => (
                   <div key={i} className="px-6 py-4 border-b border-[#E8DDD0] last:border-0 flex gap-4">
-                    <span className="text-[#C4842A] font-semibold flex-shrink-0 mt-0.5">→</span>
+                    <span className="text-[#8B5416] font-semibold flex-shrink-0 mt-0.5">→</span>
                     <div>
                       <span className="font-dm-sans text-sm font-semibold text-[#1C1A17]">{item.label}</span>
                       <span className="font-dm-sans text-sm text-[#5C5650]"> — {item.detail}</span>
@@ -435,7 +435,7 @@ export default function NorthIdahoHealthcarePage() {
                 Northwest Specialty Hospital and the Post Falls Network
               </h2>
               <p className="mb-6">
-                <a href="https://northwestspecialtyhospital.com" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Northwest Specialty Hospital</a>{' '}
+                <a href="https://northwestspecialtyhospital.com" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Northwest Specialty Hospital</a>{' '}
                 at 1593 East Polston Avenue in Post Falls is the second pillar of regional care, and it&apos;s the one most often missed in casual relocation research. It&apos;s a physician-owned specialty hospital focused on elective surgical care, with a regional reputation that has earned it &ldquo;Best Hospital in North Idaho&rdquo; recognition in local rankings.
               </p>
               <div className="my-6 space-y-3 mb-8">
@@ -447,7 +447,7 @@ export default function NorthIdahoHealthcarePage() {
                   { bold: 'Comprehensive outpatient imaging', rest: ' — CT, ultrasound, DXA bone density, X-ray, interventional radiology, walk-in X-ray Monday–Saturday' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <span className="text-[#C4842A] font-semibold mt-1 flex-shrink-0">→</span>
+                    <span className="text-[#8B5416] font-semibold mt-1 flex-shrink-0">→</span>
                     <span><strong className="text-[#1C1A17]">{item.bold}</strong>{item.rest}</span>
                   </div>
                 ))}
@@ -462,7 +462,7 @@ export default function NorthIdahoHealthcarePage() {
               <div className="space-y-6 mb-10">
                 {spokaneCases.map((item) => (
                   <div key={item.num} className="border-l-2 border-[#C4842A] pl-5 flex gap-4 items-start">
-                    <span className="font-cormorant text-xl text-[#C4842A] font-semibold flex-shrink-0">{item.num}</span>
+                    <span className="font-cormorant text-xl text-[#8B5416] font-semibold flex-shrink-0">{item.num}</span>
                     <div>
                       <p className="font-dm-sans font-semibold text-[#1C1A17] mb-1">{item.title}</p>
                       <p>{item.detail}</p>
@@ -476,19 +476,19 @@ export default function NorthIdahoHealthcarePage() {
               </h2>
               <div className="my-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm overflow-hidden mb-6">
                 <div className="px-6 py-3 border-b border-[#E8DDD0]">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">Drive Times — North Idaho to Spokane</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416]">Drive Times — North Idaho to Spokane</p>
                 </div>
                 {driveTimes.map((row) => (
                   <div key={row.from} className="px-6 py-4 border-b border-[#E8DDD0] last:border-0 flex justify-between items-center gap-4">
                     <div>
                       <span className="font-dm-sans text-sm font-semibold text-[#1C1A17]">{row.from}</span>
-                      <span className="font-dm-sans text-xs text-[#9A9590] ml-2">to {row.to}</span>
+                      <span className="font-dm-sans text-xs text-[#66605A] ml-2">to {row.to}</span>
                     </div>
-                    <span className="font-dm-sans text-sm font-semibold text-[#C4842A] flex-shrink-0">{row.time}</span>
+                    <span className="font-dm-sans text-sm font-semibold text-[#8B5416] flex-shrink-0">{row.time}</span>
                   </div>
                 ))}
                 <div className="px-6 py-3 bg-[#EDE6DA]">
-                  <p className="font-dm-sans text-xs text-[#9A9590]">Via I-90. Winter storms can extend times by 30–50%. All times approximate.</p>
+                  <p className="font-dm-sans text-xs text-[#66605A]">Via I-90. Winter storms can extend times by 30–50%. All times approximate.</p>
                 </div>
               </div>
 
@@ -496,7 +496,7 @@ export default function NorthIdahoHealthcarePage() {
                 Life Flight Network and air ambulance access
               </h3>
               <p className="mb-6">
-                <a href="https://www.lifeflight.org" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Life Flight Network</a>{' '}
+                <a href="https://www.lifeflight.org" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Life Flight Network</a>{' '}
                 operates a critical care transport service across Oregon, Washington, Idaho, and Montana, with dispatch at <strong className="text-[#1C1A17]">(800) 232-0911</strong>. The addition of a helicopter base in Coeur d&apos;Alene means that for the rare scenarios requiring Spokane-level care from a non-ambulatory patient — a pediatric trauma case, a stroke patient needing immediate transfer, or a complex obstetric case — air transport is available within minutes rather than relying on ground ambulance through traffic.
               </p>
               <p className="mb-10">
@@ -525,7 +525,7 @@ export default function NorthIdahoHealthcarePage() {
                 </div>
                 <div className="border-l-2 border-[#C4842A] pl-5">
                   <p><strong className="text-[#1C1A17]">Idaho is generally a lower-cost healthcare state than Washington.</strong> For retirees who haven&apos;t yet enrolled in Medicare, individual market insurance through{' '}
-                  <a href="https://your.idaho.gov" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">your.idaho.gov</a>{' '}
+                  <a href="https://your.idaho.gov" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">your.idaho.gov</a>{' '}
                   tends to be modestly cheaper than equivalent coverage on the Washington exchange.</p>
                 </div>
               </div>
@@ -583,38 +583,38 @@ export default function NorthIdahoHealthcarePage() {
                     <div>
                       <a href="https://www.kh.org" target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm font-semibold text-[#FAFAF8] hover:text-[#C4842A] transition-colors">Kootenai Health</a>
                       <p className="font-dm-sans text-xs text-[#C4842A] mt-0.5">Level II ACS Trauma Center · 330 beds</p>
-                      <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">2003 Kootenai Health Way, Coeur d&apos;Alene</p>
+                      <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">2003 Kootenai Health Way, Coeur d&apos;Alene</p>
                     </div>
                     <div className="border-t border-[#2C2A27] pt-4">
                       <a href="https://northwestspecialtyhospital.com" target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm font-semibold text-[#FAFAF8] hover:text-[#C4842A] transition-colors">Northwest Specialty Hospital</a>
                       <p className="font-dm-sans text-xs text-[#C4842A] mt-0.5">Elective surgery · Open MRI · Imaging</p>
-                      <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">1593 E Polston Ave, Post Falls</p>
+                      <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">1593 E Polston Ave, Post Falls</p>
                     </div>
                     <div className="border-t border-[#2C2A27] pt-4">
                       <a href="https://www.providence.org/locations/wa/sacred-heart-medical-center" target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm font-semibold text-[#FAFAF8] hover:text-[#C4842A] transition-colors">Providence Sacred Heart</a>
                       <p className="font-dm-sans text-xs text-[#C4842A] mt-0.5">Pediatric trauma · Transplant · Spokane</p>
-                      <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">101 W 8th Ave, Spokane WA</p>
+                      <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">101 W 8th Ave, Spokane WA</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Drive Times */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Drive Times to Spokane</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Drive Times to Spokane</p>
                   <div className="space-y-3">
                     {driveTimes.map((row) => (
                       <div key={row.from} className="border-t border-[#E8DDD0] pt-3 first:border-0 first:pt-0 flex justify-between items-center">
                         <p className="font-dm-sans text-xs text-[#5C5650]">{row.from}</p>
-                        <p className="font-dm-sans text-xs font-semibold text-[#C4842A]">{row.time}</p>
+                        <p className="font-dm-sans text-xs font-semibold text-[#8B5416]">{row.time}</p>
                       </div>
                     ))}
                   </div>
-                  <p className="font-dm-sans text-xs text-[#9A9590] mt-3 pt-3 border-t border-[#E8DDD0]">Via I-90. Add 30–50% in winter storms.</p>
+                  <p className="font-dm-sans text-xs text-[#66605A] mt-3 pt-3 border-t border-[#E8DDD0]">Via I-90. Add 30–50% in winter storms.</p>
                 </div>
 
                 {/* Key Links */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Key Resources</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Key Resources</p>
                   <div className="space-y-4">
                     {[
                       { name: 'Kootenai Health — Trauma Services', url: 'https://www.kh.org/level-ii-trauma', desc: 'ACS Level II designation details' },
@@ -624,8 +624,8 @@ export default function NorthIdahoHealthcarePage() {
                       { name: 'Idaho TSE Designations', url: 'https://healthandwelfare.idaho.gov/providers/idaho-time-sensitive-emergency/idaho-tse-facility-designations', desc: 'State trauma center registry' },
                     ].map((link) => (
                       <div key={link.name} className="border-t border-[#E8DDD0] pt-3 first:border-0 first:pt-0">
-                        <a href={link.url} target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm font-semibold text-[#C4842A] hover:underline">{link.name}</a>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-0.5">{link.desc}</p>
+                        <a href={link.url} target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm font-semibold text-[#8B5416] hover:underline">{link.name}</a>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-0.5">{link.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -633,54 +633,54 @@ export default function NorthIdahoHealthcarePage() {
 
                 {/* About Shirin */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Agent</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Agent</p>
                   <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp, Licensed REALTOR® at Berkshire Hathaway HomeServices Jacklin Real Estate" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                   <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                  <p className="font-dm-sans text-xs text-[#9A9590] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                  <p className="font-dm-sans text-xs text-[#66605A] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
                   <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed mb-4">
                     Shirin holds the SRES® designation and specializes in working with relocating retirees. The healthcare conversation happens at the start of every search, not the end.
                   </p>
-                  <a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+                  <a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Ask Shirin
                   </a>
                 </div>
 
                 {/* Related Articles */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Articles</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Articles</p>
                   <div className="space-y-4">
                     <a href="/articles/55-plus-single-level-new-construction-post-falls-idaho" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">55+ &amp; Single-Level New Construction in Post Falls</p>
-                      <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Trutina 55+ ($415K–$527K) vs. all-ages ranchers near NW Specialty</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">55+ &amp; Single-Level New Construction in Post Falls</p>
+                      <p className="font-dm-sans text-xs text-[#66605A] mt-1">Trutina 55+ ($415K–$527K) vs. all-ages ranchers near NW Specialty</p>
                     </a>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/areas/post-falls-idaho/new-construction" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls New Construction Hub</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">All 10 active Post Falls subdivisions, builders &amp; 2026 prices</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls New Construction Hub</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">All 10 active Post Falls subdivisions, builders &amp; 2026 prices</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/about" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">About Shirin Abplanalp</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">SRES® Certified · 100+ Transactions · 11 Years in Real Estate</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">About Shirin Abplanalp</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">SRES® Certified · 100+ Transactions · 11 Years in Real Estate</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/north-idaho-school-districts-open-enrollment-charters" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Schools Guide: Districts, Charters & Open Enrollment</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">For families relocating with school-age kids</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Schools Guide: Districts, Charters & Open Enrollment</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">For families relocating with school-age kids</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/spokane-vs-coeur-dalene-which-is-right-for-you" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Spokane vs. Coeur d&apos;Alene: Why So Many Buyers End Up on the Idaho Side</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Taxes, prices, and lifestyle compared</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Spokane vs. Coeur d&apos;Alene: Why So Many Buyers End Up on the Idaho Side</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Taxes, prices, and lifestyle compared</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/best-places-to-live-north-idaho-leaving-california" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Best Places to Live in North Idaho for People Leaving California</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">CdA vs Post Falls vs Hayden vs Sandpoint</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Best Places to Live in North Idaho for People Leaving California</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">CdA vs Post Falls vs Hayden vs Sandpoint</p>
                       </a>
                     </div>
                   </div>
@@ -706,7 +706,7 @@ export default function NorthIdahoHealthcarePage() {
             I&apos;ll walk through your current specialists, ongoing treatments, and mobility considerations — then we look at homes through that lens instead of treating healthcare as an afterthought.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+            <a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Get in Touch
             </a>
             <a href="/about" className="border border-[#5C5650] hover:border-[#9A9590] text-[#C4BDB4] hover:text-[#FAFAF8] font-dm-sans font-semibold py-4 px-8 transition-colors">

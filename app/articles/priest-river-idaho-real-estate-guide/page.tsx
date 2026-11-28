@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/priest-river-idaho-real-estate-guide'
 const sources = [
   { label: 'Homes.com: Priest River, ID city guide and housing trends (median sale price $409,000 over the last 12 months, up 4%; median list price $449,000; median single-family sale price $419,950; $335 average price per square foot; 67 sales; 3.6 months of supply; checked October 2026)', url: 'https://www.homes.com/local-guide/priest-river-id/' },
@@ -187,22 +187,22 @@ const marketComparisons = [
 export default function PriestRiverRealEstateGuidePage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Priest River, Idaho Real Estate Guide</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">10 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">10 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Priest River, Idaho: The Affordable Gateway to Pend Oreille
@@ -217,7 +217,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 24, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 24, 2026</p>
 </div>
 </div>
 </div>
@@ -229,22 +229,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$409K</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Median Sale Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Last 12 months · Up 4%</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Last 12 months · Up 4%</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$449K</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Median List Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Homes.com · Oct 2026</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Homes.com · Oct 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$335</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Average Price Per Sq Ft</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Homes.com · Last 12 months</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Homes.com · Last 12 months</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">0.398%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Bonner County Property Tax</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Lowest overall in the panhandle</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Lowest overall in the panhandle</p>
 </div>
 </div>
 </div>
@@ -256,7 +256,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 The median sale price for a home in Priest River, Idaho is $409,000 over the last 12 months, up 4% year-over-year (Homes.com, checked October 2026). The median list price is $449,000, the median single-family sale price is $419,950, and the median townhouse sale price is $270,000, all from the same Homes.com town data. That median sits about $210,000 below Sandpoint at $619,080, about $111,000 below Rathdrum at $520,000, and below every other city median published in this series. Priest River is a town of 1,696 people at the 2020 census, at the mouth of the Priest River on the Pend Oreille River in Bonner County, and it is the affordable western gateway to the Pend Oreille corridor: Sandpoint is 22 miles northeast on U.S. Route 2, and Newport, Washington is 7 miles west.
 </p>
-<p className="mb-10">Home prices are one input into the relocation decision. For the full picture across the region, start with{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">the flagship North Idaho city comparison</a>{' '}and the{' '}<a href="/areas/bonner-county" className="text-[#C4842A] hover:underline">Bonner County area guide</a>, then use this article for the town those guides could only describe as running lower than Sandpoint. This is the first Priest River price article on this site, and every figure in it is labeled by source and by whether it is a sale price or a list price.</p>
+<p className="mb-10">Home prices are one input into the relocation decision. For the full picture across the region, start with{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship North Idaho city comparison</a>{' '}and the{' '}<a href="/areas/bonner-county" className="text-[#8B5416] hover:underline">Bonner County area guide</a>, then use this article for the town those guides could only describe as running lower than Sandpoint. This is the first Priest River price article on this site, and every figure in it is labeled by source and by whether it is a sale price or a list price.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Priest River Price Landscape at a Glance
 </h2>
@@ -267,7 +267,7 @@ width={40} height={40} sizes="40px" />
                 The shape of the market is a working town first, and recreation second. In town, the housing stock is older cottages, ranch homes, and newer builds in subdivisions, at prices anchored by that $419,950 single-family median. Outside town, along the Priest River corridor toward the Washington border and on the roads north, parcels get larger and more rural, which is the pattern our Bonner County guide already published: Priest River and Oldtown run lower than the lake towns, with larger parcels, and are a common landing spot for buyers who want Bonner County acreage without Sandpoint prices. County land data points the same way: land lists at a $37,063 median price per acre in Bonner County (Land.com listing medians, checked October 2026). That is a county listing figure, not a Priest River sale figure, and it belongs in a land search, not in a home price.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   What Each Price Range Typically Gets You in Priest River (2026)
 </h3>
 <div className="space-y-4">
@@ -286,7 +286,7 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Bands described from Homes.com Priest River sale data, last 12 months, checked October 2026: $409,000 median sale, $419,950 median single-family sale, $270,000 median townhouse sale</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Bands described from Homes.com Priest River sale data, last 12 months, checked October 2026: $409,000 median sale, $419,950 median single-family sale, $270,000 median townhouse sale</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 What Does Under $350,000 Get You in Priest River?
@@ -364,17 +364,17 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                 Against the western metros buyers relocate from, the gap widens. The median sale price in Los Angeles County is $975,000, in Orange County approximately $1,200,000, and in Seattle approximately $850,000. A $409,000 Priest River median buys a single-family home with a yard and river access nearby. In those markets, it buys a condo or a small starter home, if it buys in at all. Portland sits at $507,333 and Sacramento at $483,502, both still above Priest River, before the income tax comparison: Oregon&apos;s top rate is 9.9% and California&apos;s is 13.3%, against Idaho&apos;s flat 5.3%.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Median Home Price Comparison: Priest River vs North Idaho and Western Markets (2026)
 </h3>
 <div className="space-y-3">
 {marketComparisons.map((market) => (
 <div key={market.city}>
 <div className="flex justify-between mb-1">
-<span className={`font-dm-sans text-sm ${market.highlight ? 'font-semibold text-[#C4842A]' : 'text-[#1C1A17]'}`}>
+<span className={`font-dm-sans text-sm ${market.highlight ? 'font-semibold text-[#8B5416]' : 'text-[#1C1A17]'}`}>
 {market.city} {market.highlight && '← You are here'}
 </span>
-<span className={`font-dm-sans text-sm font-semibold ${market.highlight ? 'text-[#C4842A]' : 'text-[#1C1A17]'}`}>
+<span className={`font-dm-sans text-sm font-semibold ${market.highlight ? 'text-[#8B5416]' : 'text-[#1C1A17]'}`}>
                           ${market.median.toLocaleString()}
 </span>
 </div>
@@ -390,7 +390,7 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Sources: Homes.com Priest River 12-month median sale price, checked October 2026; Homes.com 12-month median sale prices as published in this site&apos;s Sandpoint, Hayden, Rathdrum, Post Falls, and Coeur d&apos;Alene price articles; Redfin and Zillow medians for comparison metros, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Sources: Homes.com Priest River 12-month median sale price, checked October 2026; Homes.com 12-month median sale prices as published in this site&apos;s Sandpoint, Hayden, Rathdrum, Post Falls, and Coeur d&apos;Alene price articles; Redfin and Zillow medians for comparison metros, 2026</p>
 </div>
 <div className="my-8 p-6 bg-[#1C1A17] rounded-sm">
 <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
@@ -400,17 +400,17 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 <div className="text-center p-4 bg-[#2C2A27] rounded-sm">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">5.3%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Idaho</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D]">Flat Rate</p>
+<p className="font-dm-sans text-xs text-[#96A5B8]">Flat Rate</p>
 </div>
 <div className="text-center p-4 bg-[#2C2A27] rounded-sm">
 <p className="font-cormorant text-3xl text-[#9A9590] font-semibold">9.9%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Oregon</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D]">Top Rate</p>
+<p className="font-dm-sans text-xs text-[#96A5B8]">Top Rate</p>
 </div>
 <div className="text-center p-4 bg-[#2C2A27] rounded-sm">
 <p className="font-cormorant text-3xl text-[#9A9590] font-semibold">13.3%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1">California</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D]">Top Rate</p>
+<p className="font-dm-sans text-xs text-[#96A5B8]">Top Rate</p>
 </div>
 </div>
 <div className="border-t border-[#2C2A27] pt-4">
@@ -460,7 +460,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -470,7 +470,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Homes.com Priest River market data (checked October 2026), Wikipedia for census population and geography, the National Center for Education Statistics for West Bonner County School District 83, Realtor.com cited only in the boundary discussion, Bonner County, and Land.com for the county land listing median, as detailed in Sources and Scope above. Market conditions change, so contact Shirin for the most current figures specific to your price range.
 </p>
 </article>
@@ -494,49 +494,49 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     What Does My Budget Get Me?
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/bonner-county" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Bonner County Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The county guide: Sandpoint, Priest River, Priest Lake, and Schweitzer</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Bonner County Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The county guide: Sandpoint, Priest River, Priest Lake, and Schweitzer</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-sandpoint-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Sandpoint Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The Bonner County premium market, 22 miles northeast</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Sandpoint Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The Bonner County premium market, 22 miles northeast</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/best-places-to-live-in-north-idaho-2026-guide" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Best Places to Live in North Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Where Priest River fits among the cities and small towns</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Best Places to Live in North Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Where Priest River fits among the cities and small towns</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/buying-land-north-idaho-cost-per-acre-perc-power-access" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying Land in North Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Bonner County cost per acre, perc, power, and access checks</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying Land in North Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Bonner County cost per acre, perc, power, and access checks</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/buyers" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What to expect from search to close</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What to expect from search to close</p>
 </a>
 </div>
 </div>
@@ -557,7 +557,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             The numbers above give you the framework. Let&apos;s talk about what&apos;s actually available right now in your price range, in town, on acreage, or along the river.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

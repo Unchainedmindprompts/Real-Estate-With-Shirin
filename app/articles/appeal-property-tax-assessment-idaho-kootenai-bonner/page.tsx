@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/appeal-property-tax-assessment-idaho-kootenai-bonner'
 const sources = [
   { label: 'Idaho Legislature, Idaho Code 63-501A (checked November 1, 2026): a taxpayer may appeal an assessment in writing on a form provided by the county board of equalization or assessor, identifying the taxpayer, the property, and the reason; an appeal on the property roll must be filed on or before the end of the county normal business hours on the fourth Monday of June, on the subsequent roll by the fourth Monday of November, and on the missed roll before the board adjourns at its January meeting', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH5/SECT63-501A/' },
@@ -147,22 +147,22 @@ const timelineRows = [
 export default function AppealPropertyTaxAssessmentPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Property Tax Assessment Appeal</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">12 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             How to Appeal Your Property Tax Assessment in Idaho
@@ -177,7 +177,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 1, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 1, 2026</p>
 </div>
 </div>
 </div>
@@ -189,22 +189,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">June 28, 2027</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Next Appeal Deadline</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Fourth Monday of June, end of business, 63-501A</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Fourth Monday of June, end of business, 63-501A</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">January 1</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Valuation Date</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Market value as of January 1 of the tax year</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Market value as of January 1 of the tax year</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Value, not taxes</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">What the Board Can Decide</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Board is limited to market value, 63-502</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Board is limited to market value, 63-502</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">30 days</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">To Appeal the Board Decision</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Filed with the county auditor, 63-511</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Filed with the county auditor, 63-511</p>
 </div>
 </div>
 </div>
@@ -216,7 +216,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Short answer: yes, you can appeal, and this is how the clock works. Idaho property is assessed at market value as of January 1 of the tax year. Your assessment notice must be delivered or mailed no later than the first Monday in June, under Idaho Code 63-308, checked November 1, 2026. A written appeal on the county form, filed with the county board of equalization by the end of business on the fourth Monday of June, under Idaho Code 63-501A, is the only filing that preserves your right. For the next cycle, the notice date is Monday, June 7, 2027 and the appeal deadline is Monday, June 28, 2027. The 2026 window, with a deadline of June 22, 2026, is already closed, so this guide is preparation for June 2027. Talking to the assessor first is smart and often fixes errors, but it does not file an appeal.
 </p>
-<p className="mb-10">This guide sits alongside{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#C4842A] hover:underline">the North Idaho property taxes county comparison</a>{' '}and{' '}<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#C4842A] hover:underline">the homestead exemption guide</a>, because the three questions arrive together every June. The comparison explains how value becomes a tax bill. The exemption guide explains the separate homeowner exemption. This one covers only the appeal: what you challenge, when you file, what evidence counts, and how Kootenai and Bonner County each handle the filing.</p>
+<p className="mb-10">This guide sits alongside{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#8B5416] hover:underline">the North Idaho property taxes county comparison</a>{' '}and{' '}<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#8B5416] hover:underline">the homestead exemption guide</a>, because the three questions arrive together every June. The comparison explains how value becomes a tax bill. The exemption guide explains the separate homeowner exemption. This one covers only the appeal: what you challenge, when you file, what evidence counts, and how Kootenai and Bonner County each handle the filing.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Whole Process on One Timeline
 </h2>
@@ -234,7 +234,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.desc}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Dates checked November 1, 2026 against Idaho Code 63-308, 63-501, 63-501A, and 63-511. The June and July 2027 calendar dates are the Mondays those statutes name for 2027. For other rolls: a subsequent roll appeal is due by the fourth Monday of November, and a missed roll appeal is due before the board adjourns at its January meeting, both under 63-501A. The subsequent roll notice itself is due no later than the third Monday in November under the current text of 63-308.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Dates checked November 1, 2026 against Idaho Code 63-308, 63-501, 63-501A, and 63-511. The June and July 2027 calendar dates are the Mondays those statutes name for 2027. For other rolls: a subsequent roll appeal is due by the fourth Monday of November, and a missed roll appeal is due before the board adjourns at its January meeting, both under 63-501A. The subsequent roll notice itself is due no later than the third Monday in November under the current text of 63-308.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 You Appeal Value, Not Taxes
@@ -279,7 +279,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.bonner}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">County mechanics checked November 1, 2026 against Kootenai County appeal instructions and Appeal Process page, and Bonner County Assessment Notices and Appeals page and its 2025 Board of Equalization appeal form. Forms are reissued each year, so use the current year form and confirm the office hours for the filing week.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">County mechanics checked November 1, 2026 against Kootenai County appeal instructions and Appeal Process page, and Bonner County Assessment Notices and Appeals page and its 2025 Board of Equalization appeal form. Forms are reissued each year, so use the current year form and confirm the office hours for the filing week.</p>
 </div>
 <p className="mb-6">
                 In Kootenai County, the county commissioners serve as the board of equalization. File the completed form with the Office of the County Commissioners by the fourth Monday of June. The Commissioners office phone is (208) 446-1600 and the Assessor office phone is (208) 446-1500, with email kcassr@kcgov.us for assessor questions. Emailed appeal forms will not be accepted. Any documents you want the board to consider should be provided a minimum of three business days before your hearing date, so the board has time to review them. If you request a hearing, the property owner or the owner&apos;s attorney licensed in Idaho must appear, though you may bring witnesses within your allotted time.
@@ -369,7 +369,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -379,7 +379,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Code 63-308, 63-501, 63-501A, and 63-511 on the Idaho Legislature site, checked November 1, 2026; Idaho Board of Tax Appeals site and its filing warning that a notice of appeal must be filed with the county auditor; Kootenai County Assessor appeal instructions and Appeal Process page; and Bonner County Assessment Notices and Appeals page and 2025 Board of Equalization appeal form. Statutes, forms, and county procedures change, so confirm current terms with your county assessor, your county commissioners office, or an Idaho attorney before filing.
 </p>
 </article>
@@ -404,43 +404,43 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through Your Assessment
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-property-taxes-county-comparison" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Property Taxes, by County</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Rates, the homeowner exemption, and relief programs by county</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Property Taxes, by County</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Rates, the homeowner exemption, and relief programs by county</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Idaho Homestead Exemption, Explained</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Two different exemptions, and which deadline is real</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Idaho Homestead Exemption, Explained</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Two different exemptions, and which deadline is real</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/kootenai-county" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Kootenai County Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Kootenai County buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Kootenai County Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Kootenai County buyers</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/bonner-county" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Bonner County Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Bonner County buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Bonner County Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Bonner County buyers</p>
 </a>
 </div>
 </div>
@@ -461,7 +461,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Tell me your county and what the notice says, and I will help you compare the value against sales that closed before January 1, while the filing window is still open.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

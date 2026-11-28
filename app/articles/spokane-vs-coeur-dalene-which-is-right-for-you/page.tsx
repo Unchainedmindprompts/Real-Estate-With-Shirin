@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, AGENT_NAME, BASE_URL, BRAND_PUBLISHER_STUB, EMAIL, PHONE, PHONE_DISPLAY, placeStub, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, AGENT_NAME, BASE_URL, BRAND_PUBLISHER_STUB, EMAIL, PHONE, PHONE_DISPLAY, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 const articleUrl = `${BASE_URL}/articles/spokane-vs-coeur-dalene-which-is-right-for-you`
 const title = "Spokane vs. Coeur d'Alene: Which Fits Your Move?"
@@ -107,13 +107,13 @@ const comparisonRows = [
 export default function SpokaneVsCdaPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
           <nav className="text-sm text-[#5C5650] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link><span className="mx-2">·</span>
-            <Link href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</Link><span className="mx-2">·</span>
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link><span className="mx-2">·</span>
+            <Link href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</Link><span className="mx-2">·</span>
             <span className="text-[#5C5650]">Spokane vs. Coeur d&apos;Alene</span>
           </nav>
           <div className="flex items-center gap-3 mb-6 flex-wrap font-dm-sans text-xs">
@@ -214,16 +214,16 @@ export default function SpokaneVsCdaPage() {
                 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
                 <p className="font-dm-sans text-xs text-[#5C5650] mb-3">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
                 <p className="font-dm-sans text-sm text-[#5C5650] leading-relaxed mb-4">Considering Coeur d&apos;Alene or Post Falls? Bring your must-haves and regular destinations. We can use them to narrow the Idaho home search.</p>
-                <a href={`tel:${PHONE}`} className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-[#1C1A17] hover:text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">Call Shirin: {PHONE_DISPLAY}</a>
+                <a href={`tel:${PHONE}`} className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-[#1C1A17] hover:text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">Call Shirin: {PHONE_DISPLAY}</a>
               </div>
               <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#96601A] mb-4">Keep comparing</p>
                 <div className="space-y-4 font-dm-sans text-sm">
-                  <Link href="/areas/post-falls-idaho" className="block text-[#5C5650] hover:text-[#C4842A]">Living in Post Falls</Link>
-                  <Link href="/articles/north-idaho-cost-of-living-comparison" className="block text-[#5C5650] hover:text-[#C4842A]">Build your ownership budget</Link>
-                  <Link href="/articles/moving-from-washington-to-north-idaho" className="block text-[#5C5650] hover:text-[#C4842A]">Moving from Washington</Link>
-                  <Link href="/articles/moving-from-arizona-to-north-idaho" className="block text-[#5C5650] hover:text-[#C4842A]">Moving from Arizona</Link>
-                  <Link href="/articles/buying-north-idaho-home-from-out-of-state" className="block text-[#5C5650] hover:text-[#C4842A]">Buying from out of state</Link>
+                  <Link href="/areas/post-falls-idaho" className="block text-[#5C5650] hover:text-[#8B5416]">Living in Post Falls</Link>
+                  <Link href="/articles/north-idaho-cost-of-living-comparison" className="block text-[#5C5650] hover:text-[#8B5416]">Build your ownership budget</Link>
+                  <Link href="/articles/moving-from-washington-to-north-idaho" className="block text-[#5C5650] hover:text-[#8B5416]">Moving from Washington</Link>
+                  <Link href="/articles/moving-from-arizona-to-north-idaho" className="block text-[#5C5650] hover:text-[#8B5416]">Moving from Arizona</Link>
+                  <Link href="/articles/buying-north-idaho-home-from-out-of-state" className="block text-[#5C5650] hover:text-[#8B5416]">Buying from out of state</Link>
                 </div>
               </div>
             </div>
@@ -237,7 +237,7 @@ export default function SpokaneVsCdaPage() {
           <h2 className="font-cormorant text-4xl md:text-5xl mb-6 leading-tight font-semibold" style={{ color: '#FAFAF8' }}>Which Idaho homes fit your week?</h2>
           <p className="font-dm-sans text-[#C4BDB4] text-lg mb-10 leading-relaxed">Share your work destination, timing, and priorities. We can build a focused Coeur d&apos;Alene or Post Falls shortlist and identify what you need to verify before buying.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={`tel:${PHONE}`} className="bg-[#C4842A] hover:bg-[#8B4F2A] text-[#1C1A17] hover:text-white font-dm-sans font-semibold py-4 px-8 transition-colors">Call {PHONE_DISPLAY}</a>
+            <a href={`tel:${PHONE}`} className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-[#1C1A17] hover:text-white font-dm-sans font-semibold py-4 px-8 transition-colors">Call {PHONE_DISPLAY}</a>
             <a href={`mailto:${EMAIL}`} className="border border-[#5C5650] hover:border-[#9A9590] text-[#C4BDB4] hover:text-[#FAFAF8] font-dm-sans font-semibold py-4 px-8 transition-colors">Email Shirin</a>
             <Link href="/areas/post-falls-idaho" className="border border-[#5C5650] hover:border-[#9A9590] text-[#C4BDB4] hover:text-[#FAFAF8] font-dm-sans font-semibold py-4 px-8 transition-colors">Explore Post Falls</Link>
           </div>

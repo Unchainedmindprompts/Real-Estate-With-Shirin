@@ -76,5 +76,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // noindex'd until it has real content. Restore this entry (and drop the
     // `robots` block in app/videos/page.tsx) once videos are published.
     { url: `${baseUrl}/contact`, lastModified: gitLastModified('app/contact/page.tsx'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/privacy`, lastModified: gitLastModified('app/privacy/page.tsx'), changeFrequency: 'yearly', priority: 0.4 },
   ]
 }

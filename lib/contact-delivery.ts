@@ -1,26 +1,12 @@
 import { createHash } from 'node:crypto'
-import { EMAIL } from './schema-ids'
+import { EMAIL } from './business.ts'
+import { EMAIL_PATTERN, validateInquiry } from './inquiry-validation.ts'
 
-const HELP_TYPES = ['Buying', 'Selling', 'Relocating', 'Just Exploring'] as const
 const MAX_BODY_BYTES = 24_000
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_ATTEMPTS = 5
 const MAX_BUCKETS = 5_000
 const buckets = new Map<string, { count: number; expiresAt: number }>()
-
-const EMAIL_PATTERN = /^[^\s@<>(),;:"\\]+@[^\s@<>(),;:"\\]+\.[^\s@<>(),;:"\\]+$/
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
-const CONTROL_CHARACTERS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/
-
-type ContactInquiry = {
-  name: string
-  email: string
-  phone: string
-  helpType: string
-  message: string
-  website: string
-  requestId: string
-}
 
 function reply(status: number, error: string, retryAfter?: number) {
   return Response.json({ ok: false, error }, {
@@ -67,33 +53,16 @@ async function readBody(request: Request): Promise<unknown> {
   return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
 }
 
-function validateInquiry(input: unknown): ContactInquiry | null {
-  if (!input || typeof input !== 'object' || Array.isArray(input)) return null
-  const data = input as Record<string, unknown>
-  const fields = ['name', 'email', 'phone', 'helpType', 'message', 'website', 'requestId']
-  if (Object.keys(data).some(key => !fields.includes(key))) return null
-  if (fields.some(key => typeof data[key] !== 'string')) return null
-  const inquiry = Object.fromEntries(fields.map(key => [key, (data[key] as string).trim()])) as ContactInquiry
-  if (Object.values(inquiry).some(value => CONTROL_CHARACTERS.test(value))) return null
-  if (!inquiry.name || inquiry.name.length > 100 || /[\r\n]/.test(inquiry.name)) return null
-  if (inquiry.email.length > 254 || !EMAIL_PATTERN.test(inquiry.email)) return null
-  if (inquiry.phone.length > 40 || /[\r\n]/.test(inquiry.phone)) return null
-  if (!(HELP_TYPES as readonly string[]).includes(inquiry.helpType)) return null
-  if (inquiry.message.length > 5_000 || inquiry.website || !UUID_PATTERN.test(inquiry.requestId)) return null
-  return inquiry
-}
-
-// This is a bounded, best-effort per-instance safeguard, not a distributed limit.
-// On serverless deployments, use a platform-wide WAF limit as an additional layer.
-function rateLimit(request: Request, email: string): number {
+// Bounded, best-effort per-instance safeguard, paired with platform WAF protections.
+function rateLimit(request: Request, contactIdentity: string): number {
   const now = Date.now()
   for (const [key, bucket] of buckets) if (bucket.expiresAt <= now) buckets.delete(key)
-  // Vercel overwrites x-vercel-forwarded-for at its edge. Never trust arbitrary
-  // client-provided x-forwarded-for for production rate-limit identities.
   const ip = process.env.VERCEL === '1'
     ? request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
     : 'local'
-  const keys = [`ip:${ip}`, `email:${email.toLowerCase()}`].map(value => createHash('sha256').update(value).digest('hex'))
+  const keys = [`ip:${ip}`, `contact:${contactIdentity.toLowerCase()}`].map((value) =>
+    createHash('sha256').update(value).digest('hex'),
+  )
   for (const key of keys) {
     const bucket = buckets.get(key)
     if (bucket && bucket.count >= MAX_ATTEMPTS) return Math.max(1, Math.ceil((bucket.expiresAt - now) / 1000))
@@ -120,7 +89,7 @@ export async function handleContact(request: Request): Promise<Response> {
     return reply(error instanceof RangeError ? 413 : 400, 'Please check your message and try again.')
   }
   const inquiry = validateInquiry(input)
-  if (!inquiry) return reply(400, 'Please check your name, email, reason for contacting Shirin, and message.')
+  if (!inquiry) return reply(400, 'Please enter your name, a valid phone number or email address, and how Shirin can help.')
 
   const apiKey = process.env.RESEND_API_KEY
   const sender = process.env.CONTACT_FROM_EMAIL
@@ -128,7 +97,8 @@ export async function handleContact(request: Request): Promise<Response> {
     return reply(503, 'Online sending is temporarily unavailable. Your message has not been sent. Please use the email or phone link on this page.')
   }
 
-  const retryAfter = rateLimit(request, inquiry.email)
+  const contactKey = inquiry.email || inquiry.phone.replace(/\D/g, '')
+  const retryAfter = rateLimit(request, contactKey)
   if (retryAfter) return reply(429, 'Please wait before trying again, or contact Shirin directly by email or phone.', retryAfter)
 
   try {
@@ -142,13 +112,13 @@ export async function handleContact(request: Request): Promise<Response> {
       body: JSON.stringify({
         from: `Real Estate With Shirin <${sender}>`,
         to: [EMAIL],
-        reply_to: inquiry.email,
+        ...(inquiry.email ? { reply_to: inquiry.email } : {}),
         subject: `Website inquiry: ${inquiry.helpType}`,
         text: [
           'New inquiry from realestatewithshirin.com',
           '',
           `Name: ${inquiry.name}`,
-          `Email: ${inquiry.email}`,
+          `Email: ${inquiry.email || 'Not provided'}`,
           `Phone: ${inquiry.phone || 'Not provided'}`,
           `How Shirin can help: ${inquiry.helpType}`,
           '',
@@ -164,7 +134,6 @@ export async function handleContact(request: Request): Promise<Response> {
     })
     const result: unknown = await response.json().catch(() => null)
     if (!response.ok || !result || typeof result !== 'object' || !('id' in result) || typeof result.id !== 'string' || !result.id) {
-      // Do not log submitted personal information, provider response bodies or keys.
       console.error('contact_delivery_failed', { status: response.status })
       return reply(502, 'We could not confirm your inquiry was accepted. Please try again or contact Shirin directly. Your entries are still here.')
     }
@@ -174,8 +143,6 @@ export async function handleContact(request: Request): Promise<Response> {
     })
   } catch {
     console.error('contact_delivery_unconfirmed')
-    // A network timeout may happen after acceptance. Reuse the same idempotency
-    // key when retrying so the provider does not send a duplicate inquiry.
     return reply(502, 'We could not confirm your inquiry was accepted. Please try again or contact Shirin directly. Your entries are still here.')
   }
 }

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
   title: "Snowiest Cities in North Idaho: All 10 Towns Ranked",
@@ -291,30 +291,30 @@ function getBarColor(zone: number): string {
 export default function SnowestCitiesArticlePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
-            <a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+            <a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">Snowiest Cities in North Idaho</span>
           </nav>
           <div className="flex items-center gap-3 mb-6 flex-wrap">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">North Idaho Buyer Guides</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">12 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">May 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">North Idaho Buyer Guides</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">May 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Snowiest Cities in North Idaho: A Data-Backed Ranking
           </h1>
           <p className="font-dm-sans text-lg text-[#5C5650] max-w-3xl mb-8 leading-relaxed">
-            North Idaho gets lumped together as one winter. It isn&apos;t. Post Falls averages 40 inches a year. Priest Lake averages 120. This is the town-by-town ranking — with real estate implications at every level. (For more on the lowest-snow town in the ranking, see <a href="/areas/post-falls-idaho" className="text-[#C4842A] hover:underline">the Post Falls living guide</a>.)
+            North Idaho gets lumped together as one winter. It isn&apos;t. Post Falls averages 40 inches a year. Priest Lake averages 120. This is the town-by-town ranking — with real estate implications at every level. (For more on the lowest-snow town in the ranking, see <a href="/areas/post-falls-idaho" className="text-[#8B5416] hover:underline">the Post Falls living guide</a>.)
           </p>
           <div className="flex items-center gap-4">
             <Image
@@ -324,7 +324,7 @@ export default function SnowestCitiesArticlePage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 27, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 27, 2026</p>
             </div>
           </div>
         </div>
@@ -337,22 +337,22 @@ export default function SnowestCitiesArticlePage() {
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">40&quot;</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Post Falls avg</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Lightest in the region</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Lightest in the region</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">70.3&quot;</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Sandpoint avg</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">NOAA climate normals</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">NOAA climate normals</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">~120&quot;</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Priest Lake area avg</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Heaviest in ranking</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Heaviest in ranking</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">3×</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Spread across region</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Prairie to Priest Lake</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Prairie to Priest Lake</p>
             </div>
           </div>
         </div>
@@ -381,12 +381,12 @@ export default function SnowestCitiesArticlePage() {
               </p>
               <p className="mb-10">
                 Both are right. North Idaho spans roughly 100 miles from the Rathdrum Prairie to the Canadian border, and snowfall across that distance triples. This ranking pulls from{' '}
-                <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">NOAA NCEI 1991–2020 climate normals</a>,{' '}
-                <a href="https://www.weather.gov/otx/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">NWS Spokane Forecast Office</a> data, and{' '}
-                <a href="https://www.nrcs.usda.gov/wps/portal/wcc/home/snowClimateMonitoring/snotel/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">NRCS SNOTEL network</a>{' '}readings — not estimates or marketing. The point isn&apos;t to scare anyone away from the snowier parts. It&apos;s to make sure buyers know what they&apos;re choosing, and what equipment budget goes with that choice.
+                <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">NOAA NCEI 1991–2020 climate normals</a>,{' '}
+                <a href="https://www.weather.gov/otx/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">NWS Spokane Forecast Office</a> data, and{' '}
+                <a href="https://www.nrcs.usda.gov/wps/portal/wcc/home/snowClimateMonitoring/snotel/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">NRCS SNOTEL network</a>{' '}readings — not estimates or marketing. The point isn&apos;t to scare anyone away from the snowier parts. It&apos;s to make sure buyers know what they&apos;re choosing, and what equipment budget goes with that choice.
               </p>
 
-              <p className="mb-10">Snow is one factor in the location decision. For everything else &mdash; home prices, taxes, schools, and commutes &mdash; the{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">full North Idaho relocation guide</a>{' '}covers it all.</p>
+              <p className="mb-10">Snow is one factor in the location decision. For everything else &mdash; home prices, taxes, schools, and commutes &mdash; the{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">full North Idaho relocation guide</a>{' '}covers it all.</p>
 
               {/* Full Ranking Visualization */}
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -398,18 +398,18 @@ export default function SnowestCitiesArticlePage() {
               <div className="my-8 bg-[#1C1A17] rounded-sm overflow-hidden">
                 <div className="px-6 py-4 border-b border-[#2C2A27] flex items-center justify-between">
                   <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">Annual Average Snowfall — Town Elevation</p>
-                  <p className="font-dm-sans text-xs text-[#6B7A8D]">Source: NOAA NCEI / NWS Spokane</p>
+                  <p className="font-dm-sans text-xs text-[#96A5B8]">Source: NOAA NCEI / NWS Spokane</p>
                 </div>
                 <div className="px-6 py-5 space-y-5">
                   {snowfallRanking.map((row) => (
                     <div key={row.rank}>
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="font-dm-sans text-xs font-semibold text-[#6B7A8D] w-5 text-right flex-shrink-0">{row.rank}</span>
+                        <span className="font-dm-sans text-xs font-semibold text-[#96A5B8] w-5 text-right flex-shrink-0">{row.rank}</span>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between mb-1.5">
                             <div>
                               <span className="font-dm-sans text-sm font-semibold text-[#FAFAF8]">{row.town}</span>
-                              <span className="font-dm-sans text-xs text-[#6B7A8D] ml-2">{row.county} Co.</span>
+                              <span className="font-dm-sans text-xs text-[#96A5B8] ml-2">{row.county} Co.</span>
                             </div>
                             <span className="font-dm-sans text-sm font-semibold flex-shrink-0 ml-3" style={{ color: getBarColor(row.zone) }}>
                               {row.label}
@@ -465,7 +465,7 @@ export default function SnowestCitiesArticlePage() {
               </p>
               <div className="my-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm overflow-hidden">
                 <div className="px-6 py-4 border-b border-[#E8DDD0]">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">Zone 2 Towns — What Makes Each Different</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416]">Zone 2 Towns — What Makes Each Different</p>
                 </div>
                 <div className="divide-y divide-[#E8DDD0]">
                   {[
@@ -500,7 +500,7 @@ export default function SnowestCitiesArticlePage() {
               </p>
               <p className="mb-6">
                 For an in-town Sandpoint lot on a city-plowed street, a two-stage snowblower and AWD are the practical minimums. For rural acreage in Sagle, Dover, Ponderay, or anywhere up the highway, a tractor with a front blade becomes a necessity, not a luxury. The{' '}
-                <a href="/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow" className="text-[#C4842A] hover:underline">Rathdrum Prairie vs. Sandpoint micro-climate breakdown</a>{' '}
+                <a href="/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow" className="text-[#8B5416] hover:underline">Rathdrum Prairie vs. Sandpoint micro-climate breakdown</a>{' '}
                 goes deeper on the geography behind these numbers.
               </p>
 
@@ -535,14 +535,14 @@ export default function SnowestCitiesArticlePage() {
                       <div className="flex-1">
                         <p className="font-dm-sans text-sm font-semibold text-[#FAFAF8] mb-0.5">{resort.name}</p>
                         <p className="font-dm-sans text-xs text-[#9A9590]">{resort.location} · {resort.county} County</p>
-                        <p className="font-dm-sans text-xs text-[#6B7A8D] mt-1">{resort.note}</p>
+                        <p className="font-dm-sans text-xs text-[#96A5B8] mt-1">{resort.note}</p>
                       </div>
                       <span className="font-cormorant text-2xl text-[#C4842A] font-semibold flex-shrink-0">{resort.avg}</span>
                     </div>
                   ))}
                 </div>
                 <div className="px-6 py-3 border-t border-[#2C2A27]">
-                  <p className="font-dm-sans text-xs text-[#6B7A8D]">Sources: Resort-published season averages; NWS Spokane orographic data.</p>
+                  <p className="font-dm-sans text-xs text-[#96A5B8]">Sources: Resort-published season averages; NWS Spokane orographic data.</p>
                 </div>
               </div>
               <p className="mb-10">
@@ -560,12 +560,12 @@ export default function SnowestCitiesArticlePage() {
                 {buyerZones.map((bz) => (
                   <div key={bz.zone} className="border border-[#E8DDD0] rounded-sm overflow-hidden">
                     <div className="px-6 py-4 bg-[#F5EFE6] border-b border-[#E8DDD0] flex items-center gap-3">
-                      <span className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">{bz.zone}</span>
+                      <span className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416]">{bz.zone}</span>
                       <span className="font-cormorant text-xl text-[#1C1A17] font-semibold">{bz.label}</span>
-                      <span className="ml-auto font-dm-sans text-xs text-[#9A9590]">{bz.snowRange}</span>
+                      <span className="ml-auto font-dm-sans text-xs text-[#66605A]">{bz.snowRange}</span>
                     </div>
                     <div className="px-6 py-4 bg-white">
-                      <p className="font-dm-sans text-xs text-[#9A9590] mb-1 uppercase tracking-wide">Towns</p>
+                      <p className="font-dm-sans text-xs text-[#66605A] mb-1 uppercase tracking-wide">Towns</p>
                       <p className="font-dm-sans text-sm text-[#5C5650] mb-4">{bz.towns}</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {[
@@ -575,7 +575,7 @@ export default function SnowestCitiesArticlePage() {
                           { label: 'Roof', value: bz.roof },
                         ].map((item) => (
                           <div key={item.label}>
-                            <p className="font-dm-sans text-xs text-[#9A9590] uppercase tracking-wide mb-0.5">{item.label}</p>
+                            <p className="font-dm-sans text-xs text-[#66605A] uppercase tracking-wide mb-0.5">{item.label}</p>
                             <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed">{item.value}</p>
                           </div>
                         ))}
@@ -610,7 +610,7 @@ export default function SnowestCitiesArticlePage() {
                   },
                 ].map((source) => (
                   <div key={source.label} className="border-l-2 border-[#C4842A] pl-5">
-                    <a href={source.href} target="_blank" rel="noopener noreferrer" className="font-cormorant text-xl text-[#1C1A17] font-semibold hover:text-[#C4842A] transition-colors">{source.label}</a>
+                    <a href={source.href} target="_blank" rel="noopener noreferrer" className="font-cormorant text-xl text-[#1C1A17] font-semibold hover:text-[#8B5416] transition-colors">{source.label}</a>
                     <p className="font-dm-sans text-sm text-[#5C5650] mt-1 leading-relaxed">{source.desc}</p>
                   </div>
                 ))}
@@ -662,25 +662,25 @@ export default function SnowestCitiesArticlePage() {
                         <p className="font-dm-sans text-xs text-[#9A9590] mb-2">{zr.towns}</p>
                         <div className="flex gap-4">
                           <div>
-                            <p className="font-dm-sans text-xs text-[#6B7A8D] uppercase tracking-wide">Avg / yr</p>
+                            <p className="font-dm-sans text-xs text-[#96A5B8] uppercase tracking-wide">Avg / yr</p>
                             <p className="font-dm-sans text-sm font-semibold text-[#FAFAF8]">{zr.avg}</p>
                           </div>
                           <div>
-                            <p className="font-dm-sans text-xs text-[#6B7A8D] uppercase tracking-wide">Ground cover</p>
+                            <p className="font-dm-sans text-xs text-[#96A5B8] uppercase tracking-wide">Ground cover</p>
                             <p className="font-dm-sans text-sm font-semibold text-[#FAFAF8]">{zr.cover}</p>
                           </div>
                         </div>
                       </div>
                     ))}
                   </div>
-                  <p className="font-dm-sans text-xs text-[#6B7A8D] mt-4 pt-4 border-t border-[#2C2A27]">
+                  <p className="font-dm-sans text-xs text-[#96A5B8] mt-4 pt-4 border-t border-[#2C2A27]">
                     Sources: NOAA NCEI 1991–2020 normals; NWS Spokane; NRCS SNOTEL.
                   </p>
                 </div>
 
                 {/* Mountain Resorts Sidebar */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Resort Snowfall (Summit)</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Resort Snowfall (Summit)</p>
                   <div className="space-y-3">
                     {[
                       { name: 'Schweitzer Mtn', sub: 'Sandpoint / Bonner Co.', val: '~300"' },
@@ -690,9 +690,9 @@ export default function SnowestCitiesArticlePage() {
                       <div key={r.name} className="border-t border-[#E8DDD0] pt-3 first:border-0 first:pt-0 flex items-center justify-between">
                         <div>
                           <p className="font-dm-sans text-xs font-semibold text-[#1C1A17]">{r.name}</p>
-                          <p className="font-dm-sans text-xs text-[#9A9590]">{r.sub}</p>
+                          <p className="font-dm-sans text-xs text-[#66605A]">{r.sub}</p>
                         </div>
-                        <span className="font-cormorant text-xl text-[#C4842A] font-semibold">{r.val}</span>
+                        <span className="font-cormorant text-xl text-[#8B5416] font-semibold">{r.val}</span>
                       </div>
                     ))}
                   </div>
@@ -700,42 +700,42 @@ export default function SnowestCitiesArticlePage() {
 
                 {/* About Shirin */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Agent</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Agent</p>
                   <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp, Licensed REALTOR® at Berkshire Hathaway HomeServices Jacklin Real Estate" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                   <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                  <p className="font-dm-sans text-xs text-[#9A9590] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                  <p className="font-dm-sans text-xs text-[#66605A] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
                   <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed mb-4">
                     Shirin can pull the historical snowfall data for any North Idaho address, verify who plows the road, and check roof load ratings before you make an offer.
                   </p>
-                  <a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+                  <a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Ask Shirin
                   </a>
                 </div>
 
                 {/* Related Articles */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Articles</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Articles</p>
                   <div className="space-y-4">
                     <a href="/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Micro-Climates: Rathdrum Prairie vs. Sandpoint</p>
-                      <p className="font-dm-sans text-xs text-[#9A9590] mt-1">The geography behind the numbers</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Micro-Climates: Rathdrum Prairie vs. Sandpoint</p>
+                      <p className="font-dm-sans text-xs text-[#66605A] mt-1">The geography behind the numbers</p>
                     </a>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/best-places-to-live-north-idaho-leaving-california" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Best Places to Live in North Idaho for People Leaving California</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">CdA, Post Falls, Hayden, Sandpoint compared</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Best Places to Live in North Idaho for People Leaving California</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">CdA, Post Falls, Hayden, Sandpoint compared</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/buying-property-prairie-wells-septic-roads" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying Property on the Prairie: Wells, Septic, and Roads</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Rural infrastructure costs buyers miss</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying Property on the Prairie: Wells, Septic, and Roads</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Rural infrastructure costs buyers miss</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Price breakdown by budget, 2026</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Price breakdown by budget, 2026</p>
                       </a>
                     </div>
                   </div>
@@ -761,7 +761,7 @@ export default function SnowestCitiesArticlePage() {
             I&apos;ll pull the historical snowfall data, tell you which zone you&apos;re in, who plows the road, and what the current owners actually use for snow removal — before you make an offer.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+            <a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Get in Touch
             </a>
             <a href="/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow" className="border border-[#5C5650] hover:border-[#9A9590] text-[#C4BDB4] hover:text-[#FAFAF8] font-dm-sans font-semibold py-4 px-8 transition-colors">

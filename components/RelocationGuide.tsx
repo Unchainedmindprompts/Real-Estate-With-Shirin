@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { AGENT_NAME, BASE_URL, BROKERAGE_NAME, EMAIL, PHONE, PHONE_DISPLAY, WEBSITE_ID, AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_NAME, BASE_URL, BROKERAGE_NAME, EMAIL, PHONE, PHONE_DISPLAY, WEBSITE_ID, AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 type Source = { name: string; url: string }
 type FAQ = { q: string; a: string }
@@ -52,7 +52,7 @@ export default function RelocationGuide({ slug, title, description, datePublishe
   ])
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(graph) }} />
       <section className="bg-[#F5EFE6] pt-28 lg:pt-36 pb-12">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-sm text-[#5C5650] mb-8"><Link className="underline" href="/">Home</Link><span className="mx-2">/</span><Link className="underline" href="/articles">Articles</Link><span className="mx-2">/</span><span>Relocation guide</span></nav>

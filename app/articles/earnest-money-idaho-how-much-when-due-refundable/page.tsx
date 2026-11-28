@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/earnest-money-idaho-how-much-when-due-refundable'
 const sources = [
   { label: 'Idaho Code 54-2051, Idaho Legislature: every offer to purchase must state (b) the actual form and amount of the consideration received as earnest money, and (e) a provision for division of earnest money retained as forfeited payment if the transaction does not close (checked October 29, 2026)', url: 'https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch20/sect54-2051/' },
@@ -141,22 +141,22 @@ const earnestRows = [
 export default function EarnestMoneyIdahoPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Earnest Money in Idaho</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">10 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">10 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Earnest Money in Idaho: How Much, When It Is Due, and When You Get It Back
@@ -171,7 +171,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 29, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 29, 2026</p>
 </div>
 </div>
 </div>
@@ -183,22 +183,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">No set amount</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Idaho Law Sets No Percentage</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Idaho Code 54-2051 · amount must be written, not set</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Idaho Code 54-2051 · amount must be written, not set</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">1% to 3%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Typical Range in Practice</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Practice, not law · negotiated per contract</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Practice, not law · negotiated per contract</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">3 business days</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">RE-21 Delivery Default</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">If the delivery blank is left empty</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">If the delivery blank is left empty</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Next banking day</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Broker Trust Deposit Rule</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Idaho Code 54-2045 · after the broker receives it</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Idaho Code 54-2045 · after the broker receives it</p>
 </div>
 </div>
 </div>
@@ -208,9 +208,9 @@ width={40} height={40} sizes="40px" />
 <div className="lg:grid lg:grid-cols-3 lg:gap-12">
 <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
 <p className="mb-6">
-                Short answer: there is no Idaho law that sets the earnest money amount. It is a negotiated contract term, written into the purchase agreement itself. <a href="https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch20/sect54-2051/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho Code 54-2051(4)</a> requires every offer to purchase to state the actual form and amount of the consideration received as earnest money, and a provision for division of earnest money retained as a forfeited payment if the transaction does not close. The statute requires the amount to be written. It does not set it. In practice, buyers typically put down 1 to 3 percent of the purchase price, and that range is practice, not law. On the median sale prices published on this site, that is a computed $5,250 to $15,750 in Post Falls and $5,750 to $17,250 in Coeur d&apos;Alene. The rest of this guide explains when the money is due, who holds it, and the contract language that decides whether it comes back.
+                Short answer: there is no Idaho law that sets the earnest money amount. It is a negotiated contract term, written into the purchase agreement itself. <a href="https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch20/sect54-2051/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho Code 54-2051(4)</a> requires every offer to purchase to state the actual form and amount of the consideration received as earnest money, and a provision for division of earnest money retained as a forfeited payment if the transaction does not close. The statute requires the amount to be written. It does not set it. In practice, buyers typically put down 1 to 3 percent of the purchase price, and that range is practice, not law. On the median sale prices published on this site, that is a computed $5,250 to $15,750 in Post Falls and $5,750 to $17,250 in Coeur d&apos;Alene. The rest of this guide explains when the money is due, who holds it, and the contract language that decides whether it comes back.
 </p>
-<p className="mb-10">Earnest money is one part of the cash you need to buy, alongside your down payment and closing costs. If you are still budgeting the full purchase, start with{' '}<a href="/articles/closing-costs-idaho-what-buyers-pay" className="text-[#C4842A] hover:underline">closing costs in Idaho</a>{' '}and{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#C4842A] hover:underline">the flagship North Idaho city comparison</a>. This article picks up at the offer: the deposit itself, in Idaho terms.</p>
+<p className="mb-10">Earnest money is one part of the cash you need to buy, alongside your down payment and closing costs. If you are still budgeting the full purchase, start with{' '}<a href="/articles/closing-costs-idaho-what-buyers-pay" className="text-[#8B5416] hover:underline">closing costs in Idaho</a>{' '}and{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship North Idaho city comparison</a>. This article picks up at the offer: the deposit itself, in Idaho terms.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 How Much: 1 to 3 Percent in Practice, Negotiated in Every Contract
 </h2>
@@ -218,7 +218,7 @@ width={40} height={40} sizes="40px" />
                 Because no statute sets the amount, the negotiation does. A buyer can offer a smaller deposit to keep cash free, or a larger one to make an offer stand out. A seller can ask for more as a sign of commitment. What matters is that the final number, and its form, are stated in the signed agreement, as 54-2051 requires. Treat any guide that tells you Idaho requires a fixed percentage with caution. No such requirement was found in the Idaho Code sections checked for this article on October 29, 2026.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Computed Earnest Money by City: 1% to 3% of the Published Median Sale Price
 </h3>
 <div className="space-y-4">
@@ -237,7 +237,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Computed examples. Medians are Homes.com median sale prices over the last 12 months, checked October 28, 2026, as published in this site selling and market update guides. The range applied is the widely published typical practice range of 1 to 3 percent, not an Idaho legal requirement.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Computed examples. Medians are Homes.com median sale prices over the last 12 months, checked October 28, 2026, as published in this site selling and market update guides. The range applied is the widely published typical practice range of 1 to 3 percent, not an Idaho legal requirement.</p>
 </div>
 <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
 <div className="grid grid-cols-4 bg-[#1C1A17] px-6 py-4">
@@ -254,7 +254,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.high}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Computed examples only: each city published median sale price multiplied by 1 percent and by 3 percent. Your deposit is the amount in your signed agreement, which can be below, inside, or above this practice range.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Computed examples only: each city published median sale price multiplied by 1 percent and by 3 percent. Your deposit is the amount in your signed agreement, which can be below, inside, or above this practice range.</p>
 </div>
 <p className="mb-10">
                 Earnest money is part of the price, not an extra fee. The RE-21 financial terms build the total purchase price out of its parts, and the earnest money is the first part. At closing it is credited inside that price structure, toward the down payment and closing costs in practice. You do not pay it twice. You do need it in cash, early, before the rest of your funds are due at closing, which is why the timing in the next section matters for budgeting.
@@ -266,7 +266,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
                 The easiest error in this subject is mixing up two separate clocks. The first clock is yours: when you, the buyer, must deliver the deposit. Under the RE-21 form, earnest money is either acknowledged as received with the offer, or the buyer will deliver it within a stated number of business days of acceptance, three if the blank is left blank. Phrase that the way the form phrases it: the standard Idaho purchase agreement gives three business days if the parties leave the blank empty. It is a form default, not a universal deadline for every contract version, and your signed agreement can state a different number.
 </p>
 <p className="mb-6">
-                The second clock binds the broker, after receipt. Under <a href="https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch20/sect54-2045/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho Code 54-2045</a>, a broker who receives earnest money deposits it into the broker real estate trust account on or before the banking day immediately following the day of receipt, unless the parties direct otherwise in signed writing. That next banking day rule is about the broker deposit, not about your delivery deadline.
+                The second clock binds the broker, after receipt. Under <a href="https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch20/sect54-2045/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho Code 54-2045</a>, a broker who receives earnest money deposits it into the broker real estate trust account on or before the banking day immediately following the day of receipt, unless the parties direct otherwise in signed writing. That next banking day rule is about the broker deposit, not about your delivery deadline.
 </p>
 <p className="mb-10">
                 Who holds the money is also written into the contract. The broker trust account is one route, under 54-2045. The other route is a third party: under Idaho Code 54-2041, when the parties instruct in writing to transfer the money to a third party such as a title, escrow, or trust company, the money is not entrusted to the broker, the broker is not responsible for the trust deposit, and the broker must keep a record of the transfer. That is the route by which a closing or title agency holds the deposit in many North Idaho transactions. The contract names the holder. The seller does not hold the deposit personally, and no one holder type is legally required for every deal.
@@ -287,10 +287,10 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
                 Proof for Your Lender, and Protecting the Wire
 </h2>
 <p className="mb-6">
-                Keep the paper trail from the day you pay. The <a href="https://www.consumerfinance.gov/owning-a-home/close/submit-documents-and-answer-requests-from-the-lender/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Consumer Financial Protection Bureau</a> notes that lenders are generally required to verify the source of income and down payment funds, and that large deposits may need documentation. Keep the cancelled check or wire confirmation, the statement showing the money leaving your account, and the holder receipt. That set lets your lender document the earnest money as part of your funds to close, without a scramble near closing.
+                Keep the paper trail from the day you pay. The <a href="https://www.consumerfinance.gov/owning-a-home/close/submit-documents-and-answer-requests-from-the-lender/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Consumer Financial Protection Bureau</a> notes that lenders are generally required to verify the source of income and down payment funds, and that large deposits may need documentation. Keep the cancelled check or wire confirmation, the statement showing the money leaving your account, and the holder receipt. That set lets your lender document the earnest money as part of your funds to close, without a scramble near closing.
 </p>
 <p className="mb-10">
-                If you send the deposit, or any closing funds, by wire, follow the CFPB mortgage closing scam guidance exactly. Scammers monitor real transactions, then send spoofed emails posing as an agent or settlement professional with false wiring instructions. Never follow instructions contained in an email. Verify the account name and number with trusted representatives in person, or by the phone number you previously agreed to, never a number supplied in the suspicious email. Do not email financial information. If it happens to you, contact your bank immediately and ask for a wire recall, and file with the FBI Internet Crime Complaint Center. The <a href="https://www.consumerfinance.gov/archive/blog/mortgage-closing-scams-how-protect-yourself-and-your-closing-funds/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">CFPB closing scam page</a> lays out those steps in full.
+                If you send the deposit, or any closing funds, by wire, follow the CFPB mortgage closing scam guidance exactly. Scammers monitor real transactions, then send spoofed emails posing as an agent or settlement professional with false wiring instructions. Never follow instructions contained in an email. Verify the account name and number with trusted representatives in person, or by the phone number you previously agreed to, never a number supplied in the suspicious email. Do not email financial information. If it happens to you, contact your bank immediately and ask for a wire recall, and file with the FBI Internet Crime Complaint Center. The <a href="https://www.consumerfinance.gov/archive/blog/mortgage-closing-scams-how-protect-yourself-and-your-closing-funds/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">CFPB closing scam page</a> lays out those steps in full.
 </p>
 <div className="my-8 p-6 bg-[#1C1A17] rounded-sm">
 <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
@@ -347,7 +347,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -357,7 +357,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Code 54-2051, 54-2045, and 54-2041; the RE-21 form text and Idaho REALTORS Legal Hotline compilation; Consumer Financial Protection Bureau guidance on lender documentation and mortgage closing scams; and Homes.com median sale prices as published on this site, checked October 28, 2026, for the computed examples. Contract forms and law change, so confirm the terms in your own signed agreement.
 </p>
 </article>
@@ -382,43 +382,43 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through Your Offer
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/closing-costs-idaho-what-buyers-pay" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Closing Costs in Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What buyers actually pay, and who pays what</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Closing Costs in Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What buyers actually pay, and who pays what</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/first-time-home-buyer-north-idaho-idaho-housing-down-payment" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">First-Time Home Buyer in North Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Idaho Housing programs and down payment help</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">First-Time Home Buyer in North Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Idaho Housing programs and down payment help</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Post Falls Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Post Falls buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Post Falls buyers</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d&apos;Alene Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Coeur d&apos;Alene buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Coeur d&apos;Alene buyers</p>
 </a>
 </div>
 </div>
@@ -439,7 +439,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Tell me the city and price range you are working with, and I will walk through the amount, delivery date, holder, and contingency deadlines in your agreement before you sign.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

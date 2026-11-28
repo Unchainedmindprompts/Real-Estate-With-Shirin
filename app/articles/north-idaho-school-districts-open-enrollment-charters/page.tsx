@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
   title: 'North Idaho School Districts: Open Enrollment, Charters & District Boundaries | Shirin Abplanalp',
@@ -339,24 +339,24 @@ const faqs = [
 export default function NorthIdahoSchoolDistrictsPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
-            <a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+            <a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">North Idaho Schools Guide</span>
           </nav>
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Relocation Guide</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">15 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">May 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Relocation Guide</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">15 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">May 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             A Parent&apos;s Guide to North Idaho Education: Open-Enrollment, Charter Paths, and District Boundaries
@@ -372,7 +372,7 @@ export default function NorthIdahoSchoolDistrictsPage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 21, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · May 21, 2026</p>
             </div>
           </div>
         </div>
@@ -385,22 +385,22 @@ export default function NorthIdahoSchoolDistrictsPage() {
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">3</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Public Districts</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">CdA, Post Falls, Lakeland</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">CdA, Post Falls, Lakeland</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">21+</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Private Schools</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Kootenai County</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Kootenai County</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">3</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Charter Schools</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Established public charters</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Established public charters</p>
             </div>
             <div className="text-center">
               <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Feb 1</p>
               <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">OE Priority Deadline</p>
-              <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Open enrollment applications</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Open enrollment applications</p>
             </div>
           </div>
         </div>
@@ -431,7 +431,7 @@ export default function NorthIdahoSchoolDistrictsPage() {
                 <strong className="text-[#1C1A17]">Lakeland Joint School District 272</strong> in Rathdrum (~5,780 students) — each serve a different slice of Kootenai County and operate on meaningfully different schedules, programs, and attendance philosophies. Since Idaho&apos;s revised open enrollment law took effect on <strong className="text-[#1C1A17]">July 1, 2023</strong>, families also have the legal right to apply to any public school in the state with available space — across district lines, with priority given to applications submitted by <strong className="text-[#1C1A17]">February 1</strong> for the following school year. The short version: which district your address falls into matters far less than it used to, but knowing the lay of the land before you make an offer still saves real headaches later.
               </p>
 
-              <p className="mb-10">Schools are one part of the relocation decision. The{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">complete North Idaho relocation guide for out-of-state buyers</a>{' '}covers everything else &mdash; cost of living, neighborhoods, taxes, and the buying process.</p>
+              <p className="mb-10">Schools are one part of the relocation decision. The{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">complete North Idaho relocation guide for out-of-state buyers</a>{' '}covers everything else &mdash; cost of living, neighborhoods, taxes, and the buying process.</p>
 
               {/* District Table */}
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -441,17 +441,17 @@ export default function NorthIdahoSchoolDistrictsPage() {
                 <table className="w-full text-sm border-collapse">
                   <thead>
                     <tr style={{ backgroundColor: '#2A2722' }}>
-                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#C4842A]">District</th>
-                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#C4842A]">#</th>
-                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#C4842A]">Enrollment</th>
-                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#C4842A]">Geographic Coverage</th>
+                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#8B5416]">District</th>
+                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#8B5416]">#</th>
+                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#8B5416]">Enrollment</th>
+                      <th className="text-left px-4 py-3 font-dm-sans font-semibold text-xs uppercase tracking-wide text-[#8B5416]">Geographic Coverage</th>
                     </tr>
                   </thead>
                   <tbody>
                     {districts.map((d, i) => (
                       <tr key={d.number} style={{ backgroundColor: i % 2 === 0 ? '#F5EFE6' : '#EDE6DA' }}>
                         <td className="px-4 py-3 font-semibold text-[#1C1A17] font-dm-sans">{d.name}</td>
-                        <td className="px-4 py-3 text-[#C4842A] font-semibold font-dm-sans">{d.number}</td>
+                        <td className="px-4 py-3 text-[#8B5416] font-semibold font-dm-sans">{d.number}</td>
                         <td className="px-4 py-3 text-[#5C5650] font-dm-sans">{d.enrollment}</td>
                         <td className="px-4 py-3 text-[#5C5650] font-dm-sans">{d.coverage}</td>
                       </tr>
@@ -507,7 +507,7 @@ export default function NorthIdahoSchoolDistrictsPage() {
               <div className="my-6 space-y-3 mb-8">
                 {openEnrollmentPoints.map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <span className="text-[#C4842A] font-semibold mt-1 flex-shrink-0">→</span>
+                    <span className="text-[#8B5416] font-semibold mt-1 flex-shrink-0">→</span>
                     <span><strong className="text-[#1C1A17]">{item.bold}</strong>{item.rest}</span>
                   </div>
                 ))}
@@ -521,7 +521,7 @@ export default function NorthIdahoSchoolDistrictsPage() {
               </h2>
               <p className="mb-6">
                 Idaho has a robust public charter school system overseen by the{' '}
-                <a href="https://chartercommission.idaho.gov" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho Public Charter School Commission</a>{' '}
+                <a href="https://chartercommission.idaho.gov" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho Public Charter School Commission</a>{' '}
                 (IPCSC). Kootenai County families have several well-established public charter options, all tuition-free, all using lottery-based admission.
               </p>
               <p className="mb-4">
@@ -532,7 +532,7 @@ export default function NorthIdahoSchoolDistrictsPage() {
               </p>
               <p className="mb-10">
                 <strong className="text-[#1C1A17]">Kootenai Classical Academy</strong> is a newer classical-education public charter operating in the county. The IPCSC maintains the{' '}
-                <a href="https://chartercommission.idaho.gov/pcsc-schools/by-region/region-1" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Region 1 charter list</a>{' '}
+                <a href="https://chartercommission.idaho.gov/pcsc-schools/by-region/region-1" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Region 1 charter list</a>{' '}
                 covering all charter schools in the North Idaho panhandle.
               </p>
 
@@ -550,14 +550,14 @@ export default function NorthIdahoSchoolDistrictsPage() {
                   { name: 'Private and micro-schools', location: 'County-wide', desc: 'A growing number of smaller schools, particularly from the post-2020 wave of alternative education growth.' },
                 ].map((school, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <span className="text-[#C4842A] font-semibold mt-1 flex-shrink-0">→</span>
+                    <span className="text-[#8B5416] font-semibold mt-1 flex-shrink-0">→</span>
                     <span><strong className="text-[#1C1A17]">{school.name}</strong> — {school.location}. {school.desc}</span>
                   </div>
                 ))}
               </div>
               <p className="mb-10">
                 The Idaho State Department of Education publishes an{' '}
-                <a href="https://www.sde.idaho.gov" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">annual private schools list</a>{' '}
+                <a href="https://www.sde.idaho.gov" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">annual private schools list</a>{' '}
                 (currently the 2025–2026 directory) that documents every registered private school in the state — the canonical source if you want a complete count.
               </p>
 
@@ -644,7 +644,7 @@ export default function NorthIdahoSchoolDistrictsPage() {
                       <div key={d.num} className="border-t border-[#2C2A27] pt-4 first:border-0 first:pt-0">
                         <p className="font-dm-sans text-xs text-[#C4842A] font-semibold uppercase tracking-wide mb-0.5">District {d.num}</p>
                         <a href={d.url} target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm font-semibold text-[#FAFAF8] hover:text-[#C4842A] transition-colors">{d.name} Schools</a>
-                        <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">{d.students}</p>
+                        <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">{d.students}</p>
                       </div>
                     ))}
                   </div>
@@ -652,7 +652,7 @@ export default function NorthIdahoSchoolDistrictsPage() {
 
                 {/* Key Dates */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Key Enrollment Dates</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Key Enrollment Dates</p>
                   <div className="space-y-3">
                     {[
                       { date: 'February 1', label: 'Open enrollment priority deadline', note: 'For following school year' },
@@ -660,9 +660,9 @@ export default function NorthIdahoSchoolDistrictsPage() {
                       { date: 'July 1, 2023', label: 'SB 1125 effective date', note: 'Idaho open enrollment law' },
                     ].map((item) => (
                       <div key={item.date} className="border-t border-[#E8DDD0] pt-3 first:border-0 first:pt-0">
-                        <p className="font-dm-sans text-sm font-semibold text-[#C4842A]">{item.date}</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#8B5416]">{item.date}</p>
                         <p className="font-dm-sans text-xs text-[#1C1A17] font-semibold mt-0.5">{item.label}</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-0.5">{item.note}</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-0.5">{item.note}</p>
                       </div>
                     ))}
                   </div>
@@ -670,7 +670,7 @@ export default function NorthIdahoSchoolDistrictsPage() {
 
                 {/* Key Links */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Key Resources</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Key Resources</p>
                   <div className="space-y-4">
                     {[
                       { name: 'CdA 271 — Attendance Zones', url: 'https://www.cdaschools.org/page/attendance-zones', desc: 'Address lookup & magnet info' },
@@ -681,8 +681,8 @@ export default function NorthIdahoSchoolDistrictsPage() {
                       { name: 'Idaho EdNews — Open Enrollment', url: 'https://www.idahoednews.org/school-policy/open-enrollment-a-law-that-won-lofty-praise-but-will-likely-have-little-impact', desc: 'SB 1125 law coverage' },
                     ].map((link) => (
                       <div key={link.name} className="border-t border-[#E8DDD0] pt-3 first:border-0 first:pt-0">
-                        <a href={link.url} target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm font-semibold text-[#C4842A] hover:underline">{link.name}</a>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-0.5">{link.desc}</p>
+                        <a href={link.url} target="_blank" rel="noopener noreferrer" className="font-dm-sans text-sm font-semibold text-[#8B5416] hover:underline">{link.name}</a>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-0.5">{link.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -690,42 +690,42 @@ export default function NorthIdahoSchoolDistrictsPage() {
 
                 {/* About Shirin */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Agent</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Agent</p>
                   <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp, Licensed REALTOR® at Berkshire Hathaway HomeServices Jacklin Real Estate" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                   <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                  <p className="font-dm-sans text-xs text-[#9A9590] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                  <p className="font-dm-sans text-xs text-[#66605A] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
                   <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed mb-4">
                     Shirin runs the address lookup for every home she shows, knows which neighborhoods are mid-boundary-change, and understands the charter lottery timelines from the inside.
                   </p>
-                  <a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+                  <a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Ask Shirin
                   </a>
                 </div>
 
                 {/* Related Articles */}
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Articles</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Articles</p>
                   <div className="space-y-4">
                     <a href="/articles/spokane-vs-coeur-dalene-which-is-right-for-you" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Spokane vs. Coeur d&apos;Alene: Why So Many Buyers End Up on the Idaho Side</p>
-                      <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Taxes, prices, and lifestyle compared</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Spokane vs. Coeur d&apos;Alene: Why So Many Buyers End Up on the Idaho Side</p>
+                      <p className="font-dm-sans text-xs text-[#66605A] mt-1">Taxes, prices, and lifestyle compared</p>
                     </a>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/best-places-to-live-north-idaho-leaving-california" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Best Places to Live in North Idaho for People Leaving California</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">CdA vs Post Falls vs Hayden vs Sandpoint</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Best Places to Live in North Idaho for People Leaving California</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">CdA vs Post Falls vs Hayden vs Sandpoint</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/buying-property-prairie-wells-septic-roads" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying Property on the Prairie: Wells, Septic, and Roads</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Infrastructure costs on rural acreage</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying Property on the Prairie: Wells, Septic, and Roads</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Infrastructure costs on rural acreage</p>
                       </a>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Micro-Climates: Rathdrum Prairie vs. Sandpoint Snowfall</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">What winter actually looks like by address</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Micro-Climates: Rathdrum Prairie vs. Sandpoint Snowfall</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">What winter actually looks like by address</p>
                       </a>
                     </div>
                   </div>
@@ -751,7 +751,7 @@ export default function NorthIdahoSchoolDistrictsPage() {
             I&apos;ll run the address lookup, talk through which charters have realistic odds, and help you time the offer and the enrollment application so one doesn&apos;t undercut the other.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+            <a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Get in Touch
             </a>
             <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#C4BDB4] hover:text-[#FAFAF8] font-dm-sans font-semibold py-4 px-8 transition-colors">

@@ -2,14 +2,14 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, BASE_URL, placeStub, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, BASE_URL, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 const SLUG = 'buying-north-idaho-buy-now-or-wait'
 const PAGE_URL = `${BASE_URL}/articles/${SLUG}`
 const HERO_IMAGE = `${BASE_URL}/images/${SLUG}.png`
 const HERO_WIDTH = 1672
 const HERO_HEIGHT = 941
-const linkClass = 'text-[#C4842A] hover:underline'
+const linkClass = 'text-[#8B5416] hover:underline'
 
 function Ext({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -263,23 +263,23 @@ const dueDiligenceLinks = [
 export default function BuyNowOrWaitNorthIdahoPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
       {/* Hero */}
       <section className="bg-[#F5EFE6] pt-36 pb-16">
         <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
             <span className="mx-2">·</span>
-            <Link href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</Link>
+            <Link href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</Link>
             <span className="mx-2">·</span>
             <span className="text-[#5C5650]">Buy Now or Wait?</span>
           </nav>
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Guide</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">13 min read</span>
-            <span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#9A9590] font-dm-sans">August 2026</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Guide</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">13 min read</span>
+            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">August 2026</span>
           </div>
           <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Buying a Home in North Idaho in 2026: Should You Buy Now, Wait for Rates, or Look Somewhere Else?
@@ -295,8 +295,8 @@ export default function BuyNowOrWaitNorthIdahoPage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · Idaho License #1371861</p>
-              <p className="font-dm-sans text-xs text-[#9A9590] mt-0.5">Published August 19, 2026</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · Idaho License #1371861</p>
+              <p className="font-dm-sans text-xs text-[#66605A] mt-0.5">Published August 19, 2026</p>
             </div>
           </div>
         </div>
@@ -314,7 +314,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
               <div key={stat.label} className="text-center">
                 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">{stat.value}</p>
                 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">{stat.label}</p>
-                <p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">{stat.note}</p>
+                <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">{stat.note}</p>
               </div>
             ))}
           </div>
@@ -424,7 +424,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
               <p className="mb-6">Let&rsquo;s turn that into real money.</p>
               <p className="mb-4">On a $500,000 mortgage:</p>
               <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Interest rate / Approx. monthly principal &amp; interest
                 </h3>
                 <div className="space-y-2">
@@ -467,7 +467,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
                 <Ext href="https://tax.idaho.gov/wp-content/uploads/reports/EPB00129/EPB00129_12-04-2025.pdf">Idaho State Tax Commission data</Ext>, a rough planning range looks like this:
               </p>
               <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-2">
+                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-2">
                   Approx. monthly housing budget* / Approx. home price with 20% down
                 </h3>
                 <div className="space-y-2">
@@ -478,7 +478,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
                     </div>
                   ))}
                 </div>
-                <p className="font-dm-sans text-xs text-[#9A9590] mt-4">
+                <p className="font-dm-sans text-xs text-[#66605A] mt-4">
                   *Principal, interest, estimated taxes and insurance. Not HOA dues, utilities, repairs, or maintenance. These are planning calculations, not loan quotes.
                 </p>
               </div>
@@ -546,7 +546,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
                 {' '}reported roughly $524,714 over the same period.
               </p>
               <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm overflow-x-auto">
-                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Coeur d&rsquo;Alene vs. Post Falls
                 </h3>
                 <table className="w-full text-left border-collapse">
@@ -605,7 +605,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
               <ul className="mb-6 space-y-2">
                 {negotiables.map((n) => (
                   <li key={n} className="flex items-start gap-3">
-                    <span className="text-[#C4842A] mt-1.5 flex-shrink-0">▸</span>
+                    <span className="text-[#8B5416] mt-1.5 flex-shrink-0">▸</span>
                     <span>{n}</span>
                   </li>
                 ))}
@@ -628,7 +628,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
               <ul className="mb-6 space-y-2">
                 {builderIncentives.map((b) => (
                   <li key={b} className="flex items-start gap-3">
-                    <span className="text-[#C4842A] mt-1.5 flex-shrink-0">▸</span>
+                    <span className="text-[#8B5416] mt-1.5 flex-shrink-0">▸</span>
                     <span>{b}</span>
                   </li>
                 ))}
@@ -735,7 +735,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
                 Use the time intentionally. Improve your credit. Increase your down payment. Learn the neighborhoods. Talk with a lender. Figure out what your real monthly comfort zone is.
               </p>
               <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+                <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Buy Now or Wait — Quick Framework
                 </h3>
                 <div className="space-y-3">
@@ -814,7 +814,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
                 <div className="flex flex-col sm:flex-row gap-4">
                   <a
                     href="/contact"
-                    className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+                    className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
                   >
                     Start a Conversation
                   </a>
@@ -840,48 +840,48 @@ export default function BuyNowOrWaitNorthIdahoPage() {
                   </div>
                 </div>
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Where to Verify</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Where to Verify</p>
                   <div className="space-y-2">
                     {dueDiligenceLinks.map((d) => (
                       <div key={d.label} className="border-b border-[#E8DDD0] pb-2 last:border-0 last:pb-0">
-                        <p className="font-dm-sans text-xs text-[#9A9590]">{d.label}</p>
+                        <p className="font-dm-sans text-xs text-[#66605A]">{d.label}</p>
                         <p className="font-dm-sans text-xs font-semibold text-[#1C1A17]">{d.value}</p>
                       </div>
                     ))}
                   </div>
                 </div>
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
                   <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                   <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                  <p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-                  <a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+                  <p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                  <a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Run My Numbers
                   </a>
                 </div>
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Reading</p>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Reading</p>
                   <div className="space-y-4">
                     <Link href="/articles/north-idaho-housing-market-update" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Housing Market Update</p>
-                      <p className="font-dm-sans text-xs text-[#9A9590] mt-1">The latest month, in plain numbers</p>
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Housing Market Update</p>
+                      <p className="font-dm-sans text-xs text-[#66605A] mt-1">The latest month, in plain numbers</p>
                     </Link>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/how-much-do-homes-cost-post-falls-idaho" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Price breakdown by budget tier</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Price breakdown by budget tier</p>
                       </Link>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/buying-property-prairie-wells-septic-roads" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Wells, Septic and Road Rights-of-Way</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Buying land on the prairie</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Wells, Septic and Road Rights-of-Way</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Buying land on the prairie</p>
                       </Link>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/buyers" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
-                        <p className="font-dm-sans text-xs text-[#9A9590] mt-1">What to expect from search to close</p>
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">What to expect from search to close</p>
                       </Link>
                     </div>
                   </div>
@@ -902,7 +902,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
             Tell me your price range, the communities you&rsquo;re considering and what matters most. I&rsquo;ll show you what&rsquo;s actually available — and whether buying now makes sense for your situation.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+            <a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
             </a>
             <Link href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

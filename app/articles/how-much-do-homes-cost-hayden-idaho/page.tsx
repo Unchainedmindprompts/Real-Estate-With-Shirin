@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 export const metadata: Metadata = {
 title: "Hayden Home Prices 2026: What Buyers Actually Pay",
 description:
@@ -182,24 +182,24 @@ const marketComparisons = [
 export default function HomesPricesHaydenPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 {/* Hero */}
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
 {/* Breadcrumbs */}
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">How Much Do Homes Cost in Hayden Idaho?</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">9 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">9 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 {/* H1 */}
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
@@ -215,7 +215,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 16, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 16, 2026</p>
 </div>
 </div>
 </div>
@@ -228,22 +228,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$600K</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Median Sale Price</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Last 12 months · Up 4%</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Last 12 months · Up 4%</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$645K</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Typical Home Value</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Zillow ZHVI</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Zillow ZHVI</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$331</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Average Price Per Sq Ft</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Homes.com · Last 12 months</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Homes.com · Last 12 months</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">5.3%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Idaho State Income Tax</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">vs 13.3% CA / 9.9% OR</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">vs 13.3% CA / 9.9% OR</p>
 </div>
 </div>
 </div>
@@ -258,7 +258,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 The median sale price for a home in Hayden, Idaho is $600,000 over the last 12 months, up 4% year-over-year (Homes.com). The typical home value is $645,199 (Zillow), the highest of the five North Idaho cities in our comparison, and new listings carry a median list price of $565,000 (Redfin, October 2026). What that buys is space: larger homes on larger lots than the same money buys in Coeur d&apos;Alene, in a city that stays residential while the lake and downtown sit minutes away.
 </p>
-<p className="mb-10">Home prices are one input into the relocation decision. For the full picture &mdash; taxes, cost of living, neighborhoods, and schools &mdash;{' '}<a href="/relocating-to-north-idaho" className="text-[#C4842A] hover:underline">the complete North Idaho relocation guide</a>{' '}is the starting point.</p>
+<p className="mb-10">Home prices are one input into the relocation decision. For the full picture &mdash; taxes, cost of living, neighborhoods, and schools &mdash;{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">the complete North Idaho relocation guide</a>{' '}is the starting point.</p>
 {/* H2: Price Landscape at a Glance */}
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Hayden Price Landscape at a Glance
@@ -271,7 +271,7 @@ width={40} height={40} sizes="40px" />
 </p>
 {/* Chart 1: Price Tier Overview */}
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   What Each Price Range Typically Gets You in Hayden (2026)
 </h3>
 <div className="space-y-4">
@@ -290,7 +290,7 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Based on active listing and 12-month sale data for Hayden, Idaho, October 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Based on active listing and 12-month sale data for Hayden, Idaho, October 2026</p>
 </div>
 {/* H2: $400K-$500K */}
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -367,17 +367,17 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
 </p>
 {/* Chart 2: Market Comparison */}
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   Median Home Price Comparison: Hayden vs Western Markets (2026)
 </h3>
 <div className="space-y-3">
 {marketComparisons.map((market) => (
 <div key={market.city}>
 <div className="flex justify-between mb-1">
-<span className={`font-dm-sans text-sm ${market.highlight ? 'font-semibold text-[#C4842A]' : 'text-[#1C1A17]'}`}>
+<span className={`font-dm-sans text-sm ${market.highlight ? 'font-semibold text-[#8B5416]' : 'text-[#1C1A17]'}`}>
 {market.city} {market.highlight && '← You are here'}
 </span>
-<span className={`font-dm-sans text-sm font-semibold ${market.highlight ? 'text-[#C4842A]' : 'text-[#1C1A17]'}`}>
+<span className={`font-dm-sans text-sm font-semibold ${market.highlight ? 'text-[#8B5416]' : 'text-[#1C1A17]'}`}>
                           ${market.median.toLocaleString()}
 </span>
 </div>
@@ -393,7 +393,7 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Sources: Homes.com Hayden 12-month median sale price; Redfin and Zillow medians for comparison cities, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Sources: Homes.com Hayden 12-month median sale price; Redfin and Zillow medians for comparison cities, 2026</p>
 </div>
 {/* Chart 3: Tax Savings Callout */}
 <div className="my-8 p-6 bg-[#1C1A17] rounded-sm">
@@ -404,17 +404,17 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 <div className="text-center p-4 bg-[#2C2A27] rounded-sm">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">5.3%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Idaho</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D]">Flat Rate</p>
+<p className="font-dm-sans text-xs text-[#96A5B8]">Flat Rate</p>
 </div>
 <div className="text-center p-4 bg-[#2C2A27] rounded-sm">
 <p className="font-cormorant text-3xl text-[#9A9590] font-semibold">9.9%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1">Oregon</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D]">Top Rate</p>
+<p className="font-dm-sans text-xs text-[#96A5B8]">Top Rate</p>
 </div>
 <div className="text-center p-4 bg-[#2C2A27] rounded-sm">
 <p className="font-cormorant text-3xl text-[#9A9590] font-semibold">13.3%</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1">California</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D]">Top Rate</p>
+<p className="font-dm-sans text-xs text-[#96A5B8]">Top Rate</p>
 </div>
 </div>
 <div className="border-t border-[#2C2A27] pt-4">
@@ -426,7 +426,7 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 {/* Chart 4: $650K Comparison */}
 <div className="my-8 grid grid-cols-2 gap-4">
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
                     $650K in Hayden
 </h3>
 <ul className="space-y-2">
@@ -440,14 +440,14 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 'Hayden Lake minutes away',
                     ].map((item) => (
 <li key={item} className="flex items-start gap-2">
-<span className="text-[#C4842A] font-semibold mt-0.5 flex-shrink-0">✓</span>
+<span className="text-[#8B5416] font-semibold mt-0.5 flex-shrink-0">✓</span>
 <span className="font-dm-sans text-sm text-[#5C5650]">{item}</span>
 </li>
                     ))}
 </ul>
 </div>
 <div className="p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#9A9590] mb-4">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#66605A] mb-4">
                     $650K in Los Angeles
 </h3>
 <ul className="space-y-2">
@@ -461,8 +461,8 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
 'Ocean 30+ min in traffic',
                     ].map((item) => (
 <li key={item} className="flex items-start gap-2">
-<span className="text-[#9A9590] font-semibold mt-0.5 flex-shrink-0">—</span>
-<span className="font-dm-sans text-sm text-[#9A9590]">{item}</span>
+<span className="text-[#66605A] font-semibold mt-0.5 flex-shrink-0">—</span>
+<span className="font-dm-sans text-sm text-[#66605A]">{item}</span>
 </li>
                     ))}
 </ul>
@@ -534,7 +534,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -544,7 +544,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Homes.com Hayden market data (median sale price, last 12 months, checked October 2026), Redfin Hayden listing medians (October 2026), Zillow home values. Market conditions change, so contact Shirin for the most current figures specific to your price range.
 </p>
 </article>
@@ -572,38 +572,38 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 {/* Agent Card */}
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     What Does My Budget Get Me?
 </a>
 </div>
 {/* Related */}
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/how-much-do-homes-cost-coeur-dalene-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Coeur d&apos;Alene Home Prices 2026</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What the same budget buys 10 minutes south</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Home Prices 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What the same budget buys 10 minutes south</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/hayden-idaho" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Hayden Idaho Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Neighborhoods and market overview</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Hayden Idaho Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Neighborhoods and market overview</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/buyers" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What to expect from search to close</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Buying a Home in Northern Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What to expect from search to close</p>
 </a>
 </div>
 </div>
@@ -625,7 +625,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             The numbers above give you the framework. Let&apos;s talk about what&apos;s actually available right now in your price range, in the neighborhoods that match how you want to live.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">

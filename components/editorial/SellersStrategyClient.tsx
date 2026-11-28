@@ -1,6 +1,8 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { PHONE_DISPLAY } from '@/lib/business'
+import { hasValidContactMethod } from '@/lib/inquiry-validation'
 
 const STRATEGIES = {
   pricing: {
@@ -55,6 +57,7 @@ export default function SellersStrategyClient() {
   const [active, setActive] = useState<StrategyKey>('pricing')
   const [address, setAddress] = useState('')
   const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [timing, setTiming] = useState('Within the next 3 months')
   const [status, setStatus] = useState<'idle' | 'sending' | 'accepted' | 'error'>('idle')
@@ -66,9 +69,14 @@ export default function SellersStrategyClient() {
   async function handleValuationSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (status === 'sending' || status === 'accepted') return
-    if (!address.trim() || !email.trim()) {
+    if (!name.trim() || !address.trim()) {
       setStatus('error')
-      setMsg('Please enter your property address and email address.')
+      setMsg('Please enter your name and property address or neighborhood.')
+      return
+    }
+    if (!hasValidContactMethod({ email, phone })) {
+      setStatus('error')
+      setMsg('Please enter a valid phone number or email address so Shirin can reply.')
       return
     }
     setStatus('sending')
@@ -79,9 +87,9 @@ export default function SellersStrategyClient() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: name.trim() || 'Homeowner Valuation Request',
+          name: name.trim(),
           email: email.trim(),
-          phone: '',
+          phone: phone.trim(),
           helpType: 'Selling',
           message: `Local Home Valuation Request\nProperty Address / Neighborhood: ${address.trim()}\nTarget Timeline: ${timing}`,
           website: '',
@@ -95,11 +103,11 @@ export default function SellersStrategyClient() {
         setMsg('Received — Shirin will follow up personally with a local market analysis.')
       } else {
         setStatus('error')
-        setMsg(typeof data?.error === 'string' ? data.error : 'Could not send right now. Please call (208) 660-7468 or use the Contact page.')
+        setMsg(typeof data?.error === 'string' ? data.error : `Could not send right now. Please call ${PHONE_DISPLAY} or use the Contact page.`)
       }
     } catch {
       setStatus('error')
-      setMsg('Could not send right now. Please call (208) 660-7468 or use the Contact page.')
+      setMsg(`Could not send right now. Please call ${PHONE_DISPLAY} or use the Contact page.`)
     }
   }
 
@@ -185,14 +193,18 @@ export default function SellersStrategyClient() {
               />
             </div>
             <div className="ed-field">
-              <label htmlFor="ed-val-name">Your Name</label>
-              <input id="ed-val-name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="First & last name" />
+              <label htmlFor="ed-val-name">Your Name *</label>
+              <input id="ed-val-name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="First & last name" required />
             </div>
             <div className="ed-field">
-              <label htmlFor="ed-val-email">Email Address *</label>
-              <input id="ed-val-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
+              <label htmlFor="ed-val-phone">Phone (or Email) *</label>
+              <input id="ed-val-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="(208) 555-0199" />
             </div>
-            <div className="ed-field is-full">
+            <div className="ed-field">
+              <label htmlFor="ed-val-email">Email (or Phone) *</label>
+              <input id="ed-val-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@domain.com" />
+            </div>
+            <div className="ed-field">
               <label htmlFor="ed-val-time">Target Timeline</label>
               <select id="ed-val-time" value={timing} onChange={(e) => setTiming(e.target.value)}>
                 <option value="Within the next 3 months">Within the next 3 months</option>

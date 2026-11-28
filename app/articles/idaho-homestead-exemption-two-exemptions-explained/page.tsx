@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/idaho-homestead-exemption-two-exemptions-explained'
 const sources = [
   { label: 'Idaho Legislature, Idaho Code 55-1003 (checked October 31, 2026): a homestead may consist of lands regardless of area, but the homestead exemption amount shall not exceed $175,000', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH10/SECT55-1003' },
@@ -14,7 +14,7 @@ const sources = [
   { label: 'Idaho Legislature, Idaho Code 63-602G, current text (checked October 31, 2026): the first $125,000 of the market value for assessment purposes of the homestead, or 50 percent of that market value, whichever is the lesser, shall be exempt from property taxation; an owner need make application only once if the conditions in subsection (4) are met; under subsection (5) the full amount is in effect as of January 1 of the tax year in which a complete application is submitted and approved, the exemption shall not be prorated, and to receive it for the current tax year the homeowner shall apply on or before the end of the county normal business hours on the last business day of the year', url: 'https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch6/sect63-602g/' },
   { label: 'Idaho Legislature, House Bill 843 (2026) status page (checked October 31, 2026): signed by the Governor on March 31, 2026, Session Law Chapter 236, effective retroactive to January 1, 2026; described as amending existing law to eliminate proration of the homestead property tax exemption', url: 'https://legislature.idaho.gov/sessioninfo/2026/legislation/H0843/' },
   { label: 'Idaho State Tax Commission, Homeowner\'s Exemption page (checked October 31, 2026): if you own and occupy a home, including a manufactured home, as your primary residence, you could qualify for a homeowner\'s exemption for that home and up to one acre of land; you apply with your county assessor\'s office; once approved it lasts until ownership changes or you no longer use the home as your primary residence; it will exempt 50 percent of the value of your home and up to one acre of land, maximum $125,000', url: 'https://tax.idaho.gov/taxes/property/homeowners/exemption/' },
-  { label: 'Kootenai County Assessor, Homeowner\'s Exemption handout: effective January 1, 2021, H.B. 562 removed the former annual April 15 application deadline; there is no deadline to file in that handout\'s terms, the office encourages applying as soon as possible, and the exemption is effective the year the application is received and approved', url: 'https://assets.fastexpert.com/images/marketing_material/58899_actual_61d3a5b542a39.pdf' },
+  { label: 'Kootenai County Assessor, Homeowner\'s Exemption guide: effective January 1, 2021, H.B. 562 removed the former annual April 15 application deadline; there is no annual deadline to file, the office encourages applying as soon as possible, and the exemption is effective the year the application is received and approved', url: 'https://www.kcgov.us/347/Homeowners-Exemption' },
   { label: 'Idaho State Tax Commission, March 5, 2026 press release on the Property Tax Reduction program: the separate program reduces property taxes on an eligible homeowner\'s primary Idaho residence and up to one acre of land by as much as $1,500, applications are due by Wednesday, April 15, and applicants must apply every year', url: 'https://tax.idaho.gov/pressrelease/want-your-property-taxes-reduced-see-if-you-qualify/' },
   { label: 'Real Estate With Shirin, North Idaho property taxes county comparison: the site\'s published explanation of the $125,000 homeowner\'s exemption cap in effect since 2021 and the separate Property Tax Reduction program at $250 to $1,500, used for consistency with this guide', url: 'https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison' },
 ]
@@ -32,7 +32,7 @@ url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-31T00:00:00-07:00',
 authors: ['Shirin Abplanalp'],
-    images: ['https://www.realestatewithshirin.com/images/shirin-headshot-professional.png'],
+    images: ['https://www.realestatewithshirin.com/images/north-idaho-property-taxes.webp'],
   },
 }
 const faqs = [
@@ -65,9 +65,9 @@ const articleSchema = {
   description: "Idaho has two unrelated homestead exemptions: creditor protection of up to $175,000 of equity under Idaho Code 55-1003, with no property tax benefit, and the homeowner's property tax exemption under 63-602G, 50 percent of assessed value capped at $125,000 on the home and up to one acre, with no creditor protection.",
   image: {
     '@type': 'ImageObject',
-    url: 'https://www.realestatewithshirin.com/images/shirin-headshot-professional.png',
-    width: 1122,
-    height: 1402,
+    url: 'https://www.realestatewithshirin.com/images/north-idaho-property-taxes.webp',
+    width: 1536,
+    height: 1024,
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
@@ -144,22 +144,22 @@ const taxBars = [
 export default function IdahoHomesteadExemptionPage() {
 return (
 <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])) }} />
 <section className="bg-[#F5EFE6] pt-36 pb-16">
 <div className="max-w-5xl mx-auto px-6">
-<nav className="text-sm text-[#9A9590] mb-6 font-dm-sans" aria-label="Breadcrumb">
-<Link href="/" className="hover:text-[#C4842A] transition-colors">Home</Link>
+<nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
+<Link href="/" className="hover:text-[#8B5416] transition-colors">Home</Link>
 <span className="mx-2">·</span>
-<a href="/articles" className="hover:text-[#C4842A] transition-colors">Articles</a>
+<a href="/articles" className="hover:text-[#8B5416] transition-colors">Articles</a>
 <span className="mx-2">·</span>
 <span className="text-[#5C5650]">Idaho Homestead Exemption</span>
 </nav>
 <div className="flex items-center gap-3 mb-6">
-<span className="text-xs font-semibold uppercase tracking-widest text-[#C4842A] font-dm-sans">Buyer Resources</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">12 min read</span>
-<span className="text-[#9A9590] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#9A9590] font-dm-sans">2026 Guide</span>
+<span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">Buyer Resources</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
+<span className="text-[#66605A] text-xs font-dm-sans">·</span>
+<span className="text-xs text-[#66605A] font-dm-sans">2026 Guide</span>
 </div>
 <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
             Idaho&apos;s Homestead Exemption, Explained: Two Different Exemptions
@@ -174,7 +174,7 @@ className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 31, 2026</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · October 31, 2026</p>
 </div>
 </div>
 </div>
@@ -186,22 +186,22 @@ width={40} height={40} sizes="40px" />
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$175,000 of equity</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Creditor Protection Cap</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Idaho Code 55-1003, no acreage limit</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Idaho Code 55-1003, no acreage limit</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">50% up to $125,000</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Homeowner&apos;s Tax Exemption</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">Idaho Code 63-602G, home and up to one acre</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Idaho Code 63-602G, home and up to one acre</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Automatic</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Creditor Side, If You Live There</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">From occupancy as a principal residence, 55-1004</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">From occupancy as a principal residence, 55-1004</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Apply once</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Tax Side, With the Assessor</p>
-<p className="font-dm-sans text-xs text-[#6B7A8D] mt-0.5">No April 15 deadline for this exemption</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">No April 15 deadline for this exemption</p>
 </div>
 </div>
 </div>
@@ -213,7 +213,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Short answer: Idaho&apos;s homestead exemption is two exemptions, not one, and mixing them up is the most common error in guides on this topic. The first is creditor protection under Idaho Code Title 55, Chapter 10: up to $175,000 of equity in the home you live in, or intend to live in, is exempt from attachment, execution, or forced sale for most debts, under section 55-1003, checked October 31, 2026 on the Idaho Legislature&apos;s site. It does not reduce your property tax bill by one dollar. The second is the homeowner&apos;s exemption under Idaho Code 63-602G: 50 percent of the assessed value of your home and up to one acre of land, capped at $125,000, is exempt from property taxation. It does not protect your home from any creditor. Every section of this guide names which exemption it is describing, in the same sentence as its dollar figure.
 </p>
-<p className="mb-10">This guide sits alongside{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#C4842A] hover:underline">the North Idaho property taxes county comparison</a>{' '}and{' '}<a href="/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage" className="text-[#C4842A] hover:underline">the homeowners insurance guide</a>, because all three answer cost and protection questions buyers ask before closing. This one covers the two legal exemptions only: what each one does, who qualifies, how to claim it, and which deadline is real.</p>
+<p className="mb-10">This guide sits alongside{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#8B5416] hover:underline">the North Idaho property taxes county comparison</a>{' '}and{' '}<a href="/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage" className="text-[#8B5416] hover:underline">the homeowners insurance guide</a>, because all three answer cost and protection questions buyers ask before closing. This one covers the two legal exemptions only: what each one does, who qualifies, how to claim it, and which deadline is real.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Two Exemptions, Side by Side
 </h2>
@@ -233,7 +233,7 @@ width={40} height={40} sizes="40px" />
 <span className="font-dm-sans text-sm text-[#5C5650]">{row.tax}</span>
 </div>
                   ))}
-<p className="font-dm-sans text-xs text-[#9A9590] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Each rule checked October 31, 2026 against Idaho Code Title 55, Chapter 10, Idaho Code 63-602G, and the Idaho State Tax Commission homeowner&apos;s exemption page, as cited in the Sources section below.</p>
+<p className="font-dm-sans text-xs text-[#66605A] px-6 py-4 bg-[#F5EFE6] border-t border-[#E8DDD0]">Each rule checked October 31, 2026 against Idaho Code Title 55, Chapter 10, Idaho Code 63-602G, and the Idaho State Tax Commission homeowner&apos;s exemption page, as cited in the Sources section below.</p>
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Exemption One: Creditor Protection, Up to $175,000 of Equity
@@ -266,10 +266,10 @@ width={40} height={40} sizes="40px" />
                 Exemption Two: The Homeowner&apos;s Property Tax Exemption, 50 Percent Up to $125,000
 </h2>
 <p className="mb-6">
-                Now switch jobs entirely. Section 63-602G says that for each tax year, the first $125,000 of the market value for assessment purposes of the homestead, or 50 percent of that market value, whichever is the lesser, shall be exempt from property taxation. The <a href="https://tax.idaho.gov/taxes/property/homeowners/exemption/" target="_blank" rel="noopener noreferrer" className="text-[#C4842A] hover:underline">Idaho State Tax Commission</a> summarizes the same rule on its homeowner&apos;s exemption page, checked October 31, 2026: it will exempt 50 percent of the value of your home and up to one acre of land, maximum $125,000. The $125,000 cap has held from 2021 through 2025 in the Commission&apos;s history table, and the current statute text keeps $125,000 and 50 percent.
+                Now switch jobs entirely. Section 63-602G says that for each tax year, the first $125,000 of the market value for assessment purposes of the homestead, or 50 percent of that market value, whichever is the lesser, shall be exempt from property taxation. The <a href="https://tax.idaho.gov/taxes/property/homeowners/exemption/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho State Tax Commission</a> summarizes the same rule on its homeowner&apos;s exemption page, checked October 31, 2026: it will exempt 50 percent of the value of your home and up to one acre of land, maximum $125,000. The $125,000 cap has held from 2021 through 2025 in the Commission&apos;s history table, and the current statute text keeps $125,000 and 50 percent.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
-<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
+<h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
                   How the Lesser Of 50 Percent Or $125,000 Works
 </h3>
 <div className="space-y-4">
@@ -288,7 +288,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
                   ))}
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-4">Arithmetic illustrations only, computed from the 63-602G formula. Assessed value here means the assessor&apos;s market value for assessment purposes, not a sale price and not a median from any market report. Because the formula takes the lesser figure, any home assessed above $250,000 receives the full $125,000 exemption, so on a home assessed at $500,000, tax is figured on $375,000 of value. No dollar tax saving is computed here, because the saving depends on the levy rate for your specific taxing district, which this guide does not state.</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-4">Arithmetic illustrations only, computed from the 63-602G formula. Assessed value here means the assessor&apos;s market value for assessment purposes, not a sale price and not a median from any market report. Because the formula takes the lesser figure, any home assessed above $250,000 receives the full $125,000 exemption, so on a home assessed at $500,000, tax is figured on $375,000 of value. No dollar tax saving is computed here, because the saving depends on the levy rate for your specific taxing district, which this guide does not state.</p>
 </div>
 <p className="mb-6">
                 Who qualifies is narrow and specific. Under 63-602G, the homestead must be owner-occupied and used as the owner&apos;s primary dwelling place. The Tax Commission adds that manufactured homes are included. The exemption covers the home and up to one acre of land only, so land beyond one acre stays fully taxable, which is the opposite acreage rule from the creditor side. You may claim only one homestead, and the statute provides for investigation and recovery, with penalties, of improperly claimed or duplicate exemptions. Trust, LLC, and partnership owners should expect to prove their interest to the assessor under section 63-703(4), as the statute provides.
@@ -306,7 +306,7 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
                 Current law adds a year end cutoff for the current tax year, and it comes from a 2026 change this guide verified at build time. House Bill 843 was signed by the Governor on March 31, 2026, as Session Law Chapter 236, effective retroactive to January 1, 2026, to eliminate proration of this exemption. The current text of 63-602G, subsection (5), checked October 31, 2026, now provides that the full amount of the exemption is in effect as of January 1 of the tax year in which a complete application is submitted and approved, that the exemption shall not be prorated, and that to receive it for the current tax year, the homeowner shall make application on or before the end of the county&apos;s normal business hours on the last business day of the year. Approved applications received after the second Monday in July are granted as tax cancellations. So the practical rule is simple: apply as soon as you occupy the home, and do not let the last business day of the year pass if you want the exemption for that tax year.
 </p>
 <p className="mb-10">
-                April 15 is not meaningless. It is simply attached to a different program. The separate Property Tax Reduction program, often called the circuit breaker, reduces property taxes by $250 to $1,500 for income and category qualified homeowners, requires a current homeowner&apos;s exemption first, and requires applying every year between January 1 and April 15 with the county assessor. The Tax Commission confirmed that annual April 15 cycle in its March 5, 2026 release. Keep the two programs in separate mental folders: the homeowner&apos;s exemption is filed once, with a last business day of the year cutoff for the current tax year; Property Tax Reduction is filed every year, by April 15. This site&apos;s{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#C4842A] hover:underline">property tax comparison</a>{' '}covers that second program in more detail.
+                April 15 is not meaningless. It is simply attached to a different program. The separate Property Tax Reduction program, often called the circuit breaker, reduces property taxes by $250 to $1,500 for income and category qualified homeowners, requires a current homeowner&apos;s exemption first, and requires applying every year between January 1 and April 15 with the county assessor. The Tax Commission confirmed that annual April 15 cycle in its March 5, 2026 release. Keep the two programs in separate mental folders: the homeowner&apos;s exemption is filed once, with a last business day of the year cutoff for the current tax year; Property Tax Reduction is filed every year, by April 15. This site&apos;s{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#8B5416] hover:underline">property tax comparison</a>{' '}covers that second program in more detail.
 </p>
 <div className="my-8 p-6 bg-[#1C1A17] rounded-sm">
 <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-5">
@@ -363,7 +363,7 @@ width={56} height={56} sizes="56px" />
 <div className="flex flex-col sm:flex-row gap-4">
 <a
 href="/contact"
-className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
+className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
 >
                     Start a Conversation
 </a>
@@ -373,7 +373,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 </div>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-6 leading-relaxed">
+<p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Code Title 55, Chapter 10 (sections 55-1001, 55-1002 as amended in 2025, 55-1003, 55-1004, 55-1005, 55-1006, and 55-1008) and section 63-602G in its current text, plus House Bill 843 (2026) status, all on the Idaho Legislature&apos;s site and checked October 31, 2026; Idaho State Tax Commission homeowner&apos;s exemption page and March 5, 2026 Property Tax Reduction release; and the Kootenai County Assessor homeowner&apos;s exemption handout. Statutes and program terms change, so confirm current terms with your county assessor or an Idaho attorney before acting.
 </p>
 </article>
@@ -398,43 +398,43 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
 </div>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Your Local Advisor</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
-<a href="/contact" className="block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through Your Purchase
 </a>
 </div>
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
-<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">Related Resources</p>
+<p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
 <a href="/articles/north-idaho-property-taxes-county-comparison" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho Property Taxes, by County</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">Rates, the homeowner&apos;s exemption, and relief programs by county</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Property Taxes, by County</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Rates, the homeowner&apos;s exemption, and relief programs by county</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Homeowners Insurance in Idaho</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">What it costs and what it covers, in a labeled range</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Homeowners Insurance in Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">What it costs and what it covers, in a labeled range</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">North Idaho City Comparison</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">All five cities, head to head, the flagship comparison</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/kootenai-county" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Kootenai County Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Kootenai County buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Kootenai County Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Kootenai County buyers</p>
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/bonner-county" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#C4842A] transition-colors leading-snug">Bonner County Real Estate</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1">The area guide for Bonner County buyers</p>
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Bonner County Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for Bonner County buyers</p>
 </a>
 </div>
 </div>
@@ -455,7 +455,7 @@ className="inline-block text-center bg-[#C4842A] hover:bg-[#8B4F2A] text-white f
             Tell me where you are buying, and I will help you build the short list of post closing steps, starting with the homeowner&apos;s exemption application at your county assessor&apos;s office.
 </p>
 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a href="/contact" className="bg-[#C4842A] hover:bg-[#8B4F2A] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
+<a href="/contact" className="bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold py-4 px-8 transition-colors">
               Start the Conversation
 </a>
 <a href="/articles" className="border border-[#5C5650] hover:border-[#9A9590] text-[#9A9590] hover:text-[#F5EFE6] font-dm-sans font-semibold py-4 px-8 transition-colors">
