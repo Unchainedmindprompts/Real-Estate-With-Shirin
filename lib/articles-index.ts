@@ -11,6 +11,36 @@ export interface ArticleEntry {
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    "href": "/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans",
+    "title": "Crown Reserve Post Falls: Comparing Hayden Homes, Lennar & Monogram Floor Plans Side by Side",
+    "excerpt": "Inside Post Falls\u2019 largest Prairie Avenue subdivision: how Hayden Homes ($414,990+), Lennar\u2019s 2-story cottage series ($420,950\u2013$492,950), and Monogram\u2019s landscaped park enclave ($559,999+) actually differ on lot width, single-level living, RV bays, and builder incentives.",
+    "category": "Buyer Guides",
+    "rawCategory": "Post Falls New Construction",
+    "readTime": "11 min read",
+    "date": "November 29, 2026",
+    "badge": "New \u2014 November 2026"
+  },
+  {
+    "href": "/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades",
+    "title": "What Post Falls Builders Don\u2019t Include in Base Price: Backyard Sod, Sprinklers, Fencing, Blinds & True Finished Cost",
+    "excerpt": "Before comparing a $425,000 Post Falls new build against a finished resale home, line-item what builders leave out of base pricing \u2014 backyard hydroseed vs. sod, irrigation zones, vinyl fencing, window coverings, AC, and passive radon rough-ins.",
+    "category": "Buyer Guides",
+    "rawCategory": "Post Falls New Construction",
+    "readTime": "11 min read",
+    "date": "November 29, 2026",
+    "badge": "New \u2014 November 2026"
+  },
+  {
+    "href": "/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes",
+    "title": "New Construction Under $425K in Post Falls: Twin Homes, Cottages & Townhomes Compared",
+    "excerpt": "Every verified sub-$425K new-build entry point in Post Falls \u2014 Wildflower Meadows twin homes ($375,556+), North Place & Trutina 55+ cottages ($404K\u2013$415K), Millworx townhomes ($405K\u2013$420K), and Crown Reserve entry single-family ($414,990+).",
+    "category": "Buyer Guides",
+    "rawCategory": "Post Falls New Construction",
+    "readTime": "11 min read",
+    "date": "November 29, 2026",
+    "badge": "New \u2014 November 2026"
+  },
+  {
     "href": "/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho",
     "title": "Homes with Shops & RV Garages in Post Falls and Rathdrum, Idaho: Door Heights, Builders & Why Zillow Misses Half of Them",
     "excerpt": "Why public MLS and Zillow filters miss active RV-bay and shop listings, what a high-roof Sprinter 3500 or fifth-wheel actually requires (12\u201314 ft doors, bay depth, CC&Rs), and verified Post Falls and Rathdrum shop pockets.",

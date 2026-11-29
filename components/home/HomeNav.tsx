@@ -7,8 +7,12 @@ import { KVCORE_BASE } from '@/lib/idx-search'
 import s from './Home.module.css'
 
 const links = [
-  ['Buy', '/buyers'], ['Sell', '/sellers'], ['Communities', '/#communities'],
-  ['Meet Shirin', '/#meet-shirin'], ['Articles', '/articles'],
+  ['Buy', '/buyers'],
+  ['New Construction', '/areas/post-falls-idaho/new-construction'],
+  ['Sell', '/sellers'],
+  ['Communities', '/#communities'],
+  ['Meet Shirin', '/#meet-shirin'],
+  ['Articles', '/articles'],
 ]
 
 export default function HomeNav({ solid }: { solid: boolean }) {

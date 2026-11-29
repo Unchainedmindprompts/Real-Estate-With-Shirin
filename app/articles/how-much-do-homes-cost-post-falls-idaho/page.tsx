@@ -246,7 +246,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 The median sale price for a home in Post Falls, Idaho is $521,138 as of February 2026 — up 7.5% year-over-year. Depending on your budget, that translates to anything from a modest 3-bedroom starter home to a newer 4-5 bedroom property with room to breathe. For buyers relocating from California, Washington, or Oregon, what that number buys here is almost always more than what they left behind.
 </p>
-<p className="mb-10">Home prices are one input into the relocation decision. For the full picture &mdash; taxes, cost of living, neighborhoods, and schools &mdash;{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">the complete North Idaho relocation guide</a>{' '}is the starting point.</p>
+<p className="mb-10">Home prices are one input into the relocation decision. Buyers weighing brand-new builds ($375,556 twin homes to $559,999+ RV-bay plans) against established neighborhoods can compare every active subdivision in our guide to{' '}<Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">new construction homes for sale in Post Falls</Link>, and for taxes, cost of living, and schools,{' '}<Link href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">the complete North Idaho relocation guide</Link>{' '}is the starting point.</p>
 {/* H2: Price Landscape at a Glance */}
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Post Falls Price Landscape at a Glance
@@ -583,10 +583,10 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
-<a href="/areas/post-falls-idaho/new-construction" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls New Construction Communities</p>
-<p className="font-dm-sans text-xs text-[#66605A] mt-1">Compare builders, 2026 starting prices &amp; active subdivisions</p>
-</a>
+<Link href="/areas/post-falls-idaho/new-construction" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">New Construction Homes for Sale in Post Falls</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Compare builders, 2026 starting prices &amp; active move-in specs</p>
+</Link>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho" className="block group">

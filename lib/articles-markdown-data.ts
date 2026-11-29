@@ -16,6 +16,156 @@ export interface ArticleMarkdownRecord {
 }
 
 export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
+  "crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans": {
+    "slug": "crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans",
+    "title": "Crown Reserve Post Falls: Comparing Hayden Homes, Lennar & Monogram Floor Plans Side by Side",
+    "excerpt": "Inside Post Falls’ largest Prairie Avenue subdivision: how Hayden Homes ($414,990+), Lennar’s 2-story cottage series ($420,950–$492,950), and Monogram’s landscaped park enclave ($559,999+) actually differ on lot width, single-level living, RV bays, and builder incentives.",
+    "category": "Post Falls New Construction",
+    "date": "November 29, 2026",
+    "publishedIso": "2026-11-29T00:00:00-08:00",
+    "modifiedIso": "2026-11-29T00:00:00-08:00",
+    "headings": [
+      "Side-by-Side Matrix: Hayden Homes vs. Lennar vs. Monogram at Crown Reserve",
+      "1. Hayden Homes at Crown Reserve ($414,990+ · Widest Footprint Range)",
+      "2. Lennar at Crown Reserve ($420,950–$492,950 · Bundled 2-Story Cottages)",
+      "3. Monogram Homes Park Enclave ($559,999+ · Turnkey Yard + 32-Ft RV Bays)",
+      "Primary Sources & Verification Scope"
+    ],
+    "paragraphs": [
+      "Crown Reserve in north-central Post Falls is the rare North Idaho neighborhood where three completely different builders — Hayden Homes ($414,990+) , Lennar ($420,950–$492,950) , and Monogram Homes ($559,999+ park enclave) — sell side by side off N Spokane Street and Poleline Avenue. On a map, it looks like one subdivision. On a contract, the floor plans, single-level options, RV-garage bays, and backyard inclusions could hardly be more different.",
+      "When buyers search for new construction homes for sale in Post Falls, Idaho , Crown Reserve almost always lands near the top of the list — and for good reason. Set on flat Rathdrum Prairie ground off N Spokane Street and Poleline Avenue, it keeps you roughly 6 to 8 minutes from I-90 while giving you three competing builders inside one neighborhood boundary.",
+      "Because three builders compete across the street from one another, buyers have real leverage on lender rate buydowns, closing credits, and quick-move-in standing inventory. The catch is that each builder sells a very different product tier. Walking into Lennar expecting a single-level 3-car rancher — or comparing Hayden’s $414,990 base elevation directly against Monogram’s $559,999 fully landscaped and fenced park-enclave home without adjusting for backyard costs — leads to apples-to-oranges math.",
+      "Verified November 23–24, 2026 from each builder’s Crown Reserve release schedule. Prices, quick-move-in counts, and lender promotions shift weekly — confirm lot-specific addenda before signing.",
+      "Hayden Homes anchors the broadest square-footage range in Crown Reserve, spanning 1,323 to 3,195 square feet with 3 to 5 bedrooms, 2 to 3 bathrooms, and 2- to 3-car garages starting at $414,990 (checked November 23, 2026). Unlike Lennar’s section next door, Hayden builds both single-level ranchers and two-story family plans .",
+      "For buyers on a 30-to-60-day relocation clock, Hayden listed 14 quick-move-in homes in Crown Reserve during our late-November audit, paired with its Unwrap Your Savings financing event (advertising a 3.99% first-year temporary FHA buydown converting to 5.99% permanent, or up to $20,000 toward select homes via its preferred lender). When evaluating a Hayden spec vs. presale, always check our Post Falls builder base-price & backyard cost checklist to verify whether rear sod, sprinklers, and side fencing are already rolled into that specific lot’s spec price."
+    ],
+    "faqs": [
+      {
+        "q": "Where is Crown Reserve located in Post Falls, Idaho?",
+        "a": "Crown Reserve sits in north-central Post Falls near the N Spokane Street and Poleline Avenue prairie corridor. That position gives residents flat Rathdrum Prairie streets (~40 inches of average annual snowfall), mountain views toward Mt. Spokane, roughly 6 to 8 minutes south to Interstate 90, 12 to 15 minutes east to Coeur d’Alene, and 25 to 30 minutes west into Spokane."
+      },
+      {
+        "q": "Which builders are building inside Crown Reserve in 2026, and how do their prices compare?",
+        "a": "Three distinct builders actively sell inside Crown Reserve (checked November 23–24, 2026): Hayden Homes starts at $414,990 across 1,323 to 3,195 sq ft 1- and 2-story plans (with 14 quick-move-in homes listed); Lennar prices its five two-story cottage plans between $420,950 and $492,950 (1,526 to 2,196 sq ft); and regional builder Monogram Homes builds a 19-lot park enclave starting at $559,999+ (with 1,761 sq ft Lexington specs around $629,999) that includes full front/back landscaping, sprinklers, white vinyl fencing, and optional 32-foot RV bays."
+      },
+      {
+        "q": "Does Lennar offer single-level ranch floor plans in Crown Reserve?",
+        "a": "No — and that catches many buyers off guard when browsing portal thumbnails. Checked November 23, 2026 on Lennar’s Crown Reserve schedule, all five of Lennar’s published plans ($420,950–$492,950, 1,526–2,196 sq ft) are 2.5-bath two-story homes. If you specifically want a single-level rancher inside Crown Reserve, focus on Hayden Homes’ single-story elevations ($414,990+ lineup) or Monogram Homes’ single-level Stratford (1,512 sq ft) and Lexington (1,761 sq ft) plans in the park enclave."
+      },
+      {
+        "q": "Can you get a 3-car or RV garage in Crown Reserve Post Falls?",
+        "a": "Yes, depending on which builder section you choose. Lennar’s narrower cottage lots focus on compact two-story footprints, whereas Hayden Homes offers 2- and 3-car garage configurations across select plans, and Monogram Homes’ 19-lot park enclave ($559,999+) offers true oversized 3-car and optional 32-foot deep RV-garage bays on single-level plans like the Stratford and Lexington. Always confirm clear garage door height (12 ft vs. 8–10 ft) in writing before signing."
+      },
+      {
+        "q": "Which Crown Reserve builder includes backyard sod, sprinklers, and fencing in the price?",
+        "a": "Monogram Homes stands out in Crown Reserve by including front and rear sod, full underground irrigation, and white vinyl perimeter fencing in its standard park-enclave specification ($559,999+). Production base prices from national/regional tract builders often include front-yard landscaping only unless a specific quick-move-in spec sheet or promotional addendum adds rear sod and fencing. Always request the lot-specific inclusion addendum before comparing a $420K base price against a $560K turnkey package."
+      },
+      {
+        "q": "Do I have to register my buyer’s agent separately with Hayden, Lennar, and Monogram at Crown Reserve?",
+        "a": "Yes. Even though Hayden Homes, Lennar, and Monogram Homes build inside the same named Post Falls subdivision, they are three separate corporate entities with separate sales offices, separate model homes, and separate first-visit registration tablets. Walking into any one of those three model homes unrepresented on Visit #1 can waive your right to independent buyer representation with that specific builder. Contact Shirin before touring so she can register you across all three builders in advance."
+      }
+    ]
+  },
+  "what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades": {
+    "slug": "what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades",
+    "title": "What Post Falls Builders Don’t Include in Base Price: Backyard Sod, Sprinklers, Fencing, Blinds & True Finished Cost",
+    "excerpt": "Before comparing a $425,000 Post Falls new build against a finished resale home, line-item what builders leave out of base pricing — backyard hydroseed vs. sod, irrigation zones, vinyl fencing, window coverings, AC, and passive radon rough-ins.",
+    "category": "Post Falls New Construction",
+    "date": "November 29, 2026",
+    "publishedIso": "2026-11-29T00:00:00-08:00",
+    "modifiedIso": "2026-11-29T00:00:00-08:00",
+    "headings": [
+      "The 6-Item Post Falls Finished-Price Worksheet",
+      "1. Backyard Sod, Sprinklers & Rathdrum Prairie Cobble",
+      "2. Fencing, Window Coverings & Missing Appliances",
+      "3. Lot Premiums, Structural Upgrades & EPA Zone 1 Radon",
+      "Primary Sources & Scope"
+    ],
+    "paragraphs": [
+      "Roadside signs across the Post Falls Prairie advertise brand-new homes from $404,000 to $468,900 — well below Post Falls’ $539,900 12-month all-home resale median. Sometimes that new build really is the smarter buy. Other times, six missing contract items turn a “lower” base price into $25,000+ of post-closing out-of-pocket cash. Here is how to audit the true finished number before you sign.",
+      "Every week, buyers touring new construction homes for sale in Post Falls, Idaho walk into a decorated model home, fall in love with the ceiling beams, full-height quartz backsplash, covered patio, and manicured backyard, and then ask what the floor plan starts at. The sales rep quotes the honest base elevation price — but almost every upgrade you just admired in the model is an optional addendum.",
+      "Even more important than mortgage-financed design upgrades are the post-closing cash items . If you roll an upgrade into your builder contract before construction, you finance it over 30 years. If you close on a house with bare dirt behind the patio, no fence for your dog, no blinds on 20 windows, and no refrigerator, every dollar comes straight out of your checking account in month one.",
+      "In most Post Falls tract subdivisions (including standard phases in Foxtail, The Parkllyn, Montrose, North Place East, and Hayden’s base lots), the base price covers front-yard sod and front irrigation only so the streetscape looks uniform for future buyers. Step out the back slider on closing day, and you are often looking at rough-graded Rathdrum Prairie glacial gravel and river cobble.",
+      "Because Prairie soil is rocky, finishing a backyard means screening rock, trenching sprinkler zones, bringing in screened topsoil, and laying sod — plus meeting any HOA 6-to-12-month backyard completion deadline in the CC&Rs. Two smart shortcuts exist: either price the builder’s rear-yard option into your loan upfront, or compare turnkey communities like Monogram Homes’ Crown Reserve park enclave ($559,999+) (where front/back sod, sprinklers, and white vinyl fencing are included standard) and Greenstone’s Cottage Collection at North Place & Trutina 55+ (where HOA lawn maintenance is built in).",
+      "When you buy a five-year-old resale home in Post Falls near the $539,900 city median, the previous owner already paid for the 6-foot vinyl fence, cellular shades on every bedroom window, the French-door refrigerator, and garage door openers on every bay."
+    ],
+    "faqs": [
+      {
+        "q": "Do Post Falls production builders include backyard grass, sprinklers, and fencing in the base price?",
+        "a": "Often no — in standard Post Falls production subdivisions, the advertised base price frequently includes front-yard sod and front irrigation only, leaving bare Rathdrum Prairie soil and cobble behind the rear foundation line and no side or rear fencing. Notable exceptions exist: Monogram Homes’ Crown Reserve park enclave ($559,999+) includes full front/back sod, sprinklers, and white vinyl fencing standard, and completed quick-move-in spec homes from builders like Viking, Architerra, Hayden, or Greenstone sometimes bundle rear landscaping or fencing on a lot-by-lot basis. Always read the lot-specific inclusion sheet before signing."
+      },
+      {
+        "q": "Are window blinds, refrigerators, and washers/dryers included in Post Falls new builds?",
+        "a": "Standard builder appliance packages in Post Falls almost always include the range/oven, microwave, and dishwasher, while the kitchen refrigerator, clothes washer, dryer, and whole-house window blinds or shades are routinely excluded from base pricing (unlike existing resale homes, where blinds and kitchen refrigerators typically stay with the house). Moving into a brand-new 18-to-24-window two-story home on a residential street with bare glass requires immediate out-of-pocket cash after closing unless blinds and appliances are negotiated into the builder incentive addendum."
+      },
+      {
+        "q": "Why is Rathdrum Prairie soil an extra surprise when finishing a Post Falls backyard yourself?",
+        "a": "Much of Post Falls sits atop glacial outwash gravel and cobble over the Spokane Valley–Rathdrum Prairie Aquifer. Turning raw back-lot dirt into lawn is rarely as simple as rolling sod onto black topsoil: landscapers typically have to rock-hound or screen boulders, trench irrigation laterals through rocky ground, and haul in screened topsoil before laying sod or hydroseed. Getting a written builder option quote vs. an independent Post Falls landscaper bid before closing prevents surprise springtime bills."
+      },
+      {
+        "q": "Are central air conditioning and rain gutters always standard on new homes in Post Falls?",
+        "a": "Do not assume either one. Some entry-level Pacific Northwest builder schedules include \"A/C prep\" (rough-in line set and breaker space) rather than the exterior A/C condenser unit itself, or install gutters over the front porch entry only rather than full-perimeter eaves. In a town that sees 90°F+ July afternoons and ~40 inches of winter snowmelt, confirm full central A/C and full-perimeter rain gutters in writing on your specification addendum."
+      },
+      {
+        "q": "How should I use a Post Falls builder’s $5,000 to $20,000 promotional credit?",
+        "a": "Checked November 23, 2026, multiple Post Falls builders publish closing or financing incentives — such as Hayden’s up to $20,000 select-home credit or 3.99%/5.99% FHA buydown, Greenstone’s $5,000 presale / $10,000 quick-move-in Cottage Home Promo, Architerra’s 4.99% FHA / 5.49% Conventional Year-End event, and Millworx’s $5,000 Limited Builder Incentive. Directing builder credits toward closing costs, permanent interest-rate buydowns, or functional turnkey items (rear sod, fencing, A/C, refrigerator) usually protects resale equity far better than spending the entire allowance on high-markup decorative tile."
+      },
+      {
+        "q": "Should I ask about radon-resistant construction before my Post Falls home is finished?",
+        "a": "Yes. Kootenai County is designated EPA Radon Zone 1 (highest potential). According to the Idaho Department of Health and Welfare, radon-resistant features installed during new construction cost $300 to $500, whereas retrofitting a professional sub-slab mitigation system after closing runs $1,500 to $3,500 in DHW published figures. Even when a builder roughs in a passive vent pipe, run a 48-hour closed-house radon test prior to closing or well before your 11-month builder warranty walkthrough."
+      }
+    ]
+  },
+  "new-construction-under-425k-post-falls-twin-homes-cottages-townhomes": {
+    "slug": "new-construction-under-425k-post-falls-twin-homes-cottages-townhomes",
+    "title": "New Construction Under $425K in Post Falls: Twin Homes, Cottages & Townhomes Compared",
+    "excerpt": "Every verified sub-$425K new-build entry point in Post Falls — Wildflower Meadows twin homes ($375,556+), North Place & Trutina 55+ cottages ($404K–$415K), Millworx townhomes ($405K–$420K), and Crown Reserve entry single-family ($414,990+).",
+    "category": "Post Falls New Construction",
+    "date": "November 29, 2026",
+    "publishedIso": "2026-11-29T00:00:00-08:00",
+    "modifiedIso": "2026-11-29T00:00:00-08:00",
+    "headings": [
+      "Every Post Falls New Build Under $425,000 Compared (November 2026)",
+      "1. Wildflower Meadows by Viking ($375,556–$376,220 · Sub-$400K Winner)",
+      "2. North Place & Trutina Cottages by Greenstone ($404,000–$419,000 · Zero Shared Walls)",
+      "3. Millworx Live-Work Townhomes ($405,000 Start · $420,000 Active Spec) & Crown Reserve ($414,990+)",
+      "Primary Sources & Verification Scope"
+    ],
+    "paragraphs": [
+      "With Kootenai County’s overall median hovering in the mid-$500,000s, many first-time buyers, solo downsizers, and Spokane commuters assume brand-new construction in North Idaho is out of reach. In Post Falls, it isn’t — if you know where to look. Checked in late November 2026, five active and one pre-release option deliver brand-new construction between $375,556 and $420,950 .",
+      "Inside our complete hub for new construction homes for sale in Post Falls, Idaho , the sub-$425,000 bracket is where product architecture varies the most. Below $425K, builders solve land and labor costs in four distinct ways: a zero-lot-line shared party wall, a compact detached alley-garage cottage, a vertical live-work townhome, or an entry detached cottage-lot house.",
+      "Choosing the right one isn’t just about picking the lowest sticker price — HOA dues, garage stalls, shared-wall acoustics, and yard maintenance change your true monthly ownership cost and future resale pool. Here is every verified Post Falls option side by side.",
+      "On N Wilhelm Way in west-central Post Falls, Viking Construction’s Riverview Twin Homes (`1485 N Wilhelm Way` and neighboring lots) stood as the lowest-priced brand-new residential homes on the Post Falls MLS on November 23, 2026 at $375,556 to $376,220 .",
+      "Each half delivers 1,161 square feet, 2 bedrooms, and 2 bathrooms all on a single level . Because it is a fee-simple zero-lot-line twin home rather than a condo unit, you hold title to the land under your home — a major advantage if you are using FHA, VA, or Idaho Housing (IHFA) first-time buyer financing . (House-hackers and small-multifamily investors should also note Viking’s full Rock Falls Duplex option in the same pocket at $818,409 for 3 bedrooms / 1,626 sq ft per side.)",
+      "If sharing even one party wall is a dealbreaker, Greenstone’s alley-loaded Cottage Collection south of Prairie Avenue gives you a completely detached, single-level home under $425,000. On Greenstone’s all-ages North Place schedule (checked November 23, 2026), the Hamilton (998 sq ft, 2 bed / 2 bath, 1-car alley garage) starts at $404,000 , and the larger Victoria (1,248 sq ft, 2 bed / 2 bath, 1-car alley garage) starts at $419,000 ."
+    ],
+    "faqs": [
+      {
+        "q": "Can you still buy a brand-new home under $400,000 or $425,000 in Post Falls, Idaho?",
+        "a": "Yes. Checked November 23, 2026 on the Coeur d’Alene MLS and official builder schedules, four active Post Falls communities publish brand-new homes at or below $425,000: Viking Construction’s Wildflower Meadows Riverview Twin Homes at $375,556–$376,220 (the only active sub-$400K new build on the Post Falls MLS), Greenstone’s North Place cottages starting at $404,000 (Hamilton, 998 sq ft) and $419,000 (Victoria, 1,248 sq ft) plus Trutina 55+ Hamilton at $415,000, Millworx townhomes starting at $405,000 ($420,000 active at 1227 E Millworx Loop), and detached single-family entry plans at Crown Reserve starting at $414,990 (Hayden Homes) and $420,950 (Lennar). Architerra’s upcoming 83-unit townhome community, The Post, is also slated to open in the high $300,000s."
+      },
+      {
+        "q": "What is a zero-lot-line twin home at Wildflower Meadows, and how is it different from a condo?",
+        "a": "A zero-lot-line twin home — like Viking’s Riverview layout at Wildflower Meadows ($375,556–$376,220, 2 bed / 2 bath, 1,161 sq ft) — shares one engineered fire-rated party wall with one neighbor, but unlike a condominium, you own the structure and the land parcel beneath your half on an individual fee-simple deed. That fee-simple ownership typically makes FHA, VA, Conventional, and Idaho Housing and Finance Association (IHFA) financing far simpler than condo-project warrantability reviews, while keeping exterior upkeep minimal. Always review the recorded party-wall maintenance agreement and HOA rules during your contingency window."
+      },
+      {
+        "q": "How do North Place cottages differ from Wildflower Meadows twin homes and Millworx townhomes?",
+        "a": "Greenstone’s Hamilton ($404,000 all-ages base / $415,000 Trutina 55+) and Victoria ($419,000 all-ages base) cottages at North Place are fully detached single-level homes with zero shared walls — they achieve an attainable price through compact 998 to 1,248 sq ft footprints, rear alley-loaded 1-car garages, and courtyard-oriented front greenbelts with HOA lawn care. Wildflower Meadows ($375,556) saves roughly $28K–$43K via one shared twin wall and a front-entry garage, whereas Millworx ($405K start / $420K active) trades single-level living for multi-story modern architectural design (1,364+ sq ft, 2.5 baths) in a walkable central Post Falls live-work district."
+      },
+      {
+        "q": "Can I get a detached 3-bedroom single-family house with a 2-car garage under $425K in Post Falls?",
+        "a": "Right at the $415,000 to $425,000 ceiling, yes — inside Crown Reserve in north-central Post Falls. Checked November 23, 2026, Hayden Homes starts its Crown Reserve detached single-family lineup at $414,990 (1,323+ sq ft, 3+ beds, 2-car garage), and Lennar’s lowest published two-story cottage plan at Crown Reserve starts at $420,950 (3 beds, 2.5 baths, 1,526+ sq ft). Because those are entry base elevations, confirm lot availability and rear-yard inclusions before comparing total monthly payment against a completed $375.6K twin home or $420K townhome."
+      },
+      {
+        "q": "What is “The Post” Coming Soon community in Post Falls?",
+        "a": "The Post is an upcoming 83-residence townhome community by Architerra Homes in central Post Falls, advertising 1,458 to 1,600 sq ft layouts with attached 2-car garages starting in the high $300,000s (checked November 23, 2026). For buyers whose timeline is 3 to 9 months out and who want two full enclosed garage stalls below or near $400K, joining the pre-release list with your buyer’s agent prior to public opening is worth doing early."
+      },
+      {
+        "q": "Do builder incentives apply to sub-$425K Post Falls homes too?",
+        "a": "Yes. Checked November 23, 2026, Greenstone’s Cottage Home Promo offers $5,000 on presales or $10,000 on completed quick-move-in cottages toward closing costs or an interest-rate buydown; Millworx advertises a $5,000 Limited Builder Incentive on 1227 E Millworx Loop ($420,000); and Hayden Homes offers preferred-lender rate buydowns on eligible Crown Reserve inventory. On a $375K–$420K purchase, a 0.75%–1.00% permanent rate buydown often lowers your monthly payment far more than an equivalent price reduction."
+      }
+    ]
+  },
   "homes-with-shops-rv-garages-post-falls-rathdrum-idaho": {
     "slug": "homes-with-shops-rv-garages-post-falls-rathdrum-idaho",
     "title": "Homes with Shops & RV Garages in Post Falls and Rathdrum, Idaho: Door Heights, Builders & Why Zillow Misses Half of Them",
@@ -884,7 +1034,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "paragraphs": [
       "Median home prices, days on market, inventory levels, and what to expect for the rest of the year. Current data as of March 2026.",
       "The Post Falls housing market in 2026 is balanced, measured, and meaningfully different from the frenzy of 2021 and 2022. Median home prices are up 7.5% year-over-year at $521,138 as of February 2026, but homes are taking longer to sell and most are closing under list price. For buyers and sellers who understand what's actually happening, this market offers real opportunities on both sides.",
-      "Post Falls market data is the current snapshot. For out-of-state buyers building the full picture, the North Idaho relocation guide covers everything from cost of living to the buying process.",
+      "Post Falls market data is the current snapshot. If you are specifically comparing brand-new builder inventory against existing resales, browse our verified guide to new construction homes for sale in Post Falls, Idaho . For out-of-state buyers building the full picture, the North Idaho relocation guide covers everything from cost of living to the buying process.",
       "The median sale price in Post Falls hit $521,138 in February 2026, up 7.5% from the same time last year. Price per square foot has climbed to $285 — a 9.4% year-over-year increase that reflects genuine demand for well-located, move-in ready properties.",
       "The gap between list and sale price tells a more nuanced story. The median list price is sitting at $583,300, which means many homes are entering the market priced above where they ultimately sell. About 60.2% of homes closed under list price in recent months, and on average homes are selling for roughly 1% below asking. Sellers who price correctly from the start are getting offers. Sellers who don't are sitting.",
       "Post Falls remains more affordable than the broader Kootenai County median of $558,000, which is part of what continues to draw buyers who've been priced out of Coeur d'Alene proper. For the budget-by-budget price breakdown, see what homes actually cost in Post Falls in 2026 — and for neighborhood-level context, the Post Falls living guide ."
@@ -912,7 +1062,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "paragraphs": [
       "A complete price breakdown by budget — from entry-level to premium — plus how Post Falls compares to what you'd pay in California, Washington, and Oregon.",
       "The median sale price for a home in Post Falls, Idaho is $521,138 as of February 2026 — up 7.5% year-over-year. Depending on your budget, that translates to anything from a modest 3-bedroom starter home to a newer 4-5 bedroom property with room to breathe. For buyers relocating from California, Washington, or Oregon, what that number buys here is almost always more than what they left behind.",
-      "Home prices are one input into the relocation decision. For the full picture — taxes, cost of living, neighborhoods, and schools — the complete North Idaho relocation guide is the starting point.",
+      "Home prices are one input into the relocation decision. Buyers weighing brand-new builds ($375,556 twin homes to $559,999+ RV-bay plans) against established neighborhoods can compare every active subdivision in our guide to new construction homes for sale in Post Falls , and for taxes, cost of living, and schools, the complete North Idaho relocation guide is the starting point.",
       "Post Falls spans a wide range of price points, from older starter homes in the low $300,000s to custom builds and acreage properties well above $700,000. The most active segment of the market sits between $350,000 and $450,000 — that's where the most inventory is, the most transactions happen, and where buyers have the most options. At $285 per square foot on average, you're getting significantly more space per dollar than you would in most western metros.",
       "The list price median of $583,300 is notably higher than the sale price median of $521,138 — which tells you something important. Sellers are still testing the market with optimistic pricing, but 60.2% of homes are closing under list. Understanding that gap is part of what makes working with a local agent worthwhile.",
       "This is the tightest part of the Post Falls market. There are typically only 18 to 28 active listings in this price range at any given time, and the well-priced ones move fast. What you're generally looking at are homes built in the 1980s through early 2000s — 3-bedroom, 2-bath properties between 1,100 and 1,400 square feet on established lots in older neighborhoods."
@@ -1210,7 +1360,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "paragraphs": [
       "The builders working in Post Falls, Rathdrum, and Coeur d'Alene, the published starting prices checked this week, where the construction money actually goes, and the process from choosing a lot to holding the keys.",
       "New construction in North Idaho starts, on paper, below the median existing home. In the new construction listings checked on Homes.com on October 27, 2026, Crown Reserve in Post Falls, built by Lennar, is listed from $429,950 to $509,950 for 3 to 4 bedroom homes of 1,526 square feet and up, and Thayer Farms North in Rathdrum, built by Monogram Homes, is listed from $459,900 to $599,900. Against that, the median sale price for all homes is $525,000 in Post Falls and $520,000 in Rathdrum over the last 12 months (Homes.com, checked October 27, 2026). The gap between a starting price and a median is the whole subject of this article: a starting price is a base plan on a standard lot, and the finished price is what you actually pay.",
-      "For the existing home prices this article compares against, start with the flagship North Idaho city comparison and the Post Falls and Rathdrum cost guides linked in the sidebar, then use this guide for the builders, the cost structure, and the process.",
+      "If you are actively shopping Kootenai County’s largest building corridor right now, compare all 10 subdivisions, 7 builders, and move-in-ready specs in our new construction homes for sale in Post Falls, Idaho hub. For the existing home prices this article compares against, start with the flagship North Idaho city comparison and the Post Falls and Rathdrum cost guides linked in the sidebar.",
       "A spec or move-in ready home. The builder built it on the builder schedule and priced it finished. Architerra Homes, for example, lists move-in ready homes alongside its floor plans on its own site, checked October 27, 2026. This is the fastest route and the one with the fewest decisions, and the price you see is closest to the price you pay.",
       "A production home in a subdivision. You choose a community, a floor plan, and a lot, pick finishes from the builder options list, and the builder builds it. Most new homes on the Rathdrum Prairie and in Post Falls are sold this way. Your real price decisions are the lot premium, the structural options, and the design center upgrades, in that order.",
       "A custom or on-your-land build. You own, or buy, the land, and a builder builds a plan on it. Simplicity by Hayden Homes builds this way across Kootenai, Bonner, and Benewah Counties, and custom builders like Monarch Custom Homes and Atlas Building Group in the Coeur d'Alene area work the same ground at a higher finish level. This route gives the most control and carries the most variables, because the site costs sit on top of the construction contract."
@@ -1727,7 +1877,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "paragraphs": [
       "Neither side wins in general, and any guide that picks a winner without naming a specific pair of homes is selling, not comparing. Value is decided home by home, at the finished price, over the first years of ownership. On November 9, 2026, Lennar’s own site listed Crown Reserve in Post Falls at $416,950 to $492,950, and Monogram’s own site listed its lowest Thayer Farms North plan in Rathdrum, the Sheridan, starting at $459,900. Against those starting points, Homes.com put the median sale price over the last 12 months at $539,900 in Post Falls, up 6%, and $551,000 in Rathdrum, up 9%, checked the same day. A starting price is not a finished price, and a median is not a specific home. The work below is the comparison that actually counts: finished price against finished price, the age of the systems, the cash needed after closing, and the warranty and incentives in writing.",
       "Start with what changed since this site last published these numbers, because honest comparisons date their figures. In October 2026 this site published Post Falls and Rathdrum median sale prices of $525,000 and $520,000 from Homes.com. Checked again on November 9, 2026, Homes.com’s last 12 months figures are $539,900 for Post Falls and $551,000 for Rathdrum. The window rolled forward and the medians moved. This guide uses the November 9 figures, dated, and does not blend them with the older ones. The Crown Reserve starting point moved too: Homes.com listings in October showed Crown Reserve from $429,950, while Lennar’s own community page on November 9 lists the range at $416,950 to $492,950. The builder’s own site is the source used here.",
-      "This guide extends New Construction in North Idaho: Builders, Costs, and Process , which covers the builders, the permit steps, and the build process, and it does not repeat that material. It is built from published data and this site’s published figures only. It adds no firsthand anecdotes about specific buyers choosing new over resale, because no notes from Shirin were on file for this article when it was built, and none have been invented. For the surrounding context, see the HOA guide , the homeowners insurance guide , and the flagship city comparison .",
+      "This guide extends New Construction in North Idaho: Builders, Costs, and Process , which covers the builders, the permit steps, and the build process — and if you want to compare live subdivisions, builders, and move-in specs right now, start with our hub for new construction homes for sale in Post Falls, Idaho . It is built from published data and this site’s published figures only. It adds no firsthand anecdotes about specific buyers choosing new over resale, because no notes from Shirin were on file for this article when it was built, and none have been invented. For the surrounding context, see the HOA guide , the homeowners insurance guide , and the flagship city comparison .",
       "Table built November 9, 2026 from the sources in Sources and Scope below. A starting price and a median sale price are different kinds of figures. Do not subtract one from the other or call the difference savings. The comparison that counts is the finished price of a specific new home against the price of a specific resale home.",
       "A starting price is a base plan on a standard lot, before lot premiums, options, and upgrades. At Crown Reserve, Lennar’s page checked November 9, 2026 lists the Willow plan, 3 bed, 2 bath, 1,526 square feet, starting at $439,950, inside a community range of $416,950 to $492,950. At Thayer Farms North, Monogram’s site the same day lists the Sheridan starting at $459,900, the Lexington at $519,900, the Amarillo at $539,900, and the Kensington at $559,900, with shop lots in the same community listed starting at $539,999. Plan choice alone moves the Thayer Farms North price by $100,000 before a lot premium or a single upgrade is added.",
       "Why finishes move the price so much is documented nationally. The National Association of Home Builders 2024 Construction Cost Survey puts interior finishes at 24.1% of construction cost, the largest single stage, ahead of major systems rough-ins at 19.2% and framing at 16.6%. Average construction cost in that survey was $428,215, about $162 per finished square foot, and construction was 64.4% of the average final sales price of $665,298. Those are national figures that explain how a price is assembled. They are not a North Idaho bid, an estimate, or an average for a local home, and this guide never uses them that way. The point they prove is narrow and useful: after the lot, your design selections are the decision most likely to move a new home’s finished price, so a buyer comparing on the starting price is comparing on the one number that is guaranteed to change."
@@ -2057,7 +2207,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "paragraphs": [
       "The median sale prices are $1,138 apart, so price alone will not decide this one. What separates the two cities is entry level, speed, lot size, new construction, and how your week actually runs.",
       "Post Falls or Rathdrum? On sale price, the two cities are effectively tied. The median sale price in Post Falls is $521,138 as of February 2026, and the median sale price in Rathdrum is $520,000 over the last 12 months (Homes.com, checked October 2026), a difference of $1,138. So this choice is not really about which city is cheaper. It is about what the same money buys. Post Falls buys a lower entry price, a faster market, and the Spokane side position on I-90. Rathdrum buys larger lots, newer construction on the Rathdrum Prairie, and the fastest growth of the five cities in our North Idaho comparison, at 6.2% a year. Every figure in this guide comes from the two city cost guides and the five city comparison already published on this site, with each statistic carrying the date its source used.",
-      "Home prices are one input into the relocation decision. For the full picture — taxes, cost of living, neighborhoods, and schools — the complete North Idaho relocation guide is the starting point, and the North Idaho city comparison puts both cities in the full five city table.",
+      "Home prices are one input into the relocation decision. If brand-new subdivisions are on your shortlist, compare all 10 active communities in our new construction homes for sale in Post Falls hub. For taxes, cost of living, neighborhoods, and schools, the complete North Idaho relocation guide is the starting point, and the North Idaho city comparison puts both cities in the full five city table.",
       "The one price figure that does separate the cities is typical home value. Rathdrum's typical home value is $578,248 ( Zillow ZHVI , as published in our city comparison), $47,311 above Post Falls at $530,937 ( Zillow ZHVI ). That gap does not mean the same house costs more in Rathdrum. It reflects a different housing stock: larger lots and a higher share of newer homes. The Rathdrum cost guide makes the same point, and the sale medians, which track what buyers actually paid, land in the same place in both cities.",
       "One figure this guide deliberately does not headline is a Rathdrum list price, because the published sources draw the boundary differently. Homes.com, using its city dataset, puts the Rathdrum median list price at $532,282. Redfin listing data puts it near $619,000, and our five city comparison, using a wider Rathdrum market area that includes rural large-lot listings, published $642,099. Those are different market areas, not different facts about the same homes, so they are not averaged here. For comparison, the Post Falls median list price published in its cost guide is $583,300, against a $521,138 sale median, and 60.2% of Post Falls homes close under list.",
       "Sale medians keep their own source dates: Post Falls as of February 2026, Rathdrum over the last 12 months as checked in October 2026. Typical values are Zillow ZHVI as published in this site's city comparison, October 1, 2026."

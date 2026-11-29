@@ -5,17 +5,15 @@ import { BASE_URL, AGENT_ID, BUSINESS_ID, placeStub, jsonLdGraph, serializeJsonL
 import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
 import PostFallsNewConstructionClient from '@/components/editorial/PostFallsNewConstructionClient'
-import { POST_FALLS_COMMUNITIES } from '@/lib/post-falls-new-construction'
+import { POST_FALLS_COMMUNITIES, POST_FALLS_SAMPLE_HOMES } from '@/lib/post-falls-new-construction'
 
 const PAGE_PATH = '/areas/post-falls-idaho/new-construction'
 const PAGE_URL = `${BASE_URL}${PAGE_PATH}`
+const PAGE_TITLE = 'New Construction Homes for Sale in Post Falls, Idaho (2026 Communities, Prices & Move-In Specs)'
+const PAGE_DESCRIPTION =
+  'Browse new construction homes for sale in Post Falls, Idaho. Compare verified 2026 move-in-ready specs, all 10 communities, 7 builders, Trutina 55+, RV-garage builds, and model-home representation rules with Shirin Abplanalp, REALTOR®.'
 
-export const metadata = heroMetadata(
-  PAGE_PATH,
-  'New Construction Homes in Post Falls, Idaho (2026 Communities & Builders)',
-  'Compare active Post Falls new construction communities, builders, dated 2026 prices, 55+ cottages at Trutina, townhomes, RV-garage builds, and model-home buyer representation rules with Shirin Abplanalp, REALTOR®.',
-  postFallsPrairieCard,
-)
+export const metadata = heroMetadata(PAGE_PATH, PAGE_TITLE, PAGE_DESCRIPTION, postFallsPrairieCard)
 
 const FAQS = [
   {
@@ -129,7 +127,7 @@ const jsonLdItemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   '@id': `${PAGE_URL}#communities-list`,
-  name: 'New Construction Homes & Communities in Post Falls, Idaho (2026)',
+  name: 'New Construction Homes for Sale & Communities in Post Falls, Idaho (2026)',
   description:
     'All 10 verified Post Falls, Idaho new construction subdivisions, master-planned neighborhoods, 55+ communities, RV-garage pockets, and townhome districts checked November 2026.',
   numberOfItems: POST_FALLS_COMMUNITIES.length,
@@ -148,9 +146,8 @@ const jsonLdWebPage = {
   '@type': 'WebPage',
   '@id': `${PAGE_URL}#webpage`,
   url: PAGE_URL,
-  name: 'New Construction Homes in Post Falls, Idaho (2026 Communities & Builders)',
-  description:
-    'Compare active Post Falls new construction communities, builders, dated 2026 prices, 55+ cottages at Trutina, townhomes, RV-garage builds, and model-home buyer representation rules.',
+  name: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   isPartOf: { '@id': `${BASE_URL}/areas/post-falls-idaho#webpage` },
   about: [{ '@id': BUSINESS_ID }, placeStub('postFalls')],
   mainEntity: { '@id': `${PAGE_URL}#service` },
@@ -235,13 +232,13 @@ export default function PostFallsNewConstructionPage() {
             </nav>
 
             <p className="ed-eyebrow ed-eyebrow-light" style={{ marginTop: '18px' }}>
-              Post Falls, Idaho · 2026 Communities, Builders &amp; Prices
+              Post Falls, Idaho · 2026 Communities, Builders &amp; Move-In Specs
             </p>
             <h1 id="pf-nc-hero-title">
-              New Construction Homes <em>in Post Falls, Idaho.</em>
+              New Construction Homes for Sale <em>in Post Falls, Idaho.</em>
             </h1>
-            <p className="ed-hero-lead" style={{ maxWidth: '680px', color: 'rgba(247,244,238,0.9)' }}>
-              Post Falls is Kootenai County’s primary building corridor — stretching from $375,556 zero-lot-line twin homes and $415,000 Trutina 55+ cottages to master-planned family subdivisions, Monogram &amp; Millsap RV-garage builds, and custom Spokane River estates. Every community and builder below is verified as of November 2026.
+            <p className="ed-hero-lead" style={{ maxWidth: '700px', color: 'rgba(247,244,238,0.9)' }}>
+              Searching for new construction homes for sale in Post Falls, Idaho? Post Falls is Kootenai County’s primary building corridor — stretching from $375,556 move-in-ready twin homes and $415,000 Trutina 55+ cottages to Crown Reserve family subdivisions, Monogram &amp; Millsap RV-garage builds, and custom Spokane River estates. Every community, builder, and sample spec below is verified as of November 2026.
             </p>
             <div className="ed-photo-hero-actions">
               <a
@@ -251,6 +248,9 @@ export default function PostFallsNewConstructionPage() {
                 rel="noopener noreferrer"
               >
                 Browse 37 Live Post Falls New Builds <span aria-hidden="true">↗</span>
+              </a>
+              <a className="ed-link-light" href="#move-in-specs">
+                See Verified Move-In Specs <span aria-hidden="true">↓</span>
               </a>
               <a className="ed-link-light" href="#communities">
                 Compare All 10 Communities <span aria-hidden="true">↓</span>
@@ -304,7 +304,16 @@ export default function PostFallsNewConstructionPage() {
               <strong>3. Central Live-Work, West McGuire &amp; RV-Bay Pockets:</strong> Walkable contemporary townhomes at <strong>Millworx</strong> (redeveloping the historic 50+ acre Idaho Veneer site), sub-$400K twin homes at <strong>Wildflower Meadows</strong>, Hayden’s upcoming <strong>Rosewater Place</strong> near the Washington line off McGuire, plus smaller infill and waterfront pockets like <strong>Millsap Landing</strong> (attached RV garages) and <strong>Estates at Waterstone</strong>.
             </p>
 
-            <div style={{ marginTop: '32px', display: 'flex', flexWrap: 'wrap', gap: '28px' }}>
+            <div style={{ marginTop: '32px', display: 'flex', flexWrap: 'wrap', gap: '24px' }}>
+              <Link className="ed-link-underlined" href="/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans">
+                Crown Reserve: Hayden vs. Lennar vs. Monogram <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="ed-link-underlined" href="/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes">
+                New Construction Under $425K in Post Falls <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="ed-link-underlined" href="/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades">
+                What Builders Exclude From Base Price <span aria-hidden="true">→</span>
+              </Link>
               <Link className="ed-link-underlined" href="/articles/55-plus-single-level-new-construction-post-falls-idaho">
                 55+ &amp; Single-Level New Builds (Trutina Guide) <span aria-hidden="true">→</span>
               </Link>
@@ -313,9 +322,6 @@ export default function PostFallsNewConstructionPage() {
               </Link>
               <Link className="ed-link-underlined" href="/areas/post-falls-idaho">
                 Post Falls City &amp; Living Guide <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="ed-link-underlined" href="/articles/new-construction-vs-resale-north-idaho-better-value">
-                New Construction vs. Resale Math <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
@@ -366,6 +372,102 @@ export default function PostFallsNewConstructionPage() {
               <span className="ed-portrait-sig" aria-hidden="true">Shirin</span>
             </div>
           </aside>
+        </div>
+      </section>
+
+      {/* Server-Rendered Sample Active & Quick-Move-In Inventory Table */}
+      <section
+        id="move-in-specs"
+        aria-labelledby="pf-nc-specs-title"
+        style={{ padding: '78px 0 70px', background: 'var(--alabaster-warm)', borderBottom: '1px solid var(--hairline)' }}
+      >
+        <div className="ed-container">
+          <div className="ed-section-header" style={{ marginBottom: '30px' }}>
+            <div style={{ maxWidth: '760px' }}>
+              <p className="ed-eyebrow">Verified Sample Inventory · Checked November 2026</p>
+              <h2
+                id="pf-nc-specs-title"
+                style={{ fontSize: 'clamp(30px, 3.3vw, 44px)', lineHeight: 1.1, marginTop: '12px', color: 'var(--pine)' }}
+              >
+                Sample new construction homes for sale <em>in Post Falls right now.</em>
+              </h2>
+              <p style={{ marginTop: '14px', fontSize: '15px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
+                What does your budget actually buy across Post Falls builders today? Below are eight verified active MLS specs, quick-move-in releases, and benchmark floor plans spanning $375,556 to $659,000 (with custom Spokane River builds such as 2792 E Ravine Dr in Estates at Waterstone reaching $2,589,000). Click straight into the live Coeur d’Alene MLS feed for real-time status and photos.
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>
+              <a
+                className="ed-btn-pine"
+                href={IDX_NEW_CONSTRUCTION_POST_FALLS}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Search All 37 Live Post Falls New Builds <span aria-hidden="true">↗</span>
+              </a>
+              <Link className="ed-link-underlined" href="/contact">
+                Ask Shirin for Unlisted Builder Spec Sheets <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+
+          <div style={{ overflowX: 'auto', border: '1px solid var(--hairline)', background: '#FFFFFF' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '14px' }}>
+              <thead>
+                <tr style={{ background: 'var(--forest-deep)', color: '#FAF7F1' }}>
+                  <th scope="col" style={{ padding: '14px 16px', fontWeight: 600, fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+                    Plan or Verified Address
+                  </th>
+                  <th scope="col" style={{ padding: '14px 16px', fontWeight: 600, fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+                    Community &amp; Builder
+                  </th>
+                  <th scope="col" style={{ padding: '14px 16px', fontWeight: 600, fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+                    Nov 2026 Price
+                  </th>
+                  <th scope="col" style={{ padding: '14px 16px', fontWeight: 600, fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+                    Beds / Baths / Sq Ft
+                  </th>
+                  <th scope="col" style={{ padding: '14px 16px', fontWeight: 600, fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+                    Standout Buyer Detail
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {POST_FALLS_SAMPLE_HOMES.map((home, idx) => (
+                  <tr
+                    key={home.addressOrPlan}
+                    style={{
+                      borderTop: '1px solid var(--hairline)',
+                      background: idx % 2 === 0 ? '#FFFFFF' : '#FAF7F1',
+                    }}
+                  >
+                    <td style={{ padding: '14px 16px', verticalAlign: 'top', fontWeight: 600, color: 'var(--pine)' }}>
+                      {home.addressOrPlan}
+                    </td>
+                    <td style={{ padding: '14px 16px', verticalAlign: 'top' }}>
+                      <a href={home.communityAnchor} style={{ fontWeight: 600, color: 'var(--pine)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                        {home.community}
+                      </a>
+                      <span style={{ display: 'block', fontSize: '12px', color: 'var(--ink-muted)', marginTop: '2px' }}>
+                        {home.builder}
+                      </span>
+                    </td>
+                    <td style={{ padding: '14px 16px', verticalAlign: 'top', fontWeight: 600, color: 'var(--forest)', whiteSpace: 'nowrap' }}>
+                      {home.verifiedPrice}
+                    </td>
+                    <td style={{ padding: '14px 16px', verticalAlign: 'top', color: 'var(--pine)', whiteSpace: 'nowrap' }}>
+                      {home.specs}
+                    </td>
+                    <td style={{ padding: '14px 16px', verticalAlign: 'top', color: 'var(--ink-muted)', lineHeight: 1.55 }}>
+                      {home.standoutDetail}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p style={{ marginTop: '12px', fontSize: '12px', color: 'var(--ink-muted)' }}>
+            Sample inventory verified November 23–24, 2026 from the Coeur d’Alene MLS (`yearbuilt=2025+`, Active &amp; Coming Soon) and official builder releases. Availability, lot premiums, and incentives change continuously — verify live status on the MLS search above or request today’s standing-inventory sheet from Shirin.
+          </p>
         </div>
       </section>
 
@@ -556,10 +658,10 @@ export default function PostFallsNewConstructionPage() {
                 </tr>
                 <tr>
                   <td><strong>Crown Reserve</strong></td>
-                  <td>Hayden Homes &amp; Lennar</td>
-                  <td>From $414,990 (Hayden) · $420,950 – $492,950 (Lennar)</td>
+                  <td>Hayden, Lennar &amp; Monogram</td>
+                  <td>From $414,990 (Hayden) · $420,950–$492,950 (Lennar) · $559,999+ (Monogram)</td>
                   <td>1,323 – 3,195</td>
-                  <td>Quick move-in inventory &amp; competing builder incentives</td>
+                  <td>Quick move-in inventory, park-enclave RV bays &amp; competing incentives</td>
                 </tr>
                 <tr>
                   <td><strong>Trutina at North Place</strong></td>
@@ -614,14 +716,21 @@ export default function PostFallsNewConstructionPage() {
                 All community statuses, price bands, square-footage ranges, and promotional summaries on this page were checked directly against the builders’ official websites and Shirin Abplanalp’s Coeur d’Alene MLS IDX feed on <strong>November 23, 2026</strong>. Builder pricing, lot availability, lender rates, and incentives change without notice and are never guaranteed; confirm current terms in writing for the specific homesite before signing. Base starting prices reflect standard plans prior to lot premiums and design options and are never subtracted from city-wide resale medians to imply savings.
               </p>
               <ul>
-                {PRIMARY_SOURCES.map((s) => (
-                  <li key={s.name}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer">
-                      <strong>{s.name}</strong>
-                    </a>{' '}
-                    — {s.detail}
-                  </li>
-                ))}
+                {PRIMARY_SOURCES.map((s) => {
+                  const isOwnIdx = s.url === IDX_NEW_CONSTRUCTION_POST_FALLS
+                  return (
+                    <li key={s.name}>
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel={isOwnIdx ? 'noopener noreferrer' : 'nofollow noopener noreferrer'}
+                      >
+                        <strong>{s.name}</strong>
+                      </a>{' '}
+                      — {s.detail}
+                    </li>
+                  )
+                })}
               </ul>
               <p style={{ marginTop: '14px' }}>
                 Related guides on this site:{' '}

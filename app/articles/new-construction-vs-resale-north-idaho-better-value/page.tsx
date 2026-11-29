@@ -215,7 +215,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Start with what changed since this site last published these numbers, because honest comparisons date their figures. In October 2026 this site published Post Falls and Rathdrum median sale prices of $525,000 and $520,000 from Homes.com. Checked again on November 9, 2026, Homes.com’s last 12 months figures are $539,900 for Post Falls and $551,000 for Rathdrum. The window rolled forward and the medians moved. This guide uses the November 9 figures, dated, and does not blend them with the older ones. The Crown Reserve starting point moved too: Homes.com listings in October showed Crown Reserve from $429,950, while Lennar’s own community page on November 9 lists the range at $416,950 to $492,950. The builder’s own site is the source used here.
 </p>
-<p className="mb-10">This guide extends{' '}<a href="/articles/new-construction-north-idaho-builders-costs-process" className="text-[#8B5416] hover:underline">New Construction in North Idaho: Builders, Costs, and Process</a>, which covers the builders, the permit steps, and the build process, and it does not repeat that material. It is built from published data and this site’s published figures only. It adds no firsthand anecdotes about specific buyers choosing new over resale, because no notes from Shirin were on file for this article when it was built, and none have been invented. For the surrounding context, see{' '}<a href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="text-[#8B5416] hover:underline">the HOA guide</a>,{' '}<a href="/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage" className="text-[#8B5416] hover:underline">the homeowners insurance guide</a>, and{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship city comparison</a>.</p>
+<p className="mb-10">This guide extends{' '}<Link href="/articles/new-construction-north-idaho-builders-costs-process" className="text-[#8B5416] hover:underline">New Construction in North Idaho: Builders, Costs, and Process</Link>, which covers the builders, the permit steps, and the build process — and if you want to compare live subdivisions, builders, and move-in specs right now, start with our hub for{' '}<Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">new construction homes for sale in Post Falls, Idaho</Link>. It is built from published data and this site’s published figures only. It adds no firsthand anecdotes about specific buyers choosing new over resale, because no notes from Shirin were on file for this article when it was built, and none have been invented. For the surrounding context, see{' '}<Link href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="text-[#8B5416] hover:underline">the HOA guide</Link>,{' '}<Link href="/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage" className="text-[#8B5416] hover:underline">the homeowners insurance guide</Link>, and{' '}<Link href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship city comparison</Link>.</p>
 <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
 <div className="grid grid-cols-3 bg-[#1C1A17] px-6 py-4">
 <span className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">Comparison Point</span>
@@ -404,10 +404,10 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-1">Builders, costs, and the build process this guide extends</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
-<a href="/areas/post-falls-idaho/new-construction" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls New Construction Communities</p>
-<p className="font-dm-sans text-xs text-[#66605A] mt-1">Every active Post Falls subdivision, builder &amp; 2026 price band</p>
-</a>
+<Link href="/areas/post-falls-idaho/new-construction" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">New Construction Homes for Sale in Post Falls</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Every active Post Falls subdivision, builder, move-in spec &amp; 2026 price band</p>
+</Link>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho" className="block group">

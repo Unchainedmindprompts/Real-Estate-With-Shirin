@@ -654,10 +654,10 @@ export default function NorthIdahoHealthcarePage() {
                       <p className="font-dm-sans text-xs text-[#66605A] mt-1">Trutina 55+ ($415K–$527K) vs. all-ages ranchers near NW Specialty</p>
                     </a>
                     <div className="border-t border-[#E8DDD0] pt-4">
-                      <a href="/areas/post-falls-idaho/new-construction" className="block group">
-                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls New Construction Hub</p>
+                      <Link href="/areas/post-falls-idaho/new-construction" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">New Construction Homes for Sale in Post Falls</p>
                         <p className="font-dm-sans text-xs text-[#66605A] mt-1">All 10 active Post Falls subdivisions, builders &amp; 2026 prices</p>
-                      </a>
+                      </Link>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <a href="/about" className="block group">

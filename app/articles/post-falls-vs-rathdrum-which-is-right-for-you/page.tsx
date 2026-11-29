@@ -245,7 +245,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Post Falls or Rathdrum? On sale price, the two cities are effectively tied. The median sale price in Post Falls is $521,138 as of February 2026, and the median sale price in Rathdrum is $520,000 over the last 12 months (Homes.com, checked October 2026), a difference of $1,138. So this choice is not really about which city is cheaper. It is about what the same money buys. Post Falls buys a lower entry price, a faster market, and the Spokane side position on I-90. Rathdrum buys larger lots, newer construction on the Rathdrum Prairie, and the fastest growth of the five cities in our North Idaho comparison, at 6.2% a year. Every figure in this guide comes from the two city cost guides and the five city comparison already published on this site, with each statistic carrying the date its source used.
 </p>
-<p className="mb-10">Home prices are one input into the relocation decision. For the full picture &mdash; taxes, cost of living, neighborhoods, and schools &mdash;{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">the complete North Idaho relocation guide</a>{' '}is the starting point, and the{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">North Idaho city comparison</a>{' '}puts both cities in the full five city table.</p>
+<p className="mb-10">Home prices are one input into the relocation decision. If brand-new subdivisions are on your shortlist, compare all 10 active communities in our{' '}<Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">new construction homes for sale in Post Falls</Link>{' '}hub. For taxes, cost of living, neighborhoods, and schools,{' '}<Link href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">the complete North Idaho relocation guide</Link>{' '}is the starting point, and the{' '}<Link href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">North Idaho city comparison</Link>{' '}puts both cities in the full five city table.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Side-by-Side Numbers
 </h2>
@@ -471,10 +471,10 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the source for this guide</p>
 </a>
 <div className="border-t border-[#E8DDD0] pt-4">
-<a href="/areas/post-falls-idaho/new-construction" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls New Construction Guide</p>
-<p className="font-dm-sans text-xs text-[#66605A] mt-1">Active Post Falls builders, 55+ communities &amp; spec homes</p>
-</a>
+<Link href="/areas/post-falls-idaho/new-construction" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">New Construction Homes for Sale in Post Falls</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Active Post Falls builders, 55+ communities &amp; move-in spec homes</p>
+</Link>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho" className="block group">

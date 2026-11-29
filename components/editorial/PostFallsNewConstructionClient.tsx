@@ -41,7 +41,7 @@ export default function PostFallsNewConstructionClient({ idxUrl }: { idxUrl: str
             </h2>
           </div>
           <p style={{ maxWidth: '480px', fontSize: '15px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
-            Every price band, cross-street location, square-footage range, and builder link below was verified directly on the builders’ official sites and the Coeur d’Alene MLS on November 23, 2026. Filter by how you want to live.
+            Every price band, cross-street location, square-footage range, and builder schedule below was verified directly on the builders’ published releases and the Coeur d’Alene MLS in November 2026. Filter by how you want to live.
           </p>
         </div>
 
@@ -133,29 +133,19 @@ export default function PostFallsNewConstructionClient({ idxUrl }: { idxUrl: str
                   <div className="ed-nc-actions">
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', alignItems: 'center' }}>
                       <Link href="/contact" className="ed-card-cta">
-                        Request Floor Plans &amp; Lot Sheet <span aria-hidden="true">→</span>
+                        Request Floor Plans &amp; Visit #1 Registration <span aria-hidden="true">→</span>
                       </Link>
                       {c.guideHref && c.guideLabel && (
                         <Link href={c.guideHref} className="ed-card-cta" style={{ color: 'var(--bronze)' }}>
                           {c.guideLabel} <span aria-hidden="true">→</span>
                         </Link>
                       )}
+                      {c.secondaryGuideHref && c.secondaryGuideLabel && (
+                        <Link href={c.secondaryGuideHref} className="ed-card-cta" style={{ color: 'var(--bronze)' }}>
+                          {c.secondaryGuideLabel} <span aria-hidden="true">→</span>
+                        </Link>
+                      )}
                     </div>
-                    {c.builderLinks.length > 0 && (
-                      <div className="ed-nc-ext-links">
-                        {c.builderLinks.map((b) => (
-                          <a
-                            key={b.url}
-                            href={b.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="ed-nc-ext-link"
-                          >
-                            {b.label} <span aria-hidden="true">↗</span>
-                          </a>
-                        ))}
-                      </div>
-                    )}
                   </div>
                 </div>
               </article>

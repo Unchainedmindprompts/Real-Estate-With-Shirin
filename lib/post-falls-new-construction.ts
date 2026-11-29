@@ -24,9 +24,95 @@ export interface PostFallsCommunity {
   /** Optional deep-dive internal guide link */
   guideHref?: string
   guideLabel?: string
+  secondaryGuideHref?: string
+  secondaryGuideLabel?: string
   categories: Exclude<CommunityCategory, 'all'>[]
-  builderLinks: { label: string; url: string }[]
 }
+
+export interface PostFallsSampleHome {
+  addressOrPlan: string
+  community: string
+  communityAnchor: string
+  builder: string
+  verifiedPrice: string
+  specs: string
+  standoutDetail: string
+}
+
+export const POST_FALLS_SAMPLE_HOMES: PostFallsSampleHome[] = [
+  {
+    addressOrPlan: '1485 N Wilhelm Way · Riverview Twin',
+    community: 'Wildflower Meadows',
+    communityAnchor: '#wildflower-meadows',
+    builder: 'Viking Construction',
+    verifiedPrice: '$375,556',
+    specs: '2 bd · 2 ba · 1,161 sq ft',
+    standoutDetail: 'Lowest-priced active new build on Post Falls MLS; single-level zero-lot-line ownership',
+  },
+  {
+    addressOrPlan: 'Hamilton Single-Level Cottage',
+    community: 'North Place & Trutina 55+',
+    communityAnchor: '#trutina-north-place',
+    builder: 'Greenstone Homes',
+    verifiedPrice: '$404,000 – $415,000',
+    specs: '2 bd · 2 ba · 998 sq ft',
+    standoutDetail: '$404K all-ages North Place / $415K Trutina 55+; $5K presale or $10K quick-move-in promo',
+  },
+  {
+    addressOrPlan: '1227 E Millworx Loop · Garden Middle',
+    community: 'Millworx',
+    communityAnchor: '#millworx',
+    builder: 'Millworx',
+    verifiedPrice: '$420,000',
+    specs: '2–3 bd · 2.5 ba · 1,364+ sq ft',
+    standoutDetail: 'Walkable central live-work townhome on former 50+ acre mill site; $5,000 builder incentive',
+  },
+  {
+    addressOrPlan: 'Willow Cottage Plan (2-Story)',
+    community: 'Crown Reserve',
+    communityAnchor: '#crown-reserve',
+    builder: 'Lennar (alongside Hayden $414,990+)',
+    verifiedPrice: '$439,950',
+    specs: '3 bd · 2.5 ba · 1,526 sq ft',
+    standoutDetail: 'Cottage single-family series ($420,950–$492,950) next to 14 Hayden quick-move-in specs',
+  },
+  {
+    addressOrPlan: 'Cambridge 1416 · Towne Series Spec',
+    community: 'Montrose',
+    communityAnchor: '#montrose',
+    builder: 'Viking Construction',
+    verifiedPrice: '$450,641',
+    specs: '3 bd · 2 ba · 1,416 sq ft',
+    standoutDetail: 'Finished single-level rancher inside 60 acres of parks & 5+ miles of Centennial-linked trails',
+  },
+  {
+    addressOrPlan: 'Towne Series 2-Story Finished Spec',
+    community: 'North Place East',
+    communityAnchor: '#north-place',
+    builder: 'Viking Construction',
+    verifiedPrice: '$568,617',
+    specs: '4 bd · 2.5 ba · 2,681 sq ft',
+    standoutDetail: 'Move-in-ready large family footprint south of Prairie Ave near Allenby Ave',
+  },
+  {
+    addressOrPlan: 'Stratford & Lexington Park Enclave',
+    community: 'Crown Reserve (Park Enclave)',
+    communityAnchor: '#crown-reserve',
+    builder: 'Monogram Homes',
+    verifiedPrice: '$559,999 – $629,999',
+    specs: '3 bd · 2 ba · 1,512–1,761 sq ft',
+    standoutDetail: 'Full front/back sod, sprinklers & white vinyl fence included + optional 3-car or 32-ft RV bay',
+  },
+  {
+    addressOrPlan: '2655 N Neptune St · RV-Bay Spec',
+    community: 'Millsap Landing',
+    communityAnchor: '#rv-custom-pockets',
+    builder: 'Regional Semi-Custom (MLS)',
+    verifiedPrice: '$659,000',
+    specs: '3 bd · 2+ ba · 1,815+ sq ft',
+    standoutDetail: 'Attached 2-car garage plus tall enclosed RV garage on ~0.20 ac city-sewer lot',
+  },
+]
 
 export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
   {
@@ -44,14 +130,11 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'One of Post Falls’ deepest single-family pockets because three builders build side by side. Hayden Homes spans 1,323 to 3,195 sq ft from $414,990 (14 quick move-ins listed), Lennar offers five 1,526–2,196 sq ft cottage plans ($420,950–$492,950), and Monogram Homes builds 19 park-enclave homesites from $559,999+ — including single-level Stratford (1,512 sq ft) and Lexington (1,761 sq ft, ~$629,999) plans with 3-car or 32-ft RV-garage options, front/back landscaping, sprinklers, and white vinyl fencing.',
     incentiveNote:
       'Checked Nov 23–24, 2026: Hayden advertises its Unwrap Your Savings event (3.99% 1-yr temporary FHA buydown to 5.99% permanent, or up to $20,000 on select homes); Monogram includes full front/back landscaping and fencing in its standard Crown Reserve spec. Confirm current Lennar and Monogram contract windows before touring.',
-    guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
-    guideLabel: 'Compare Post Falls RV-Garage Options',
+    guideHref: '/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans',
+    guideLabel: 'Compare All 3 Crown Reserve Builders',
+    secondaryGuideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
+    secondaryGuideLabel: 'RV-Garage Guide',
     categories: ['single-family', '55-single-level', 'rv-custom'],
-    builderLinks: [
-      { label: 'Hayden Crown Reserve', url: 'https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls/crown-reserve' },
-      { label: 'Lennar Crown Reserve', url: 'https://www.lennar.com/new-homes/idaho/inland-northwest/post-falls/crown-reserve' },
-      { label: 'Monogram Crown Reserve', url: 'https://www.monogrambuilt.com/' },
-    ],
   },
   {
     id: 'trutina-north-place',
@@ -71,9 +154,6 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
     guideHref: '/articles/55-plus-single-level-new-construction-post-falls-idaho',
     guideLabel: 'Read All 8 Trutina Plans & 55+ Guide',
     categories: ['55-single-level'],
-    builderLinks: [
-      { label: 'Greenstone Trutina 55+', url: 'https://greenstonehomes.com/community/trutina-at-north-place' },
-    ],
   },
   {
     id: 'north-place',
@@ -90,12 +170,9 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'Spanning south of Prairie Avenue between Idaho Road and Greensferry Road, North Place blends Greenstone’s alley-loaded cottages ($404K–$504K) and ranchers ($517K Springfield plan) with Viking’s Towne Series in North Place East (2,681 sq ft finished spec at $568,617) and Hayden’s upcoming 1,408–2,968 sq ft phase.',
     incentiveNote:
       'Checked Nov 23, 2026: Greenstone Cottage & CMG promos published; Hayden’s North Place interest list is open with pricing TBD.',
+    guideHref: '/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes',
+    guideLabel: 'Compare Sub-$425K Cottages & Twins',
     categories: ['single-family', '55-single-level'],
-    builderLinks: [
-      { label: 'Greenstone North Place', url: 'https://greenstonehomes.com/community/north-place' },
-      { label: 'Viking North Place East', url: 'https://vikinghomes.com/north-place-east-post-falls-id/' },
-      { label: 'Hayden North Place', url: 'https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls/north-place' },
-    ],
   },
   {
     id: 'foxtail',
@@ -112,10 +189,9 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'Positioned near Treaty Rock Elementary with fast I-90 access to both Spokane and Coeur d’Alene, Foxtail pairs connected greenbelts, pocket parks, and playgrounds with Architerra’s modern ranch and two-story elevations. Model home touring sits on N Darwin Fox Street.',
     incentiveNote:
       'Checked Nov 23, 2026: Architerra advertises Year-End Sales financing (4.99% FHA 30-yr fixed / 5.49% Conventional via Loan Peak Financial) plus price reductions on select move-in-ready homes through Dec 31, 2026.',
+    guideHref: '/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades',
+    guideLabel: 'What Base Prices Include vs. Exclude',
     categories: ['single-family', '55-single-level'],
-    builderLinks: [
-      { label: 'Architerra Foxtail', url: 'https://myarchiterra.com/communities/foxtail/' },
-    ],
   },
   {
     id: 'the-parkllyn',
@@ -132,10 +208,9 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'Located for quick Highway 41 access, grocery/retail convenience, and mountain views across open green space. The Parkllyn stretches wider in price and footprint than almost any other Post Falls tract — from ~1,300 sq ft single-level plans in the mid-$400Ks up to 3,500–3,870 sq ft executive specs on N Cassiopeia Street.',
     incentiveNote:
       'Checked Nov 23, 2026: Eligible select move-in-ready homes participate in Architerra’s Year-End Sales financing event through Dec 31, 2026.',
+    guideHref: '/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades',
+    guideLabel: 'See Finished-Cost & Upgrade Checklist',
     categories: ['single-family', '55-single-level', 'rv-custom'],
-    builderLinks: [
-      { label: 'Architerra The Parkllyn', url: 'https://myarchiterra.com/communities/the-parkllyn/' },
-    ],
   },
   {
     id: 'montrose',
@@ -152,11 +227,9 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'Unlike brand-new raw-dirt subdivisions where every tree is a sapling, Montrose is an established Post Falls master plan with mature neighborhood parks, walking trails, and finished streetscapes — while still releasing brand-new Greenstone Clearwater plans and Viking Towne Series specs.',
     incentiveNote:
       'Checked Nov 23, 2026: Greenstone CMG closing-cost or design-studio promo applies on eligible homes; ask for current per-lot incentives on Viking specs.',
+    guideHref: '/articles/55-plus-single-level-new-construction-post-falls-idaho',
+    guideLabel: 'Compare Single-Level Rancher Plans',
     categories: ['single-family'],
-    builderLinks: [
-      { label: 'Greenstone Montrose', url: 'https://greenstonehomes.com/community/montrose' },
-      { label: 'Viking Montrose', url: 'https://vikinghomes.com/montrose-post-falls/' },
-    ],
   },
   {
     id: 'millworx',
@@ -173,10 +246,9 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'Built on the historic 50+ acre Idaho Veneer site near central Post Falls, Millworx is completely different from prairie tract housing: 61 planned contemporary Garden and Vista townhomes designed for walkable, low-maintenance living, with Vista End units offering a detached 2-car garage plus bonus studio/ADU flexibility.',
     incentiveNote:
       'Checked Nov 23, 2026: Listing 1227 E Millworx Loop ($420,000 Garden Middle) advertises a $5,000 Limited Builder Incentive.',
+    guideHref: '/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes',
+    guideLabel: 'Compare Sub-$425K Post Falls Options',
     categories: ['townhomes-twins'],
-    builderLinks: [
-      { label: 'Millworx Residences', url: 'https://www.millworx.community/listings/residential' },
-    ],
   },
   {
     id: 'wildflower-meadows',
@@ -193,10 +265,9 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'For first-time buyers, downsizers, or investors hunting below $400,000 in Post Falls, Viking’s Riverview Twin Homes on N Wilhelm Way represent the lowest-priced brand-new residential construction verified on the Post Falls MLS on November 23, 2026 — individually owned with zero-lot-line simplicity.',
     incentiveNote:
       'Checked Nov 23, 2026: Active MLS remarks invite buyers to ask about current builder incentives; verify HOA/party-wall covenants before offer.',
+    guideHref: '/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes',
+    guideLabel: 'Read Sub-$425K Twins & Cottages Guide',
     categories: ['townhomes-twins', '55-single-level'],
-    builderLinks: [
-      { label: 'Viking Wildflower Meadows', url: 'https://vikinghomes.com/wildflower-meadows-post-falls-community-in-north-idaho/' },
-    ],
   },
   {
     id: 'rv-custom-pockets',
@@ -216,7 +287,6 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
     guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
     guideLabel: 'Read Full Shop & RV-Garage Guide',
     categories: ['rv-custom'],
-    builderLinks: [],
   },
   {
     id: 'coming-soon-pipeline',
@@ -233,10 +303,8 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'Two upcoming releases worth tracking early if your move is 3 to 9 months out: Architerra’s The Post plans 83 townhomes with attached 2-car garages starting in the high $300Ks, while Hayden Homes’ Rosewater Place on the west side off McGuire Road brings 1,024–2,250 sq ft single- and two-story plans steps from the Washington border.',
     incentiveNote:
       'Checked Nov 23, 2026: Pre-release phases often price lowest in Lot Release 1 — ask Shirin to register you before public model-home opening.',
+    guideHref: '/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes',
+    guideLabel: 'Compare Entry-Level Post Falls Pipeline',
     categories: ['townhomes-twins', 'single-family'],
-    builderLinks: [
-      { label: 'Architerra The Post', url: 'https://myarchiterra.com/communities/the-post/' },
-      { label: 'Hayden Rosewater Place', url: 'https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls/rosewater-place' },
-    ],
   },
 ]

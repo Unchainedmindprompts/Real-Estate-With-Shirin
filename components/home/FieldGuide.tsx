@@ -15,7 +15,7 @@ import {
   CAREER_TOP_PRODUCER_STAT,
   CAREER_TOP_PRODUCER_LABEL,
 } from '@/lib/business'
-import { KVCORE_BASE } from '@/lib/idx-search'
+import { KVCORE_BASE, IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
 import s from './Home.module.css'
 
 export default function FieldGuide({ reviews }: { reviews: { name:string; context:string; quote:string }[] }) {
@@ -33,7 +33,7 @@ export default function FieldGuide({ reviews }: { reviews: { name:string; contex
           <p>Would you trade a shorter commute for a few acres? How does that hillside road feel in January? We’ll look past the listing photos and find the homes that fit your day.</p>
           <div className={s.chapterActions}>
             <Link className={s.chapterLink} href="/buyers">Buying with Shirin <span aria-hidden="true">→</span></Link>
-            <a href={KVCORE_BASE}>Search homes <span aria-hidden="true">↗</span></a>
+            <Link href="/areas/post-falls-idaho/new-construction">Post Falls new construction <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>
@@ -71,9 +71,24 @@ export default function FieldGuide({ reviews }: { reviews: { name:string; contex
     </div>
     <Reviews reviews={reviews}/>
     <TownAtlas/>
-    <section className={s.dispatch} id="start-here" aria-label="Search homes, buying, and selling">
+    <section className={s.dispatch} id="start-here" aria-label="Search homes, new construction, buying, and selling">
       <div className={s.dispatchInner}>
         <p className={s.kicker}><span className={s.shortRule}/>Where to start</p>
+        <article className={s.dispatchFeature}>
+          <div className={s.dispatchFeatureCopy}>
+            <p className={s.dispatchTag}><span>Featured Hub</span>Post Falls, Idaho · 2026 Builder &amp; Spec Guide</p>
+            <h3>New construction homes<br/><i>for sale in Post Falls.</i></h3>
+            <p>Compare all 10 active Post Falls communities and 7 builders side by side — from $375,556 twin homes and $415,000 Trutina 55+ cottages to Crown Reserve floor plans, RV-garage pockets, and quick-move-in specs.</p>
+          </div>
+          <div className={s.dispatchFeatureActions}>
+            <Link className={s.lightButton} href="/areas/post-falls-idaho/new-construction">
+              Explore Post Falls new construction <span aria-hidden="true">→</span>
+            </Link>
+            <a className={s.dispatchLink} href={IDX_NEW_CONSTRUCTION_POST_FALLS} target="_blank" rel="noopener noreferrer">
+              Browse 37 live Post Falls new builds <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
         <div className={s.dispatchGrid}>
           <article className={s.dispatchCol}>
             <p className={s.dispatchTag}><span>01</span>Search the MLS</p>

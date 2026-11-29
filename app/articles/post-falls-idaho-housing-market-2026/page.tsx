@@ -233,7 +233,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 The Post Falls housing market in 2026 is balanced, measured, and meaningfully different from the frenzy of 2021 and 2022. Median home prices are up 7.5% year-over-year at $521,138 as of February 2026, but homes are taking longer to sell and most are closing under list price. For buyers and sellers who understand what&apos;s actually happening, this market offers real opportunities on both sides.
 </p>
-<p className="mb-10">Post Falls market data is the current snapshot. For out-of-state buyers building the full picture, the{' '}<a href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">North Idaho relocation guide</a>{' '}covers everything from cost of living to the buying process.</p>
+<p className="mb-10">Post Falls market data is the current snapshot. If you are specifically comparing brand-new builder inventory against existing resales, browse our verified guide to{' '}<Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">new construction homes for sale in Post Falls, Idaho</Link>. For out-of-state buyers building the full picture, the{' '}<Link href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">North Idaho relocation guide</Link>{' '}covers everything from cost of living to the buying process.</p>
 {/* H2: Current Home Prices */}
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Current Home Prices in Post Falls (2026)
@@ -564,10 +564,10 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
-<a href="/areas/post-falls-idaho/new-construction" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">New Construction Homes in Post Falls, Idaho</p>
-<p className="font-dm-sans text-xs text-[#66605A] mt-1">All 10 communities, 7 builders, 55+ &amp; RV-garage options</p>
-</a>
+<Link href="/areas/post-falls-idaho/new-construction" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">New Construction Homes for Sale in Post Falls, Idaho</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All 10 communities, 7 builders, move-in specs, 55+ &amp; RV-garage options</p>
+</Link>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho" className="block group">
 <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Homes with Shops &amp; RV Garages in Post Falls &amp; Rathdrum</p>

@@ -22,7 +22,8 @@ import {
 } from './business.ts'
 import { ARTICLES_INDEX } from './articles-index.ts'
 import { ARTICLE_MARKDOWN_DATA } from './articles-markdown-data.ts'
-import { POST_FALLS_COMMUNITIES } from './post-falls-new-construction.ts'
+import { IDX_NEW_CONSTRUCTION_POST_FALLS } from './idx-search.ts'
+import { POST_FALLS_COMMUNITIES, POST_FALLS_SAMPLE_HOMES } from './post-falls-new-construction.ts'
 
 const NON_NEGOTIATED_EXT =
   /\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm|pdf|xml|json|txt|css|js|mjs|ico|woff2?|map)$/i
@@ -99,15 +100,26 @@ function frontmatter(meta: Record<string, string>, body: string): string {
 function renderPostFallsNewConstructionMarkdown(): string {
   const canonicalUrl = `${BASE_URL}/areas/post-falls-idaho/new-construction`
   const lines: string[] = [
-    '# New Construction Homes in Post Falls, Idaho (2026 Communities & Builders)',
+    '# New Construction Homes for Sale in Post Falls, Idaho (2026 Communities, Prices & Move-In Specs)',
     '',
     `By [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & SRES® · ${BROKERAGE_NAME} · ${LICENSE_LABEL}`,
     '',
-    'Post Falls is Kootenai County’s primary residential building corridor — spanning zero-lot-line twin homes from $375,556 and Trutina 55+ cottages from $415,000 to master-planned family subdivisions, Monogram & Millsap RV-garage builds, and custom Spokane River estates ($2.5M+). Every community and builder below is verified as of November 2026.',
+    'Post Falls is Kootenai County’s primary residential building corridor — with 37 Active and Coming Soon new construction homes for sale across 10 verified subdivisions and 7 builders, spanning zero-lot-line twin homes from $375,556 and Trutina 55+ cottages from $415,000 to master-planned family subdivisions, Monogram & Millsap RV-garage builds, and custom Spokane River estates ($2.5M+). Every community, builder, and move-in-ready benchmark home below is verified as of November 2026.',
+    '',
+    `- **Live Post Falls New Construction MLS Search (2025+ Builds):** ${IDX_NEW_CONSTRUCTION_POST_FALLS}`,
     '',
     '## Model-Home Registration Rule for Buyers',
     '',
     'In Post Falls builder communities, the sales agent sitting inside the model home represents the builder — not the buyer. Builders typically require your buyer’s agent to accompany you (or register you in advance) on your **very first model-home visit or builder registration** so your independent representation is covered by the builder’s marketing budget.',
+    '',
+    '## Sample Move-In-Ready & Active New Construction Homes for Sale in Post Falls (Verified Nov 2026)',
+    '',
+    '| Plan / Address | Community | Builder | Verified Price | Beds · Baths · Sq Ft | Standout Detail |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...POST_FALLS_SAMPLE_HOMES.map(
+      (h) =>
+        `| **${h.addressOrPlan}** | ${h.community} | ${h.builder} | ${h.verifiedPrice} | ${h.specs} | ${h.standoutDetail} |`,
+    ),
     '',
     '## All 10 Verified Post Falls New Construction Communities (November 2026)',
     '',
@@ -134,18 +146,24 @@ function renderPostFallsNewConstructionMarkdown(): string {
     if (c.guideHref) {
       lines.push(`Related deep dive: [${c.guideLabel || c.guideHref}](${BASE_URL}${c.guideHref})`, '')
     }
+    if (c.secondaryGuideHref) {
+      lines.push(
+        `Additional buyer guide: [${c.secondaryGuideLabel || c.secondaryGuideHref}](${BASE_URL}${c.secondaryGuideHref})`,
+        '',
+      )
+    }
   }
 
   lines.push(
     '---',
-    `Next steps: [Browse live Post Falls new construction MLS listings](${KVCORE_URL}) · [Request a floor-plan or lot walkthrough with Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
+    `Next steps: [Browse live Post Falls new construction homes for sale (2025+ MLS filter)](${IDX_NEW_CONSTRUCTION_POST_FALLS}) · [Request a floor-plan or lot walkthrough with Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
   )
 
   return frontmatter(
     {
-      title: 'New Construction Homes in Post Falls, Idaho (2026 Communities & Builders)',
+      title: 'New Construction Homes for Sale in Post Falls, Idaho (2026 Communities, Prices & Move-In Specs)',
       description:
-        'Compare all 10 active Post Falls new construction communities, 7 builders, dated November 2026 prices, 55+ Trutina cottages, RV-garage builds, and model-home buyer representation rules.',
+        'Explore new construction homes for sale in Post Falls, Idaho: 8 verified move-in-ready spec benchmarks ($375,556–$659,000), all 10 active communities, 7 builders, 55+ Trutina cottages, RV-garage builds, and model-home representation rules.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },

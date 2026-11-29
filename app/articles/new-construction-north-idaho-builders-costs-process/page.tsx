@@ -237,7 +237,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 New construction in North Idaho starts, on paper, below the median existing home. In the new construction listings checked on Homes.com on October 27, 2026, Crown Reserve in Post Falls, built by Lennar, is listed from $429,950 to $509,950 for 3 to 4 bedroom homes of 1,526 square feet and up, and Thayer Farms North in Rathdrum, built by Monogram Homes, is listed from $459,900 to $599,900. Against that, the median sale price for all homes is $525,000 in Post Falls and $520,000 in Rathdrum over the last 12 months (Homes.com, checked October 27, 2026). The gap between a starting price and a median is the whole subject of this article: a starting price is a base plan on a standard lot, and the finished price is what you actually pay.
 </p>
-<p className="mb-10">For the existing home prices this article compares against, start with{' '}<a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship North Idaho city comparison</a>{' '}and the Post Falls and Rathdrum cost guides linked in the sidebar, then use this guide for the builders, the cost structure, and the process.</p>
+<p className="mb-10">If you are actively shopping Kootenai County’s largest building corridor right now, compare all 10 subdivisions, 7 builders, and move-in-ready specs in our{' '}<Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">new construction homes for sale in Post Falls, Idaho</Link>{' '}hub. For the existing home prices this article compares against, start with{' '}<Link href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship North Idaho city comparison</Link>{' '}and the Post Falls and Rathdrum cost guides linked in the sidebar.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Three Ways to Buy New in North Idaho
 </h2>
@@ -456,10 +456,10 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 </a>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
-<a href="/areas/post-falls-idaho/new-construction" className="block group">
-<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls New Construction Communities</p>
+<Link href="/areas/post-falls-idaho/new-construction" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">New Construction Homes for Sale in Post Falls</p>
 <p className="font-dm-sans text-xs text-[#66605A] mt-1">All active Post Falls subdivisions, builders, 55+ Trutina &amp; live specs</p>
-</a>
+</Link>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/post-falls-idaho" className="block group">
