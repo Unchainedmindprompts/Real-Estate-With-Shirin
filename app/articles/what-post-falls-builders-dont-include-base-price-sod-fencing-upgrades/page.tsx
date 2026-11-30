@@ -288,7 +288,11 @@ export default function WhatPostFallsBuildersDontIncludePage() {
               </p>
 
               <p className="mb-10">
-                Even more important than mortgage-financed design upgrades are the <strong>post-closing cash items</strong>. If you roll an upgrade into your builder contract before construction, you finance it over 30 years. If you close on a house with bare dirt behind the patio, no fence for your dog, no blinds on 20 windows, and no refrigerator, every dollar comes straight out of your checking account in month one.
+                Even more important than mortgage-financed design upgrades are the <strong>post-closing cash items</strong>. If you roll an upgrade into your builder contract before construction, you finance it over 30 years. If you close on a house with bare dirt behind the patio, no fence for your dog, no blinds on 20 windows, and no refrigerator, every dollar comes straight out of your checking account in month one — which is why having your own{' '}
+                <Link href="/post-falls-realtor" className="text-[#8B5416] hover:underline font-medium">
+                  Post Falls buyer’s agent and REALTOR®
+                </Link>{' '}
+                audit the addendum before signing matters so much.
               </p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-10 mb-5 font-semibold">

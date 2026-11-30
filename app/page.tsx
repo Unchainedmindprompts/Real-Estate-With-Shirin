@@ -16,7 +16,7 @@ import {
 // what search sees and what the entity graph declares.
 const HOMEPAGE_TITLE = 'Shirin Abplanalp | North Idaho REALTOR® | BHHS Jacklin'
 const HOMEPAGE_DESCRIPTION =
-  "Shirin Abplanalp is a licensed North Idaho REALTOR® with BHHS Jacklin Real Estate, helping buyers, sellers, and relocating families across North Idaho."
+  "Shirin Abplanalp is a licensed North Idaho REALTOR® with BHHS Jacklin Real Estate helping buyers, sellers, and relocating families in Post Falls, Coeur d'Alene, Hayden, Rathdrum, and Sandpoint."
 export const metadata = heroMetadata('', HOMEPAGE_TITLE, HOMEPAGE_DESCRIPTION, riverfrontCard)
 
 const googleReviews = [

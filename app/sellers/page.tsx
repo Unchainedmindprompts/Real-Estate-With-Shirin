@@ -125,9 +125,14 @@ export default function SellersPage() {
                 The seller <em>experience.</em>
               </h2>
             </div>
-            <Link className="ed-link-underlined" href="/articles/selling-a-home-north-idaho-what-your-home-is-worth">
-              Read: What Your Home Is Worth in 2026 <span aria-hidden="true">→</span>
-            </Link>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px', alignItems: 'center' }}>
+              <Link className="ed-link-underlined" href="/post-falls-realtor">
+                Post Falls Seller &amp; REALTOR® Hub <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="ed-link-underlined" href="/articles/selling-a-home-north-idaho-what-your-home-is-worth">
+                Read: What Your Home Is Worth in 2026 <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
 
           <div className="ed-process-grid">

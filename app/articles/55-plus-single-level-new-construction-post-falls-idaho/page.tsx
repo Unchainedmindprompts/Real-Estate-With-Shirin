@@ -310,7 +310,11 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline font-medium">
                   Post Falls New Construction Communities &amp; Builders Hub
                 </Link>{' '}
-                with every single-level number verified directly on the builders’ sites and the Coeur d’Alene MLS on <strong>November 23, 2026</strong>.
+                with every single-level number verified directly on the builders’ sites and the Coeur d’Alene MLS on <strong>November 23, 2026</strong>, alongside SRES® downsizing representation on our{' '}
+                <Link href="/post-falls-realtor" className="text-[#8B5416] hover:underline font-medium">
+                  Post Falls, Idaho REALTOR® hub
+                </Link>
+                .
               </p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

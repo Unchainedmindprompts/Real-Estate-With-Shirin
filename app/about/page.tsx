@@ -162,9 +162,14 @@ export default function AboutPage() {
                 What sets her <em>apart.</em>
               </h2>
             </div>
-            <Link className="ed-link-underlined" href="/buyers">
-              Explore Buyer Representation <span aria-hidden="true">→</span>
-            </Link>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px', alignItems: 'center' }}>
+              <Link className="ed-link-underlined" href="/post-falls-realtor">
+                Post Falls REALTOR® Hub <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="ed-link-underlined" href="/buyers">
+                Explore Buyer Representation <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
 
           <div className="ed-pillars-grid">

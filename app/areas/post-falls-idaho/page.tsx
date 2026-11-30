@@ -125,6 +125,7 @@ export default function PostFallsAreaPage() {
             'Sitting just 10 minutes west of Coeur d’Alene and 25 minutes east of Spokane, Post Falls lets you enjoy Lake Coeur d’Alene and the Spokane River every weekend without paying the downtown CdA premium.',
           ],
           marketLinks: [
+            { label: 'Work With a Post Falls, Idaho REALTOR®', href: '/post-falls-realtor' },
             { label: 'Post Falls New Construction & Builders Guide', href: '/areas/post-falls-idaho/new-construction' },
             { label: 'Homes with Shops & RV Garages Guide', href: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho' },
             { label: 'Post Falls vs. Rathdrum Guide', href: '/articles/post-falls-vs-rathdrum-which-is-right-for-you' },

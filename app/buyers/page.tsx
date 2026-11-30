@@ -126,6 +126,9 @@ export default function BuyersPage() {
               </h2>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px', alignItems: 'center' }}>
+              <Link className="ed-link-underlined" href="/post-falls-realtor">
+                Post Falls REALTOR® Hub <span aria-hidden="true">→</span>
+              </Link>
               <Link className="ed-link-underlined" href="/areas/post-falls-idaho/new-construction">
                 Post Falls New Construction Guide <span aria-hidden="true">→</span>
               </Link>

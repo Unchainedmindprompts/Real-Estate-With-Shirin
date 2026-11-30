@@ -90,6 +90,7 @@ export default function Footer() {
               <p className="text-xs uppercase font-semibold tracking-widest mb-4" style={{ color: '#C4842A', fontFamily: "'DM Sans', system-ui, sans-serif", letterSpacing: '0.15em' }}>Services</p>
               <ul className="space-y-2">
                 {[
+                  { label: 'Post Falls REALTOR®', href: '/post-falls-realtor' },
                   { label: 'Buyers', href: '/buyers' },
                   { label: 'Post Falls New Construction Homes', href: '/areas/post-falls-idaho/new-construction' },
                   { label: 'Sellers', href: '/sellers' },

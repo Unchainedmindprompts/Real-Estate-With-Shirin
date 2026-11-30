@@ -305,6 +305,9 @@ export default function PostFallsNewConstructionPage() {
             </p>
 
             <div style={{ marginTop: '32px', display: 'flex', flexWrap: 'wrap', gap: '24px' }}>
+              <Link className="ed-link-underlined" href="/post-falls-realtor">
+                Post Falls REALTOR® &amp; Builder Representation <span aria-hidden="true">→</span>
+              </Link>
               <Link className="ed-link-underlined" href="/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans">
                 Crown Reserve: Hayden vs. Lennar vs. Monogram <span aria-hidden="true">→</span>
               </Link>

@@ -283,7 +283,11 @@ export default function CrownReservePostFallsComparisonPage() {
               </p>
 
               <p className="mb-10">
-                Because three builders compete across the street from one another, buyers have real leverage on lender rate buydowns, closing credits, and quick-move-in standing inventory. The catch is that each builder sells a very different product tier. Walking into Lennar expecting a single-level 3-car rancher — or comparing Hayden’s $414,990 base elevation directly against Monogram’s $559,999 fully landscaped and fenced park-enclave home without adjusting for backyard costs — leads to apples-to-oranges math.
+                Because three builders compete across the street from one another, buyers have real leverage on lender rate buydowns, closing credits, and quick-move-in standing inventory — especially when an independent{' '}
+                <Link href="/post-falls-realtor" className="text-[#8B5416] hover:underline font-medium">
+                  Post Falls, Idaho REALTOR®
+                </Link>{' '}
+                registers you prior to Visit #1 at all three model offices. The catch is that each builder sells a very different product tier. Walking into Lennar expecting a single-level 3-car rancher — or comparing Hayden’s $414,990 base elevation directly against Monogram’s $559,999 fully landscaped and fenced park-enclave home without adjusting for backyard costs — leads to apples-to-oranges math.
               </p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-10 mb-5 font-semibold">

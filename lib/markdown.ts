@@ -16,13 +16,14 @@ import {
   EMAIL,
   KVCORE_URL,
   LICENSE_LABEL,
+  LICENSE_SHORT_LABEL,
   PHONE,
   PHONE_DISPLAY,
   SERVICE_AREA_LINKS,
 } from './business.ts'
 import { ARTICLES_INDEX } from './articles-index.ts'
 import { ARTICLE_MARKDOWN_DATA } from './articles-markdown-data.ts'
-import { IDX_NEW_CONSTRUCTION_POST_FALLS } from './idx-search.ts'
+import { IDX_NEW_CONSTRUCTION_POST_FALLS, IDX_SEARCH_BY_AREA } from './idx-search.ts'
 import { POST_FALLS_COMMUNITIES, POST_FALLS_SAMPLE_HOMES } from './post-falls-new-construction.ts'
 
 const NON_NEGOTIATED_EXT =
@@ -252,7 +253,7 @@ function renderArticleMarkdown(slug: string): string | null {
 const STATIC_PAGES: Record<string, { title: string; description: string; robots?: string; body: string }> = {
   '/': {
     title: `${AGENT_NAME} | North Idaho REALTOR® | BHHS Jacklin`,
-    description: `${AGENT_NAME} is a licensed North Idaho REALTOR® with BHHS Jacklin Real Estate, helping buyers, sellers, and relocating families across North Idaho.`,
+    description: `${AGENT_NAME} is a licensed North Idaho REALTOR® with BHHS Jacklin Real Estate helping buyers, sellers, and relocating families in Post Falls, Coeur d'Alene, Hayden, Rathdrum, and Sandpoint.`,
     body: `# ${BRAND_NAME} — ${AGENT_NAME}, Licensed North Idaho REALTOR® & SRES®
 
 **${BRAND_NAME}** is the customer-facing real estate practice of **${AGENT_NAME}** (${LICENSE_LABEL}, ${AGENT_DESIGNATION_FULL}) with **${BROKERAGE_NAME}** (${BROKERAGE_ADDRESS_LINE}). Based in Post Falls, Shirin represents residential home buyers, sellers, 55+ downsizers, and relocating families across **Post Falls**, **Coeur d'Alene**, **Hayden**, **Rathdrum**, **Sandpoint**, **Kootenai County**, and **Bonner County**.
@@ -267,10 +268,11 @@ const STATIC_PAGES: Record<string, { title: string; description: string; robots?
 
 ## Core Services
 
-1. **[Buying & Relocation in North Idaho](${BASE_URL}/buyers):** Town-by-town matching, winter road and microclimate checks, well/septic vs. city utility due diligence, new construction model-home representation, and unedited remote video walkthroughs for out-of-state buyers.
-2. **[Post Falls New Construction Hub](${BASE_URL}/areas/post-falls-idaho/new-construction):** Independent comparison of all 10 Post Falls new-build communities and 7 builders, including Trutina 55+ cottages and RV-garage pockets.
-3. **[Selling Your North Idaho Home](${BASE_URL}/sellers):** Pricing grounded in closed Kootenai and Bonner County comps, room-by-room pre-listing ROI guidance, 4K editorial presentation, and steady RE-21 contract negotiation.
-4. **[Live MLS Home Search](${KVCORE_URL}):** Browse active Coeur d'Alene MLS listings across North Idaho.
+1. **[Post Falls, Idaho REALTOR® Hub](${BASE_URL}/post-falls-realtor):** Checkable local agent-comparison criteria and dedicated Post Falls buyer, seller, new construction, 55+ SRES®, and relocation representation.
+2. **[Buying & Relocation in North Idaho](${BASE_URL}/buyers):** Town-by-town matching, winter road and microclimate checks, well/septic vs. city utility due diligence, new construction model-home representation, and unedited remote video walkthroughs for out-of-state buyers.
+3. **[Post Falls New Construction Hub](${BASE_URL}/areas/post-falls-idaho/new-construction):** Independent comparison of all 10 Post Falls new-build communities and 7 builders, including Trutina 55+ cottages and RV-garage pockets.
+4. **[Selling Your North Idaho Home](${BASE_URL}/sellers):** Pricing grounded in closed Kootenai and Bonner County comps, room-by-room pre-listing ROI guidance, 4K editorial presentation, and steady RE-21 contract negotiation.
+5. **[Live MLS Home Search](${KVCORE_URL}):** Browse active Coeur d'Alene MLS listings across North Idaho.
 
 ## Marketed North Idaho Service Areas
 
@@ -284,6 +286,66 @@ ${SERVICE_AREA_LINKS.map((s) => `- [${s.label}](${BASE_URL}${s.href})`).join('\n
 - About Shirin: ${BASE_URL}/about
 - Contact (phone or email inquiry): ${BASE_URL}/contact
 - Privacy Policy & Real Estate Disclosures: ${BASE_URL}/privacy`,
+  },
+
+  '/post-falls-realtor': {
+    title: `Post Falls, Idaho REALTOR® — Buyer, Seller & New Construction Agent | ${AGENT_NAME}`,
+    description:
+      'Comparing realtors in Post Falls, Idaho? Review checkable local criteria and work with Shirin Abplanalp (Idaho License #1371861, SRES®, BHHS Jacklin Real Estate) for Post Falls buying, selling, new construction, and relocation.',
+    body: `# Post Falls, Idaho REALTOR® — Local Representation, Checkable Facts
+
+**${AGENT_NAME}** (${LICENSE_LABEL}, ${AGENT_DESIGNATION_FULL}) lives in Post Falls, Idaho (\`83854\`) and represents residential home buyers, sellers, new-construction shoppers, 55+ downsizers, and relocating families with **${BROKERAGE_NAME}**.
+
+- **Verified Career Credentials:** ${CAREER_YEARS_STAT} ${CAREER_YEARS_LABEL} · ${CAREER_TRANSACTIONS_STAT} ${CAREER_TRANSACTIONS_LABEL} · ${CAREER_TOP_PRODUCER_STAT} ${CAREER_TOP_PRODUCER_LABEL}
+- **Brokerage Office Location (Transparent Footprint):** ${BROKERAGE_NAME}’s Riverstone office is located 10 minutes east of Post Falls via I-90 at **${BROKERAGE_ADDRESS_LINE}** (Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}). Shirin lives in Post Falls and works on the ground every week across Post Falls subdivisions, Spokane River neighborhoods, and Rathdrum Prairie acreage pockets.
+- **Direct Contact:** ${PHONE_DISPLAY} (${PHONE}) · ${EMAIL} · [Online Inquiry Form](${BASE_URL}/contact)
+- **Live Post Falls MLS Listings:** ${IDX_SEARCH_BY_AREA['post-falls-idaho']}
+- **Live Post Falls 2025+ New Construction MLS Filter:** ${IDX_NEW_CONSTRUCTION_POST_FALLS}
+
+## How to Compare Realtors in Post Falls, Idaho (6 Checkable Criteria)
+
+| Checkable Criterion | Why It Matters in Post Falls (83854) | What to Verify | Shirin Abplanalp’s Standard |
+| --- | --- | --- | --- |
+| **01 · Active Idaho License & Brokerage Standing** | Portal directories mix inactive profiles and referral aggregators alongside local brokers. | Active Idaho IREC license, CdA Association of REALTORS® MLS access, and local managing-broker oversight. | Active ${LICENSE_LABEL}, NAR & Coeur d'Alene Association of REALTORS® member at ${BROKERAGE_NAME} (${BROKERAGE_ADDRESS_LINE}). |
+| **02 · Post Falls Builder Registration Protocol** | Model-home sales reps work under contract for the builder to protect builder margins and addenda. | Pre-visit registration prior to Visit #1 at Crown Reserve, Millsap Landing, Trutina 55+, Montrose, Foxtail, The Parkllyn, Wildflower Meadows, or Millworx. | Registers/accompanies buyers prior to first model visit across all 7 active builders, audits finished vs. base cost, and coordinates third-party pre-drywall & radon inspections. |
+| **03 · Cross-Border I-90 Licensing Reality** | A Washington-only Spokane license cannot legally write Idaho RE-21 offers in Post Falls (83854). | Active Idaho licensure plus real I-90 Spokane Valley / downtown Spokane / GEG commute fluency. | Dedicated Idaho representation in 83854 with WA-licensed referral coordination when clients also sell in Washington. |
+| **04 · Subdivision CC&Rs vs. Prairie Due Diligence** | Crossing one arterial shifts from city sewer & HOA parking rules to aquifer septic caps and private/shared wells. | Recorded CC&Rs, Panhandle Health District septic permits, IDWR well logs, and 12-ft vs. 14-ft RV garage clearances. | Verifies city vs. well/septic records, HOA shop/RV rules, real garage door heights, and EPA Zone 1 radon contingencies before earnest money goes hard. |
+| **05 · Resale Listing Strategy vs. Builder Incentives** | Post Falls resale listings ($400K–$650K) compete directly against nearby builder rate buydowns and closing credits. | Quantifying finished sod, sprinklers, vinyl fencing, blinds, AC, and mature landscaping against bare base-price builds. | Closed-comp pricing accuracy, clear finished-value positioning, high-ROI pre-listing prep, and 4K editorial presentation. |
+| **06 · 55+ Downsizing (SRES®) & Remote Relocation** | Many Post Falls moves involve 55+ single-level transitions or remote buyers from WA, CA, OR, and AZ. | SRES® training on zero-step/snow-removal HOAs plus unedited street-and-interior video tours. | Certified ${AGENT_DESIGNATION_FULL}, relocated her own family from Bend, OR to Post Falls, and records unedited video walkthroughs. |
+
+## Post Falls Representation by Buyer & Seller Goal
+
+| Post Falls Goal | Client Fit | What Shirin Handles | Related Post Falls Guides |
+| --- | --- | --- | --- |
+| **New Construction & Builder Negotiation** | Post Falls Buyers | Visit #1 registration, floor-plan & lot-premium comparisons across all 10 subdivisions, addendum review, and pre-drywall/final/radon inspections. | [Post Falls New Construction Hub](${BASE_URL}/areas/post-falls-idaho/new-construction) · [Crown Reserve Floor Plans](${BASE_URL}/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans) · [Base-Price Exclusions](${BASE_URL}/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades) |
+| **RV-Garage, Sprinter & Shop Properties** | Buyers & Sellers | Custom MLS remarks searches catching listings portals miss, 12-ft vs. 14-ft door verification, Monogram & Millsap Landing RV-bay specs, and CC&R checks. | [Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho) |
+| **Sub-$425K Twin Homes, Cottages & Townhomes** | Entry & Rightsizing | Comparing Wildflower Meadows twin homes ($375,556+), North Place cottages ($404K+), Millworx townhomes ($405K–$420K), and Crown Reserve ($414,990+). | [New Construction Under $425K in Post Falls](${BASE_URL}/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes) |
+| **55+ Active-Adult & Single-Level Ranchers** | 55+ Downsizers | Comparing Trutina 55+ ($415K–$527K) club/snow-removal HOA living against all-ages single-level ranchers in Montrose, Foxtail, and Crown Reserve. | [55+ & Single-Level New Construction in Post Falls](${BASE_URL}/articles/55-plus-single-level-new-construction-post-falls-idaho) |
+| **Relocating to Post Falls from Out of State** | Relocating Households | Corridor matching, unedited video tours, ~40-inch prairie snow context, Idaho RE-21 contingencies, and mail-away/remote-notary closings. | [Post Falls Living Guide](${BASE_URL}/areas/post-falls-idaho) · [Post Falls vs. Rathdrum](${BASE_URL}/articles/post-falls-vs-rathdrum-which-is-right-for-you) · [Out-of-State Buying Guide](${BASE_URL}/articles/buying-north-idaho-home-from-out-of-state) |
+| **Selling a Post Falls Home** | Post Falls Sellers | Closed-comp pricing, positioning finished upgrades against builder spec incentives, 4K architectural photography, and net-sheet negotiation. | [Seller Strategy](${BASE_URL}/sellers) · [Post Falls Market 2026](${BASE_URL}/articles/post-falls-idaho-housing-market-2026) · [Post Falls Home Costs](${BASE_URL}/articles/how-much-do-homes-cost-post-falls-idaho) |
+
+## Frequently Asked Questions
+
+### How do I choose between realtors in Post Falls, Idaho?
+Verify an active Idaho Real Estate Commission license (${LICENSE_SHORT_LABEL} for ${AGENT_NAME}) and Coeur d'Alene Association of REALTORS® MLS membership, then test corridor fluency across the Prairie Avenue new-build grid, Highway 41 commuter pockets, Spokane River neighborhoods, and unincorporated prairie parcels — including HOA shop/RV rules, builder first-visit registration policies, and resale vs. builder incentive positioning.
+
+### Do I need my own realtor when buying new construction in Post Falls?
+Yes. Model-home sales reps work under contract for the builder. Most Post Falls builders in Crown Reserve, Montrose, North Place, Trutina 55+, Foxtail, The Parkllyn, Wildflower Meadows, and Millworx enforce a first-contact registration rule requiring your buyer's agent to register or accompany you on Visit #1.
+
+### How does buyer's agent representation and compensation work in Post Falls, Idaho?
+Under current NAR and Idaho Real Estate Commission rules, you sign a clear written buyer representation agreement before touring homes spelling out duties, duration, and compensation with zero surprises. In most Post Falls resale and new-construction purchases, buyer's agent compensation is negotiated from the seller or builder; Shirin walks through every option in your first conversation.
+
+### Where is Shirin Abplanalp's brokerage office located relative to Post Falls?
+${AGENT_NAME} is affiliated with ${BROKERAGE_NAME}, whose Riverstone office is 10 minutes east of Post Falls via I-90 at ${BROKERAGE_ADDRESS_LINE} (office ${BROKERAGE_PHONE_DISPLAY}). Shirin lives in Post Falls and works across Post Falls neighborhoods every week.
+
+### How does Shirin help Post Falls home sellers compete with new construction?
+By pricing from verified closed Coeur d'Alene MLS comps, documenting the cash value of finished backyard sod, sprinklers, vinyl fencing, window blinds, AC, and mature landscaping that bare base-price builds exclude, and pairing high-ROI prep with 4K photography.
+
+### Can Shirin help us buy a home in Post Falls from out of state?
+Yes — including corridor matching, unedited street-and-interior video walkthroughs, garage door height checks, Idaho RE-21 inspection contingencies, and mail-away or online-notary closings.
+
+---
+*Agency & Franchisee Notice:* Browsing this page or submitting an inquiry requests a human conversation and does not establish an Idaho brokerage agency relationship (Idaho Code § 54-2085) until a written agreement is signed. ${BHHS_FRANCHISEE_DISCLOSURE}`,
   },
 
   '/about': {
@@ -413,6 +475,7 @@ Post Falls sits along the Spokane River on the western edge of Coeur d'Alene in 
 - **Winter & Commute Profile:** Roughly ~40 inches of average valley snowfall, Post Falls School District #273, Q'emiln Park trail/river access, and community parks.
 
 Related guides:
+- [Post Falls, Idaho REALTOR® — Buyer, Seller & New Construction Representation](${BASE_URL}/post-falls-realtor)
 - [How Much Do Homes Cost in Post Falls, Idaho?](${BASE_URL}/articles/how-much-do-homes-cost-post-falls-idaho)
 - [55+ & Single-Level New Construction in Post Falls](${BASE_URL}/articles/55-plus-single-level-new-construction-post-falls-idaho)
 - [Homes With Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho)
@@ -663,6 +726,7 @@ The requested path (\`${rawPathname}\`) does not exist on **${BRAND_NAME}** (${B
 - **Structured capability descriptor:** ${BASE_URL}/.well-known/agent.json
 - **XML Sitemap (all active canonical URLs):** ${BASE_URL}/sitemap.xml
 - **Homepage:** ${BASE_URL}
+- **Post Falls, Idaho REALTOR® Hub:** ${BASE_URL}/post-falls-realtor
 - **Buying in North Idaho:** ${BASE_URL}/buyers
 - **New Construction Homes in Post Falls, Idaho:** ${BASE_URL}/areas/post-falls-idaho/new-construction
 - **North Idaho Research Library (${ARTICLES_INDEX.length} guides):** ${BASE_URL}/articles

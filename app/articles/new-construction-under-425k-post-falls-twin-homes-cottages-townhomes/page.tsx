@@ -295,7 +295,11 @@ export default function NewConstructionUnder425kPostFallsPage() {
               </p>
 
               <p className="mb-10">
-                Choosing the right one isn’t just about picking the lowest sticker price — HOA dues, garage stalls, shared-wall acoustics, and yard maintenance change your true monthly ownership cost and future resale pool. Here is every verified Post Falls option side by side.
+                Choosing the right one isn’t just about picking the lowest sticker price — HOA dues, garage stalls, shared-wall acoustics, and yard maintenance change your true monthly ownership cost and future resale pool. Below is every verified Post Falls option side by side (and if you want independent model-home registration before touring, start at our{' '}
+                <Link href="/post-falls-realtor" className="text-[#8B5416] hover:underline font-medium">
+                  Post Falls, Idaho REALTOR® representation hub
+                </Link>
+                ).
               </p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-10 mb-5 font-semibold">
