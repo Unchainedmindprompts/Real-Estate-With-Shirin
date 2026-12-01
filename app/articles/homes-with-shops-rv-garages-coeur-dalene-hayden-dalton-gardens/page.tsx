@@ -98,15 +98,15 @@ const wyomingFitTestRows = [
     armonia11033: '“20’ × 30’ heated and air-conditioned shop”',
   },
   {
-    spec: 'Tape-Measured Overhead Door Opening',
-    armonia11059: '12 ft 0 in (144") clear height · high-lift side-mount tracks',
-    armonia11033: '12 ft 0 in (144") clear height · high-lift tracks',
+    spec: 'Overhead Door Opening',
+    armonia11059: '12 ft 0 in (144") clear height · wide RV door w/ high-lift side-mount tracks',
+    armonia11033: '12 ft 0 in (144") clear height × ~10 ft wide · high-lift tracks',
   },
   {
     spec: 'Interior Clear Width (Drywall-to-Drywall)',
     armonia11059: '21 ft 0 in (252") tape-measured',
     armonia11033:
-      'Narrower 20-ft nominal footprint (wall-to-wall not tape-measured; still gives full Sprinter cab-door swing)',
+      'Safely ~14+ ft wide (est. from ~10-ft door opening + ~2 ft return wall each side — narrower than MLS “20-ft” callout)',
   },
   {
     spec: 'Tape-Measured Interior Ceiling Height',
@@ -195,7 +195,7 @@ const dualToyMatrix = [
 const faqs = [
   {
     q: 'Why does a shop advertised as “20×30” on the MLS measure shorter inside when parking a Sprinter or boat?',
-    a: 'Builders and listing remarks usually quote exterior foundation or framing dimensions, while stem walls, 2×6 insulated wall framing, drywall, and interior overhead-door track hardware eat 12 to 43 inches of usable interior depth and width. When we tape-measured two brand-new detached RV shops in Hayden’s Wyoming Estates on December 1, 2026, the “22×36” shop at 11059 N. Armonia Way measured 21 ft 0 in wide by 35 ft 0 in deep inside (easily fitting our 24 ft 2 in Sprinter 170 EXT with a rear hitch bike rack still mounted), whereas the narrower “20×30” shop at 11033 N. Armonia Way measured 26 ft 5 in deep inside — plenty for the bare 24 ft 2 in van (~27 inches of total buffer), but requiring you to pull off a rear hitch bike rack before shutting the door. Always measure back-wall-to-door-track with a tape measure before offering.',
+    a: 'Builders and listing remarks often quote nominal or exterior footprints, while stem walls, 2×6 insulated wall framing, drywall, and interior overhead-door track hardware eat significant usable interior width and depth. When we field-tested two brand-new detached RV shops in Hayden’s Wyoming Estates on December 1, 2026, the “22×36” shop at 11059 N. Armonia Way tape-measured 21 ft 0 in wide by 35 ft 0 in deep inside (easily fitting our 24 ft 2 in Sprinter 170 EXT with a rear hitch bike rack still mounted), whereas the “20×30” shop at 11033 N. Armonia Way paired an ~10-ft-wide door (+ ~2 ft on each side, safely ~14+ ft wide inside) with 26 ft 5 in of tape-measured interior depth — plenty for the bare 24 ft 2 in van (~27 inches of length buffer), but requiring you to pull off a rear hitch bike rack before shutting the door. Always bring a tape measure before offering.',
   },
   {
     q: 'Why is it so hard to find a home with an RV garage inside Coeur d’Alene city limits?',
@@ -704,11 +704,12 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                     />
                     <figcaption className="p-4 text-xs text-[#5C5650] leading-relaxed border-t border-[#E8DDD0] flex-1">
                       <strong className="text-[#1C1A17]">
-                        Inside 11033’s 26’5”-Deep Shop:
+                        Inside 11033’s 26’5”-Deep Single-Rig Shop:
                       </strong>{' '}
-                      Compare the front bumper and side-wall margin here against our wider 21’0” hero
-                      shop at 11059 — the 24’2” Sprinter 170 EXT still tucks completely behind the
-                      12’0” door with comfortable room on both sides to swing cab doors open.
+                      Compare the side-wall margin here against 11059’s 21’0”-wide shop: despite the
+                      MLS “20×30” label, 11033 pairs an ~10-ft-wide × 12’0”-tall door with ~2 ft on
+                      either side (safely ~14+ ft wide inside) — still clearing Sprinter mirrors and
+                      cab doors cleanly.
                     </figcaption>
                   </figure>
 
@@ -1178,7 +1179,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                       },
                       {
                         label: '11033 N. Armonia (“20×30”)',
-                        val: '26’5” D × 14’3” H (narrower 20’ footprint) · Remove bike rack ($1.44M)',
+                        val: '~14+ ft W (est.) × 26’5” D × 14’3” H · ~10’ door ($1.44M)',
                       },
                       {
                         label: 'Overhead Doors & Power',
