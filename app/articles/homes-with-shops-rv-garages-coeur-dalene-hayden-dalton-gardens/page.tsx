@@ -17,12 +17,24 @@ import {
 
 const articleUrl =
   'https://www.realestatewithshirin.com/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens'
-const ogImageUrl = 'https://www.realestatewithshirin.com/images/community-atlas/hayden-idaho.webp'
+const ogImageUrl =
+  'https://www.realestatewithshirin.com/images/hayden-rv-fit-test/wyoming-estates-35ft-heated-rv-shop-hayden-og-1200x630.jpg'
+
+const KVCORE_11059_ARMONIA_URL =
+  'https://shirinabplanalp.jacklinrealestate.com/property/263-269005-11059-n-armonia-way-hayden-lake-ID-83835'
+const KVCORE_11033_ARMONIA_URL =
+  'https://shirinabplanalp.jacklinrealestate.com/property/263-2611002-11033-n-armonia-way-hayden-ID-83835'
 
 const sources = [
   {
     label:
-      'Coeur d’Alene MLS via BHHS Jacklin kvCORE IDX live filter check (checked November 30, 2026): Active + Coming Soon single-family homes on 0.25+ acres returned 28 results in Coeur d’Alene ($499,000+), 26 results in Hayden ($430,000+), and 259 results across Kootenai County on 0.50+ acres',
+      'On-Site Tape-Measure & Sprinter 170 EXT Fit Test + Coeur d’Alene MLS Check — 11059 N. Armonia Way (MLS #26-9005, Active $1,460,000, 3,549 sq ft, 0.27 ac) & 11033 N. Armonia Way (MLS #26-11002, Active $1,440,000, 3,397 sq ft, 0.27 ac), Wyoming Estates, Hayden, ID (built by West Cliff Homes; listings courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate; field-tested & verified December 1, 2026)',
+    url: KVCORE_11059_ARMONIA_URL,
+    ownIdx: true,
+  },
+  {
+    label:
+      'Coeur d’Alene MLS via BHHS Jacklin kvCORE IDX live filter check (checked November 30 – December 1, 2026): Active + Coming Soon single-family homes on 0.25+ acres returned 28 results in Coeur d’Alene ($499,000+), 26 results in Hayden ($430,000+), and 259 results across Kootenai County on 0.50+ acres',
     url: IDX_SHOP_LOT_CANDIDATES_HAYDEN,
     ownIdx: true,
   },
@@ -56,7 +68,7 @@ export const metadata: Metadata = {
   title:
     'Homes with Shops & RV Garages in Coeur d’Alene, Dalton Gardens & Hayden, ID (2026 Guide)',
   description:
-    'Why Coeur d’Alene HOA subdivisions block RV parking, how Dalton Gardens 1–2.5 acre no-HOA shop lots and Hayden semi-custom RV-bay builds (Trail Creek Estates, Lancaster/Rimrock) compare, plus wakeboat + fifth-wheel door math.',
+    'On-site Sprinter 170 EXT tape-measure fit test inside two Hayden new-construction RV shops (Wyoming Estates), plus Dalton Gardens 1–2.5 acre no-HOA shop rules, Trail Creek Estates, and Coeur d’Alene HOA parking limits.',
   alternates: {
     canonical: articleUrl,
   },
@@ -64,15 +76,62 @@ export const metadata: Metadata = {
     title:
       'Homes with Shops & RV Garages in Coeur d’Alene, Dalton Gardens & Hayden, ID (2026 Guide)',
     description:
-      'Compare Coeur d’Alene foothills, Dalton Gardens 1–2.5 acre shop tracts, and Hayden semi-custom RV-garage builds — verified November 30, 2026.',
+      'Real-world 24-ft Sprinter 170 EXT fit test & tape-measured interior dimensions inside two active Hayden detached RV shops, plus Dalton Gardens & Coeur d’Alene shop rules.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-30T00:00:00-08:00',
-    modifiedTime: '2026-11-30T00:00:00-08:00',
+    modifiedTime: '2026-12-01T14:30:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [ogImageUrl],
   },
 }
+
+const wyomingFitTestRows = [
+  {
+    spec: 'Active MLS Status & Price (Checked Dec 1, 2026)',
+    armonia11059: 'Active · $1,460,000 (MLS #26-9005 · 3,549 sq ft · 4 bd / 3 ba · 0.27 ac)',
+    armonia11033: 'Active · $1,440,000 (MLS #26-11002 · 3,397 sq ft · 3 bd + office / 3.5 ba · 0.27 ac)',
+  },
+  {
+    spec: 'MLS Advertised Shop Footprint',
+    armonia11059: '“22×36 heated and cooled shop”',
+    armonia11033: '“20’ × 30’ heated and air-conditioned shop”',
+  },
+  {
+    spec: 'Tape-Measured Overhead Door Opening',
+    armonia11059: '12 ft 0 in (144") clear height · high-lift side-mount tracks',
+    armonia11033: '12 ft 0 in (144") clear height · high-lift tracks',
+  },
+  {
+    spec: 'Tape-Measured Interior Clear Width (Drywall-to-Drywall)',
+    armonia11059: '21 ft 0 in (252")',
+    armonia11033: '21 ft 0 in (252")',
+  },
+  {
+    spec: 'Tape-Measured Interior Ceiling Height',
+    armonia11059: '14 ft 3 in (171")',
+    armonia11033: '14 ft 3 in (171")',
+  },
+  {
+    spec: 'Tape-Measured Interior Clear Depth (Back Wall to Door)',
+    armonia11059: '35 ft 0 in (420")',
+    armonia11033: '26 ft 5 in (317") — 3 ft 7 in shorter than nominal “30-ft” exterior callout!',
+  },
+  {
+    spec: '24 ft 2 in Sprinter 170 EXT + Hitch Rack Verdict',
+    armonia11059:
+      'PASSES WITH HITCH RACK ON: ~10 ft 10 in total length margin — fits rear e-bike rack + 8+ ft rear workbench zone.',
+    armonia11033:
+      'FITS VAN ONLY (~27 in total front/back buffer): MUST remove rear hitch bike rack (+30–36") before closing door.',
+  },
+  {
+    spec: 'Verified Shop Climate & Shore Power',
+    armonia11059:
+      'Samsung WindFree Digital Inverter mini-split heat/AC, recessed LED strip lighting & 50A NEMA 14-50R (125/250V) RV outlet',
+    armonia11033:
+      'Dedicated electrical subpanel, 50A NEMA 14-50R (125/250V) RV shore-power outlet & mini-split heat/AC',
+  },
+]
 
 const submarketMatrix = [
   {
@@ -97,11 +156,11 @@ const submarketMatrix = [
     verifiedSupply: 'Scarce turnover; check 40% total lot-coverage cap & DGID irrigation easements',
   },
   {
-    submarket: 'Hayden & Hayden Lake West (Trail Creek Estates, Lancaster, Rimrock, Wyoming)',
-    lotProfile: '0.35 – 2+ ac flat-to-wooded lots near Hayden Lake',
-    hoaReality: 'Shop-friendly semi-custom subdivisions + non-HOA half-acre and 1–2 acre pockets',
-    shopArchetype: 'Attached 12–14 ft RV + wakeboat bays & custom detached shop/ADU packages',
-    verifiedSupply: '26 active 0.25+ ac Hayden SFH ($430K+, checked Nov 30, 2026)',
+    submarket: 'Hayden & Hayden Lake West (Wyoming Estates, Trail Creek Estates, Lancaster, Rimrock)',
+    lotProfile: '0.27 – 2+ ac flat-to-wooded lots near Hayden Lake & golf clubs',
+    hoaReality: 'Shop-built luxury infill (0.27 ac) + semi-custom 0.5–2 ac shop/ADU pockets',
+    shopArchetype: 'Detached 12-ft-door heated/cooled RV shops & custom wakeboat + coach bays',
+    verifiedSupply: '26 active 0.25+ ac Hayden SFH ($430K–$1.59M+, checked Dec 1, 2026)',
   },
 ]
 
@@ -113,10 +172,10 @@ const dualToyMatrix = [
     bayFootprint: '32–36 ft clear depth (check swing-tongue + swim platform) + trench floor drain',
   },
   {
-    combo: 'High-Roof Sprinter 3500 / Revel / Sportsmobile (w/ Rooftop A/C + Cargo Box)',
-    heightCheck: '10.5–11.5 ft loaded height',
-    doorSpec: '12 ft high (144") overhead door + high-lift tracks & side-mount jackshaft opener',
-    bayFootprint: '30–36 ft depth × 14+ ft bay width + dedicated 30A/50A wall receptacle',
+    combo: 'High-Roof Sprinter 170 EXT / 3500 Sportsmobile (24’2" Body + Rooftop A/C)',
+    heightCheck: '10.5–11.5 ft loaded height (clears 12’0" door w/ high-lift tracks)',
+    doorSpec: '12 ft 0 in (144") door + 14+ ft ceiling w/ high-lift tracks (no center rail)',
+    bayFootprint: '26’5" fits bare van tight · 32–35+ ft depth keeps hitch bike rack + workbench',
   },
   {
     combo: 'Fifth-Wheel, Class A Diesel Pusher or Triple-Axle Toy Hauler',
@@ -134,28 +193,28 @@ const dualToyMatrix = [
 
 const faqs = [
   {
+    q: 'Why does a shop advertised as “20×30” on the MLS measure shorter inside when parking a Sprinter or boat?',
+    a: 'Builders and listing remarks usually quote exterior foundation or framing dimensions, while stem walls, 2×6 insulated wall framing, drywall, and interior overhead-door track hardware eat 12 to 43 inches of usable interior depth. When we tape-measured two brand-new detached RV shops in Hayden’s Wyoming Estates on December 1, 2026, the “22×36” shop at 11059 N. Armonia Way measured 21 ft 0 in wide by 35 ft 0 in deep inside (easily fitting our 24 ft 2 in Sprinter 170 EXT with a rear hitch bike rack still mounted), whereas the “20×30” shop at 11033 N. Armonia Way measured 21 ft 0 in wide by 26 ft 5 in deep inside — plenty for the bare 24 ft 2 in van (~27 inches of total buffer), but requiring you to pull off a rear hitch bike rack before shutting the door. Always measure back-wall-to-door-track with a tape measure before offering.',
+  },
+  {
     q: 'Why is it so hard to find a home with an RV garage inside Coeur d’Alene city limits?',
-    a: 'Most post-1995 subdivisions inside Coeur d’Alene city limits — including Coeur d’Alene Place, The Landings at Waterford, and infill pockets — sit on 0.14-to-0.22-acre municipal lots with HOA CC&Rs that prohibit detached metal/pole buildings, cap accessory roof ridges below RV-door height, and restrict driveway RV or boat parking to 24-to-72-hour loading windows. Checked on November 30, 2026, only 28 active single-family listings in Coeur d’Alene sat on 0.25+ acres ($499,000+), mostly on older county islands or sloped foothill lots where driveway departure angles can still scrape a long trailer. Driving five minutes north across Hanley Avenue into Dalton Gardens or Hayden opens up flat 0.5-to-2.5-acre shop country.',
+    a: 'Most post-1995 subdivisions inside Coeur d’Alene city limits — including Coeur d’Alene Place, The Landings at Waterford, and infill pockets — sit on 0.14-to-0.22-acre municipal lots with HOA CC&Rs that prohibit detached metal/pole buildings, cap accessory roof ridges below RV-door height, and restrict driveway RV or boat parking to 24-to-72-hour loading windows. Checked on November 30, 2026, only 28 active single-family listings in Coeur d’Alene sat on 0.25+ acres ($499,000+), mostly on older county islands or sloped foothill lots where driveway departure angles can still scrape a long trailer. Driving five minutes north across Hanley Avenue into Dalton Gardens or Hayden opens up flat 0.27-to-2.5-acre shop country.',
   },
   {
     q: 'Does Dalton Gardens have HOAs, and what are the rules for building a shop there?',
     a: 'Classic 1-to-2.5-acre residential tracts in Dalton Gardens generally have no subdivision HOA, making it the most sought-after close-in shop neighborhood near Coeur d’Alene. However, Dalton Gardens is an incorporated city with three strict municipal checks: (1) total residential lot coverage generally cannot exceed 40% of the parcel — and Dalton Gardens counts your house, detached shop, covered patios, AND paved asphalt/concrete driveways toward that 40%; (2) residential accessory structures are typically capped at 25 feet in height (or two stories) and require a structural building permit above 200 sq ft; and (3) you cannot pour a slab or build over a Dalton Gardens Irrigation District (DGID) buried pipeline easement.',
   },
   {
-    q: 'Can you build a new construction home with a shop or RV garage in Hayden, Idaho?',
-    a: 'Yes. Hayden is the top corridor near Lake Coeur d’Alene and Hayden Lake for semi-custom and custom shop builds. For example, Timbered Ridge Homes builds on half-acre homesites at Trail Creek Estates (off Ramsey Road and W Dakota Avenue in Hayden) with custom options for attached or detached shops and ADUs alongside R-19 insulated 3-car garages in its Ridge Series (2,221–3,401 sq ft) and Custom Series (2,500+ sq ft), plus Bring-Your-Own-Land builds on 0.5-to-5-acre parcels along Lancaster, Rimrock, and Wyoming Avenue. Always register your buyer’s agent before contacting a builder directly so you retain independent contract and inspection representation.',
+    q: 'Can you buy or build a new construction home with a detached heated RV shop in Hayden, Idaho?',
+    a: 'Yes — Hayden offers both move-in-ready luxury shop specs and custom half-acre builds. In Wyoming Estates near Avondale and Hayden Lake Country Club, West Cliff Homes builds 0.27-acre residences with matching gated, mini-split heated and cooled detached RV shops (12-ft overhead doors, 14 ft 3 in ceilings, and 50-amp NEMA 14-50R RV shore power, such as 11059 and 11033 N. Armonia Way, active at $1,460,000 and $1,440,000 on December 1, 2026). Nearby at Trail Creek Estates (off Ramsey Rd and W Dakota Ave), Timbered Ridge Homes builds on ~0.50-acre lots with custom attached/detached shop and ADU options. Always register your buyer’s agent prior to your first builder visit.',
   },
   {
     q: 'What garage door size do I need to store a Hayden Lake wakeboat or surf boat at home?',
     a: 'A modern 22-to-25-foot wake/surf boat on a tandem trailer typically measures 27 to 31 feet long even with a folding swing-tongue (and 32+ feet fixed) and stands roughly 8.5 to 9.5 feet tall with the tower folded — or 11 to nearly 12 feet with the tower, speakers, and bimini left up. A standard 7- or 8-foot residential door will not clear it even folded. Target a minimum 10-foot-tall by 12-foot-wide door for tower-folded storage, or a 12-foot-tall by 12-foot-wide door with 34 to 38 feet of clear bay depth if you want to back straight in from Honeysuckle Beach without dropping the tower every evening.',
   },
   {
-    q: 'How does Dalton Gardens and Hayden compare to Rathdrum or Athol for shop properties?',
-    a: 'Dalton Gardens and Hayden win on location: you sit 5 to 12 minutes from downtown Coeur d’Alene, Kootenai Health, Sherman Avenue dining, and Hayden Lake boat launches, which commands a substantial land-value premium on 1-to-2-acre shop properties. If your budget prioritizes maximum shop square footage or 2-to-5+ acres per dollar and you don’t mind adding 10 to 20 minutes to the Coeur d’Alene drive, Rathdrum (west on the Prairie) and Athol/Spirit Lake (north up US-95) deliver noticeably lower entry prices for similar shop dimensions.',
-  },
-  {
-    q: 'What utility checks matter most on Dalton Gardens and unincorporated Hayden shop lots?',
-    a: 'Verify four items during your inspection window: (1) sewer vs. septic — in-town Hayden subdivisions often connect to Hayden Area Regional Sewer Board lines, whereas Dalton Gardens and northern Hayden acreage rely on septic systems where Panhandle Health District requires a protected 100% replacement drainfield that a shop slab cannot cover; (2) irrigation easements — locate DGID or Avondale/Hayden Lake Irrigation District lines before planning a driveway or shop addition; (3) electrical service — confirm whether the meter base is 200A or 320A/400A if running a 100A–200A shop subpanel, welder, lift, and 50A RV outlet; and (4) permitted status of existing shops with Kootenai County or city building records.',
+    q: 'What utility checks matter most on Dalton Gardens and Hayden RV-shop properties?',
+    a: 'Verify four items during your inspection window: (1) true shore power & climate control — look for a dedicated shop subpanel, a 50-amp 125/250V NEMA 14-50R receptacle (so lithium house batteries and coach systems stay conditioned), and an inverter mini-split or gas unit heater so plumbing doesn’t freeze in January; (2) sewer vs. septic — in-town Hayden pockets often have sewer, whereas Dalton Gardens and northern Hayden acreage use septic systems requiring a protected 100% replacement drainfield; (3) DGID or Hayden Lake Irrigation District pipeline easements; and (4) final Kootenai County or city building/electrical permits.',
   },
 ]
 
@@ -165,32 +224,33 @@ const articleSchema = {
   headline:
     'Homes with Shops & RV Garages in Coeur d’Alene, Dalton Gardens & Hayden, ID (2026 Buyer’s Guide)',
   description:
-    'Why Coeur d’Alene HOA subdivisions block RV parking, how Dalton Gardens 1–2.5 acre no-HOA shop lots and Hayden semi-custom RV-bay builds (Trail Creek Estates, Lancaster/Rimrock) compare, plus wakeboat + fifth-wheel door math.',
+    'On-site Sprinter 170 EXT tape-measure fit test inside two Hayden new-construction RV shops (Wyoming Estates), plus Dalton Gardens 1–2.5 acre no-HOA shop rules, Trail Creek Estates, and Coeur d’Alene HOA parking limits.',
   image: {
     '@type': 'ImageObject',
     url: ogImageUrl,
-    width: 1400,
-    height: 1050,
+    width: 1200,
+    height: 630,
     caption:
-      'Boat slip and timbered shoreline on Hayden Lake in Kootenai County, minutes from Hayden and Dalton Gardens shop-home neighborhoods.',
+      'Shirin Abplanalp standing in front of her 24 ft 2 in Mercedes-Benz Sprinter 170 EXT Sportsmobile 3500 parked inside the 35-foot-deep heated and cooled detached RV shop at 11059 N. Armonia Way in Hayden, Idaho.',
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-11-30T00:00:00-08:00',
-  dateModified: '2026-11-30T00:00:00-08:00',
+  dateModified: '2026-12-01T14:30:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
   keywords: [
     'homes with RV garage Coeur dAlene Idaho',
     'homes for sale with shop Hayden Idaho',
+    'Wyoming Estates Hayden ID West Cliff Homes',
     'Dalton Gardens homes with shops',
     'new construction RV garage Hayden ID',
+    'Sprinter 170 EXT garage depth clearance',
     'Trail Creek Estates Hayden Timbered Ridge Homes',
-    'wakeboat garage door height Hayden Lake',
   ],
   articleSection: 'Buyer Resources',
-  wordCount: 2400,
+  wordCount: 3100,
   about: [
     placeStub('coeurDalene'),
     placeStub('hayden'),
@@ -254,87 +314,153 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
         }}
       />
 
-      {/* Editorial Header */}
-      <section className="bg-[#F5EFE6] pt-36 pb-14">
-        <div className="max-w-5xl mx-auto px-6">
-          <nav className="text-sm text-[#66605A] mb-6 font-dm-sans" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#8B5416] transition-colors">
-              Home
-            </Link>
-            <span className="mx-2">·</span>
-            <Link href="/articles" className="hover:text-[#8B5416] transition-colors">
-              Articles
-            </Link>
-            <span className="mx-2">·</span>
-            <Link href="/areas/coeur-dalene-idaho" className="hover:text-[#8B5416] transition-colors">
-              Coeur d’Alene
-            </Link>
-            <span className="mx-2">·</span>
-            <Link href="/areas/hayden-idaho" className="hover:text-[#8B5416] transition-colors">
-              Hayden
-            </Link>
-            <span className="mx-2">·</span>
-            <span className="text-[#5C5650]">Shops &amp; RV Garages</span>
-          </nav>
+      {/* Full-Width 4K Studio-Graded Field-Test Hero + Above-the-Fold Title Band */}
+      <section
+        className="w-full bg-[#14231B] pt-[84px]"
+        aria-labelledby="cda-hayden-shops-hero-title"
+      >
+        <div className="relative w-full aspect-[2816/2005] max-h-[720px] overflow-hidden bg-[#14231B]">
+          <Image
+            src="/images/hayden-rv-fit-test/wyoming-estates-35ft-heated-rv-shop-hayden.webp"
+            alt="Shirin Abplanalp standing in front of her 24-foot-2-inch Mercedes-Benz Sprinter 170 EXT Sportsmobile 3500 parked completely inside the 35-foot-deep heated and cooled detached RV shop at 11059 N. Armonia Way in Wyoming Estates, Hayden, Idaho"
+            fill
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-[center_54%]"
+            priority
+          />
+        </div>
 
-          <div className="flex flex-wrap items-center gap-3 mb-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">
-              North Idaho RV Garage &amp; Shop Series · Corridor 2 of 3
-            </span>
-            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
-            <span className="text-[#66605A] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#66605A] font-dm-sans">Verified November 30, 2026</span>
-          </div>
-
-          <h1 className="font-cormorant text-4xl sm:text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
-            Homes with Shops &amp; RV Garages in Coeur d’Alene, Dalton Gardens &amp; Hayden, Idaho:
-            HOA Walls, 1–2 Acre Tracts &amp; Wakeboat Clearance
-          </h1>
-
-          <p className="font-dm-sans text-lg text-[#5C5650] max-w-3xl mb-8 leading-relaxed">
-            Type <em>“homes with RV garage Coeur d’Alene”</em> into a national listing portal and you
-            run straight into a geographic mismatch: inside Coeur d’Alene city limits, standard
-            subdivision HOAs restrict driveway boat and RV parking to 24–72 hours and ban tall
-            outbuildings — yet five minutes north across Hanley Avenue sits{' '}
-            <strong>Dalton Gardens</strong> (flat 1-to-2.5-acre no-HOA shop country) and{' '}
-            <strong>Hayden</strong> (semi-custom half-acre RV-bay builds and Hayden Lake wakeboat
-            storage). Here is how the central Kootenai corridor actually works.
-          </p>
-
-          <div className="flex items-center gap-4">
-            <Image
-              src="/images/shirin-headshot-studio.webp"
-              alt="Shirin Abplanalp, licensed REALTOR at BHHS Jacklin Real Estate in Coeur d'Alene, Idaho"
-              className="w-10 h-10 rounded-full object-cover"
-              width={40}
-              height={40}
-              sizes="40px"
-            />
-            <div>
-              <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#66605A]">
-                Licensed REALTOR® &amp; SRES® · BHHS Jacklin Real Estate (Riverstone, CdA) ·{' '}
-                {LICENSE_SHORT_LABEL}
-              </p>
+        <div className="bg-[#14231B] border-t border-white/10">
+          <div className="max-w-5xl mx-auto px-6 py-7 md:py-9">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <nav
+                className="text-[11px] uppercase tracking-[0.16em] font-dm-sans flex flex-wrap items-center gap-2"
+                style={{ color: 'rgba(250, 247, 241, 0.76)' }}
+                aria-label="Breadcrumb"
+              >
+                <Link href="/" className="hover:text-[#E2B872] transition-colors">
+                  Home
+                </Link>
+                <span aria-hidden="true">·</span>
+                <Link href="/articles" className="hover:text-[#E2B872] transition-colors">
+                  Articles
+                </Link>
+                <span aria-hidden="true">·</span>
+                <Link
+                  href="/areas/coeur-dalene-idaho"
+                  className="hover:text-[#E2B872] transition-colors"
+                >
+                  Coeur d’Alene
+                </Link>
+                <span aria-hidden="true">·</span>
+                <Link
+                  href="/areas/hayden-idaho"
+                  className="hover:text-[#E2B872] transition-colors"
+                >
+                  Hayden
+                </Link>
+                <span aria-hidden="true">·</span>
+                <span style={{ color: '#FAF7F1' }}>Shops &amp; RV Garages</span>
+              </nav>
+              <span
+                className="text-[11px] uppercase tracking-[0.16em] font-dm-sans"
+                style={{ color: '#E2B872' }}
+              >
+                Field-Tested Dec 1, 2026 · Corridor 2 of 3
+              </span>
             </div>
+
+            <h1
+              id="cda-hayden-shops-hero-title"
+              className="font-cormorant text-3xl sm:text-4xl lg:text-[46px] leading-[1.08] font-medium mb-3"
+              style={{ color: '#FAF7F1' }}
+            >
+              Homes with Shops &amp;{' '}
+              <em style={{ fontStyle: 'italic', color: '#E2B872', paddingRight: '0.08em' }}>
+                RV Garages
+              </em>{' '}
+              in Coeur d’Alene, Dalton Gardens &amp; Hayden: On-Site Sprinter Fit Test, 1–2 Acre
+              Tracts &amp; Wakeboat Math
+            </h1>
+
+            <p
+              className="text-xs md:text-sm font-dm-sans leading-relaxed"
+              style={{ color: 'rgba(250, 247, 241, 0.82)' }}
+            >
+              <strong style={{ color: '#FAF7F1' }}>Pictured above (Dec 1, 2026):</strong> Shirin
+              inside the detached heated &amp; cooled shop at{' '}
+              <strong style={{ color: '#FAF7F1' }}>11059 N. Armonia Way in Hayden’s Wyoming Estates</strong>{' '}
+              after backing our 24’2” Mercedes Sprinter 170 EXT 3500 all the way in — tape-measured
+              at <strong style={{ color: '#E2B872' }}>35’0” clear interior depth × 21’0” width × 14’3” ceiling</strong>{' '}
+              behind a 12’0” high-lift door. (Listing courtesy of Jennifer Mandel, BHHS Jacklin Real
+              Estate.)
+            </p>
           </div>
         </div>
       </section>
 
-      <div className="border-t border-[#E8DDD0]" />
+      {/* Editorial Lead & Author Band */}
+      <section className="bg-[#F5EFE6] py-10 border-b border-[#E8DDD0]">
+        <div className="max-w-5xl mx-auto px-6">
+          <p className="font-dm-sans text-lg text-[#3E3934] max-w-4xl mb-6 leading-relaxed">
+            Type <em>“homes with RV garage Coeur d’Alene”</em> into a national listing portal and you
+            run straight into an HOA wall: inside Coeur d’Alene city limits, standard subdivisions
+            restrict driveway boat and RV parking to 24–72 hours and ban tall outbuildings. Yet five
+            minutes north across Hanley Avenue sits <strong>Dalton Gardens</strong> (flat 1-to-2.5-acre
+            no-HOA shop tracts) and <strong>Hayden</strong> — where we drove our own{' '}
+            <strong>24 ft 2 in Sprinter 170 EXT Sportsmobile 3500</strong> inside two brand-new
+            detached RV shops to show you what MLS dimensions don’t tell you.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <Image
+                src="/images/shirin-headshot-studio.webp"
+                alt="Shirin Abplanalp, licensed REALTOR at BHHS Jacklin Real Estate in Coeur d'Alene, Idaho"
+                className="w-10 h-10 rounded-full object-cover"
+                width={40}
+                height={40}
+                sizes="40px"
+              />
+              <div>
+                <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
+                <p className="font-dm-sans text-xs text-[#66605A]">
+                  Licensed REALTOR® &amp; SRES® · BHHS Jacklin Real Estate (Riverstone, CdA) ·{' '}
+                  {LICENSE_SHORT_LABEL} · Updated Dec 1, 2026
+                </p>
+              </div>
+            </div>
+            <a
+              href="#wyoming-estates-fit-test"
+              className="text-xs font-dm-sans font-semibold uppercase tracking-widest text-[#8B5416] hover:underline"
+            >
+              Jump to Hayden Sprinter Fit Test &amp; Tape-Measure Table ↓
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* 4-Metric Snapshot Bar */}
       <section className="bg-[#1C1A17] py-8">
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
-              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">28 vs. 26</p>
+              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">35’0” vs 26’5”</p>
               <p className="font-dm-sans text-xs text-[#C4BDB4] mt-1 uppercase tracking-wide">
-                CdA vs. Hayden 0.25+ Ac SFH
+                Measured Clear Shop Depth
               </p>
               <p className="font-dm-sans text-xs text-[#9AA3AF] mt-0.5">
-                Live MLS check · Nov 30, 2026
+                “22×36” vs “20×30” · Wyoming Estates
+              </p>
+            </div>
+            <div className="text-center">
+              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">12’0” / 14’3”</p>
+              <p className="font-dm-sans text-xs text-[#C4BDB4] mt-1 uppercase tracking-wide">
+                Door Opening / Ceiling
+              </p>
+              <p className="font-dm-sans text-xs text-[#9AA3AF] mt-0.5">
+                High-lift tracks + 50A NEMA 14-50R
               </p>
             </div>
             <div className="text-center">
@@ -347,21 +473,12 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               </p>
             </div>
             <div className="text-center">
-              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">0.50 Ac+</p>
+              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">28 vs. 26</p>
               <p className="font-dm-sans text-xs text-[#C4BDB4] mt-1 uppercase tracking-wide">
-                Hayden Shop-Build Lots
+                CdA vs. Hayden 0.25+ Ac SFH
               </p>
               <p className="font-dm-sans text-xs text-[#9AA3AF] mt-0.5">
-                Trail Creek Estates &amp; N. Hayden
-              </p>
-            </div>
-            <div className="text-center">
-              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">12–14 ft</p>
-              <p className="font-dm-sans text-xs text-[#C4BDB4] mt-1 uppercase tracking-wide">
-                Wakeboat &amp; Coach Doors
-              </p>
-              <p className="font-dm-sans text-xs text-[#9AA3AF] mt-0.5">
-                Tower-up surf boats vs. fifth-wheels
+                Live MLS check · Dec 1, 2026
               </p>
             </div>
           </div>
@@ -373,25 +490,6 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="lg:grid lg:grid-cols-3 lg:gap-12">
             <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
-              {/* Hayden Lake Feature Photo */}
-              <figure className="mb-8 border border-[#E8DDD0] bg-[#F5EFE6] overflow-hidden rounded-sm">
-                <div className="relative aspect-[4/3] w-full">
-                  <Image
-                    src="/images/community-atlas/hayden-idaho.webp"
-                    alt="Private boat dock and forested shoreline on Hayden Lake, minutes from Hayden and Dalton Gardens shop-friendly neighborhoods"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 680px"
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-                <figcaption className="px-5 py-3 text-xs text-[#66605A] border-t border-[#E8DDD0]">
-                  Hayden Lake’s public launches (Honeysuckle Beach, Sportsman’s Park, Tobler Marina)
-                  and Lake Coeur d’Alene’s ramps drive intense demand for 34-to-50-foot indoor boat
-                  and RV bays across Dalton Gardens and Hayden.
-                </figcaption>
-              </figure>
-
               <p className="mb-6">
                 Relocating buyers who anchor their search on{' '}
                 <Link
@@ -401,10 +499,10 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                   Coeur d’Alene
                 </Link>{' '}
                 almost always want the same combination: ten-minute access to Sherman Avenue, Tubbs
-                Hill, and Lake Coeur d’Alene — plus a heated shop or tall indoor bay for a 24-foot
-                surf boat, Sprinter camper van, or fifth-wheel. Then they tour three neighborhoods in
-                town and realize every garage door stops at 8 feet tall and every CC&amp;R packet bans
-                side-yard trailers.
+                Hill, and Lake Coeur d’Alene — plus a climate-controlled shop or tall indoor bay for a
+                high-roof Sprinter camper van, 24-foot surf boat, or fifth-wheel. Then they tour three
+                subdivisions in town and discover every garage door stops at 8 feet tall and every
+                CC&amp;R packet bans side-yard trailers.
               </p>
 
               <p className="mb-10">
@@ -415,27 +513,276 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                 >
                   Homes with Shops &amp; RV Garages in Post Falls &amp; Rathdrum
                 </Link>
-                ), the central US-95 corridor splits sharply at Hanley Avenue. Understanding where
-                Coeur d’Alene’s municipal grid ends — and where{' '}
-                <strong>Dalton Gardens</strong> and{' '}
+                ), the central US-95 corridor splits sharply at Hanley Avenue. Below, we start with our
+                on-site tape-measure test inside two active{' '}
                 <Link
                   href="/areas/hayden-idaho"
                   className="text-[#8B5416] hover:underline font-medium"
                 >
                   Hayden
                 </Link>{' '}
-                begin — saves months of dead-end showings.
+                detached RV shops, then break down Coeur d’Alene’s HOA walls, Dalton Gardens’ 1-to-2.5-acre
+                zoning rules, and Hayden Lake wakeboat clearance math.
               </p>
 
-              <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-10 mb-5 font-semibold">
-                1. Why Searching “RV Garage Coeur d’Alene” Hits an HOA Wall — and Where to Look 5
+              {/* FLAGSHIP SECTION: DEC 1, 2026 WYOMING ESTATES ON-SITE FIT TEST */}
+              <div id="wyoming-estates-fit-test" className="scroll-mt-28">
+                <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-2">
+                  Real-World Van &amp; Tape-Measure Audit · December 1, 2026
+                </p>
+                <h2 className="font-cormorant text-3xl sm:text-4xl text-[#1C1A17] mb-5 font-semibold leading-tight">
+                  1. Field-Tested in Hayden (Dec 1, 2026): Tape-Measuring &amp; Parking a 24-Foot
+                  Sprinter 170 EXT Inside Two <em>Wyoming Estates</em> Detached RV Shops
+                </h2>
+
+                <p className="mb-6">
+                  Listing sheets quote exterior slab footprints — <em>“22×36 shop”</em> or{' '}
+                  <em>“20×30 shop”</em> — without telling out-of-state buyers how much interior depth is
+                  lost to stem walls, 2×6 framing, drywall, and overhead door tracks. So on{' '}
+                  <strong>December 1, 2026</strong>, my husband Mark and I drove our{' '}
+                  <strong>2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile 3500</strong> (~
+                  <strong>24 ft 2 in</strong> bumper-to-bumper, with rooftop A/C and side ladder)
+                  through the double RV gates and parked it inside the detached heated and cooled shops
+                  at two neighboring 2026 new-construction homes in Hayden’s{' '}
+                  <strong>Wyoming Estates</strong> (built by <strong>West Cliff Homes</strong> near
+                  Hayden Lake Country Club and Avondale Golf Course;{' '}
+                  <em>
+                    listings courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real
+                    Estate
+                  </em>
+                  ).
+                </p>
+
+                <p className="mb-6">
+                  Both homes sit on manicured <strong>0.27-acre in-town Hayden lots</strong> with
+                  matching architectural siding on the detached shop, paved gated side-yard RV access,{' '}
+                  <strong>12 ft 0 in</strong> tall overhead doors, <strong>14 ft 3 in</strong> interior
+                  ceilings, mini-split heating and air conditioning, and dedicated{' '}
+                  <strong>50-amp NEMA 14-50R (125/250V)</strong> RV shore-power outlets. Yet pulling the
+                  tape measure from the back drywall to the inside face of the closed door track
+                  revealed a critical <strong>8-foot-7-inch real-world difference</strong>:
+                </p>
+
+                {/* Side-by-Side Wyoming Estates Tape-Measure Table */}
+                <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
+                  <div className="bg-[#1C1A17] px-5 py-4">
+                    <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">
+                      MLS Slab Callout vs. Actual Tape-Measured Interior: Wyoming Estates, Hayden (Dec
+                      1, 2026)
+                    </p>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse min-w-[680px]">
+                      <thead>
+                        <tr className="bg-[#EDE6DA] border-b border-[#E8DDD0] text-xs uppercase tracking-wider text-[#1C1A17]">
+                          <th className="py-3 px-4 font-semibold w-[28%]">Verification Point</th>
+                          <th className="py-3 px-4 font-semibold w-[36%]">
+                            11059 N. Armonia Way (White &amp; Cedar)
+                          </th>
+                          <th className="py-3 px-4 font-semibold w-[36%]">
+                            11033 N. Armonia Way (Charcoal &amp; Stone)
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {wyomingFitTestRows.map((row, idx) => (
+                          <tr
+                            key={row.spec}
+                            className={
+                              idx % 2 === 0
+                                ? 'border-b border-[#E8DDD0] bg-white text-sm align-top'
+                                : 'border-b border-[#E8DDD0] bg-[#F5EFE6] text-sm align-top'
+                            }
+                          >
+                            <td className="py-3.5 px-4 font-semibold text-[#1C1A17]">{row.spec}</td>
+                            <td className="py-3.5 px-4 text-[#5C5650]">{row.armonia11059}</td>
+                            <td className="py-3.5 px-4 text-[#5C5650]">{row.armonia11033}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="px-5 py-3.5 bg-[#F5EFE6] border-t border-[#E8DDD0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#66605A]">
+                    <span>
+                      Listings courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin
+                      Real Estate · Built by West Cliff Homes.
+                    </span>
+                    <div className="flex flex-wrap gap-4 font-semibold text-[#8B5416]">
+                      <a
+                        href={KVCORE_11059_ARMONIA_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline"
+                      >
+                        View 11059 N. Armonia ($1.46M) ↗
+                      </a>
+                      <a
+                        href={KVCORE_11033_ARMONIA_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline"
+                      >
+                        View 11033 N. Armonia ($1.44M) ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Critical Buyer Lesson Callout */}
+                <div className="my-8 p-6 bg-[#1C1A17] rounded-sm">
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-2">
+                    The “30-Foot Shop” Lesson Every Sprinter &amp; Boat Buyer Should Memorize
+                  </p>
+                  <p className="font-dm-sans text-sm text-[#F5EFE6] leading-relaxed">
+                    On paper, a <strong>“20×30 shop”</strong> sounds nearly six feet longer than a{' '}
+                    <strong>24 ft 2 in Sprinter 170 EXT</strong>. With an actual finished drywall-to-door
+                    depth of <strong>26 ft 5 in</strong> (317 inches) at{' '}
+                    <strong>11033 N. Armonia Way</strong>, the bare van tucks inside cleanly with roughly{' '}
+                    <strong>27 inches of combined front-and-rear clearance</strong> —{' '}
+                    <strong className="text-[#C4842A]">
+                      but if you run a rear hitch swing-away e-bike carrier or cargo tray (+30 to 36
+                      inches), the overhead door will not clear the bikes unless you unpin the rack
+                      first.
+                    </strong>{' '}
+                    Next door at <strong>11059 N. Armonia Way</strong> (35 ft 0 in clear interior
+                    depth), you back straight in with bikes mounted and still have over eight feet left
+                    for toolboxes, skis, and a workbench.
+                  </p>
+                </div>
+
+                {/* Sculpted 4K Photo Gallery Pair 1: Curb Appeal & Gated Side-Yard RV Access */}
+                <div className="grid md:grid-cols-2 gap-5 my-8">
+                  <figure className="border border-[#E8DDD0] bg-[#F5EFE6] overflow-hidden rounded-sm flex flex-col">
+                    <Image
+                      src="/images/hayden-rv-fit-test/11059-armonia-way-hayden-sprinter-curb-appeal.webp"
+                      alt="11059 N. Armonia Way in Hayden's Wyoming Estates showing the white and cedar new-construction home, 24-foot Sprinter 170 EXT in the driveway, and matching detached white RV shop behind a privacy gate"
+                      width={2880}
+                      height={1860}
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, 340px"
+                      className="w-full h-auto object-cover"
+                    />
+                    <figcaption className="p-4 text-xs text-[#5C5650] leading-relaxed border-t border-[#E8DDD0] flex-1">
+                      <strong className="text-[#1C1A17]">11059 N. Armonia Way ($1,460,000):</strong>{' '}
+                      3,549 sq ft 4-bed / 3-bath West Cliff Homes build on 0.27 acres with a 3-car
+                      house garage plus a matching gable-end detached white RV shop (35’0” clear
+                      interior depth) behind a wide horizontal wood gate.
+                    </figcaption>
+                  </figure>
+
+                  <figure className="border border-[#E8DDD0] bg-[#F5EFE6] overflow-hidden rounded-sm flex flex-col">
+                    <Image
+                      src="/images/hayden-rv-fit-test/11033-armonia-way-hayden-gated-rv-access.webp"
+                      alt="11033 N. Armonia Way in Hayden, Idaho with the Sprinter 170 EXT backed through the double cedar side-yard RV gate onto the paved approach pad in front of the matching charcoal detached shop"
+                      width={2880}
+                      height={1820}
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, 340px"
+                      className="w-full h-auto object-cover"
+                    />
+                    <figcaption className="p-4 text-xs text-[#5C5650] leading-relaxed border-t border-[#E8DDD0] flex-1">
+                      <strong className="text-[#1C1A17]">11033 N. Armonia Way ($1,440,000):</strong>{' '}
+                      3,397 sq ft 3-bed + office modern build showing how the paved side-yard RV drive
+                      and double cedar gates conceal a Sprinter or boat behind the fence line even
+                      before pulling into the matching charcoal shop.
+                    </figcaption>
+                  </figure>
+                </div>
+
+                {/* Sculpted 4K Photo Gallery Pair 2: 26'5" Interior Fit + High-Lift Track Clearance */}
+                <div className="grid md:grid-cols-2 gap-5 my-8">
+                  <figure className="border border-[#E8DDD0] bg-[#F5EFE6] overflow-hidden rounded-sm flex flex-col">
+                    <Image
+                      src="/images/hayden-rv-fit-test/11033-armonia-charcoal-26ft-rv-shop-shirin.webp"
+                      alt="Shirin Abplanalp in front of the 24-foot-2-inch Sprinter 170 EXT parked inside the 26-foot-5-inch-deep detached charcoal RV shop at 11033 N. Armonia Way in Hayden"
+                      width={2880}
+                      height={1994}
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, 340px"
+                      className="w-full h-auto object-cover"
+                    />
+                    <figcaption className="p-4 text-xs text-[#5C5650] leading-relaxed border-t border-[#E8DDD0] flex-1">
+                      <strong className="text-[#1C1A17]">
+                        Inside 11033’s 26’5”-Deep Shop:
+                      </strong>{' '}
+                      Compare the front bumper position here against our hero photo at 11059 — the
+                      24’2” Sprinter 170 EXT fits completely behind the 12’0” door, with 21’0”
+                      of interior width to swing cab doors wide open.
+                    </figcaption>
+                  </figure>
+
+                  <figure className="border border-[#E8DDD0] bg-[#F5EFE6] overflow-hidden rounded-sm flex flex-col">
+                    <Image
+                      src="/images/hayden-rv-fit-test/high-lift-rv-door-tracks-sprinter-ac-clearance.webp"
+                      alt="Interior view of 11059 N. Armonia Way's 14-foot-3-inch shop ceiling showing high-lift overhead door tracks hugging the ceiling above the Sprinter 3500's rooftop air conditioner and side ladder"
+                      width={2880}
+                      height={1920}
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, 340px"
+                      className="w-full h-auto object-cover"
+                    />
+                    <figcaption className="p-4 text-xs text-[#5C5650] leading-relaxed border-t border-[#E8DDD0] flex-1">
+                      <strong className="text-[#1C1A17]">
+                        High-Lift Tracks + 14’3” Ceiling:
+                      </strong>{' '}
+                      Notice there is zero low-hanging center trolley rail — the 12’0” insulated door
+                      rides up high-lift tracks tight to the 14’3” ceiling, leaving generous headroom
+                      above our rooftop A/C shroud and side ladder.
+                    </figcaption>
+                  </figure>
+                </div>
+
+                {/* Sculpted 4K Photo Gallery Pair 3: 50-Amp Shore Power & Mini-Split HVAC */}
+                <div className="grid md:grid-cols-2 gap-5 my-8">
+                  <figure className="border border-[#E8DDD0] bg-[#F5EFE6] overflow-hidden rounded-sm flex flex-col">
+                    <Image
+                      src="/images/hayden-rv-fit-test/50-amp-nema-14-50-rv-outlet-hayden-shop.webp"
+                      alt="Close-up of the 50-amp 125/250V NEMA 14-50R RV shore-power outlet installed on the finished drywall inside the Hayden detached RV shop"
+                      width={2432}
+                      height={1706}
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, 340px"
+                      className="w-full h-auto object-cover"
+                    />
+                    <figcaption className="p-4 text-xs text-[#5C5650] leading-relaxed border-t border-[#E8DDD0] flex-1">
+                      <strong className="text-[#1C1A17]">
+                        50-Amp NEMA 14-50R Shore Power:
+                      </strong>{' '}
+                      Pre-wired 125/250V RV receptacle keeps lithium house batteries topped off, runs
+                      coach A/C while packing in July, or doubles as a Level 2 EV charger.
+                    </figcaption>
+                  </figure>
+
+                  <figure className="border border-[#E8DDD0] bg-[#F5EFE6] overflow-hidden rounded-sm flex flex-col">
+                    <Image
+                      src="/images/hayden-rv-fit-test/minisplit-heated-cooled-rv-shop-hayden.webp"
+                      alt="Samsung WindFree Digital Inverter ductless mini-split heating and air conditioning unit mounted high on the finished shop wall in Wyoming Estates, Hayden"
+                      width={2880}
+                      height={1836}
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, 340px"
+                      className="w-full h-auto object-cover"
+                    />
+                    <figcaption className="p-4 text-xs text-[#5C5650] leading-relaxed border-t border-[#E8DDD0] flex-1">
+                      <strong className="text-[#1C1A17]">
+                        Four-Season Climate Control:
+                      </strong>{' '}
+                      Samsung WindFree Digital Inverter heat pump keeps camper water lines and lithium
+                      batteries above freezing through North Idaho winters without open-flame fumes.
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
+                2. Why Searching “RV Garage Coeur d’Alene” Hits an HOA Wall — and Where to Look 5
                 Minutes North
               </h2>
 
               <p className="mb-6">
                 Inside Coeur d’Alene city limits, land scarcity between Lake Coeur d’Alene, I-90, and
-                Canfield Mountain pushed almost all 1995–2026 subdivision development onto 6,000-to-9,500-square-foot
-                city-sewer parcels. In master-planned neighborhoods such as{' '}
+                Canfield Mountain pushed almost all 1995–2026 subdivision development onto
+                6,000-to-9,500-square-foot city-sewer parcels. In master-planned neighborhoods such as{' '}
                 <strong>Coeur d’Alene Place</strong>, <strong>The Landings at Waterford</strong>, and{' '}
                 <strong>Hawk’s Nest</strong>, recorded CC&amp;Rs typically enforce two rules that rule
                 out year-round rig storage:
@@ -456,22 +803,21 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               </ul>
 
               <p className="mb-8">
-                When we audited live Coeur d’Alene MLS inventory on <strong>November 30, 2026</strong>{' '}
-                filtering for active single-family homes on <strong>0.25+ acres</strong>, all of Coeur
-                d’Alene returned just <strong>28 listings</strong> (starting at $499,000) — clustered
-                almost entirely on older mid-century county islands, Nettleton Gulch / Canfield
-                foothill slopes, and East Coeur d’Alene / Fernan benches. On sloped foothill lots, watch
-                driveway apron breakover angles closely: a steep uphill transition from street to slab
-                will drag a fifth-wheel tail or wake-trailer prop guard even if the garage door itself
-                is 14 feet tall.
+                When we audited live Coeur d’Alene MLS inventory filtering for active single-family
+                homes on <strong>0.25+ acres</strong>, all of Coeur d’Alene returned just{' '}
+                <strong>28 listings</strong> (starting at $499,000) — clustered almost entirely on older
+                mid-century county islands, Nettleton Gulch / Canfield foothill slopes, and East Coeur
+                d’Alene / Fernan benches. On sloped foothill lots, watch driveway apron breakover angles
+                closely: a steep uphill transition from street to slab will drag a fifth-wheel tail or
+                wake-trailer prop guard even if the garage door itself is 14 feet tall.
               </p>
 
-              {/* Table 1: CdA vs Dalton Gardens vs Hayden Matrix */}
+              {/* Table 2: CdA vs Dalton Gardens vs Hayden Matrix */}
               <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
                 <div className="bg-[#1C1A17] px-5 py-4">
                   <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">
                     Coeur d’Alene vs. Dalton Gardens vs. Hayden: Shop &amp; RV-Bay Reality (Checked
-                    Nov 30, 2026)
+                    Dec 1, 2026)
                   </p>
                 </div>
                 <div className="overflow-x-auto">
@@ -510,7 +856,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               </div>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
-                2. Dalton Gardens: 1-to-2.5-Acre No-HOA Shop Country Right Across Hanley Avenue
+                3. Dalton Gardens: 1-to-2.5-Acre No-HOA Shop Country Right Across Hanley Avenue
               </h2>
 
               <p className="mb-6">
@@ -581,66 +927,60 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               </div>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
-                3. Hayden &amp; Hayden Lake: Semi-Custom RV Bays, Trail Creek Estates &amp; Wakeboat
-                Storage
+                4. More Hayden Shop Paths: Trail Creek Estates, Northern Acreage &amp; Hayden Lake
+                Wakeboat Math
               </h2>
 
+              <figure className="my-8 border border-[#E8DDD0] bg-[#F5EFE6] overflow-hidden rounded-sm">
+                <div className="relative aspect-[4/3] w-full">
+                  <Image
+                    src="/images/community-atlas/hayden-idaho.webp"
+                    alt="Private boat dock and forested shoreline on Hayden Lake, minutes from Wyoming Estates, Trail Creek Estates, and Dalton Gardens shop-friendly neighborhoods"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 680px"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="px-5 py-3 text-xs text-[#66605A] border-t border-[#E8DDD0]">
+                  Five minutes east of Wyoming Estates and Avondale sits Hayden Lake — where Honeysuckle
+                  Beach, Sportsman’s Park, and Tobler Marina fuel strong year-round demand for 32-to-38-foot
+                  wakeboat bays.
+                </figcaption>
+              </figure>
+
               <p className="mb-6">
-                Immediately north of Dalton Gardens,{' '}
+                Beyond finished 0.27-acre luxury shop builds like <strong>Wyoming Estates</strong>,{' '}
                 <Link
                   href="/areas/hayden-idaho"
                   className="text-[#8B5416] hover:underline font-medium"
                 >
                   Hayden
                 </Link>{' '}
-                delivers the corridor’s strongest mix of <strong>new-construction RV-garage builds</strong>{' '}
-                and wooded 0.35-to-2-acre shop properties within minutes of Honeysuckle Beach, Avondale
-                Golf Course, and Hayden Lake Country Club. Checked on November 30, 2026, Hayden showed{' '}
-                <strong>26 active single-family listings on 0.25+ acres</strong> starting at{' '}
-                <strong>$430,000</strong> and stretching into $850K–$1.6M+ custom shop estates along{' '}
+                showed <strong>26 active single-family listings on 0.25+ acres</strong> starting at{' '}
+                <strong>$430,000</strong> and stretching into custom shop estates along{' '}
                 <strong>W Wyoming Avenue</strong>, <strong>W Prairie / Hayden Avenue</strong>,{' '}
                 <strong>Lancaster Road</strong>, and <strong>N Rimrock Road</strong>.
               </p>
 
               <p className="mb-6">
-                For buyers specifically hunting <strong>new construction in Hayden</strong> without the
-                cookie-cutter HOA restrictions of dense tract developments, semi-custom builder{' '}
-                <strong>Timbered Ridge Homes</strong> develops{' '}
-                <strong>Trail Creek Estates</strong> off Ramsey Road and W Dakota Avenue (`1455 W Dakota
-                Ave, Hayden`) on roughly <strong>half-acre lots</strong> specifically designed around
-                big-lot in-town living with custom options for{' '}
-                <strong>attached or detached shops and Accessory Dwelling Units (ADUs)</strong>. Across
-                Timbered Ridge’s lineup — from its <strong>Ridge Series</strong> (eight 1- and 2-story
-                plans from <strong>2,221 to 3,401 sq ft</strong> with standard <strong>R-19 wall and
-                ceiling insulated 3-car garages</strong> and insulated overhead doors) to its{' '}
-                <strong>Custom Series (2,500+ sq ft)</strong> and{' '}
-                <strong>5-acre Lone Mountain Estates</strong> / Bring-Your-Own-Land packages — custom lot
-                and shop pricing is quoted per build specification rather than fixed tract base sheets.
-              </p>
-
-              <p className="mb-8">
-                <em>Model-home &amp; custom-builder tip:</em> Just like production subdivisions in Post
-                Falls, always have your independent{' '}
+                For buyers looking to custom-build on a wider half-acre lot in Hayden, semi-custom
+                builder <strong>Timbered Ridge Homes</strong> develops{' '}
+                <strong>Trail Creek Estates</strong> off Ramsey Road and W Dakota Avenue (1455 W Dakota
+                Ave, Hayden) on roughly <strong>half-acre lots</strong> with custom options for{' '}
+                <strong>attached or detached shops and Accessory Dwelling Units (ADUs)</strong>,
+                alongside its <strong>Ridge Series</strong> (2,221–3,401 sq ft, standard{' '}
+                <strong>R-19 wall and ceiling insulated 3-car garages</strong>),{' '}
+                <strong>Custom Series (2,500+ sq ft)</strong>, and{' '}
+                <strong>5-acre Lone Mountain Estates</strong> / Bring-Your-Own-Land packages. Always
+                have your independent{' '}
                 <Link href="/buyers" className="text-[#8B5416] hover:underline font-medium">
                   North Idaho buyer’s agent
                 </Link>{' '}
-                introduce and register you <strong>before</strong> submitting an online inquiry or
-                visiting a Hayden builder’s sales office so your independent contract, draw-schedule,
-                and pre-drywall inspection advocacy is protected from day one.
+                register you prior to your first builder inquiry so your contract and inspection
+                representation is protected.
               </p>
 
-              {/* Table 2: Wakeboat + Fifth-Wheel Dual Clearance Matrix */}
-              <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
-                4. Hayden Lake Wakeboat + Fifth-Wheel Clearance Math
-              </h2>
-
-              <p className="mb-6">
-                In Hayden and Coeur d’Alene, the #1 dimensional surprise isn’t a motorhome — it’s a{' '}
-                <strong>modern surf boat on a tandem-axle trailer</strong>. Buyers measure hull length
-                (say, 23 feet) and forget the fixed swim platform on the stern, the trailer tongue on
-                the bow, and the wake tower with board racks and speaker cans overhead:
-              </p>
-
+              {/* Table 3: Wakeboat + Fifth-Wheel Dual Clearance Matrix */}
               <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
                 <div className="bg-[#1C1A17] px-5 py-4">
                   <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">
@@ -740,11 +1080,13 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                 </ul>
               </div>
               <p className="text-sm mb-10">
-                Published and verified November 30, 2026. Active Coeur d’Alene, Hayden, and Kootenai
-                County lot-size counts shift daily on the Coeur d’Alene MLS; zoning lot-coverage caps,
-                irrigation district easements, builder specifications, and HOA CC&amp;Rs must be verified
-                per parcel during buyer due diligence. General real estate education only — not
-                municipal zoning, engineering, or legal advice.
+                Published November 30, 2026; updated December 1, 2026 with on-site laser/tape-measure
+                interior measurements and Sprinter 170 EXT fit-test photography at 11059 &amp; 11033 N.
+                Armonia Way in Hayden, Idaho (listings courtesy of Jennifer Mandel, Berkshire Hathaway
+                HomeServices Jacklin Real Estate). Listing status, prices, zoning lot-coverage caps,
+                irrigation district easements, and HOA CC&amp;Rs change without notice and must be
+                independently verified per parcel prior to closing. General real estate education only —
+                not municipal zoning, engineering, or legal advice.
               </p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -766,7 +1108,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               {/* Bottom Custom MLS Search CTA */}
               <div className="bg-[#1C1A17] rounded-sm p-8 mt-4">
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
-                  Custom Coeur d’Alene, Dalton Gardens &amp; Hayden Shop Search
+                  Want Me to Tape-Measure a Hayden or Dalton Gardens Shop for Your Rig?
                 </p>
                 <div className="flex items-start gap-5 mb-6">
                   <Image
@@ -788,17 +1130,17 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                   </div>
                 </div>
                 <p className="font-dm-sans text-[#C4BDB4] leading-relaxed mb-6">
-                  Send me your boat or RV dimensions, target shop footprint, and budget. From our
-                  Riverstone office in Coeur d’Alene, I’ll pull a custom MLS remarks and outbuilding
-                  feed across Dalton Gardens, Hayden, and outer Coeur d’Alene — and verify DGID
-                  easements, septic reserve maps, and real door heights before you write an offer.
+                  Whether you want a private showing of Wyoming Estates (11059 or 11033 N. Armonia
+                  Way) or want me to pull a custom MLS remarks feed and walk a Dalton Gardens or
+                  Hayden shop on video with a tape measure before you book a flight, send me your exact
+                  rig dimensions and budget.
                 </p>
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                   <Link
                     href="/contact"
                     className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-6 transition-colors"
                   >
-                    Send Shirin Your Boat / RV Specs
+                    Send Shirin Your Rig &amp; Shop Specs
                   </Link>
                   <a
                     href={IDX_SHOP_LOT_CANDIDATES_HAYDEN}
@@ -825,29 +1167,29 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               <div className="sticky top-28 space-y-6">
                 <div className="bg-[#1C1A17] rounded-sm p-6">
                   <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
-                    CdA · Dalton · Hayden Quick Specs
+                    Hayden Field-Test &amp; Corridor Specs
                   </p>
                   <div className="space-y-3">
                     {[
+                      {
+                        label: '11059 N. Armonia (“22×36”)',
+                        val: '21’0” W × 35’0” D × 14’3” H · Fits hitch rack ($1.46M)',
+                      },
+                      {
+                        label: '11033 N. Armonia (“20×30”)',
+                        val: '21’0” W × 26’5” D × 14’3” H · Remove bike rack ($1.44M)',
+                      },
+                      {
+                        label: 'Overhead Doors & Power',
+                        val: '12’0” high-lift doors + 50A NEMA 14-50R + mini-split',
+                      },
                       {
                         label: 'Dalton Gardens Lot Cap',
                         val: '40% max total coverage (includes paved drives)',
                       },
                       {
-                        label: 'Dalton Accessory Height',
-                        val: '25 ft max (or 2 stories) · Permit > 200 sq ft',
-                      },
-                      {
-                        label: 'DGID Easement Rule',
-                        val: 'No permanent slabs over irrigation pipelines',
-                      },
-                      {
                         label: 'Trail Creek Estates (Hayden)',
                         val: '0.50-acre Timbered Ridge shop & ADU lots',
-                      },
-                      {
-                        label: 'Wakeboat Tower-Up Door',
-                        val: '12 ft × 12 ft door + 34–38 ft clear depth',
                       },
                       {
                         label: 'Direct Line (Shirin)',
@@ -867,10 +1209,26 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                   </div>
                   <div className="mt-5 pt-4 border-t border-[#2C2A27] space-y-2.5">
                     <a
-                      href={IDX_SHOP_LOT_CANDIDATES_KOOTENAI_HALF_ACRE}
+                      href={KVCORE_11059_ARMONIA_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block text-center bg-[#C4842A] hover:bg-[#A96F1F] text-[#1C1A17] font-dm-sans font-semibold text-xs uppercase tracking-wider py-2.5 px-4 transition-colors"
+                    >
+                      11059 N. Armonia (35’ Shop) ↗
+                    </a>
+                    <a
+                      href={KVCORE_11033_ARMONIA_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-center border border-[#5C5650] hover:border-[#C4842A] text-[#F5EFE6] font-dm-sans text-xs py-2 px-4 transition-colors"
+                    >
+                      11033 N. Armonia (26’5” Shop) ↗
+                    </a>
+                    <a
+                      href={IDX_SHOP_LOT_CANDIDATES_KOOTENAI_HALF_ACRE}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-center border border-[#5C5650] hover:border-[#C4842A] text-[#F5EFE6] font-dm-sans text-xs py-2 px-4 transition-colors"
                     >
                       Browse Kootenai 0.5+ Ac (259) ↗
                     </a>
