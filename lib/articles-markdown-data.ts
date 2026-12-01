@@ -16,6 +16,104 @@ export interface ArticleMarkdownRecord {
 }
 
 export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
+  "homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens": {
+    "slug": "homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens",
+    "title": "Homes with Shops & RV Garages in Coeur d’Alene, Dalton Gardens & Hayden, Idaho: HOA Walls, 1–2 Acre Tracts & Wakeboat Clearance",
+    "excerpt": "Why Coeur d’Alene city subdivisions block RV parking, how Dalton Gardens’ 1–2.5 acre no-HOA shop tracts (40% lot-coverage cap & DGID easements) and Hayden semi-custom RV-bay builds compare, plus wakeboat and fifth-wheel door math.",
+    "category": "North Idaho Buyer Guides",
+    "date": "November 30, 2026",
+    "publishedIso": "2026-11-30T00:00:00-08:00",
+    "modifiedIso": "2026-11-30T00:00:00-08:00",
+    "headings": [
+      "1. Why Searching “RV Garage Coeur d’Alene” Hits an HOA Wall — and Where to Look 5 Minutes North",
+      "2. Dalton Gardens: 1-to-2.5-Acre No-HOA Shop Country Right Across Hanley Avenue",
+      "3. Hayden & Hayden Lake: Semi-Custom RV Bays, Trail Creek Estates & Wakeboat Storage",
+      "4. Hayden Lake Wakeboat + Fifth-Wheel Clearance Math"
+    ],
+    "paragraphs": [
+      "Type “homes with RV garage Coeur d’Alene” into a national listing portal and you run straight into a geographic mismatch: inside Coeur d’Alene city limits, standard subdivision HOAs restrict driveway boat and RV parking to 24–72 hours and ban tall outbuildings — yet five minutes north across Hanley Avenue sits Dalton Gardens (flat 1-to-2.5-acre no-HOA shop country) and Hayden (semi-custom half-acre RV-bay builds and Hayden Lake wakeboat storage). Here is how the central Kootenai corridor actually works.",
+      "Relocating buyers who anchor their search on Coeur d’Alene almost always want the same combination: ten-minute access to Sherman Avenue, Tubbs Hill, and Lake Coeur d’Alene — plus a heated shop or tall indoor bay for a 24-foot surf boat, Sprinter camper van, or fifth-wheel. Then they tour three neighborhoods in town and realize every garage door stops at 8 feet tall and every CC&R packet bans side-yard trailers.",
+      "Unlike the flat commuter prairie covered in Part 1 of our series ( Homes with Shops & RV Garages in Post Falls & Rathdrum ), the central US-95 corridor splits sharply at Hanley Avenue. Understanding where Coeur d’Alene’s municipal grid ends — and where Dalton Gardens and Hayden begin — saves months of dead-end showings.",
+      "Inside Coeur d’Alene city limits, land scarcity between Lake Coeur d’Alene, I-90, and Canfield Mountain pushed almost all 1995–2026 subdivision development onto 6,000-to-9,500-square-foot city-sewer parcels. In master-planned neighborhoods such as Coeur d’Alene Place , The Landings at Waterford , and Hawk’s Nest , recorded CC&Rs typically enforce two rules that rule out year-round rig storage:",
+      "When we audited live Coeur d’Alene MLS inventory on November 30, 2026 filtering for active single-family homes on 0.25+ acres , all of Coeur d’Alene returned just 28 listings (starting at $499,000) — clustered almost entirely on older mid-century county islands, Nettleton Gulch / Canfield foothill slopes, and East Coeur d’Alene / Fernan benches. On sloped foothill lots, watch driveway apron breakover angles closely: a steep uphill transition from street to slab will drag a fifth-wheel tail or wake-trailer prop guard even if the garage door itself is 14 feet tall.",
+      "Cross Hanley Avenue immediately north of Coeur d’Alene Place (east of US-95 toward Canfield Mountain), and the streetscape transforms instantly into Dalton Gardens : wide, flat, grid-platted 1-to-2.5-acre pasture and pine properties where nearly every driveway leads back to a 30×40 , 36×48 , or 40×60 detached shop, horse setup, or RV barn — with Costco, Kootenai Health, and downtown Coeur d’Alene five to ten minutes away."
+    ],
+    "faqs": [
+      {
+        "q": "Why is it so hard to find a home with an RV garage inside Coeur d’Alene city limits?",
+        "a": "Most post-1995 subdivisions inside Coeur d’Alene city limits — including Coeur d’Alene Place, The Landings at Waterford, and infill pockets — sit on 0.14-to-0.22-acre municipal lots with HOA CC&Rs that prohibit detached metal/pole buildings, cap accessory roof ridges below RV-door height, and restrict driveway RV or boat parking to 24-to-72-hour loading windows. Checked on November 30, 2026, only 28 active single-family listings in Coeur d’Alene sat on 0.25+ acres ($499,000+), mostly on older county islands or sloped foothill lots where driveway departure angles can still scrape a long trailer. Driving five minutes north across Hanley Avenue into Dalton Gardens or Hayden opens up flat 0.5-to-2.5-acre shop country."
+      },
+      {
+        "q": "Does Dalton Gardens have HOAs, and what are the rules for building a shop there?",
+        "a": "Classic 1-to-2.5-acre residential tracts in Dalton Gardens generally have no subdivision HOA, making it the most sought-after close-in shop neighborhood near Coeur d’Alene. However, Dalton Gardens is an incorporated city with three strict municipal checks: (1) total residential lot coverage generally cannot exceed 40% of the parcel — and Dalton Gardens counts your house, detached shop, covered patios, AND paved asphalt/concrete driveways toward that 40%; (2) residential accessory structures are typically capped at 25 feet in height (or two stories) and require a structural building permit above 200 sq ft; and (3) you cannot pour a slab or build over a Dalton Gardens Irrigation District (DGID) buried pipeline easement."
+      },
+      {
+        "q": "Can you build a new construction home with a shop or RV garage in Hayden, Idaho?",
+        "a": "Yes. Hayden is the top corridor near Lake Coeur d’Alene and Hayden Lake for semi-custom and custom shop builds. For example, Timbered Ridge Homes builds on half-acre homesites at Trail Creek Estates (off Ramsey Road and W Dakota Avenue in Hayden) with custom options for attached or detached shops and ADUs alongside R-19 insulated 3-car garages in its Ridge Series (2,221–3,401 sq ft) and Custom Series (2,500+ sq ft), plus Bring-Your-Own-Land builds on 0.5-to-5-acre parcels along Lancaster, Rimrock, and Wyoming Avenue. Always register your buyer’s agent before contacting a builder directly so you retain independent contract and inspection representation."
+      },
+      {
+        "q": "What garage door size do I need to store a Hayden Lake wakeboat or surf boat at home?",
+        "a": "A modern 22-to-25-foot wake/surf boat on a tandem trailer typically measures 27 to 31 feet long even with a folding swing-tongue (and 32+ feet fixed) and stands roughly 8.5 to 9.5 feet tall with the tower folded — or 11 to nearly 12 feet with the tower, speakers, and bimini left up. A standard 7- or 8-foot residential door will not clear it even folded. Target a minimum 10-foot-tall by 12-foot-wide door for tower-folded storage, or a 12-foot-tall by 12-foot-wide door with 34 to 38 feet of clear bay depth if you want to back straight in from Honeysuckle Beach without dropping the tower every evening."
+      },
+      {
+        "q": "How does Dalton Gardens and Hayden compare to Rathdrum or Athol for shop properties?",
+        "a": "Dalton Gardens and Hayden win on location: you sit 5 to 12 minutes from downtown Coeur d’Alene, Kootenai Health, Sherman Avenue dining, and Hayden Lake boat launches, which commands a substantial land-value premium on 1-to-2-acre shop properties. If your budget prioritizes maximum shop square footage or 2-to-5+ acres per dollar and you don’t mind adding 10 to 20 minutes to the Coeur d’Alene drive, Rathdrum (west on the Prairie) and Athol/Spirit Lake (north up US-95) deliver noticeably lower entry prices for similar shop dimensions."
+      },
+      {
+        "q": "What utility checks matter most on Dalton Gardens and unincorporated Hayden shop lots?",
+        "a": "Verify four items during your inspection window: (1) sewer vs. septic — in-town Hayden subdivisions often connect to Hayden Area Regional Sewer Board lines, whereas Dalton Gardens and northern Hayden acreage rely on septic systems where Panhandle Health District requires a protected 100% replacement drainfield that a shop slab cannot cover; (2) irrigation easements — locate DGID or Avondale/Hayden Lake Irrigation District lines before planning a driveway or shop addition; (3) electrical service — confirm whether the meter base is 200A or 320A/400A if running a 100A–200A shop subpanel, welder, lift, and 50A RV outlet; and (4) permitted status of existing shops with Kootenai County or city building records."
+      }
+    ]
+  },
+  "homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho": {
+    "slug": "homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho",
+    "title": "Homes with Shops & RV Garages in Athol, Spirit Lake, Sagle & Sandpoint: 1–10 Acre Timbered Lots, Snow Loads & Bonner County Permit Rules",
+    "excerpt": "Buying a 1–10 acre shop-home along Highway 95 North? How Kootenai County structural snow-load permits differ from unincorporated Bonner County’s Building Location Permit tiers (400 / 1,080 sq ft), gable-end RV doors, and 400A/well utilities.",
+    "category": "North Idaho Buyer Guides",
+    "date": "November 30, 2026",
+    "publishedIso": "2026-11-30T00:00:00-08:00",
+    "modifiedIso": "2026-11-30T00:00:00-08:00",
+    "headings": [
+      "1. Highway 95 North Submarkets: Athol vs. Spirit Lake vs. Sagle vs. Sandpoint",
+      "2. The #1 Buyer Blind Spot Crossing the Kootenai–Bonner County Line (Permits & 1997 Building Code Reality)",
+      "3. Snow-Load Engineering, Post Rot & Gable-End RV Doors",
+      "4. Rural Shop Utilities: 400A Split Service, Deep Wells, Propane & Shoreline Caps"
+    ],
+    "paragraphs": [
+      "Drive north past Highway 54 on US-95 and the North Idaho shop conversation changes completely. Quarter-acre subdivision RV bays give way to 1-to-10-acre timbered parcels , 40×60 insulated pole barns, shop-with-ADU setups, and deep-water Lake Pend Oreille boat storage — and crossing the Kootenai–Bonner County line flips the structural building-permit rulebook upside down.",
+      "If your dream North Idaho setup isn’t a 0.20-acre suburban RV garage — if you want 2 to 10 acres in the pines , a heated 36×48 or 40×60 shop with a two-post lift, dry winter storage for a 26-foot cabin cruiser or fifth-wheel, and room to stack firewood and park a cab tractor — your search almost inevitably leads up US-95 and Highway 41 North through Athol , Spirit Lake , Blanchard , Sagle , and Sandpoint .",
+      "Checked live on our MLS feed on November 30, 2026 , Bonner County alone carried 221 active single-family listings on 0.50+ acres (with only 7 listings on 0.25+ acres inside Sandpoint city limits , $429,000 to $4.75M), alongside 259 half-acre-plus listings across Kootenai County . Here is what separates the northern timber belt from our Post Falls & Rathdrum Prairie guide and Coeur d’Alene, Dalton Gardens & Hayden guide — starting with the county-line permit rule that catches out-of-state buyers off guard every week.",
+      "Portals treat “northern acreage” as one big blur, yet each town along the 40-mile run between Hayden and Sandpoint trades off commute distance, terrain flatness, water depth, and winter snowpack differently:",
+      "Just north of Athol and Spirit Lake, US-95 and Highway 41 cross out of Kootenai County into Bonner County (Cocolalla, Careywood, Blanchard, Priest River , Sagle, and rural Sandpoint). That invisible line changes how every detached shop on the market was permitted and built:",
+      "As detailed in our North Idaho snow & microclimates guide , winter snowfall climbs steadily as you head north: from ~40 inches on the Post Falls Prairie to ~55–65+ inches in Spirit Lake, Sagle, and Sandpoint — and far heavier wet snow loads on surrounding benches toward Schweitzer and the Selkirk foothills (`60 to 100+ psf` roof-snow zones). When touring an existing shop in unincorporated Bonner County, never judge the building by fresh exterior steel siding alone. Check four structural details inside:"
+    ],
+    "faqs": [
+      {
+        "q": "Does Bonner County require a building permit to build a shop or RV garage in Sagle or rural Sandpoint?",
+        "a": "Unincorporated Bonner County has not enforced adopted structural building codes since 1997, so the county does not inspect framing or truss engineering — BUT it DOES require location permitting under Bonner County Revised Code Title 11 (verified on bonnercountyid.gov November 30, 2026). Specifically: detached non-habitable accessory structures up to 400 sq ft (with no sewage utilities) are exempt from a Building Location Permit (setbacks still apply); detached non-habitable shops over 400 sq ft up to 1,080 sq ft (with no sewage) require a Small Structure Permit; and any shop over 1,080 sq ft — or any shop of any size with plumbing or ADU living space — requires a full Building Location Permit (BLP). In addition, electrical, plumbing, and HVAC work still requires State of Idaho (DOPL) permits, Panhandle Health permits any septic connection, and incorporated cities like Sandpoint and Ponderay enforce full structural building codes."
+      },
+      {
+        "q": "Why is buying an existing pole barn or shop in unincorporated Bonner County risky without a structural inspection?",
+        "a": "Because unincorporated Bonner County hasn’t inspected structural framing since 1997, two identical-looking 36×48 pole barns in Sagle or Blanchard can have wildly different bones. One owner may have ordered engineered 80-psf roof trusses, Perma-Column concrete post bases, and a 6-inch reinforced slab; another may have built an unengineered shed roof with untreated posts set directly in damp soil that will rot or sag under heavy wet February snow. Always hire an inspector (or structural engineer on large spans) to check stamped truss plates inside the rafters, post-to-concrete uplift brackets, header sizing over 12-to-14-foot RV doors, and State of Idaho electrical/plumbing permit stickers inside the subpanel."
+      },
+      {
+        "q": "Why should tall RV garage doors face the gable end instead of the eave side in Sandpoint, Sagle, and Spirit Lake?",
+        "a": "Snow-shed physics. From Athol and Spirit Lake north through Sagle and Sandpoint (~60–65+ inches of valley snow and far heavier higher-elevation snow packs), metal shop roofs shed entire multi-ton sheets of snow off the eaves whenever afternoon sun warms the panels. If your 14-foot RV door or walk-in man-door sits under the eave side, a single roof slide buries the threshold in a 3-to-5-foot wall of compacted ice that can crush door panels or trap your tractor inside. Orienting overhead doors on the gable end keeps roof avalanches safely off the side walls."
+      },
+      {
+        "q": "How do Athol and Spirit Lake differ from Sagle and Sandpoint for shop-home buyers?",
+        "a": "Athol and Spirit Lake sit in northern Kootenai County (where Kootenai County enforces full structural building permits and engineered snow-load reviews on shops over 200 sq ft), keeping you 20 to 30 minutes from Coeur d’Alene and Hayden and minutes from Farragut State Park’s deep-water Lake Pend Oreille boat launch at Buttonhook Bay. Crossing north into Bonner County (Cocolalla, Sagle, Sandpoint) shifts your town anchor to Sandpoint, Lake Pend Oreille marinas, and Schweitzer Mountain Resort, lowers effective county property tax rates slightly, increases winter snowfall, and moves rural parcels under Bonner County’s BLP system."
+      },
+      {
+        "q": "What water, well, and power specs should I check on 1–10 acre shop properties north of Highway 54?",
+        "a": "Check three rural infrastructure items before contingencies expire: (1) Water source — parts of the Athol prairie connect to the Remington Water District (which must sign off if you plumb a shop sink or bath), whereas Hoodoo Valley, Spirit Lake acreage, and Sagle rely on private wells that can range from 250 to 600+ feet deep with low-yield recovery requiring a 1,500–2,500 gallon cistern; (2) Electrical service — verify whether the transformer and meter base deliver 200A or 320A/400A split service (100A–200A dedicated to the shop for welders, lifts, air compressors, and a 50A RV shore pedestal); and (3) Shop heat — natural gas rarely reaches rural 5-acre parcels, so confirm buried/leased propane tank capacity (500–1,000 gal) for overhead radiant tube heat or hydronic slab tubing."
+      },
+      {
+        "q": "Can I live in an RV or build a \"shouse\" / shop-with-ADU while building on North Idaho land?",
+        "a": "Rules vary sharply by county, city, and private road CC&Rs. Even on unrestricted rural acreage in Kootenai or Bonner County, any shop apartment, barndominium (\"shouse\"), or long-term RV hookup triggers Panhandle Health District septic permitting (sized by total bedroom count across main house + ADU), potable water verification, county BLP or building/addressing permits for emergency fire access, and explicit lender/insurer underwriting rules. Always verify recorded CC&Rs — many rural 5-acre subdivisions allow detached shops but still prohibit permanent RV occupancy or living solely in a shop past a 12-to-24-month active construction window."
+      }
+    ]
+  },
   "crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans": {
     "slug": "crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans",
     "title": "Crown Reserve Post Falls: Comparing Hayden Homes, Lennar & Monogram Floor Plans Side by Side",
@@ -173,7 +271,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "North Idaho Buyer Guides",
     "date": "November 23, 2026",
     "publishedIso": "2026-11-23T00:00:00-08:00",
-    "modifiedIso": "2026-11-23T00:00:00-08:00",
+    "modifiedIso": "2026-11-30T00:00:00-08:00",
     "headings": [
       "1. Why Public Home Search Portals Show “No Matching Results” for Shops & RV Bays",
       "2. The Sprinter & Fifth-Wheel Dimensional Reality Check",

@@ -76,3 +76,54 @@ export const IDX_SHOP_LOT_CANDIDATES_RATHDRUM =
   "&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=" +
   "&sortby=listings.price+ASC&rtype=grid" +
   `&display=${encodeURIComponent("Rathdrum")}&pak=${encodeURIComponent("city:g30_c2kzujd7")}`;
+
+// Verified live on shirinabplanalp.jacklinrealestate.com on 2026-11-30:
+// Coeur d'Alene 0.25+ ac Single-Family: 28 active results ($499K+)
+// Hayden 0.25+ ac Single-Family: 26 active results ($430K+)
+// Kootenai County 0.5+ ac Single-Family (covers Dalton Gardens, Hayden, Athol, Spirit Lake): 259 active results
+// Sandpoint 0.25+ ac Single-Family: 7 active results ($429K–$4.75M)
+// Bonner County 0.5+ ac Single-Family (covers Sagle, rural Sandpoint, Blanchard, Priest River): 221 active results
+export const IDX_SHOP_LOT_CANDIDATES_COEUR_DALENE =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0.25&maxacres=0" +
+  "&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Coeur d'Alene")}&pak=${encodeURIComponent("city:g30_c2kzqk60")}`;
+
+export const IDX_SHOP_LOT_CANDIDATES_HAYDEN =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0.25&maxacres=0" +
+  "&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Hayden")}&pak=${encodeURIComponent("city:g30_c2kzy0h0")}`;
+
+export const IDX_SHOP_LOT_CANDIDATES_KOOTENAI_HALF_ACRE =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0.5&maxacres=0" +
+  "&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Kootenai")}&pak=${encodeURIComponent("county:g40_c2mp0qu7")}`;
+
+export const IDX_SHOP_LOT_CANDIDATES_SANDPOINT =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0.25&maxacres=0" +
+  "&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Sandpoint")}&pak=${encodeURIComponent("city:g30_c2t4et79")}`;
+
+export const IDX_SHOP_LOT_CANDIDATES_BONNER_HALF_ACRE =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0.5&maxacres=0" +
+  "&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Bonner")}&pak=${encodeURIComponent("county:g40_c2t4f8v8")}`;

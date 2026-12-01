@@ -112,6 +112,7 @@ export default function SandpointAreaPage() {
             'Because winter snowfall averages ~85–95 inches in town (and far more on the mountain), sun exposure, roof pitch, driveway grade, and winter road maintenance are essential checks on every showing.',
           ],
           marketLinks: [
+            { label: 'Shops & RV Garages: Athol, Spirit Lake, Sagle & Sandpoint', href: '/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho' },
             { label: '2026 Sandpoint Cost Guide', href: '/articles/how-much-do-homes-cost-sandpoint-idaho' },
             { label: 'Bonner County Guide', href: '/areas/bonner-county' },
           ],

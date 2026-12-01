@@ -11,6 +11,26 @@ export interface ArticleEntry {
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    "href": "/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens",
+    "title": "Homes with Shops & RV Garages in Coeur d\u2019Alene, Dalton Gardens & Hayden, Idaho: HOA Walls, 1\u20132 Acre Tracts & Wakeboat Clearance",
+    "excerpt": "Why Coeur d\u2019Alene city subdivisions block RV parking, how Dalton Gardens\u2019 1\u20132.5 acre no-HOA shop tracts (40% lot-coverage cap & DGID easements) and Hayden semi-custom RV-bay builds compare, plus wakeboat and fifth-wheel door math.",
+    "category": "Buyer Guides",
+    "rawCategory": "North Idaho Buyer Guides",
+    "readTime": "12 min read",
+    "date": "November 30, 2026",
+    "badge": "New \u2014 November 2026"
+  },
+  {
+    "href": "/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho",
+    "title": "Homes with Shops & RV Garages in Athol, Spirit Lake, Sagle & Sandpoint: 1\u201310 Acre Timbered Lots, Snow Loads & Bonner County Permit Rules",
+    "excerpt": "Buying a 1\u201310 acre shop-home along Highway 95 North? How Kootenai County structural snow-load permits differ from unincorporated Bonner County\u2019s Building Location Permit tiers (400 / 1,080 sq ft), gable-end RV doors, and 400A/well utilities.",
+    "category": "Buyer Guides",
+    "rawCategory": "North Idaho Buyer Guides",
+    "readTime": "13 min read",
+    "date": "November 30, 2026",
+    "badge": "New \u2014 November 2026"
+  },
+  {
     "href": "/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans",
     "title": "Crown Reserve Post Falls: Comparing Hayden Homes, Lennar & Monogram Floor Plans Side by Side",
     "excerpt": "Inside Post Falls\u2019 largest Prairie Avenue subdivision: how Hayden Homes ($414,990+), Lennar\u2019s 2-story cottage series ($420,950\u2013$492,950), and Monogram\u2019s landscaped park enclave ($559,999+) actually differ on lot width, single-level living, RV bays, and builder incentives.",

@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-23T00:00:00-08:00',
-    modifiedTime: '2026-11-23T00:00:00-08:00',
+    modifiedTime: '2026-11-30T00:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [ogImageUrl],
   },
@@ -179,7 +179,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-11-23T00:00:00-08:00',
-  dateModified: '2026-11-23T00:00:00-08:00',
+  dateModified: '2026-11-30T00:00:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -524,6 +524,48 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                 </p>
               </div>
 
+              {/* 3-Corridor Series Navigator Block */}
+              <div className="my-10 p-6 bg-[#F5EFE6] border-2 border-[#C4842A]/45 rounded-sm">
+                <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-2">
+                  North Idaho RV Garage &amp; Shop Series — Compare All 3 Corridors
+                </p>
+                <h3 className="font-cormorant text-2xl text-[#1C1A17] font-semibold mb-4">
+                  Also looking east toward Hayden Lake or north toward Athol &amp; Sandpoint?
+                </h3>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <Link
+                    href="/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens"
+                    className="block p-4 bg-white border border-[#E8DDD0] hover:border-[#8B5416] transition-colors"
+                  >
+                    <p className="font-dm-sans text-xs uppercase tracking-wider text-[#8B5416] font-semibold">
+                      Corridor 2 · Central Lakes &amp; US-95
+                    </p>
+                    <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] mt-1">
+                      Coeur d’Alene, Dalton Gardens &amp; Hayden Shop Guide →
+                    </p>
+                    <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                      Why CdA HOAs block RV bays, 1–2.5 acre Dalton Gardens shop tracts &amp; Hayden
+                      wakeboat clearance.
+                    </p>
+                  </Link>
+                  <Link
+                    href="/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho"
+                    className="block p-4 bg-white border border-[#E8DDD0] hover:border-[#8B5416] transition-colors"
+                  >
+                    <p className="font-dm-sans text-xs uppercase tracking-wider text-[#8B5416] font-semibold">
+                      Corridor 3 · Hwy 95 North &amp; Bonner County
+                    </p>
+                    <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] mt-1">
+                      Athol, Spirit Lake, Sagle &amp; Sandpoint Shop Guide →
+                    </p>
+                    <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                      1–10 acre timbered pole barns, heavy snow loads &amp; Bonner County BLP permit
+                      rules.
+                    </p>
+                  </Link>
+                </div>
+              </div>
+
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Sources and Scope
               </h2>
@@ -636,17 +678,43 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
 
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
                   <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">
-                    Related Prairie &amp; Build Guides
+                    3-Corridor Series &amp; Build Guides
                   </p>
                   <div className="space-y-4">
-                    <Link href="/areas/post-falls-idaho/new-construction" className="block group">
+                    <Link
+                      href="/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens"
+                      className="block group"
+                    >
                       <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
-                        Post Falls New Construction Hub
+                        Corridor 2: CdA, Dalton Gardens &amp; Hayden
                       </p>
                       <p className="font-dm-sans text-xs text-[#66605A] mt-1">
-                        All 10 active Post Falls subdivisions, builders &amp; 2026 prices
+                        1–2.5 acre close-in shop tracts, Trail Creek Estates &amp; wakeboat bays
                       </p>
                     </Link>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link
+                        href="/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho"
+                        className="block group"
+                      >
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Corridor 3: Athol, Spirit Lake &amp; Sandpoint
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          1–10 acre timbered shops, snow loads &amp; Bonner County BLPs
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/areas/post-falls-idaho/new-construction" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Post Falls New Construction Hub
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          All 10 active Post Falls subdivisions, builders &amp; 2026 prices
+                        </p>
+                      </Link>
+                    </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/post-falls-vs-rathdrum-which-is-right-for-you" className="block group">
                         <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">

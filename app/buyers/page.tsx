@@ -133,7 +133,13 @@ export default function BuyersPage() {
                 Post Falls New Construction Guide <span aria-hidden="true">→</span>
               </Link>
               <Link className="ed-link-underlined" href="/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho">
-                Shops &amp; RV Garages Guide <span aria-hidden="true">→</span>
+                Post Falls &amp; Rathdrum Shops Guide <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="ed-link-underlined" href="/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens">
+                CdA &amp; Hayden Shops Guide <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="ed-link-underlined" href="/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho">
+                Sandpoint &amp; Bonner Shops Guide <span aria-hidden="true">→</span>
               </Link>
               <a className="ed-link-underlined" href="https://shirinabplanalp.jacklinrealestate.com" target="_blank" rel="noopener noreferrer">
                 Search Live MLS Homes <span aria-hidden="true">↗</span>

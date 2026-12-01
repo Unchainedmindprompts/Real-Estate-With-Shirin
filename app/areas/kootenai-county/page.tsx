@@ -112,6 +112,8 @@ export default function KootenaiCountyAreaPage() {
             'Understanding county property taxes (~0.452% effective rate), open-enrollment school boundaries, and prairie aquifer rules helps relocating buyers choose the right town before touring.',
           ],
           marketLinks: [
+            { label: 'CdA, Dalton Gardens & Hayden Shops / RV Garages', href: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens' },
+            { label: 'Post Falls & Rathdrum Shops / RV Garages', href: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho' },
             { label: '5-City Honest Comparison', href: '/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint' },
             { label: 'North Idaho Property Tax Guide', href: '/articles/north-idaho-property-taxes-county-comparison' },
           ],

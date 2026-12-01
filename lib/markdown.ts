@@ -497,6 +497,7 @@ Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootena
 - **Riverstone, Bellerive & Waterfront:** Spokane River boardwalk condos/townhomes and Lake Coeur d'Alene dock/waterfront estates.
 
 Related guides:
+- [Homes with Shops & RV Garages in Coeur d'Alene, Dalton Gardens & Hayden](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens)
 - [Coeur d'Alene vs. Post Falls vs. Hayden vs. Rathdrum vs. Sandpoint](${BASE_URL}/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint)
 - [When to Move to Coeur d'Alene: Month-by-Month Buyer Guide](${BASE_URL}/articles/when-to-move-coeur-dalene-month-by-month-buyer-guide)
 - [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY})`,
@@ -512,7 +513,7 @@ Immediately north of Coeur d'Alene along US-95 and the shores of Hayden Lake, Ha
 ## What Sets Hayden Apart
 
 - **Hayden Lake & Honeysuckle Corridor:** Wooded lakeside properties, public boat launch and beach at Honeysuckle Beach, and custom hillside homes.
-- **Larger Suburban & Semi-Rural Lots:** Established neighborhoods and newer custom/semi-custom pockets west of US-95 with room for 3-car garages, detached shops, and privacy.
+- **Larger Suburban & Semi-Rural Lots:** Established neighborhoods and newer custom/semi-custom pockets west of US-95 with room for 3-car garages, detached shops, and privacy — see [Homes with Shops & RV Garages in Coeur d'Alene, Dalton Gardens & Hayden](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens).
 - **Schools & Access:** Served by Coeur d'Alene School District #271 and Lakeland Joint School District #272 depending on parcel boundary — always verify exact parcel assignment before offering.
 
 Next steps: [Compare all 5 North Idaho cities](${BASE_URL}/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint) or [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
@@ -545,7 +546,7 @@ Roughly 45 miles north of Coeur d'Alene across the Long Bridge in Bonner County,
 
 - **Four-Season Lifestyle:** Walkable Cedar Street / First Avenue downtown, Sandpoint City Beach, Dover Bay marina trails, and 2,900 skiable acres at Schweitzer above town.
 - **Snow & Microclimate Reality:** Sandpoint averages ~60–65 inches of snow in town (significantly more than Post Falls’ ~40 inches) and ~300 inches at Schweitzer summit — driveway orientation, roof snow-load, and winter plowing matter on every parcel.
-- **Bonner County Taxes & Land:** Bonner County carries one of North Idaho’s lowest effective county levy rates; rural parcels around Sagle, Hope, and Priest River require careful well-log, septic, road-maintenance, and timber/fire-wise due diligence.
+- **Bonner County Taxes, Land & Shops:** Bonner County carries one of North Idaho’s lowest effective county levy rates; rural parcels around Sagle, Hope, and Priest River require careful well-log, septic, Building Location Permit (BLP), and snow-load due diligence — see [Homes with Shops & RV Garages in Athol, Spirit Lake, Sagle & Sandpoint](${BASE_URL}/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho).
 
 Next step: [Read North Idaho Microclimates](${BASE_URL}/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow) or [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
   },
@@ -563,7 +564,7 @@ Kootenai County is the economic and population center of North Idaho (~191,864 r
 - **Housing Diversity:** Walkable downtown neighborhoods, master-planned subdivisions, 55+ active-adult communities, Rathdrum Prairie acreage over the Spokane Valley–Rathdrum Prairie Aquifer, and Lake Coeur d'Alene / Hayden Lake / Spokane River waterfront.
 - **Healthcare & Airport:** Anchored locally by Kootenai Health in Coeur d'Alene and connected via I-90 to Spokane International Airport (GEG).
 
-Explore [Post Falls New Construction](${BASE_URL}/areas/post-falls-idaho/new-construction), [North Idaho Property Taxes](${BASE_URL}/articles/north-idaho-property-taxes-county-comparison), or [Contact Shirin](${BASE_URL}/contact).`,
+Explore [Post Falls New Construction](${BASE_URL}/areas/post-falls-idaho/new-construction), [CdA, Dalton Gardens & Hayden Shops / RV Garages](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens), [Post Falls & Rathdrum Shops / RV Garages](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho), [North Idaho Property Taxes](${BASE_URL}/articles/north-idaho-property-taxes-county-comparison), or [Contact Shirin](${BASE_URL}/contact).`,
   },
 
   '/areas/bonner-county': {
@@ -576,7 +577,7 @@ Immediately north of Kootenai County, Bonner County centers on [Sandpoint](${BAS
 ## Buying Smart in Bonner County
 
 - **Waterfront & Shoreline Rules:** Docks, shoreline setbacks, and USACE water-level management on Lake Pend Oreille and the Pend Oreille River require specialized pre-offer verification — see [Buying Lakefront Property in North Idaho](${BASE_URL}/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille).
-- **Acreage, Wells & Access:** Verify Idaho Department of Water Resources well logs, Panhandle Health District septic permits, private road easements, snow-plowing agreements, and wildfire defensible space — see [Buying Land in North Idaho](${BASE_URL}/articles/buying-land-north-idaho-cost-per-acre-perc-power-access).
+- **Acreage, Shops, Wells & BLP Permits:** Verify Idaho Department of Water Resources well logs, Panhandle Health District septic permits, Bonner County Building Location Permits (BLPs), State of Idaho DOPL electrical/plumbing permits, and engineered snow-load trusses — see [Homes with Shops & RV Garages in Athol, Spirit Lake, Sagle & Sandpoint](${BASE_URL}/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho) and [Buying Land in North Idaho](${BASE_URL}/articles/buying-land-north-idaho-cost-per-acre-perc-power-access).
 
 Next step: [Contact Shirin](${BASE_URL}/contact) at ${PHONE_DISPLAY} to discuss Bonner County properties.`,
   },

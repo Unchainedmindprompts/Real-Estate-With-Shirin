@@ -213,6 +213,9 @@ export default function CoeurDaleneAreaPage() {
               At <strong>2.6 months of supply</strong>, CdA also has more inventory than Post Falls (1.4) or Hayden (2.1), which is the closest thing to buyer leverage in this county. Demand is driven heavily by out-of-state buyers from California, Washington, and Oregon.
             </p>
             <div style={{ marginTop: '32px', display: 'flex', flexWrap: 'wrap', gap: '28px' }}>
+              <Link className="ed-link-underlined" href="/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens">
+                CdA, Dalton Gardens &amp; Hayden Shops / RV Garages <span aria-hidden="true">→</span>
+              </Link>
               <Link className="ed-link-underlined" href="/areas/kootenai-county">
                 Kootenai County Guide <span aria-hidden="true">→</span>
               </Link>
