@@ -427,11 +427,11 @@ export default function HoneysuckleGladeHaydenBuyerGuidePage() {
                   className="w-full h-auto object-cover"
                 />
                 <figcaption className="px-5 py-3 text-xs text-[#66605A] border-t border-[#E8DDD0] leading-relaxed">
-                  <em>Real Estate With Shirin</em> architectural field-guide illustration depicting
-                  Honeysuckle Glade’s compact Northwest Craftsman single-family concept — landscaped
-                  0.10-acre homesites, fenced yards, and a shared community pickleball &amp; gazebo
-                  pocket park off Hayden’s Honeysuckle / Reed corridor. (Illustrative rendering — not
-                  a builder listing photo.)
+                  <strong className="text-[#1C1A17]">First-Party Field-Guide Illustration:</strong>{' '}
+                  Architectural rendering of Honeysuckle Glade’s compact Northwest Craftsman
+                  single-family concept — landscaped 0.10-acre homesites, fenced yards, and a shared
+                  community pickleball &amp; gazebo pocket park off Hayden’s Honeysuckle / Reed
+                  corridor. (Editorial illustration — not a builder listing photo.)
                 </figcaption>
               </figure>
 
