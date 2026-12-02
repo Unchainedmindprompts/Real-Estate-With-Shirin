@@ -512,7 +512,7 @@ Immediately north of Coeur d'Alene along US-95 and the shores of Hayden Lake, Ha
 
 ## What Sets Hayden Apart
 
-- **Hayden Lake & Honeysuckle Corridor:** Wooded lakeside properties, public boat launch and beach at Honeysuckle Beach, and custom hillside homes.
+- **Hayden Lake & Honeysuckle Corridor:** Wooded lakeside properties, public boat launch and beach at Honeysuckle Beach, custom hillside homes, and turnkey sub-$600K Northwest Craftsman infill — see our [Honeysuckle Glade Hayden Independent Buyer's Guide ($579K)](${BASE_URL}/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide).
 - **Larger Suburban & Semi-Rural Lots:** Established neighborhoods and newer custom/semi-custom pockets west of US-95 with room for 3-car garages, detached shops, and privacy — see [Homes with Shops & RV Garages in Coeur d'Alene, Dalton Gardens & Hayden](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens).
 - **Schools & Access:** Served by Coeur d'Alene School District #271 and Lakeland Joint School District #272 depending on parcel boundary — always verify exact parcel assignment before offering.
 

@@ -16,6 +16,56 @@ export interface ArticleMarkdownRecord {
 }
 
 export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
+  "honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide": {
+    "slug": "honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide",
+    "title": "Honeysuckle Glade in Hayden, Idaho: Independent Buyer’s Guide to Timbered Ridge Floor Plans, 0.10-Acre Lots & HOA Reality",
+    "excerpt": "Independent buyer-side guide to Honeysuckle Glade in Hayden, ID: comparing Fernwood & Fernwood II ($579,000 + $10,000 Phase 1 builder incentive), 8 open Block C Phase 2 lots, turnkey yard inclusions, 0.10-acre RV limits, and the $310/mo 2008 condo HOA distinction.",
+    "category": "Hayden New Construction",
+    "date": "December 2, 2026",
+    "publishedIso": "2026-12-02T12:00:00-08:00",
+    "modifiedIso": "2026-12-02T12:00:00-08:00",
+    "headings": [
+      "1. Where Honeysuckle Glade Sits — and How Phase 1 vs. Phase 2 Breaks Down",
+      "2. Side-by-Side Comparison: Fernwood II vs. Fernwood vs. the 2008 Condo Next Door",
+      "3. Where Timbered Ridge Delivers Genuine Turnkey Value (Plus an SRES® Layout Win)",
+      "4. The 4 Questions Timbered Ridge’s Ad Page Leaves Out",
+      "Primary Sources, IDX Credits & Verification Scope"
+    ],
+    "paragraphs": [
+      "If Timbered Ridge Homes’ Honeysuckle Glade ad popped up in your feed while researching Hayden, Idaho , you saw the headline numbers — brand-new Northwest Craftsman homes near Hayden Lake starting at $579,000 with a $10,000 Phase 1 builder incentive . What a two-sentence social ad never explains is how the Fernwood and Fernwood II floor plans actually differ, why 0.10-acre lots are ideal for lock-and-leave buyers (and wrong for boat/RV owners), or why googling “Honeysuckle Glade HOA” pulls up a $310/month 2008 condo fee from next door.",
+      "In-town Hayden, Idaho has a chronic shortage of move-in-ready new construction under $600,000. Checked on December 2, 2026 across our live Coeur d’Alene MLS feed, all of Hayden carried only 23 active or coming-soon listings built in 2025 or newer — and most newly built single-family homes east of Highway 95 quickly climb from $725,000 past $1.45M once custom acreage or detached shops enter the picture.",
+      "That pricing gap is why Honeysuckle Glade (built by local builder Timbered Ridge Homes ) catches the eye of relocating families, remote professionals, and downsizing couples right away. Priced at $579,000 with a $10,000 Phase 1 builder incentive , its finished homes land within ~4.7% of Hayden’s ~$553,000 overall resale median while giving you brand-new mechanicals, a main-floor primary suite, and a fully landscaped and fenced yard from day one. Here is the complete, unvarnished buyer breakdown before you tour or click any builder registration form.",
+      "Honeysuckle Glade sits in established central-east Hayden, ID 83835 near the W Honeysuckle Avenue and N Reed Road corridor (anchored around the 8551 Avalanche Ln entry, with quiet internal streets including W Icefall Dr , N Reed Rd , N Avalanche Ln , N Frigg Ave , N Cornice Ln , Monashee Ct , N Snowflake Ln , and Snowpack Ln ). Unlike raw farmland subdivisions twenty minutes north on the prairie, this is true in-town Hayden infill:",
+      "Across the 29 mapped Phase 1 and Phase 2 single-family homesites verified on December 2, 2026, inventory breaks into two distinct paths depending on your timeline:",
+      "16 sold · 3 reserved · 2 finished move-in-ready homes ( 8517 Avalanche Ln & 8429 Snowflake Ln ) at $579,000 each, eligible for Timbered Ridge’s $10,000 Phase 1 builder incentive ."
+    ],
+    "faqs": [
+      {
+        "q": "Where is Honeysuckle Glade located in Hayden, Idaho, and how many lots are left?",
+        "a": "Honeysuckle Glade is an in-town residential infill pocket in Hayden, ID 83835 near the W Honeysuckle Avenue and N Reed Road corridor (anchored around 8551 Avalanche Ln, with internal streets including W Icefall Dr, N Avalanche Ln, N Frigg Ave, N Cornice Ln, Monashee Ct, N Snowflake Ln, and Snowpack Ln) — roughly 5 minutes from Honeysuckle Beach on Hayden Lake, Avondale Golf Course, and Hayden Lake Country Club. Checked December 2, 2026 across the 29 mapped Phase 1 and Phase 2 homesites, Phase 1 (Blocks C, D, E, and H) has 16 sold lots, 3 reserved lots, and 2 finished move-in-ready homes at $579,000 each (with a $10,000 Phase 1 builder incentive), while Block C Phase 2 has 8 open homesites (and 2 reserved) releasing next."
+      },
+      {
+        "q": "What is the difference between the Fernwood and Fernwood II floor plans at Honeysuckle Glade?",
+        "a": "Both active Phase 1 homes are priced at $579,000 with a $10,000 Phase 1 builder incentive and put the primary bedroom suite plus a dedicated home office on the main floor, but they trade upstairs loft space against a third full bathroom and slightly wider lot footage. The Fernwood II at 8517 Avalanche Ln (MLS #26-5886) offers 2,042 sq ft with 5 bedrooms, 2.5 baths, and an upstairs loft on a 4,356 sq ft (0.10-acre) lot. The Fernwood at 8429 Snowflake Ln (MLS #26-9250) offers 2,004 sq ft with 5 bedrooms and 3 full bathrooms (including a full main-floor bath alongside the office/guest room) on a 5,663 sq ft (0.13-acre) lot."
+      },
+      {
+        "q": "Why do Google searches show a $310/month HOA in Honeysuckle Glade — is that the new-construction fee?",
+        "a": "That $310/month figure belongs to the older 2008 condominium section on the adjacent Avalanche Lane phase — such as 8758 Avalanche Ln (MLS #26-10759, a 1,984 sq ft 3-bed / 2.5-bath end-unit condo listed at $459,000), where the condominium association covers exterior building maintenance, snow removal, lawn care, and water. Timbered Ridge Homes’ 2026 Phase 1 and Phase 2 releases are detached fee-simple single-family homes on 0.10-to-0.13-acre lots sharing a neighborhood pickleball court and gazebo park. Always have your buyer’s agent request the specific Phase 1/Phase 2 Single-Family CC&Rs, current HOA budget, and front-yard mowing/snow scope during your contract review."
+      },
+      {
+        "q": "Are backyard sod, sprinklers, fencing, and A/C included in Timbered Ridge’s $579,000 price at Honeysuckle Glade?",
+        "a": "Yes — and that is one of Honeysuckle Glade’s strongest practical advantages over bare-dirt base pricing elsewhere in Kootenai County. Checked December 2, 2026, Timbered Ridge’s Phase 1 move-in-ready homes include front and rear landscaping, underground sprinklers, fenced backyards, covered patios, knotty alder cabinetry and trim, granite countertops with a 6×5-foot kitchen island, 9-foot main-floor ceilings, a 97%-efficient gas furnace, central air conditioning with a dedicated second upstairs HVAC zone, a tankless water heater, and R-49 ceiling / R-21 wall insulation. Always confirm the lot-specific inclusion addendum in writing before signing."
+      },
+      {
+        "q": "Can I park an RV, camper van, or Hayden Lake wakeboat at Honeysuckle Glade?",
+        "a": "No. With compact 4,356-to-5,663-square-foot (0.10-to-0.13-acre) cottage lots, standard two-car garages, and residential HOA CC&Rs, Honeysuckle Glade is designed for low-maintenance lock-and-leave living rather than boat or RV storage. If keeping a wakeboat, trailer, or 24-foot Sprinter indoors at home is non-negotiable, compare Monogram’s 32-foot RV-bay enclave in Post Falls ($559,999+), West Cliff Homes’ 0.27-acre detached heated RV-shop builds in Hayden’s Wyoming Estates ($1.44M–$1.46M), or 1-to-2.5-acre no-HOA shop properties in nearby Dalton Gardens."
+      },
+      {
+        "q": "Does using Shirin Abplanalp as my independent buyer’s agent cost extra when buying a Timbered Ridge home?",
+        "a": "No — the builder’s published home price is identical whether you walk in unrepresented or bring your own licensed buyer’s agent, provided your agent registers or introduces you before your first direct inquiry or model-home visit. Clicking “Request Details” on a builder’s Facebook ad routes you straight to the builder’s listing team (who legally owe fiduciary duties to the seller/builder). Texting or calling Shirin Abplanalp at BHHS Jacklin Real Estate first preserves independent buyer-side advocacy on $10,000 incentive structuring, third-party pre-closing inspections, HOA document review, and Phase 2 lot selection."
+      }
+    ]
+  },
   "homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens": {
     "slug": "homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens",
     "title": "Homes with Shops & RV Garages in Coeur d’Alene, Dalton Gardens & Hayden: On-Site Sprinter Fit Test, 1–2 Acre Tracts & Wakeboat Math",
@@ -184,7 +234,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "Every week, buyers touring new construction homes for sale in Post Falls, Idaho walk into a decorated model home, fall in love with the ceiling beams, full-height quartz backsplash, covered patio, and manicured backyard, and then ask what the floor plan starts at. The sales rep quotes the honest base elevation price — but almost every upgrade you just admired in the model is an optional addendum.",
       "Even more important than mortgage-financed design upgrades are the post-closing cash items . If you roll an upgrade into your builder contract before construction, you finance it over 30 years. If you close on a house with bare dirt behind the patio, no fence for your dog, no blinds on 20 windows, and no refrigerator, every dollar comes straight out of your checking account in month one — which is why having your own Post Falls buyer’s agent and REALTOR® audit the addendum before signing matters so much.",
       "In most Post Falls tract subdivisions (including standard phases in Foxtail, The Parkllyn, Montrose, North Place East, and Hayden’s base lots), the base price covers front-yard sod and front irrigation only so the streetscape looks uniform for future buyers. Step out the back slider on closing day, and you are often looking at rough-graded Rathdrum Prairie glacial gravel and river cobble.",
-      "Because Prairie soil is rocky, finishing a backyard means screening rock, trenching sprinkler zones, bringing in screened topsoil, and laying sod — plus meeting any HOA 6-to-12-month backyard completion deadline in the CC&Rs. Two smart shortcuts exist: either price the builder’s rear-yard option into your loan upfront, or compare turnkey communities like Monogram Homes’ Crown Reserve park enclave ($559,999+) (where front/back sod, sprinklers, and white vinyl fencing are included standard) and Greenstone’s Cottage Collection at North Place & Trutina 55+ (where HOA lawn maintenance is built in).",
+      "Because Prairie soil is rocky, finishing a backyard means screening rock, trenching sprinkler zones, bringing in screened topsoil, and laying sod — plus meeting any HOA 6-to-12-month backyard completion deadline in the CC&Rs. Two smart shortcuts exist: either price the builder’s rear-yard option into your loan upfront, or compare turnkey communities like Monogram Homes’ Crown Reserve park enclave ($559,999+) (where front/back sod, sprinklers, and white vinyl fencing are included standard), Honeysuckle Glade in Hayden ($579,000) (where Timbered Ridge includes front/rear landscaping, sprinklers, fenced yards, and dual-zone A/C), and Greenstone’s Cottage Collection at North Place & Trutina 55+ (where HOA lawn maintenance is built in).",
       "When you buy a five-year-old resale home in Post Falls near the $539,900 city median, the previous owner already paid for the 6-foot vinyl fence, cellular shades on every bedroom window, the French-door refrigerator, and garage door openers on every bay."
     ],
     "faqs": [

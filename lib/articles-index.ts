@@ -11,6 +11,16 @@ export interface ArticleEntry {
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    "href": "/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide",
+    "title": "Honeysuckle Glade in Hayden, Idaho: Independent Buyer\u2019s Guide to Timbered Ridge Floor Plans, 0.10-Acre Lots & HOA Reality",
+    "excerpt": "Independent buyer-side guide to Honeysuckle Glade in Hayden, ID: comparing Fernwood & Fernwood II ($579,000 + $10,000 Phase 1 builder incentive), 8 open Block C Phase 2 lots, turnkey yard inclusions, 0.10-acre RV limits, and the $310/mo 2008 condo HOA distinction.",
+    "category": "Buyer Guides",
+    "rawCategory": "Hayden New Construction",
+    "readTime": "12 min read",
+    "date": "December 2, 2026",
+    "badge": "New \u2014 December 2026"
+  },
+  {
     "href": "/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens",
     "title": "Homes with Shops & RV Garages in Coeur d\u2019Alene, Dalton Gardens & Hayden: On-Site Sprinter Fit Test, 1\u20132 Acre Tracts & Wakeboat Math",
     "excerpt": "Real-world tape-measure & 24-ft Sprinter 170 EXT fit test inside two Hayden detached RV shops (Wyoming Estates: 35\u20190\u201d vs. 26\u20195\u201d interior depth), plus Dalton Gardens\u2019 1\u20132.5 acre no-HOA shop rules and Coeur d\u2019Alene HOA walls.",

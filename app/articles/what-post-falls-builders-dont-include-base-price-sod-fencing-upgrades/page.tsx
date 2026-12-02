@@ -331,7 +331,11 @@ export default function WhatPostFallsBuildersDontIncludePage() {
                 <Link href="/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans" className="text-[#8B5416] hover:underline">
                   Monogram Homes’ Crown Reserve park enclave ($559,999+)
                 </Link>{' '}
-                (where front/back sod, sprinklers, and white vinyl fencing are included standard) and{' '}
+                (where front/back sod, sprinklers, and white vinyl fencing are included standard),{' '}
+                <Link href="/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide" className="text-[#8B5416] hover:underline">
+                  Honeysuckle Glade in Hayden ($579,000)
+                </Link>{' '}
+                (where Timbered Ridge includes front/rear landscaping, sprinklers, fenced yards, and dual-zone A/C), and{' '}
                 <Link href="/articles/55-plus-single-level-new-construction-post-falls-idaho" className="text-[#8B5416] hover:underline">
                   Greenstone’s Cottage Collection at North Place &amp; Trutina 55+
                 </Link>{' '}

@@ -385,7 +385,11 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 3. Six All-Ages Single-Level New Construction Alternatives in Post Falls
               </h2>
               <p className="mb-6">
-                If you decide against age-restricted rules — or want more garage capacity, a larger yard, or a lower entry price — Post Falls has six verified all-ages new-build pockets offering single-level living right now. One critical local filter saves buyers wasted Saturdays: at <strong>Crown Reserve</strong>, Hayden Homes builds true 1-story plans starting from $414,990, whereas <strong>all five of Lennar’s published Crown Reserve plans (1,526–2,196 sq ft, 2.5 baths) are two-story homes</strong>.
+                If you decide against age-restricted rules — or want more garage capacity, a larger yard, or a lower entry price — Post Falls has six verified all-ages new-build pockets offering single-level living right now. One critical local filter saves buyers wasted Saturdays: at <strong>Crown Reserve</strong>, Hayden Homes builds true 1-story plans starting from $414,990, whereas <strong>all five of Lennar’s published Crown Reserve plans (1,526–2,196 sq ft, 2.5 baths) are two-story homes</strong>. (Also watch for the flip-side MLS blind spot in neighboring Hayden: two-story plans with a <strong>main-floor primary suite and main-floor office</strong> — such as the $579,000 Fernwood and Fernwood II in our{' '}
+                <Link href="/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide" className="text-[#8B5416] hover:underline">
+                  Honeysuckle Glade Hayden buyer’s guide
+                </Link>{' '}
+                — disappear if you filter strictly for “1-Story Only,” even though daily living happens on the ground floor while guest bedrooms sit upstairs.)
               </p>
 
               <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">

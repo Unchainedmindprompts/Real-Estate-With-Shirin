@@ -116,6 +116,7 @@ export default function HaydenAreaPage() {
             'Importantly, Hayden Lake is its own separate waterfront market with distinct pricing, dock rules, and shoreline topography compared to Lake Coeur d’Alene.',
           ],
           marketLinks: [
+            { label: 'Honeysuckle Glade New-Build Buyer’s Guide ($579K)', href: '/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide' },
             { label: 'Homes with Shops & RV Garages (CdA, Dalton & Hayden)', href: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens' },
             { label: '2026 Hayden Cost Guide', href: '/articles/how-much-do-homes-cost-hayden-idaho' },
             { label: 'Coeur d’Alene Guide', href: '/areas/coeur-dalene-idaho' },

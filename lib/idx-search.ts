@@ -54,6 +54,21 @@ export const IDX_NEW_CONSTRUCTION_POST_FALLS =
   "&sortby=listings.price+ASC&rtype=grid" +
   `&display=${encodeURIComponent("Post Falls")}&pak=${encodeURIComponent("city:g30_c2kz6zng")}`;
 
+// Verified live on shirinabplanalp.jacklinrealestate.com on 2026-12-02:
+// `yearbuilt=2025` with Active (`0`) + Coming Soon (`57`) returns 23 live
+// new/recent-construction listings in Hayden ($549K+ including Honeysuckle
+// Glade's 8517 Avalanche Ln & 8429 Snowflake Ln at $579,000).
+export const IDX_NEW_CONSTRUCTION_HAYDEN =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=1&types%5B%5D=2&types%5B%5D=3&types%5B%5D=5&types%5B%5D=4" +
+  "&types%5B%5D=8&types%5B%5D=12&types%5B%5D=15&types%5B%5D=20" +
+  "&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0&maxacres=0" +
+  "&yearbuilt=2025&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Hayden")}&pak=${encodeURIComponent("city:g30_c2kzy0h0")}`;
+
 // Verified 2026-11-23: kvCORE's public `3+ Garage` / `RV Access` / `Shop`
 // checkboxes and free-text `keywords` do not reliably filter Coeur d'Alene MLS
 // shop/RV-bay remarks (returning either 0 results or all unfiltered homes).

@@ -363,7 +363,10 @@ export default function CrownReservePostFallsComparisonPage() {
                 <Link href="/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho" className="text-[#8B5416] hover:underline">
                   Post Falls &amp; Rathdrum RV-garage door-height guide
                 </Link>{' '}
-                to check 12-ft vs. 14-ft Sprinter and boat clearances.)
+                to check 12-ft vs. 14-ft Sprinter and boat clearances, or compare turnkey front/back landscaped infill across town in our{' '}
+                <Link href="/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide" className="text-[#8B5416] hover:underline">
+                  Honeysuckle Glade Hayden ($579K) independent buyer’s guide
+                </Link>.)
               </p>
 
               <div className="my-10 p-7 bg-[#1C1A17] rounded-sm">

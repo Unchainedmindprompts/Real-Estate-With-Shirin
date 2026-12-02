@@ -979,7 +979,15 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                   North Idaho buyer’s agent
                 </Link>{' '}
                 register you prior to your first builder inquiry so your contract and inspection
-                representation is protected.
+                representation is protected. (Conversely, if you want a turnkey sub-$600,000 new
+                build near Honeysuckle Beach and <em>don’t</em> need RV or boat storage, see our{' '}
+                <Link
+                  href="/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  independent Honeysuckle Glade Hayden buyer’s guide
+                </Link>{' '}
+                covering Timbered Ridge’s $579,000 0.10-acre cottage infill.)
               </p>
 
               {/* Table 3: Wakeboat + Fifth-Wheel Dual Clearance Matrix */}
