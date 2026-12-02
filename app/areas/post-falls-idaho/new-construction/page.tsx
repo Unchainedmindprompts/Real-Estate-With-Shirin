@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { heroMetadata, postFallsPrairieCard } from '@/lib/hero-share'
 import { BASE_URL, AGENT_ID, BUSINESS_ID, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
@@ -471,6 +472,14 @@ export default function PostFallsNewConstructionPage() {
           <p style={{ marginTop: '12px', fontSize: '12px', color: 'var(--ink-muted)' }}>
             Sample inventory verified November 23–24, 2026 from the Coeur d’Alene MLS (`yearbuilt=2025+`, Active &amp; Coming Soon) and official builder releases. Availability, lot premiums, and incentives change continuously — verify live status on the MLS search above or request today’s standing-inventory sheet from Shirin.
           </p>
+
+          <div style={{ maxWidth: '880px', margin: '38px auto 0' }}>
+            <HandPickedListCard
+              variant="new-construction"
+              sourcePath="/areas/post-falls-idaho/new-construction"
+              defaultArea="Post Falls & Rathdrum"
+            />
+          </div>
         </div>
       </section>
 

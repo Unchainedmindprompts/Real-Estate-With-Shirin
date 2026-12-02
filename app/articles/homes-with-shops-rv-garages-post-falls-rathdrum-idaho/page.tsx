@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import {
   IDX_SHOP_LOT_CANDIDATES_POST_FALLS,
@@ -447,6 +448,12 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                   Planning guidelines only — measure your exact rig on level pavement from ground to highest roof fixture (A/C shroud, Starlink dish, cargo box, or wake tower) and tongue-to-tail before writing an offer.
                 </p>
               </div>
+
+              <HandPickedListCard
+                variant="rv-shop"
+                sourcePath="/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho"
+                defaultArea="Post Falls & Rathdrum"
+              />
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 3. Where to Find Shop &amp; RV-Garage Homes: Post Falls vs. Rathdrum

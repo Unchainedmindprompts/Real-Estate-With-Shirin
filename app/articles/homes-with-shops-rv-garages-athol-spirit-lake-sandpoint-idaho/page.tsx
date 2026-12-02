@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import {
   AGENT_AUTHOR_STUB,
   BRAND_PUBLISHER_STUB,
@@ -513,6 +514,12 @@ export default function ShopsAndRvGaragesHwy95NorthPage() {
                   </table>
                 </div>
               </div>
+
+              <HandPickedListCard
+                variant="rv-shop"
+                sourcePath="/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho"
+                defaultArea="Athol, Spirit Lake & Sandpoint"
+              />
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 2. The #1 Buyer Blind Spot Crossing the Kootenai–Bonner County Line (Permits &amp;

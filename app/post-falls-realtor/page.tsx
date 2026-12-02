@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { heroMetadata, postFallsPrairieCard } from '@/lib/hero-share'
 import {
   AGENT_DESIGNATION_FULL,
@@ -659,6 +660,14 @@ export default function PostFallsRealtorPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div style={{ maxWidth: '880px', margin: '42px auto 0' }}>
+            <HandPickedListCard
+              variant="new-construction"
+              sourcePath="/post-falls-realtor"
+              defaultArea="Post Falls & Rathdrum"
+            />
           </div>
         </div>
       </section>

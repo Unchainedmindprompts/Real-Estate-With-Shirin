@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import {
   AGENT_AUTHOR_STUB,
   BRAND_PUBLISHER_STUB,
@@ -634,6 +635,12 @@ export default function HoneysuckleGladeHaydenBuyerGuidePage() {
                   </div>
                 </div>
               </div>
+
+              <HandPickedListCard
+                variant="new-construction"
+                sourcePath="/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide"
+                defaultArea="Hayden, Dalton Gardens & CdA"
+              />
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 3. Where Timbered Ridge Delivers Genuine Turnkey Value (Plus an SRES® Layout Win)

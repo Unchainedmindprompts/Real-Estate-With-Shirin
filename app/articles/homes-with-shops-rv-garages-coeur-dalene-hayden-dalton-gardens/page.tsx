@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import {
   AGENT_AUTHOR_STUB,
   BRAND_PUBLISHER_STUB,
@@ -856,6 +857,12 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                   </table>
                 </div>
               </div>
+
+              <HandPickedListCard
+                variant="rv-shop"
+                sourcePath="/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens"
+                defaultArea="Hayden, Dalton Gardens & CdA"
+              />
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 3. Dalton Gardens: 1-to-2.5-Acre No-HOA Shop Country Right Across Hanley Avenue

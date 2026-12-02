@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
 
@@ -362,6 +363,12 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                   Source: Greenstone Homes official Trutina 55+, North Place, Montrose, and Cottage Collection pages, checked November 23, 2026. Published base prices exclude lot premiums and Design Studio selections. Greenstone’s Cottage Home Promo offers $5,000 on Pre-Sale or $10,000 on completed Quick Move-In Cottage Collection homes toward closing costs or rate buydown (confirm current eligibility in writing before signing).
                 </p>
               </div>
+
+              <HandPickedListCard
+                variant="senior-single-level"
+                sourcePath="/articles/55-plus-single-level-new-construction-post-falls-idaho"
+                defaultArea="Post Falls & Rathdrum"
+              />
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 2. The $10,000–$11,000 Question: What Age-Restricted 55+ Actually Trades Off

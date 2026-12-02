@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import {
   AGENT_AUTHOR_STUB,
   BRAND_PUBLISHER_STUB,
@@ -557,6 +558,12 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
                   </a>
                 </div>
               </div>
+
+              <HandPickedListCard
+                variant="adu-multigen"
+                sourcePath="/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden"
+                defaultArea="Open Across North Idaho"
+              />
 
               {/* Section 2: Jurisdiction Rules + SB 1354 + 10-Acre Aquifer Trap */}
               <div id="jurisdiction-matrix" className="scroll-mt-28">

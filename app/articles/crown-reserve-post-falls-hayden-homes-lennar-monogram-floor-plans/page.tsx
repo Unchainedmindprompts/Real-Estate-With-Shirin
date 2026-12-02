@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import { EMAIL, LICENSE_SHORT_LABEL, PHONE_DISPLAY, PHONE_HREF } from '@/lib/business'
 import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
@@ -319,6 +320,12 @@ export default function CrownReservePostFallsComparisonPage() {
                   Verified November 23–24, 2026 from each builder’s Crown Reserve release schedule. Prices, quick-move-in counts, and lender promotions shift weekly — confirm lot-specific addenda before signing.
                 </p>
               </div>
+
+              <HandPickedListCard
+                variant="new-construction"
+                sourcePath="/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans"
+                defaultArea="Post Falls & Rathdrum"
+              />
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 1. Hayden Homes at Crown Reserve ($414,990+ · Widest Footprint Range)

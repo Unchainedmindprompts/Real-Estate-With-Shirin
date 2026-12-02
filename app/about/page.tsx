@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { heroMetadata, riverfrontCard } from '@/lib/hero-share'
 import { BASE_URL, WEBSITE_ID, AGENT_AUTHOR_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
@@ -197,6 +198,14 @@ export default function AboutPage() {
                 Eleven years and 100+ transactions means she has seen nearly every scenario. That experience translates into fewer surprises, steadier negotiation, and stronger results.
               </p>
             </article>
+          </div>
+
+          <div style={{ maxWidth: '880px', margin: '44px auto 0' }}>
+            <HandPickedListCard
+              variant="senior-single-level"
+              sourcePath="/about"
+              defaultArea="Open Across North Idaho"
+            />
           </div>
         </div>
       </section>

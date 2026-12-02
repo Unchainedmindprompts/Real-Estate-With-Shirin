@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import { EMAIL, LICENSE_SHORT_LABEL, PHONE_DISPLAY, PHONE_HREF } from '@/lib/business'
 import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
@@ -330,6 +331,12 @@ export default function NewConstructionUnder425kPostFallsPage() {
                   </tbody>
                 </table>
               </div>
+
+              <HandPickedListCard
+                variant="new-construction"
+                sourcePath="/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes"
+                defaultArea="Post Falls & Rathdrum"
+              />
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 1. Wildflower Meadows by Viking ($375,556–$376,220 · Sub-$400K Winner)
