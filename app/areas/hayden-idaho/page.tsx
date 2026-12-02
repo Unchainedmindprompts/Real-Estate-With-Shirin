@@ -117,6 +117,7 @@ export default function HaydenAreaPage() {
           ],
           marketLinks: [
             { label: 'Honeysuckle Glade New-Build Buyer’s Guide ($579K)', href: '/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide' },
+            { label: 'Homes with ADUs, Guest Houses & Shop Apartments', href: '/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden' },
             { label: 'Homes with Shops & RV Garages (CdA, Dalton & Hayden)', href: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens' },
             { label: '2026 Hayden Cost Guide', href: '/articles/how-much-do-homes-cost-hayden-idaho' },
             { label: 'Coeur d’Alene Guide', href: '/areas/coeur-dalene-idaho' },

@@ -142,3 +142,30 @@ export const IDX_SHOP_LOT_CANDIDATES_BONNER_HALF_ACRE =
   "&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=" +
   "&sortby=listings.price+ASC&rtype=grid" +
   `&display=${encodeURIComponent("Bonner")}&pak=${encodeURIComponent("county:g40_c2t4f8v8")}`;
+
+// Verified live on shirinabplanalp.jacklinrealestate.com on 2026-12-02:
+// Public kvCORE has zero ADU / Guest House / Casita / In-Law checkboxes across
+// all 42 Advanced Search options, and plain `keywords=ADU` returns all 726
+// Kootenai County SFH unfiltered. However, structured MLS field token
+// `keywords=Other+Structures%3DGuest+House` cleanly filters to the 27 active
+// tagged Guest-House / ADU listings across Kootenai County, while `beds=4&baths=3&minfootage=2600`
+// surfaces 217 multi-generational SFH candidates (daylight-basement suites,
+// dual-primary homes, and untagged carriage houses).
+export const IDX_GUEST_HOUSE_TAGGED_KOOTENAI =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0&maxacres=0" +
+  "&yearbuilt=0&maxyearbuilt=0&walkscore=0" +
+  "&keywords=Other+Structures%3DGuest+House" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Kootenai")}&pak=${encodeURIComponent("county:g40_c2mp0qu7")}`;
+
+export const IDX_MULTIGEN_CANDIDATES_KOOTENAI =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=4&baths=3" +
+  "&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=2600&maxfootage=30000&minacres=0&maxacres=0" +
+  "&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Kootenai")}&pak=${encodeURIComponent("county:g40_c2mp0qu7")}`;

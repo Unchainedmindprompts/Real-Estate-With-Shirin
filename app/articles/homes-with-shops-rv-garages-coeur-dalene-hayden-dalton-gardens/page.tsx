@@ -924,7 +924,16 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                     Panhandle Health District septic site map
                   </Link>{' '}
                   on day one so you know exactly where both the active drainfield and protected 100%
-                  replacement area sit.
+                  replacement area sit — and if you also want a detached guest house or living
+                  quarters inside your shop, read our{' '}
+                  <Link
+                    href="/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden"
+                    className="text-[#C4842A] hover:underline font-semibold"
+                  >
+                    North Idaho ADU, Guest House &amp; Shop-Apartment Guide
+                  </Link>{' '}
+                  on why aquifer septic requires 10 acres for a second dwelling vs. municipal sewer
+                  ADUs in town.
                 </p>
               </div>
 

@@ -16,6 +16,56 @@ export interface ArticleMarkdownRecord {
 }
 
 export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
+  "homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden": {
+    "slug": "homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden",
+    "title": "Homes with ADUs, Guest Houses & In-Law Suites in Coeur d’Alene, Post Falls & Hayden: 2026–2027 Zoning, Shop Apartments & the 10-Acre Septic Trap",
+    "excerpt": "Why Zillow and public MLS checkboxes miss 80% of North Idaho ADU & shop-apartment homes, how Idaho’s 2026 SB 1354 rewrote city ADU rules (1,000+ sq ft / 75% by right), why Rathdrum Prairie Aquifer septic requires 10 acres for an ALU, and SRES® zero-step casita checks.",
+    "category": "Multi-Gen & ADU · SRES®",
+    "date": "December 2, 2026",
+    "publishedIso": "2026-12-02T15:15:00-08:00",
+    "modifiedIso": "2026-12-02T15:15:00-08:00",
+    "headings": [
+      "1. Why Zillow & Public MLS Portals Miss 80% of North Idaho ADU & In-Law Homes",
+      "2. 2026–2027 North Idaho ADU & Secondary Dwelling Rules by Jurisdiction (Post-SB 1354 vs. the 10-Acre Aquifer Trap)",
+      "3. Three Real Active Kootenai County ADU & Guest-House Archetypes ($985K–$1.65M)",
+      "4. The SRES® Multi-Generational Walk-Through & Permit Audit (5 Checks Before Removing Contingencies)",
+      "Primary Sources, Statutory Citations & Scope"
+    ],
+    "paragraphs": [
+      "More relocating households than ever are pooling two generations of home equity into one North Idaho purchase — bringing aging parents into a ground-floor casita, setting up an independent apartment beside a heated RV shop, or adding a legal carriage house in town. Yet between broken MLS portal filters , Idaho’s new 2026 statewide ADU statute (Senate Bill 1354) , and Panhandle Health District’s 10-acre aquifer septic rule , what looks simple in a listing photo can make or break your $850,000-to-$1.8M+ contract.",
+      "Every week, families relocating from California, Western Washington, Arizona, and Oregon call me with a clear two-generation brief: “We want to sell two homes, combine $900,000 to $1.6M+ in equity, and buy one property in Coeur d’Alene , Post Falls , or Hayden with a real guest house, detached casita, shop apartment, or full in-law suite.”",
+      "Then they open Zillow, Redfin, or a standard brokerage IDX search — and hit a brick wall. Either the search returns three homes across the entire county, or it dumps 700+ ordinary split-levels with a wet bar in the basement into their inbox. Below is why public portals miss roughly 80% of North Idaho’s real ADU inventory, how Idaho’s July 2026 SB 1354 law rewrote city ADU rights, why buying 2 to 5 acres on the Prairie to “build a guest house later” fails septic review , and three live MLS archetypes you can tour right now.",
+      "On December 2, 2026, we audited every single filter inside the public Coeur d’Alene MLS / kvCORE Advanced Search interface across all 726 active and coming-soon Single-Family listings in Kootenai County . Here is what happens behind the scenes when you try to search on your own:",
+      "While I run custom backend Coeur d’Alene MLS remark sweeps for my clients catching every variation of “casita,” “carriage house,” “second kitchen,” “living quarters,” “ADU,” and “mother-in-law,” you can browse both of our verified live Kootenai County IDX feeds right now:",
+      "In North Idaho, whether you can legally build, convert, or rent out a second living unit depends on one boundary question first : are you on incorporated municipal sewer (Coeur d’Alene, Post Falls, Hayden) or individual septic over the Spokane Valley–Rathdrum Prairie Aquifer (Dalton Gardens and unincorporated Kootenai County)?"
+    ],
+    "faqs": [
+      {
+        "q": "Why can’t I filter for ADUs, casitas, or in-law suites on Zillow or North Idaho MLS portals?",
+        "a": "Public North Idaho IDX portals — including kvCORE’s 42 Advanced Search checkboxes — do not have a dedicated ADU, Casita, or Mother-in-Law checkbox, and typing “ADU” into a public keyword box fails to tokenize (returning all 726 active Kootenai County single-family listings unfiltered on our December 2, 2026 audit). Worse, the underlying Coeur d’Alene MLS sub-fields are split and under-used: “Other Structures = Guest House” surfaces 27 active homes across Kootenai County, while “Interior Amenities = In-Law Floorplan” catches just 1 listing. Roughly four out of five true multi-generational homes hide inside free-text agent remarks (“carriage house,” “shop with living quarters,” “second kitchen,” “separate entrance”), which requires a custom backend MLS remarks search."
+      },
+      {
+        "q": "How did Idaho Senate Bill 1354 (Idaho Code § 67-6541) change ADU rules in Coeur d’Alene, Post Falls, and Hayden?",
+        "a": "Effective July 1, 2026 (with a February 1, 2027 deadline for covered cities to update local ordinances), Idaho Senate Bill 1354 enacted Idaho Code § 67-6541, setting a statewide pro-property-rights floor for municipal Accessory Dwelling Units. Covered cities such as Coeur d’Alene, Post Falls, and Hayden can no longer cap an ADU below 1,000 square feet or 75% of the primary residence’s floor area (whichever is larger), can no longer force the property owner to live on-site permanently (ending historic owner-occupancy mandates), and must approve qualifying ADUs administratively (“by right”) without discretionary public hearings. However, SB 1354 does NOT override private subdivision HOA CC&Rs!"
+      },
+      {
+        "q": "Can I build a detached guest house or shop apartment on 2 or 5 acres in Rathdrum, Hayden, or Dalton Gardens?",
+        "a": "Over the Spokane Valley–Rathdrum Prairie Sole-Source Aquifer, usually NO — and this is the #1 costly surprise for out-of-state acreage buyers. While Kootenai County Code § 8.4.301 allows an Accessory Living Unit (ALU) up to 1,000 sq ft or 50% of the primary home’s habitable area (excluding shop bays behind an 8-ft+ door), Panhandle Health District enforces a strict septic density rule of 1 dwelling unit per 5 acres over the aquifer. Because a full ALU with a kitchen and sewage hookup counts as a second dwelling unit, you generally need at least 10 ACRES (5 acres for the main home + 5 acres for the ALU) on septic over the aquifer. On 2-to-5-acre parcels, look outside the aquifer boundary in foothills pockets like Cougar Gulch, Hayden Lake hills, Wolf Lodge, or Bonner County where soil/perc conditions govern."
+      },
+      {
+        "q": "Do HOA CC&Rs still block ADUs and guest houses in North Idaho after SB 1354?",
+        "a": "Yes. Idaho Code § 67-6541 restricts municipal governments, not private homeowner associations. Under Idaho’s Homeowner’s Association Act (Idaho Code § 55-3212), an HOA cannot retroactively add a brand-new ADU ban against an existing owner without that owner’s written consent, but pre-existing recorded CC&Rs that already prohibit detached guest houses, second kitchens, or non-family occupancy when you buy the lot remain 100% enforceable. Most post-1995 subdivisions in Coeur d’Alene, Post Falls, and Hayden ban detached living quarters unless specifically platted for carriage houses (such as select alleys in Mill River or Midtown)."
+      },
+      {
+        "q": "What is the biggest layout mistake families make when buying a home for aging parents in North Idaho?",
+        "a": "Buying an above-garage carriage loft with 14 to 16 stairs. As a certified Seniors Real Estate Specialist® (SRES®), I love above-garage apartments for adult children, visiting grandkids, or long-term rental income — but carrying groceries up 15 steps in January snow or recovering from a knee or hip replacement at Northwest Specialty Hospital quickly turns an upstairs loft into an obstacle. For parents in their 70s and 80s, prioritize a zero-step ground-floor detached casita, a ground-level wing beside a heated shop, or a main-floor internal suite with 36-inch doors, a curbless walk-in shower, and its own heating/cooling zone."
+      },
+      {
+        "q": "How do appraisers and lenders value a North Idaho home with a guest house or shop apartment?",
+        "a": "Under Fannie Mae and conventional lending guidelines, finished square footage in a detached guest house or shop apartment cannot simply be added to the main house’s Gross Living Area (GLA). Instead, the appraiser values the primary home on main-house GLA and values a permitted ADU as a separate line-item adjustment supported by comparable sales with similar legal accessory units. Unpermitted “bonus-room kitchens” or unpermitted septic tie-ins often receive minimal or zero appraisal contributory value and can trigger lender underwriting conditions — another reason verifying building permits, sewer ERU taps, and Panhandle Health septic bedroom capacity during inspection is essential."
+      }
+    ]
+  },
   "honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide": {
     "slug": "honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide",
     "title": "Honeysuckle Glade in Hayden, Idaho: Independent Buyer’s Guide to Timbered Ridge Floor Plans, 0.10-Acre Lots & HOA Reality",

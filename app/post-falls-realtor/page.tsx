@@ -153,6 +153,10 @@ const GOAL_MATRIX = [
         label: '55+ & Single-Level New Construction in Post Falls',
         href: '/articles/55-plus-single-level-new-construction-post-falls-idaho',
       },
+      {
+        label: 'Homes with ADUs, Guest Houses & In-Law Suites (SRES®)',
+        href: '/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden',
+      },
     ],
   },
   {

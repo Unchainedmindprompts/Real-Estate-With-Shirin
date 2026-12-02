@@ -570,7 +570,17 @@ export default function ShopsAndRvGaragesHwy95NorthPage() {
                   <strong>over 400 sq ft up to 1,080 sq ft</strong> (no sewage) require a{' '}
                   <strong>Small Structure Permit</strong>; and any shop{' '}
                   <strong>over 1,080 sq ft</strong> — or any structure with plumbing/sewage utilities or
-                  habitable ADU quarters — requires a <strong>full Building Location Permit</strong>.
+                  habitable ADU quarters — requires a <strong>full Building Location Permit</strong> (if
+                  you are planning a heated shop with living quarters or a detached guest casita for
+                  family, see our{' '}
+                  <Link
+                    href="/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden"
+                    className="text-[#8B5416] hover:underline font-medium"
+                  >
+                    North Idaho ADU, Guest House &amp; Shop-Apartment Guide
+                  </Link>{' '}
+                  comparing Kootenai County’s 10-acre aquifer septic rule against off-aquifer timbered
+                  parcels).
                 </li>
                 <li>
                   <strong className="text-[#1C1A17]">

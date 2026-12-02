@@ -474,7 +474,11 @@ export default function PrairiePropertyArticlePage() {
                 ))}
               </div>
               <p className="mb-10">
-                On a wooded 5-acre parcel with a stream running along the back boundary, those setbacks can eat up usable area surprisingly fast. I&apos;ve walked properties where the only viable drainfield location was 200 feet from where the buyer wanted the house — which then drives up trenching and pumping costs. This is exactly the kind of constraint that doesn&apos;t show up in an MLS photo.
+                On a wooded 5-acre parcel with a stream running along the back boundary, those setbacks can eat up usable area surprisingly fast. I&apos;ve walked properties where the only viable drainfield location was 200 feet from where the buyer wanted the house — which then drives up trenching and pumping costs. Even more important for multi-generational buyers: because Panhandle Health District requires <strong>5.0 acres per dwelling unit on septic over the Spokane Valley–Rathdrum Prairie Aquifer</strong>, permitting a primary residence <em>plus</em> a detached guest house or shop apartment (ALU) over the aquifer requires a <strong>10.0-acre minimum parcel</strong> (see our{' '}
+                <Link href="/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden" className="text-[#8B5416] hover:underline font-medium">
+                  North Idaho ADU, Guest House &amp; Shop-Apartment Guide
+                </Link>{' '}
+                for city sewer vs. 10-acre aquifer and off-aquifer foothill rules).
               </p>
 
               <h3 className="font-cormorant text-2xl text-[#1C1A17] mt-10 mb-4 font-semibold">

@@ -377,7 +377,11 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                   <strong className="text-[#1C1A17]">When Trutina 55+ wins:</strong> You want neighbors in a similar stage of life, quieter daytime streets, built-in social connection around the planned Future Lodge, and Greenstone’s Cottage Collection maintenance setup (lawn care and partial snow removal baked into neighborhood operations).
                 </li>
                 <li>
-                  <strong className="text-[#1C1A17]">When an all-ages single-level rancher wins:</strong> You want a 3-car or RV garage (Trutina’s published plans max out at 1- or 2-car garages), you have a younger adult child or caregiver under age thresholds who may live with you long-term (55+ CC&amp;Rs typically cap minimum household member ages and guest-stay lengths), or you want your future estate/resale open to 100% of Post Falls buyers rather than only 55+ households.
+                  <strong className="text-[#1C1A17]">When an all-ages single-level rancher wins:</strong> You want a 3-car or RV garage (Trutina’s published plans max out at 1- or 2-car garages), you have a younger adult child or caregiver under age thresholds who may live with you long-term (55+ CC&amp;Rs typically cap minimum household member ages and guest-stay lengths — if you are pooling equity across two generations, also read our{' '}
+                  <Link href="/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden" className="text-[#8B5416] hover:underline font-medium">
+                    North Idaho ADU, Guest House &amp; In-Law Suite Guide
+                  </Link>
+                  ), or you want your future estate/resale open to 100% of Post Falls buyers rather than only 55+ households.
                 </li>
               </ul>
 

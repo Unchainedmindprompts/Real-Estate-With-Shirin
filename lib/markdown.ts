@@ -497,6 +497,7 @@ Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootena
 - **Riverstone, Bellerive & Waterfront:** Spokane River boardwalk condos/townhomes and Lake Coeur d'Alene dock/waterfront estates.
 
 Related guides:
+- [Homes with ADUs, Guest Houses & In-Law Suites in Coeur d'Alene, Post Falls & Hayden](${BASE_URL}/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden)
 - [Homes with Shops & RV Garages in Coeur d'Alene, Dalton Gardens & Hayden](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens)
 - [Coeur d'Alene vs. Post Falls vs. Hayden vs. Rathdrum vs. Sandpoint](${BASE_URL}/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint)
 - [When to Move to Coeur d'Alene: Month-by-Month Buyer Guide](${BASE_URL}/articles/when-to-move-coeur-dalene-month-by-month-buyer-guide)

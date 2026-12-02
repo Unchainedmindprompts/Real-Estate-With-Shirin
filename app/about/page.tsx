@@ -166,6 +166,9 @@ export default function AboutPage() {
               <Link className="ed-link-underlined" href="/post-falls-realtor">
                 Post Falls REALTOR® Hub <span aria-hidden="true">→</span>
               </Link>
+              <Link className="ed-link-underlined" href="/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden">
+                Multi-Gen &amp; ADU Guide (SRES®) <span aria-hidden="true">→</span>
+              </Link>
               <Link className="ed-link-underlined" href="/buyers">
                 Explore Buyer Representation <span aria-hidden="true">→</span>
               </Link>

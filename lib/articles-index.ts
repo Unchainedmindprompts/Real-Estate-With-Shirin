@@ -11,6 +11,16 @@ export interface ArticleEntry {
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    "href": "/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden",
+    "title": "Homes with ADUs, Guest Houses & In-Law Suites in Coeur d\u2019Alene, Post Falls & Hayden: 2026\u20132027 Zoning, Shop Apartments & the 10-Acre Septic Trap",
+    "excerpt": "Why Zillow and public MLS checkboxes miss 80% of North Idaho ADU & shop-apartment homes, how Idaho\u2019s 2026 SB 1354 rewrote city ADU rules (1,000+ sq ft / 75% by right), why Rathdrum Prairie Aquifer septic requires 10 acres for an ALU, and SRES\u00ae zero-step casita checks.",
+    "category": "Buyer Guides",
+    "rawCategory": "Multi-Gen & ADU \u00b7 SRES\u00ae",
+    "readTime": "14 min read",
+    "date": "December 2, 2026",
+    "badge": "New \u2014 December 2026"
+  },
+  {
     "href": "/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide",
     "title": "Honeysuckle Glade in Hayden, Idaho: Independent Buyer\u2019s Guide to Timbered Ridge Floor Plans, 0.10-Acre Lots & HOA Reality",
     "excerpt": "Independent buyer-side guide to Honeysuckle Glade in Hayden, ID: comparing Fernwood & Fernwood II ($579,000 + $10,000 Phase 1 builder incentive), 8 open Block C Phase 2 lots, turnkey yard inclusions, 0.10-acre RV limits, and the $310/mo 2008 condo HOA distinction.",

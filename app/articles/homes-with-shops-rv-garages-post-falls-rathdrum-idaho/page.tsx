@@ -502,9 +502,13 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                   The North Idaho Shop &amp; RV-Bay Inspection Checklist
                 </p>
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed">
-                  <strong className="text-[#F5EFE6]">1. Pull the Panhandle Health septic &amp; reserve-drainfield map:</strong> On rural Rathdrum and Post Falls acreage over the Spokane Valley–Rathdrum Prairie Aquifer, every septic permit designates both a primary drainfield and a 100% replacement reserve area. You cannot pour a shop slab or pave an RV pad over that reserve zone — read our{' '}
-                  <Link href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#8B5416] hover:underline">
+                  <strong className="text-[#F5EFE6]">1. Pull the Panhandle Health septic &amp; reserve-drainfield map (and watch the 10-acre shop-apartment rule):</strong> On rural Rathdrum and Post Falls acreage over the Spokane Valley–Rathdrum Prairie Aquifer, every septic permit designates both a primary drainfield and a 100% replacement reserve area — and adding a full living-quarters apartment (ALU) inside a shop on septic over the aquifer requires a <strong>10-acre minimum parcel</strong> (5 acres main home + 5 acres ALU). Read both our{' '}
+                  <Link href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#C4842A] hover:underline">
                     Prairie wells &amp; septic guide
+                  </Link>{' '}
+                  and our{' '}
+                  <Link href="/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden" className="text-[#C4842A] hover:underline font-semibold">
+                    North Idaho ADU, Guest House &amp; Shop-Apartment Guide
                   </Link>.
                 </p>
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed">
