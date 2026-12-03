@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 const SLUG = 'buying-north-idaho-home-from-out-of-state'
 const BASE_URL = 'https://www.realestatewithshirin.com'
@@ -78,6 +78,53 @@ const articleSchema = {
       { '@type': 'AdministrativeArea', name: 'Bonner County', sameAs: 'https://en.wikipedia.org/wiki/Bonner_County,_Idaho', containedInPlace: { '@type': 'State', name: 'Idaho' } },
     ],
   },
+  mentions: [
+    placeStub('coeurDalene'),
+    placeStub('postFalls'),
+    placeStub('hayden'),
+    placeStub('rathdrum'),
+    placeStub('sandpoint'),
+    placeStub('kootenai'),
+    placeStub('bonner'),
+    {
+      '@type': 'Legislation',
+      name: 'Idaho Code § 28-50-107 — Uniform Electronic Transactions Act',
+      legislationIdentifier: 'Idaho Code § 28-50-107',
+      url: 'https://legislature.idaho.gov/statutesrules/idstat/Title28/T28CH50/SECT28-50-107/',
+    },
+    {
+      '@type': 'Legislation',
+      name: 'Idaho Code § 51-114A — Remote Online Notarization',
+      legislationIdentifier: 'Idaho Code § 51-114A',
+      url: 'https://legislature.idaho.gov/statutesrules/idstat/Title51/T51CH1/SECT51-114A/',
+    },
+    {
+      '@type': 'Legislation',
+      name: 'Idaho Code § 54-2085 — Real Estate Agency Disclosure',
+      legislationIdentifier: 'Idaho Code § 54-2085',
+      url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Panhandle Health District',
+      url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho Department of Water Resources (IDWR)',
+      url: 'https://idwr.idaho.gov/wells/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho State Tax Commission',
+      url: 'https://tax.idaho.gov/taxes/property/homeowners/exemption/',
+    },
+    {
+      '@type': 'Place',
+      name: 'Spokane Valley–Rathdrum Prairie Aquifer',
+      sameAs: 'https://en.wikipedia.org/wiki/Spokane_Valley%E2%80%93Rathdrum_Prairie_Aquifer',
+    },
+  ],
   citation: [
     { '@type': 'Legislation', name: 'Idaho Code §28-50-107 — Uniform Electronic Transactions Act (electronic signatures valid)', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title28/T28CH50/SECT28-50-107/' },
     { '@type': 'Legislation', name: 'Idaho Code §51-114A — Remote Online Notarization', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title51/T51CH1/SECT51-114A/' },

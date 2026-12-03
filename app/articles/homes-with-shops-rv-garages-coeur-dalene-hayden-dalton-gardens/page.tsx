@@ -47,21 +47,23 @@ const sources = [
   },
   {
     label:
-      'City of Dalton Gardens Municipal Code & Planning Standards (checked November 2026): residential zoning caps total parcel lot coverage at 40% (counting principal residence, accessory shops/outbuildings, and paved driveways/patios), restricts residential accessory building height to 25 feet or 2 stories, requires structural building permits above 200 sq ft, and prohibits building over Dalton Gardens Irrigation District (DGID) pipeline easements',
-    url: 'https://www.daltongardens.gov/',
-    ownIdx: false,
+      'City of Dalton Gardens Municipal Code & Planning Standards (checked December 2026): residential zoning caps total parcel lot coverage at 40% (counting principal residence, accessory shops/outbuildings, and paved driveways/patios), restricts residential accessory building height to 25 feet or 2 stories, requires structural building permits above 200 sq ft, and prohibits building over Dalton Gardens Irrigation District (DGID) pipeline easements',
+    url: 'https://daltongardens.govoffice.com/',
   },
   {
     label:
-      'Kootenai County Community Development — Building & Snow-Load Engineering Standards (checked November 2026): accessory structures over 200 sq ft in unincorporated Kootenai County require structural building permits and compliance with parcel-specific ground/roof snow-load zones derived from University of Idaho snow-load guidelines',
+      'Kootenai County Community Development — Building & Snow-Load Engineering Standards (checked December 2026): accessory structures over 200 sq ft in unincorporated Kootenai County require structural building permits and compliance with parcel-specific ground/roof snow-load zones derived from University of Idaho snow-load guidelines',
     url: 'https://www.kcgov.us/196/Community-Development',
-    ownIdx: false,
   },
   {
     label:
-      'Panhandle Health District — Subsurface Sewage & Aquifer Protection Rules (checked November 2026): parcels outside municipal sewer over the Spokane Valley–Rathdrum Prairie Aquifer must preserve both an active drainfield and an unencumbered 100% replacement reserve drainfield area',
-    url: 'https://panhandlehealthdistrict.org/environmental-health/land-development-and-sewage/',
-    ownIdx: false,
+      'Panhandle Health District — Septic Permits & Aquifer Protection Rules (checked December 2026): parcels outside municipal sewer over the Spokane Valley–Rathdrum Prairie Aquifer must preserve both an active drainfield and an unencumbered 100% replacement reserve drainfield area',
+    url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/',
+  },
+  {
+    label:
+      'Idaho Department of Environmental Quality (DEQ) — Spokane Valley–Rathdrum Prairie Sole-Source Aquifer Groundwater Protection Boundary (checked December 2026)',
+    url: 'https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/',
   },
 ]
 
@@ -271,6 +273,43 @@ const articleSchema = {
     placeStub('rathdrum'),
     placeStub('sandpoint'),
     placeStub('kootenai'),
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'West Cliff Homes',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Timbered Ridge Homes',
+      url: 'https://timberedridge.com/communities/trail-creek-estates/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'City of Dalton Gardens',
+      url: 'https://daltongardens.govoffice.com/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Kootenai County Community Development',
+      url: 'https://www.kcgov.us/196/Community-Development',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Panhandle Health District',
+      url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/',
+    },
+    {
+      '@type': 'Place',
+      name: 'Wyoming Estates, Hayden, Idaho',
+    },
+    {
+      '@type': 'Place',
+      name: 'Trail Creek Estates, Hayden, Idaho',
+    },
+    {
+      '@type': 'Place',
+      name: 'Spokane Valley–Rathdrum Prairie Aquifer',
+      sameAs: 'https://en.wikipedia.org/wiki/Spokane_Valley%E2%80%93Rathdrum_Prairie_Aquifer',
+    },
   ],
   citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
@@ -806,7 +845,16 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               </ul>
 
               <p className="mb-8">
-                When we audited live Coeur d’Alene MLS inventory filtering for active single-family
+                When we audited{' '}
+                <a
+                  href={IDX_SHOP_LOT_CANDIDATES_COEUR_DALENE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  live Coeur d’Alene MLS inventory
+                </a>{' '}
+                filtering for active single-family
                 homes on <strong>0.25+ acres</strong>, all of Coeur d’Alene returned just{' '}
                 <strong>28 listings</strong> (starting at $499,000) — clustered almost entirely on older
                 mid-century county islands, Nettleton Gulch / Canfield foothill slopes, and East Coeur
@@ -880,8 +928,16 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
 
               <p className="mb-6">
                 Because classic Dalton Gardens tracts are not governed by a private subdivision HOA,
-                out-of-state buyers sometimes assume “anything goes.” In reality, Dalton Gardens is its
-                own incorporated municipality, and planning a new shop — or verifying an existing one
+                out-of-state buyers sometimes assume “anything goes.” In reality,{' '}
+                <a
+                  href="https://daltongardens.govoffice.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  Dalton Gardens is its own incorporated municipality
+                </a>
+                , and planning a new shop — or verifying an existing one
                 during inspection — requires checking four city-specific rules:
               </p>
 
@@ -922,15 +978,33 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                   <strong className="text-[#F5EFE6]">
                     4. Septic Primary &amp; 100% Reserve Drainfield Footprint:
                   </strong>{' '}
-                  Dalton Gardens homes run on individual septic systems over the aquifer rather than
+                  Dalton Gardens homes run on individual septic systems over the{' '}
+                  <a
+                    href="https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#C4842A] hover:underline"
+                  >
+                    Spokane Valley–Rathdrum Prairie Aquifer
+                  </a>{' '}
+                  rather than
                   Coeur d’Alene municipal sewer. Request the{' '}
+                  <a
+                    href="https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#C4842A] hover:underline"
+                  >
+                    Panhandle Health District septic permit record
+                  </a>{' '}
+                  (and see our{' '}
                   <Link
                     href="/articles/buying-property-prairie-wells-septic-roads"
                     className="text-[#C4842A] hover:underline"
                   >
-                    Panhandle Health District septic site map
-                  </Link>{' '}
-                  on day one so you know exactly where both the active drainfield and protected 100%
+                    Prairie wells &amp; septic guide
+                  </Link>
+                  ) on day one so you know exactly where both the active drainfield and protected 100%
                   replacement area sit — and if you also want a detached guest house or living
                   quarters inside your shop, read our{' '}
                   <Link
@@ -983,7 +1057,15 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               <p className="mb-6">
                 For buyers looking to custom-build on a wider half-acre lot in Hayden, semi-custom
                 builder <strong>Timbered Ridge Homes</strong> develops{' '}
-                <strong>Trail Creek Estates</strong> off Ramsey Road and W Dakota Avenue (1455 W Dakota
+                <a
+                  href="https://timberedridge.com/communities/trail-creek-estates/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Trail Creek Estates
+                </a>{' '}
+                off Ramsey Road and W Dakota Avenue (1455 W Dakota
                 Ave, Hayden) on roughly <strong>half-acre lots</strong> with custom options for{' '}
                 <strong>attached or detached shops and Accessory Dwelling Units (ADUs)</strong>,
                 alongside its <strong>Ridge Series</strong> (2,221–3,401 sq ft, standard{' '}
@@ -1096,7 +1178,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                       <a
                         href={source.url}
                         target="_blank"
-                        rel={source.ownIdx ? 'noopener noreferrer' : 'nofollow noopener noreferrer'}
+                        rel="noopener noreferrer"
                         className="text-sm text-[#8B5416] hover:underline"
                       >
                         {source.label}

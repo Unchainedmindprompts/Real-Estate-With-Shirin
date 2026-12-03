@@ -40,9 +40,24 @@ const faqs = [
   { q: 'Should I sell my Washington home before buying in North Idaho?', a: 'That depends on whether you need the sale proceeds to qualify or close and how much overlap you can comfortably carry. Ask your lender to compare buying after the sale with any approved contingent or overlapping purchase plan. Build in temporary housing or storage options if the two closings do not line up.' },
 ]
 
+const mentions = [
+  { '@type': 'State', name: 'Washington', sameAs: 'https://en.wikipedia.org/wiki/Washington_(state)' },
+  { '@type': 'City', name: 'Spokane', sameAs: 'https://en.wikipedia.org/wiki/Spokane,_Washington' },
+  { '@type': 'City', name: 'Seattle', sameAs: 'https://en.wikipedia.org/wiki/Seattle' },
+  {
+    '@type': 'Legislation',
+    name: 'Washington Engrossed Substitute Senate Bill 6346 (2026)',
+    legislationIdentifier: 'ESSB 6346',
+    url: 'https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6346-S.SL.htm',
+  },
+  { '@type': 'GovernmentOrganization', name: 'Washington State Department of Transportation (WSDOT)', url: 'https://wsdot.com/Travel/Real-time/Map/' },
+  { '@type': 'GovernmentOrganization', name: 'Idaho Transportation Department', url: 'https://511.idaho.gov/' },
+  { '@type': 'GovernmentOrganization', name: 'Idaho Department of Insurance', url: 'https://doi.idaho.gov/consumers/home-renters-insurance/' },
+]
+
 export default function WashingtonRelocationPage() {
   return (
-    <RelocationGuide {...guide} faqs={faqs} sources={sources}>
+    <RelocationGuide {...guide} faqs={faqs} sources={sources} mentions={mentions}>
       <div className="bg-[#F5EFE6] border-l-4 border-[#C4842A] p-6 mb-8">
         <p className="!mb-0"><strong>Start with the workday, then the house.</strong> A move across the Spokane–Post Falls state line is a different decision from a move out of Seattle or another western Washington city. Set your work arrangement, total ownership budget, and home-sale plan first. Then use those answers to choose which North Idaho locations to tour.</p>
       </div>

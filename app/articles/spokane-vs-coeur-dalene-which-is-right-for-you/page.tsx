@@ -76,6 +76,22 @@ const articleSchema = {
   keywords: ["Spokane vs Coeur d'Alene", 'Post Falls vs Spokane', 'Idaho home Spokane job', 'Idaho vs Washington taxes', 'North Idaho relocation'],
   articleSection: 'Relocation Guide',
   about: [placeStub('coeurDalene'), placeStub('postFalls'), { '@type': 'City', name: 'Spokane', sameAs: 'https://en.wikipedia.org/wiki/Spokane,_Washington' }],
+  mentions: [
+    placeStub('coeurDalene'),
+    placeStub('postFalls'),
+    placeStub('kootenai'),
+    { '@type': 'City', name: 'Spokane', sameAs: 'https://en.wikipedia.org/wiki/Spokane,_Washington' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho State Tax Commission', url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/online-guide/' },
+    { '@type': 'GovernmentOrganization', name: 'Washington Department of Revenue', url: 'https://dor.wa.gov/book/export/html/1169' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho Transportation Department', url: 'https://511.idaho.gov/' },
+    { '@type': 'GovernmentOrganization', name: 'Washington State Department of Transportation (WSDOT)', url: 'https://wsdot.com/Travel/Real-time/Map/' },
+    {
+      '@type': 'Legislation',
+      name: 'Washington Engrossed Substitute Senate Bill 6346 (2026)',
+      legislationIdentifier: 'ESSB 6346',
+      url: 'https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6346-S.SL.htm',
+    },
+  ],
   citation: sources.map((source) => ({ '@type': 'WebPage', name: source.label, url: source.url })),
 }
 

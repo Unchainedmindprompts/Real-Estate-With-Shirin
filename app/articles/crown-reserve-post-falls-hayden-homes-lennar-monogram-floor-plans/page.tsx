@@ -154,7 +154,31 @@ const articleSchema = {
   wordCount: 2150,
   about: [placeStub('postFalls')],
   spatialCoverage: placeStub('kootenai'),
-  mentions: [placeStub('postFalls'), placeStub('rathdrum'), placeStub('coeurDalene'), placeStub('kootenai')],
+  mentions: [
+    placeStub('postFalls'),
+    placeStub('rathdrum'),
+    placeStub('coeurDalene'),
+    placeStub('kootenai'),
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Hayden Homes',
+      url: 'https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls/crown-reserve',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Lennar',
+      url: 'https://www.lennar.com/new-homes/idaho/inland-northwest/post-falls/crown-reserve',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Monogram Homes',
+      url: 'https://www.monogrambuilt.com/',
+    },
+    {
+      '@type': 'Place',
+      name: 'Crown Reserve, Post Falls, Idaho',
+    },
+  ],
   citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 
@@ -331,7 +355,24 @@ export default function CrownReservePostFallsComparisonPage() {
                 1. Hayden Homes at Crown Reserve ($414,990+ · Widest Footprint Range)
               </h2>
               <p className="mb-6">
-                Hayden Homes anchors the broadest square-footage range in Crown Reserve, spanning <strong>1,323 to 3,195 square feet</strong> with 3 to 5 bedrooms, 2 to 3 bathrooms, and 2- to 3-car garages starting at <strong>$414,990</strong> (checked November 23, 2026). Unlike Lennar’s section next door, Hayden builds <strong>both single-level ranchers and two-story family plans</strong>.
+                <a
+                  href="https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls/crown-reserve"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Hayden Homes
+                </a>{' '}
+                anchors the broadest square-footage range in Crown Reserve, spanning <strong>1,323 to 3,195 square feet</strong> with 3 to 5 bedrooms, 2 to 3 bathrooms, and 2- to 3-car garages starting at <strong>$414,990</strong> (checked November 23, 2026, alongside{' '}
+                <a
+                  href={IDX_NEW_CONSTRUCTION_POST_FALLS}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  37 active Post Falls new builds on the MLS
+                </a>
+                ). Unlike Lennar’s section next door, Hayden builds <strong>both single-level ranchers and two-story family plans</strong>.
               </p>
               <p className="mb-8">
                 For buyers on a 30-to-60-day relocation clock, Hayden listed <strong>14 quick-move-in homes</strong> in Crown Reserve during our late-November audit, paired with its <em>Unwrap Your Savings</em> financing event (advertising a 3.99% first-year temporary FHA buydown converting to 5.99% permanent, or up to $20,000 toward select homes via its preferred lender). When evaluating a Hayden spec vs. presale, always check our{' '}
@@ -345,7 +386,15 @@ export default function CrownReservePostFallsComparisonPage() {
                 2. Lennar at Crown Reserve ($420,950–$492,950 · Bundled 2-Story Cottages)
               </h2>
               <p className="mb-6">
-                Lennar’s Crown Reserve lineup targets buyers who want predictable, all-in interior finishes under $500,000 without spending weeks at a design studio. Checked November 23, 2026, Lennar publishes five plans in Crown Reserve priced from <strong>$420,950 to $492,950</strong> (spanning <strong>1,526 to 2,196 sq ft</strong>, 3 to 4 bedrooms, and 2.5 baths — anchored by plans such as the 1,526 sq ft Willow).
+                <a
+                  href="https://www.lennar.com/new-homes/idaho/inland-northwest/post-falls/crown-reserve"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Lennar’s Crown Reserve lineup
+                </a>{' '}
+                targets buyers who want predictable, all-in interior finishes under $500,000 without spending weeks at a design studio. Checked November 23, 2026, Lennar publishes five plans in Crown Reserve priced from <strong>$420,950 to $492,950</strong> (spanning <strong>1,526 to 2,196 sq ft</strong>, 3 to 4 bedrooms, and 2.5 baths — anchored by plans such as the 1,526 sq ft Willow).
               </p>
               <p className="mb-8">
                 Two practical details matter here before you tour: first, <strong>every one of Lennar’s five published Crown Reserve floor plans is a two-story home</strong>. If you are downsizing or prioritizing main-floor primary-suite living, jump to Hayden’s 1-story plans, Monogram’s park enclave, or read our{' '}
@@ -363,7 +412,16 @@ export default function CrownReservePostFallsComparisonPage() {
                 3. Monogram Homes Park Enclave ($559,999+ · Turnkey Yard + 32-Ft RV Bays)
               </h2>
               <p className="mb-6">
-                Regional Coeur d’Alene/Post Falls builder <strong>Monogram Homes</strong> builds a distinct <strong>19-homesite enclave around a central private park</strong> inside Crown Reserve, starting at <strong>$559,999+</strong> (with finished 1,761 sq ft Lexington specs around <strong>$629,999</strong>, checked November 24, 2026).
+                Regional Coeur d’Alene/Post Falls builder{' '}
+                <a
+                  href="https://www.monogrambuilt.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Monogram Homes
+                </a>{' '}
+                builds a distinct <strong>19-homesite enclave around a central private park</strong> inside Crown Reserve, starting at <strong>$559,999+</strong> (with finished 1,761 sq ft Lexington specs around <strong>$629,999</strong>, checked November 24, 2026).
               </p>
               <p className="mb-8">
                 Why do buyers step up into the mid-$500Ks and low-$600Ks in the same subdivision where Hayden and Lennar start near $415K–$421K? Three concrete reasons: (1) <strong>full front and backyard sod, underground irrigation, and white vinyl perimeter fencing are included standard</strong> rather than left as a $12,000–$22,000 post-closing cash project; (2) architectural single-level layouts like the <strong>Stratford (1,512 sq ft)</strong> and <strong>Lexington (1,761 sq ft)</strong>; and (3) <strong>oversized 3-car and optional 32-foot RV-garage bays</strong> rarely permitted in standard production tracts. (See our{' '}
@@ -426,7 +484,7 @@ export default function CrownReservePostFallsComparisonPage() {
                       <a
                         href={s.url}
                         target="_blank"
-                        rel={s.ownIdx ? 'noopener noreferrer' : 'nofollow noopener noreferrer'}
+                        rel="noopener noreferrer"
                         className="text-sm text-[#8B5416] hover:underline"
                       >
                         {s.label}

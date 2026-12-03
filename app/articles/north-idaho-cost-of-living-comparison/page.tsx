@@ -79,6 +79,21 @@ const articleSchema = {
   articleSection: 'North Idaho Buyer Guides',
   keywords: ['North Idaho cost of living', "Coeur d'Alene cost of living", 'North Idaho vs Spokane cost', 'North Idaho vs Seattle cost', 'North Idaho homeownership budget'],
   about: [placeStub('northIdaho'), placeStub('coeurDalene'), placeStub('postFalls'), placeStub('kootenai')],
+  mentions: [
+    placeStub('coeurDalene'),
+    placeStub('postFalls'),
+    placeStub('hayden'),
+    placeStub('rathdrum'),
+    placeStub('sandpoint'),
+    placeStub('kootenai'),
+    placeStub('bonner'),
+    { '@type': 'City', name: 'Spokane', sameAs: 'https://en.wikipedia.org/wiki/Spokane,_Washington' },
+    { '@type': 'City', name: 'Seattle', sameAs: 'https://en.wikipedia.org/wiki/Seattle' },
+    { '@type': 'GovernmentOrganization', name: 'U.S. Bureau of Economic Analysis (BEA)', url: 'https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area' },
+    { '@type': 'GovernmentOrganization', name: 'Consumer Financial Protection Bureau (CFPB)', url: 'https://www.consumerfinance.gov/owning-a-home/loan-estimate/' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho State Tax Commission', url: 'https://tax.idaho.gov/search-category/property-tax/homeowners/' },
+    { '@type': 'GovernmentOrganization', name: 'Washington Department of Revenue', url: 'https://dor.wa.gov/book/export/html/1169' },
+  ],
   citation: sources.map((source) => ({ '@type': 'WebPage', name: source.label, url: source.url })),
 }
 

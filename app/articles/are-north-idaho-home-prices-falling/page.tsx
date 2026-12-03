@@ -103,6 +103,10 @@ const articleSchema = {
     { '@type': 'City', name: 'Hayden', sameAs: 'https://en.wikipedia.org/wiki/Hayden,_Idaho', containedInPlace: { '@type': 'AdministrativeArea', name: 'Kootenai County', containedInPlace: { '@type': 'State', name: 'Idaho' } } },
     { '@type': 'City', name: 'Rathdrum', sameAs: 'https://en.wikipedia.org/wiki/Rathdrum,_Idaho', containedInPlace: { '@type': 'AdministrativeArea', name: 'Kootenai County', containedInPlace: { '@type': 'State', name: 'Idaho' } } },
     { '@type': 'City', name: 'Sandpoint', sameAs: 'https://en.wikipedia.org/wiki/Sandpoint,_Idaho', containedInPlace: { '@type': 'AdministrativeArea', name: 'Bonner County', containedInPlace: { '@type': 'State', name: 'Idaho' } } },
+    { '@type': 'Organization', name: 'Coeur d’Alene Regional REALTORS®', url: 'https://www.cdarealtors.com/' },
+    { '@type': 'Organization', name: 'National Association of REALTORS®', url: 'https://www.nar.realtor/' },
+    { '@type': 'GovernmentOrganization', name: 'Federal Housing Finance Agency (FHFA)', url: 'https://www.fhfa.gov/' },
+    { '@type': 'Organization', name: 'Freddie Mac Primary Mortgage Market Survey', url: 'https://www.freddiemac.com/pmms' },
   ],
   citation: sources.map((source) => ({ '@type': 'WebPage', name: source.label, url: source.url })),
 }

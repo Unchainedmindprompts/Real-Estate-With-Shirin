@@ -150,6 +150,46 @@ const articleSchema = {
     placeStub('coeurDalene'),
     placeStub('kootenai'),
     placeStub('bonner'),
+    {
+      '@type': 'Organization',
+      name: 'Coeur d’Alene Regional REALTORS®',
+      url: 'https://www.cdarealtors.com/',
+    },
+    {
+      '@type': 'Organization',
+      name: 'Freddie Mac Primary Mortgage Market Survey',
+      url: 'https://www.freddiemac.com/pmms',
+    },
+    {
+      '@type': 'Organization',
+      name: 'Federal Reserve Economic Data (FRED)',
+      url: 'https://fred.stlouisfed.org/',
+    },
+    {
+      '@type': 'Organization',
+      name: 'National Association of Home Builders (NAHB)',
+      url: 'https://www.nahb.org/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho State Tax Commission',
+      url: 'https://tax.idaho.gov/taxes/property/homeowners/exemption/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Panhandle Health District',
+      url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho Department of Water Resources (IDWR)',
+      url: 'https://idwr.idaho.gov/wells/well-construction/',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Greenstone Homes',
+      url: 'https://greenstonehomes.com/community/coeur-dalene-place',
+    },
   ],
   citation: [
     { '@type': 'WebPage', name: 'Coeur d’Alene Regional REALTORS® Kootenai County Market Statistics, July 2026', url: 'https://www.cdarealtors.com/wp-content/uploads/sites/918/2026/08/K1Jul2026.png' },

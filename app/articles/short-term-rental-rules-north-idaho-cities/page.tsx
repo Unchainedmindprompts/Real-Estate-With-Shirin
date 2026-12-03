@@ -99,6 +99,9 @@ const articleSchema = {
       sameAs: 'https://en.wikipedia.org/wiki/Sandpoint,_Idaho',
       containedInPlace: { '@type': 'AdministrativeArea', name: 'Bonner County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
     },
+    { '@type': 'Legislation', name: 'Idaho House Bill 583 (2026) — Short-Term Rental Permit Preemption', legislationIdentifier: 'HB 583', url: 'https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0583.pdf' },
+    { '@type': 'Legislation', name: 'Idaho Code § 67-6539 — Short-Term Rental Regulation Limits', legislationIdentifier: 'Idaho Code § 67-6539', url: 'https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0583.pdf' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho State Tax Commission', url: 'https://tax.idaho.gov/taxes/taxes-on-sales/travel-and-convention-tax/' },
   ],
   spatialCoverage: {
     '@type': 'AdministrativeArea',
@@ -131,6 +134,9 @@ const articleSchema = {
       sameAs: 'https://en.wikipedia.org/wiki/Sandpoint,_Idaho',
       containedInPlace: { '@type': 'AdministrativeArea', name: 'Bonner County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
     },
+    { '@type': 'Legislation', name: 'Idaho House Bill 583 (2026) — Short-Term Rental Permit Preemption', legislationIdentifier: 'HB 583', url: 'https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0583.pdf' },
+    { '@type': 'Legislation', name: 'Idaho Code § 67-6539 — Short-Term Rental Regulation Limits', legislationIdentifier: 'Idaho Code § 67-6539', url: 'https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0583.pdf' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho State Tax Commission', url: 'https://tax.idaho.gov/taxes/taxes-on-sales/travel-and-convention-tax/' },
   ],
   citation: sources.map((source) => ({ '@type': 'WebPage', name: source.label, url: source.url })),
 }

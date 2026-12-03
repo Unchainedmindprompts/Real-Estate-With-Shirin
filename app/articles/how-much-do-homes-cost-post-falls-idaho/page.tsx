@@ -2,6 +2,30 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+
+const sources = [
+  {
+    label:
+      'Redfin & Homes.com — Post Falls, ID Housing Market & Price-Per-Square-Foot Trends (checked December 2026)',
+    url: 'https://www.homes.com/local-guide/post-falls-id/',
+  },
+  {
+    label:
+      'Zillow Home Value Index (ZHVI) — Post Falls, ID Typical Home Value ($530,937; checked December 2026)',
+    url: 'https://www.zillow.com/home-values/40420/post-falls-id/',
+  },
+  {
+    label:
+      'Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate; checked December 2026)',
+    url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/',
+  },
+  {
+    label:
+      'Post Falls School District 273 — District Schools & Attendance Information (checked December 2026)',
+    url: 'https://www.sd273.com',
+  },
+]
+
 export const metadata: Metadata = {
 title: "Post Falls Home Prices 2026: What Buyers Actually Pay",
 description:
@@ -88,7 +112,10 @@ const articleSchema = {
     { '@type': 'City', name: 'Seattle', sameAs: 'https://en.wikipedia.org/wiki/Seattle', containedInPlace: { '@type': 'State', name: 'Washington' } },
     { '@type': 'City', name: 'Portland', sameAs: 'https://en.wikipedia.org/wiki/Portland,_Oregon', containedInPlace: { '@type': 'State', name: 'Oregon' } },
     { '@type': 'City', name: 'Spokane', sameAs: 'https://en.wikipedia.org/wiki/Spokane,_Washington', containedInPlace: { '@type': 'State', name: 'Washington' } },
+    { '@type': 'GovernmentOrganization', name: 'Idaho State Tax Commission', url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/' },
+    { '@type': 'EducationalOrganization', name: 'Post Falls School District 273', url: 'https://www.sd273.com' },
   ],
+  citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 const faqSchema = {
 '@context': 'https://schema.org',
@@ -351,7 +378,15 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                 The Seattle comparison is similar — median home prices in Seattle run approximately $850,000, meaning the Post Falls median gets you a small home with limited outdoor space in a high-cost metro, versus a comfortable family home in Northern Idaho. Portland sits closer at $507,333, roughly equivalent on price — but Oregon has a progressive income tax with a top rate of 9.9%. Idaho has a flat 5.3%, meaningfully lower.
 </p>
 <p className="mb-8">
-                That tax difference matters more than people initially realize. Idaho&apos;s flat 5.3% rate compares to Oregon&apos;s progressive system where a $100,000 household pays an effective rate of roughly 7–8%, and to California&apos;s system where higher earners can hit double digits. The combined savings — lower income tax, lower home prices, lower property tax bills in dollar terms — compound quickly. Sacramento is the closest California comparison on price at $483,502 — similar numbers, but California&apos;s 13.3% top income tax rate and higher cost of living across the board make the actual lifestyle comparison much more lopsided in Post Falls&apos; favor.
+                That tax difference matters more than people initially realize.{' '}
+                <a href="https://tax.idaho.gov/taxes/income-tax/individual-income/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Idaho&apos;s flat 5.3% rate
+                </a>{' '}
+                compares to Oregon&apos;s progressive system where a $100,000 household pays an effective rate of roughly 7–8%, and to California&apos;s system where higher earners can hit double digits. The combined savings — lower income tax, lower home prices (tracked across{' '}
+                <a href="https://www.homes.com/local-guide/post-falls-id/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Post Falls local market sales
+                </a>
+                ), lower property tax bills in dollar terms — compound quickly. Sacramento is the closest California comparison on price at $483,502 — similar numbers, but California&apos;s 13.3% top income tax rate and higher cost of living across the board make the actual lifestyle comparison much more lopsided in Post Falls&apos; favor.
 </p>
 {/* Chart 2: Market Comparison */}
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
@@ -501,6 +536,20 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
                       Significantly so. The Post Falls median of $521,138 compares to medians of $975,000 in Los Angeles County, $1,200,000 in Orange County, and $830,370 statewide in California. A $521,000 budget in Los Angeles buys a condo or small starter home. In Post Falls, it buys a 3-4 bedroom single-family home with a yard. Idaho also has a flat 5.3% state income tax — well below Oregon&apos;s progressive system (top rate 9.9%) and California&apos;s top rate of 13.3%, adding meaningful annual savings on top of the housing cost difference.
 </p>
 </div>
+</div>
+<h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
+                Sources and Scope
+</h2>
+<div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6 mb-8">
+<ul className="space-y-3">
+{sources.map((s) => (
+<li key={s.url}>
+<a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#8B5416] hover:underline">
+{s.label}
+</a>
+</li>
+))}
+</ul>
 </div>
 {/* Closing CTA */}
 <div className="bg-[#1C1A17] rounded-sm p-8 mt-4">

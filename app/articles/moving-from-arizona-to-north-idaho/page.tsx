@@ -40,9 +40,19 @@ const faqs = [
   { q: 'Should I start with Post Falls, Coeur d’Alene, or Sandpoint?', a: 'Start with where you need to go in a normal week and how much property maintenance you want. Compare actual homes and daily routes in each place rather than assuming every North Idaho location provides the same access. If regular Spokane-area trips matter, evaluate those routes before adding more distant homes to the shortlist.' },
 ]
 
+const mentions = [
+  { '@type': 'State', name: 'Arizona', sameAs: 'https://en.wikipedia.org/wiki/Arizona' },
+  { '@type': 'City', name: 'Phoenix', sameAs: 'https://en.wikipedia.org/wiki/Phoenix,_Arizona' },
+  { '@type': 'City', name: 'Scottsdale', sameAs: 'https://en.wikipedia.org/wiki/Scottsdale,_Arizona' },
+  { '@type': 'GovernmentOrganization', name: 'Arizona Department of Revenue', url: 'https://azdor.gov/individuals/withholding-tax-individual' },
+  { '@type': 'GovernmentOrganization', name: 'Idaho Department of Insurance', url: 'https://doi.idaho.gov/consumers/home-renters-insurance/' },
+  { '@type': 'GovernmentOrganization', name: 'Idaho Transportation Department', url: 'https://511.idaho.gov/' },
+  { '@type': 'GovernmentOrganization', name: 'National Weather Service', url: 'https://www.weather.gov/safety/winter-before' },
+]
+
 export default function ArizonaRelocationPage() {
   return (
-    <RelocationGuide {...guide} faqs={faqs} sources={sources}>
+    <RelocationGuide {...guide} faqs={faqs} sources={sources} mentions={mentions}>
       <div className="bg-[#F5EFE6] border-l-4 border-[#C4842A] p-6 mb-8">
         <p className="!mb-0"><strong>Choose a home you can enjoy in an ordinary January as well as a beautiful July.</strong> If you are moving from Phoenix, Scottsdale, or another Arizona community, give winter access, heating, and maintenance a place near the top of your buying checklist. Arizona itself has very different climates, so build the comparison around the home and routines you are actually leaving.</p>
       </div>

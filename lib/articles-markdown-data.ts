@@ -1,4 +1,4 @@
-// Auto-extracted structured Markdown summaries, headings, key paragraphs, and FAQs
+// Auto-extracted structured Markdown summaries, headings, key paragraphs, FAQs, and primary sources
 // from app/articles/*/page.tsx so Edge/Proxy Markdown content negotiation serves
 // rich, accurate 1:1 article content without filesystem calls at request time.
 
@@ -13,6 +13,7 @@ export interface ArticleMarkdownRecord {
   headings: string[]
   paragraphs: string[]
   faqs: { q: string; a: string }[]
+  sources?: { label: string; url: string }[]
 }
 
 export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
@@ -64,6 +65,36 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "How do appraisers and lenders value a North Idaho home with a guest house or shop apartment?",
         "a": "Under Fannie Mae and conventional lending guidelines, finished square footage in a detached guest house or shop apartment cannot simply be added to the main house’s Gross Living Area (GLA). Instead, the appraiser values the primary home on main-house GLA and values a permitted ADU as a separate line-item adjustment supported by comparable sales with similar legal accessory units. Unpermitted “bonus-room kitchens” or unpermitted septic tie-ins often receive minimal or zero appraisal contributory value and can trigger lender underwriting conditions — another reason verifying building permits, sewer ERU taps, and Panhandle Health septic bedroom capacity during inspection is essential."
       }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Legislature — Senate Bill 1354 (2026 Session) status & bill text: statewide municipal Accessory Dwelling Unit baseline effective July 1, 2026 with February 1, 2027 local ordinance alignment deadline (checked December 2026)",
+        "url": "https://legislature.idaho.gov/sessioninfo/2026/legislation/S1354/"
+      },
+      {
+        "label": "Idaho Code § 67-6541 — Accessory Dwelling Units: covered cities may not cap ADUs below 1,000 sq ft or 75% of the primary dwelling (whichever is greater), may not mandate owner-occupancy, and must grant ministerial/administrative approval without public hearings (checked December 2026)",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title67/T67CH65/SECT67-6541/"
+      },
+      {
+        "label": "Idaho Code § 55-3212 — Homeowner’s Association Act (Accessory Dwelling Units): pre-existing recorded HOA covenants remain enforceable, while post-acquisition ADU bans cannot be added without the owner’s written consent (checked December 2026)",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3212/"
+      },
+      {
+        "label": "Kootenai County Community Development — Kootenai County Code § 8.4.301 (Accessory Living Units / ALUs in unincorporated Kootenai County): allows up to 1,000 sq ft or 50% of the primary dwelling’s habitable area (whichever is greater), excluding garage/shop area behind an 8-ft+ overhead door, subject to Panhandle Health District septic approval (checked December 2026)",
+        "url": "https://www.kcgov.us/196/Community-Development"
+      },
+      {
+        "label": "Panhandle Health District — Septic Permits & Records (Spokane Valley–Rathdrum Prairie Sole-Source Aquifer subsurface sewage density rules: 1 dwelling unit per 5 acres on septic over the aquifer; 10-acre minimum required for primary residence + detached/attached ALU on septic over the aquifer; checked December 2026)",
+        "url": "https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+      },
+      {
+        "label": "Idaho Department of Environmental Quality (DEQ) — Spokane Valley–Rathdrum Prairie Sole-Source Aquifer Groundwater Protection Boundary & Rules (checked December 2026)",
+        "url": "https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/"
+      },
+      {
+        "label": "City of Coeur d’Alene Planning Department (CMC § 17.07.905), City of Post Falls (PFMC Title 18.20), and City of Hayden (HCC § 11-2-5(A)) Municipal Accessory Dwelling Unit Standards (checked December 2026 alongside Idaho Code § 67-6541 preemption)",
+        "url": "https://www.cdaid.org/planning"
+      }
     ]
   },
   "honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide": {
@@ -114,6 +145,20 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Does using Shirin Abplanalp as my independent buyer’s agent cost extra when buying a Timbered Ridge home?",
         "a": "No — the builder’s published home price is identical whether you walk in unrepresented or bring your own licensed buyer’s agent, provided your agent registers or introduces you before your first direct inquiry or model-home visit. Clicking “Request Details” on a builder’s Facebook ad routes you straight to the builder’s listing team (who legally owe fiduciary duties to the seller/builder). Texting or calling Shirin Abplanalp at BHHS Jacklin Real Estate first preserves independent buyer-side advocacy on $10,000 incentive structuring, third-party pre-closing inspections, HOA document review, and Phase 2 lot selection."
       }
+    ],
+    "sources": [
+      {
+        "label": "Kootenai County GIS (KC Earth) — Honeysuckle Glade parcel & subdivision street index near W Honeysuckle Ave & N Reed Rd (W Icefall Dr, N Avalanche Ln, N Frigg Ave, N Cornice Ln, Monashee Ct, N Snowflake Ln, and Snowpack Ln; checked December 2, 2026)",
+        "url": "https://gis.kcgov.us/app/kcearth/"
+      },
+      {
+        "label": "Idaho Code Title 55, Chapter 32 — Homeowner’s Association Act (financial disclosure, CC&R fee schedules, and declarant turnover rules; checked December 2026)",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/"
+      },
+      {
+        "label": "Idaho Code § 54-2085 — Idaho Real Estate Brokerage Representation & Agency Disclosure Statute (seller/builder representation vs. written buyer client representation; checked December 2026)",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/"
+      }
     ]
   },
   "homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens": {
@@ -162,6 +207,28 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "What utility checks matter most on Dalton Gardens and Hayden RV-shop properties?",
         "a": "Verify four items during your inspection window: (1) true shore power & climate control — look for a dedicated shop subpanel, a 50-amp 125/250V NEMA 14-50R receptacle (so lithium house batteries and coach systems stay conditioned), and an inverter mini-split or gas unit heater so plumbing doesn’t freeze in January; (2) sewer vs. septic — in-town Hayden pockets often have sewer, whereas Dalton Gardens and northern Hayden acreage use septic systems requiring a protected 100% replacement drainfield; (3) DGID or Hayden Lake Irrigation District pipeline easements; and (4) final Kootenai County or city building/electrical permits."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Timbered Ridge Homes — Trail Creek Estates (1455 W Dakota Ave, Hayden, ID 83835), Ridge Series & Custom Series (checked November 30, 2026): half-acre Hayden homesites with custom build options for detached or attached shops and ADUs; Ridge Series (2,221–3,401 sq ft, R-19 insulated 3-car garages with insulated overhead doors), Custom Series (2,500+ sq ft sprawling garages/workshops), 5-acre Lone Mountain Estates packages, and Bring Your Own Land",
+        "url": "https://timberedridge.com/communities/trail-creek-estates/"
+      },
+      {
+        "label": "City of Dalton Gardens Municipal Code & Planning Standards (checked December 2026): residential zoning caps total parcel lot coverage at 40% (counting principal residence, accessory shops/outbuildings, and paved driveways/patios), restricts residential accessory building height to 25 feet or 2 stories, requires structural building permits above 200 sq ft, and prohibits building over Dalton Gardens Irrigation District (DGID) pipeline easements",
+        "url": "https://daltongardens.govoffice.com/"
+      },
+      {
+        "label": "Kootenai County Community Development — Building & Snow-Load Engineering Standards (checked December 2026): accessory structures over 200 sq ft in unincorporated Kootenai County require structural building permits and compliance with parcel-specific ground/roof snow-load zones derived from University of Idaho snow-load guidelines",
+        "url": "https://www.kcgov.us/196/Community-Development"
+      },
+      {
+        "label": "Panhandle Health District — Septic Permits & Aquifer Protection Rules (checked December 2026): parcels outside municipal sewer over the Spokane Valley–Rathdrum Prairie Aquifer must preserve both an active drainfield and an unencumbered 100% replacement reserve drainfield area",
+        "url": "https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+      },
+      {
+        "label": "Idaho Department of Environmental Quality (DEQ) — Spokane Valley–Rathdrum Prairie Sole-Source Aquifer Groundwater Protection Boundary (checked December 2026)",
+        "url": "https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/"
       }
     ]
   },
@@ -212,6 +279,28 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Can I live in an RV or build a \"shouse\" / shop-with-ADU while building on North Idaho land?",
         "a": "Rules vary sharply by county, city, and private road CC&Rs. Even on unrestricted rural acreage in Kootenai or Bonner County, any shop apartment, barndominium (\"shouse\"), or long-term RV hookup triggers Panhandle Health District septic permitting (sized by total bedroom count across main house + ADU), potable water verification, county BLP or building/addressing permits for emergency fire access, and explicit lender/insurer underwriting rules. Always verify recorded CC&Rs — many rural 5-acre subdivisions allow detached shops but still prohibit permanent RV occupancy or living solely in a shop past a 12-to-24-month active construction window."
       }
+    ],
+    "sources": [
+      {
+        "label": "Bonner County Planning Department — Building Location Permits (BLP) & Bonner County Revised Code Title 11 (BCRC 11-101 to 11-104 & 11-219, checked December 2026): unincorporated Bonner County has had no adopted structural building codes since 1997; non-habitable detached accessory structures <= 400 sq ft (no sewage) are BLP-exempt (setbacks still apply), structures > 400 sq ft to <= 1,080 sq ft (no sewage) require a Small Structure Permit, and shops > 1,080 sq ft or with plumbing/ADU space require a full BLP",
+        "url": "https://www.bonnercountyid.gov/departments/Planning"
+      },
+      {
+        "label": "State of Idaho Division of Occupational and Professional Licenses (DOPL, checked December 2026): state-level electrical, plumbing, and HVAC permits and inspections apply to residential shops and outbuildings even in unincorporated counties without structural building codes",
+        "url": "https://dopl.idaho.gov/"
+      },
+      {
+        "label": "Kootenai County Community Development & Remington Water District (checked December 2026): unincorporated Kootenai County (Athol, Spirit Lake) requires full structural building permits over 200 sq ft and parcel-specific snow-load engineering; Remington Water District serves northern Kootenai tracts between Athol and Spirit Lake",
+        "url": "https://www.kcgov.us/196/Community-Development"
+      },
+      {
+        "label": "Panhandle Health District — Septic Permits & Reserve Drainfield Standards for Kootenai and Bonner Counties (checked December 2026): shop slabs, pole buildings, and RV pads cannot encroach on primary septic drainfields or required 100% replacement areas, and adding a shop bathroom or ADU requires septic capacity approval",
+        "url": "https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+      },
+      {
+        "label": "Idaho Department of Water Resources (IDWR) — Well Construction & Driller Well Log Database (checked December 2026): public parcel and section well logs showing static water depth and GPM yield across northern Kootenai and Bonner Counties",
+        "url": "https://idwr.idaho.gov/wells/"
+      }
     ]
   },
   "crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans": {
@@ -234,7 +323,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "When buyers search for new construction homes for sale in Post Falls, Idaho , Crown Reserve almost always lands near the top of the list — and for good reason. Set on flat Rathdrum Prairie ground off N Spokane Street and Poleline Avenue, it keeps you roughly 6 to 8 minutes from I-90 while giving you three competing builders inside one neighborhood boundary.",
       "Because three builders compete across the street from one another, buyers have real leverage on lender rate buydowns, closing credits, and quick-move-in standing inventory — especially when an independent Post Falls, Idaho REALTOR® registers you prior to Visit #1 at all three model offices. The catch is that each builder sells a very different product tier. Walking into Lennar expecting a single-level 3-car rancher — or comparing Hayden’s $414,990 base elevation directly against Monogram’s $559,999 fully landscaped and fenced park-enclave home without adjusting for backyard costs — leads to apples-to-oranges math.",
       "Verified November 23–24, 2026 from each builder’s Crown Reserve release schedule. Prices, quick-move-in counts, and lender promotions shift weekly — confirm lot-specific addenda before signing.",
-      "Hayden Homes anchors the broadest square-footage range in Crown Reserve, spanning 1,323 to 3,195 square feet with 3 to 5 bedrooms, 2 to 3 bathrooms, and 2- to 3-car garages starting at $414,990 (checked November 23, 2026). Unlike Lennar’s section next door, Hayden builds both single-level ranchers and two-story family plans .",
+      "Hayden Homes anchors the broadest square-footage range in Crown Reserve, spanning 1,323 to 3,195 square feet with 3 to 5 bedrooms, 2 to 3 bathrooms, and 2- to 3-car garages starting at $414,990 (checked November 23, 2026, alongside 37 active Post Falls new builds on the MLS ). Unlike Lennar’s section next door, Hayden builds both single-level ranchers and two-story family plans .",
       "For buyers on a 30-to-60-day relocation clock, Hayden listed 14 quick-move-in homes in Crown Reserve during our late-November audit, paired with its Unwrap Your Savings financing event (advertising a 3.99% first-year temporary FHA buydown converting to 5.99% permanent, or up to $20,000 toward select homes via its preferred lender). When evaluating a Hayden spec vs. presale, always check our Post Falls builder base-price & backyard cost checklist to verify whether rear sod, sprinklers, and side fencing are already rolled into that specific lot’s spec price."
     ],
     "faqs": [
@@ -262,6 +351,20 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Do I have to register my buyer’s agent separately with Hayden, Lennar, and Monogram at Crown Reserve?",
         "a": "Yes. Even though Hayden Homes, Lennar, and Monogram Homes build inside the same named Post Falls subdivision, they are three separate corporate entities with separate sales offices, separate model homes, and separate first-visit registration tablets. Walking into any one of those three model homes unrepresented on Visit #1 can waive your right to independent buyer representation with that specific builder. Contact Shirin before touring so she can register you across all three builders in advance."
       }
+    ],
+    "sources": [
+      {
+        "label": "Hayden Homes, Crown Reserve community page, Post Falls (checked November 23, 2026): single-family 1- and 2-story plans starting from $414,990 (3–5 beds, 2–3 baths, 1,323–3,195 sq ft, 2–3 car garages), 14 quick-move-in homes listed, and Unwrap Your Savings event advertising 3.99% 1-year temporary FHA buydown to 5.99% permanent or up to $20,000 on select homes",
+        "url": "https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls/crown-reserve"
+      },
+      {
+        "label": "Lennar, Crown Reserve community page, Post Falls (checked November 23, 2026): five published single-family cottage plans ranging from $420,950 to $492,950 (3–4 beds, 2.5 baths, 1,526–2,196 sq ft, all two-story layouts; Willow 3 bed / 2.5 bath / 1,526 sq ft benchmark plan)",
+        "url": "https://www.lennar.com/new-homes/idaho/inland-northwest/post-falls/crown-reserve"
+      },
+      {
+        "label": "Monogram Homes, Crown Reserve park-enclave release, Post Falls (checked November 24, 2026): 19 homesites ringing a central private park starting at $559,999+, including single-level Stratford (1,512 sq ft, optional 32-ft RV garage) and Lexington (1,761 sq ft, ~$629,999, oversized 3-car/RV configurations) with full front/back sod, underground sprinklers, and white vinyl fencing included standard",
+        "url": "https://www.monogrambuilt.com/"
+      }
     ]
   },
   "what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades": {
@@ -283,7 +386,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "Roadside signs across the Post Falls Prairie advertise brand-new homes from $404,000 to $468,900 — well below Post Falls’ $539,900 12-month all-home resale median. Sometimes that new build really is the smarter buy. Other times, six missing contract items turn a “lower” base price into $25,000+ of post-closing out-of-pocket cash. Here is how to audit the true finished number before you sign.",
       "Every week, buyers touring new construction homes for sale in Post Falls, Idaho walk into a decorated model home, fall in love with the ceiling beams, full-height quartz backsplash, covered patio, and manicured backyard, and then ask what the floor plan starts at. The sales rep quotes the honest base elevation price — but almost every upgrade you just admired in the model is an optional addendum.",
       "Even more important than mortgage-financed design upgrades are the post-closing cash items . If you roll an upgrade into your builder contract before construction, you finance it over 30 years. If you close on a house with bare dirt behind the patio, no fence for your dog, no blinds on 20 windows, and no refrigerator, every dollar comes straight out of your checking account in month one — which is why having your own Post Falls buyer’s agent and REALTOR® audit the addendum before signing matters so much.",
-      "In most Post Falls tract subdivisions (including standard phases in Foxtail, The Parkllyn, Montrose, North Place East, and Hayden’s base lots), the base price covers front-yard sod and front irrigation only so the streetscape looks uniform for future buyers. Step out the back slider on closing day, and you are often looking at rough-graded Rathdrum Prairie glacial gravel and river cobble.",
+      "In most Post Falls tract subdivisions (including standard phases in Foxtail, The Parkllyn, Montrose, North Place East, and Hayden’s base lots), the base price covers front-yard sod and front irrigation only so the streetscape looks uniform for future buyers. Step out the back slider on closing day, and you are often looking at rough-graded Rathdrum Prairie glacial gravel and river cobble .",
       "Because Prairie soil is rocky, finishing a backyard means screening rock, trenching sprinkler zones, bringing in screened topsoil, and laying sod — plus meeting any HOA 6-to-12-month backyard completion deadline in the CC&Rs. Two smart shortcuts exist: either price the builder’s rear-yard option into your loan upfront, or compare turnkey communities like Monogram Homes’ Crown Reserve park enclave ($559,999+) (where front/back sod, sprinklers, and white vinyl fencing are included standard), Honeysuckle Glade in Hayden ($579,000) (where Timbered Ridge includes front/rear landscaping, sprinklers, fenced yards, and dual-zone A/C), and Greenstone’s Cottage Collection at North Place & Trutina 55+ (where HOA lawn maintenance is built in).",
       "When you buy a five-year-old resale home in Post Falls near the $539,900 city median, the previous owner already paid for the 6-foot vinyl fence, cellular shades on every bedroom window, the French-door refrigerator, and garage door openers on every bay."
     ],
@@ -312,6 +415,32 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Should I ask about radon-resistant construction before my Post Falls home is finished?",
         "a": "Yes. Kootenai County is designated EPA Radon Zone 1 (highest potential). According to the Idaho Department of Health and Welfare, radon-resistant features installed during new construction cost $300 to $500, whereas retrofitting a professional sub-slab mitigation system after closing runs $1,500 to $3,500 in DHW published figures. Even when a builder roughs in a passive vent pipe, run a 48-hour closed-house radon test prior to closing or well before your 11-month builder warranty walkthrough."
       }
+    ],
+    "sources": [
+      {
+        "label": "National Association of Home Builders (NAHB), 2024 Cost of Constructing a Home Survey: interior finishes represent 24.1% of construction cost (the single largest construction stage, ahead of major systems rough-ins at 19.2% and framing at 16.6%); national survey context only, never a local North Idaho contractor bid",
+        "url": "https://www.nahb.org/"
+      },
+      {
+        "label": "Monogram Homes, Crown Reserve Post Falls release (checked November 24, 2026): 19 park-enclave homesites from $559,999+ explicitly include front and backyard sod, underground irrigation, and white vinyl perimeter fencing standard",
+        "url": "https://www.monogrambuilt.com/"
+      },
+      {
+        "label": "Greenstone Homes, North Place, Trutina 55+ & Montrose Post Falls pages (checked November 23, 2026): Cottage Collection ($404,000–$504,000 all-ages; $415,000–$527,000 Trutina 55+) notes main-floor living, zero-step entry options, lawn care, partial snow removal, and $5,000 presale / $10,000 completed quick-move-in Cottage Home Promo",
+        "url": "https://greenstonehomes.com/community/north-place"
+      },
+      {
+        "label": "Idaho Department of Health and Welfare (DHW), Idaho Radon Program (checked November 11, 2026): Kootenai County sits in EPA Radon Zone 1; radon-resistant features installed during new construction cost $300–$500 vs. $1,500–$3,500 for post-closing professional mitigation",
+        "url": "https://healthandwelfare.idaho.gov/health-wellness/environmental-health/radon"
+      },
+      {
+        "label": "Homes.com, Post Falls Local Market Guide (checked November 9, 2026): 12-month all-home median sale price of $539,900 in Post Falls, used strictly as resale context",
+        "url": "https://www.homes.com/local-guide/post-falls-id/"
+      },
+      {
+        "label": "Idaho Department of Environmental Quality (DEQ) — Spokane Valley–Rathdrum Prairie Glacial Outwash & Aquifer Geology (checked December 2026)",
+        "url": "https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/"
+      }
     ]
   },
   "new-construction-under-425k-post-falls-twin-homes-cottages-townhomes": {
@@ -335,7 +464,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "Choosing the right one isn’t just about picking the lowest sticker price — HOA dues, garage stalls, shared-wall acoustics, and yard maintenance change your true monthly ownership cost and future resale pool. Below is every verified Post Falls option side by side (and if you want independent model-home registration before touring, start at our Post Falls, Idaho REALTOR® representation hub ).",
       "On N Wilhelm Way in west-central Post Falls, Viking Construction’s Riverview Twin Homes (`1485 N Wilhelm Way` and neighboring lots) stood as the lowest-priced brand-new residential homes on the Post Falls MLS on November 23, 2026 at $375,556 to $376,220 .",
       "Each half delivers 1,161 square feet, 2 bedrooms, and 2 bathrooms all on a single level . Because it is a fee-simple zero-lot-line twin home rather than a condo unit, you hold title to the land under your home — a major advantage if you are using FHA, VA, or Idaho Housing (IHFA) first-time buyer financing . (House-hackers and small-multifamily investors should also note Viking’s full Rock Falls Duplex option in the same pocket at $818,409 for 3 bedrooms / 1,626 sq ft per side.)",
-      "If sharing even one party wall is a dealbreaker, Greenstone’s alley-loaded Cottage Collection south of Prairie Avenue gives you a completely detached, single-level home under $425,000. On Greenstone’s all-ages North Place schedule (checked November 23, 2026), the Hamilton (998 sq ft, 2 bed / 2 bath, 1-car alley garage) starts at $404,000 , and the larger Victoria (1,248 sq ft, 2 bed / 2 bath, 1-car alley garage) starts at $419,000 ."
+      "If sharing even one party wall is a dealbreaker, Greenstone’s alley-loaded Cottage Collection at North Place south of Prairie Avenue gives you a completely detached, single-level home under $425,000. On Greenstone’s all-ages North Place schedule (checked November 23, 2026), the Hamilton (998 sq ft, 2 bed / 2 bath, 1-car alley garage) starts at $404,000 , and the larger Victoria (1,248 sq ft, 2 bed / 2 bath, 1-car alley garage) starts at $419,000 ."
     ],
     "faqs": [
       {
@@ -361,6 +490,24 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "Do builder incentives apply to sub-$425K Post Falls homes too?",
         "a": "Yes. Checked November 23, 2026, Greenstone’s Cottage Home Promo offers $5,000 on presales or $10,000 on completed quick-move-in cottages toward closing costs or an interest-rate buydown; Millworx advertises a $5,000 Limited Builder Incentive on 1227 E Millworx Loop ($420,000); and Hayden Homes offers preferred-lender rate buydowns on eligible Crown Reserve inventory. On a $375K–$420K purchase, a 0.75%–1.00% permanent rate buydown often lowers your monthly payment far more than an equivalent price reduction."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Viking Construction, Wildflower Meadows Post Falls page & Coeur d’Alene MLS (checked November 23, 2026): Riverview zero-lot-line single-level Twin Homes on N Wilhelm Way listed at $375,556–$376,220 (2 bed, 2 bath, 1,161 sq ft), plus full Rock Falls Duplex at $818,409 (3 bed, 1,626 sq ft per side)",
+        "url": "https://vikinghomes.com/wildflower-meadows-post-falls-community-in-north-idaho/"
+      },
+      {
+        "label": "Greenstone Homes, North Place & Trutina 55+ Cottage Collection pages, Post Falls (checked November 23, 2026): all-ages North Place Cottage base schedule lists Hamilton $404,000–$449,000 (998 sq ft, 2 bd / 2 ba, 1-car alley garage) and Victoria $419,000–$464,000 (1,248 sq ft, 2 bd / 2 ba, 1-car alley garage); Trutina 55+ Hamilton starts at $415,000; Cottage Home Promo offers $5,000 on presale or $10,000 on completed quick-move-in cottages",
+        "url": "https://greenstonehomes.com/community/north-place"
+      },
+      {
+        "label": "Millworx, Central Post Falls Residential Listings & Coeur d’Alene MLS (checked November 23, 2026): 50+ acre live-work district on the former Idaho Veneer site; starting at $405,000 with active Garden Middle residence 1227 E Millworx Loop listed at $420,000 ($5,000 Limited Builder Incentive, 1,364+ sq ft)",
+        "url": "https://www.millworx.community/listings/residential"
+      },
+      {
+        "label": "Hayden Homes & Lennar, Crown Reserve Post Falls pages (checked November 23, 2026): entry detached single-family plans starting at $414,990 (Hayden, 1,323+ sq ft) and $420,950 (Lennar, 1,526+ sq ft 2-story cottage series); Architerra Homes, The Post Coming Soon page (83 2-car garage townhomes planned from the high $300Ks)",
+        "url": "https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls/crown-reserve"
       }
     ]
   },
@@ -410,6 +557,36 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "Do Post Falls and Rathdrum HOAs allow parking a Sprinter camper van or boat in your own driveway?",
         "a": "Most modern production-subdivision HOAs restrict outdoor RV, camper van, boat, and utility-trailer parking in driveways or streets to brief 24-to-72-hour loading/unloading windows unless the rig fits completely behind a closed garage door or an approved sight-obscuring side gate (which many CC&Rs still cap at 6 feet tall). If your Sprinter or boat stays at home year-round, either buy an enclosed 12-to-14-foot bay that swallows the entire rig or target non-HOA / shop-approved neighborhoods."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Monogram Homes, Thayer Farms North community & builder site, Rathdrum (checked November 2026): plans start at $459,900 (Sheridan, 1,512 sq ft), with Thayer Farms North shop lots listed starting at $539,999 and published shop options featuring 24 ft × 32 ft × 12 ft structures with a 90-amp subpanel (sales office 13294 N International St, Rathdrum, ID 83858)",
+        "url": "https://www.monogrambuilt.com/"
+      },
+      {
+        "label": "Atlas Building Group, builder site & Realtor.com Rathdrum new home communities (checked October–November 2026): Coeur d’Alene custom/semi-custom builder active in Rathdrum (Atlas @ Trossicks listed from $558,000) and surrounding Kootenai County pockets, offering specialized attached RV/shop garage floor plans (~16 ft wide × 46 ft deep with 14-ft tall doors and optional pull-through rear doors on select designs)",
+        "url": "https://www.atlasbuildinggroup.com/"
+      },
+      {
+        "label": "Architerra Homes, The Parkllyn community page, Post Falls (checked November 23, 2026): active Highway 41 corridor community starting in the mid-$400,000s with current specs up to $1,002,880 (1,300–3,870 sq ft), including larger estate-tier homesites alongside standard single-family lots",
+        "url": "https://myarchiterra.com/communities/the-parkllyn/"
+      },
+      {
+        "label": "Panhandle Health District, Septic Permits & Subsurface Sewage Regulations over the Spokane Valley–Rathdrum Prairie Aquifer (checked December 2026): rural parcels without municipal sewer require both a primary drainfield and a protected 100% replacement/reserve drainfield area where permanent slabs, shops, and driveways cannot be built",
+        "url": "https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+      },
+      {
+        "label": "Idaho Department of Environmental Quality (DEQ) — Spokane Valley–Rathdrum Prairie Sole-Source Aquifer Protection Program (checked December 2026)",
+        "url": "https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/"
+      },
+      {
+        "label": "Kootenai County Community Development — Accessory Structure Building Permits & Snow-Load Engineering Requirements (checked December 2026)",
+        "url": "https://www.kcgov.us/196/Community-Development"
+      },
+      {
+        "label": "Homes.com, Post Falls & Rathdrum Local Market Guides (checked November 9, 2026): 12-month median sale prices of $539,900 in Post Falls and $551,000 in Rathdrum",
+        "url": "https://www.homes.com/local-guide/post-falls-id/"
       }
     ]
   },
@@ -461,6 +638,40 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "How close are Post Falls new construction neighborhoods to hospitals and medical specialists?",
         "a": "Post Falls sits in arguably the strongest medical corridor in North Idaho. Physician-owned Northwest Specialty Hospital (1593 E Polston Ave — orthopedic joint replacement, spine, ophthalmology, ENT, 3D mammography, and North Idaho’s only open MRI) is right inside Post Falls, 5 to 10 minutes from Prairie and Hwy 41 subdivisions. Kootenai Health’s main campus in Coeur d’Alene (the region’s ACS-verified Level II Trauma Center) is roughly 15 minutes east via I-90, and Spokane’s major tertiary medical centers sit 25 to 30 minutes west on flat Interstate 90."
       }
+    ],
+    "sources": [
+      {
+        "label": "Greenstone Homes, Trutina 55+ at North Place community page, Post Falls (checked November 23, 2026): age-restricted 55+ resort-style neighborhood within North Place; published home plans include Hamilton $415,000 (998 sq ft, 2 bed, 2 bath, 1-car alley garage), Victoria $430,000 (1,248 sq ft, 2 bed, 2 bath, 1-car alley garage), Oak Harbor $445,000 (1,194 sq ft, 3 bed, 2 bath, 2-car alley garage), Sonoma $445,000 (1,194 sq ft, 3 bed, 2 bath, 2-car alley garage), Astoria $455,000 (1,366 sq ft, 3 bed, 2 bath, 2-car alley garage), Seaside $455,000 (1,366 sq ft, 2 bed, 2 bath, 2-car alley garage), Monterey $470,000 (1,664 sq ft, 3 bed, 2 bath, 2-car alley garage), and Springfield $527,000 (1,586 sq ft, Rancher, 3 bed, 2 bath, 2-car front-entry garage); Cottage Collection notes main-floor living, zero-step entry options, lawn care, and partial snow removal; lists Haystack Park, Penrose Park, Future Lodge, townhomes, and elevator-served rental apartment options",
+        "url": "https://greenstonehomes.com/community/trutina-at-north-place"
+      },
+      {
+        "label": "Greenstone Homes, North Place (all-ages) & Cottage Collection pages, Post Falls (checked November 23, 2026): Springfield Rancher listed at $517,000 (1,586 sq ft, 3 bed, 2 bath, 2-car front-entry garage); Cottage Collection page lists Hamilton $404,000–$449,000, Victoria $419,000–$464,000, Oak Harbor and Sonoma $434,000–$479,000, Astoria and Seaside $444,000–$489,000, and Monterey $459,000–$504,000; Cottage Home Promo offers $5,000 on Pre-Sale or $10,000 on completed Quick Move-In Cottage Collection homes toward closing costs or a rate buydown (no expiration date published)",
+        "url": "https://greenstonehomes.com/community/north-place"
+      },
+      {
+        "label": "Greenstone Homes, Montrose community page, Post Falls (checked November 23, 2026): 5+ miles of paved trails connecting to the Centennial Trail via the Karen Streeter trail system and 60 acres of parks; published single-level Rancher plans include Springfield $497,000 (1,586 sq ft), Willow $511,000 (1,714 sq ft), Hampton $514,000 (1,875 sq ft), Cypress $516,000 (1,994 sq ft, 4 bed), Roslyn $530,000 (2,033 sq ft), Carson $546,000 (2,166 sq ft), and Kingston $558,000 (2,338 sq ft, 4 bed), all with 2-car front-entry garages",
+        "url": "https://greenstonehomes.com/community/montrose"
+      },
+      {
+        "label": "Viking Construction, Montrose & Wildflower Meadows Post Falls pages and Coeur d’Alene MLS (checked November 23, 2026): Wildflower Meadows Riverview single-level zero-lot-line Twin Homes listed at $375,556–$376,220 (2 bed, 2 bath, 1,161 sq ft); Montrose Towne Series Cambridge 1416 single-level home listed at $450,641 (3 bed, 2 bath, 1,416 sq ft)",
+        "url": "https://vikinghomes.com/north-idaho-communities/"
+      },
+      {
+        "label": "Hayden Homes & Lennar, Crown Reserve community pages, Post Falls (checked November 23, 2026): Hayden Homes offers 1- and 2-story single-family plans from $414,990 (1,323–3,195 sq ft, 2–3 car garages); Lennar’s five published Crown Reserve plans ($420,950–$492,950, 1,526–2,196 sq ft) are all 2.5-bath two-story cottage plans",
+        "url": "https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls/crown-reserve"
+      },
+      {
+        "label": "Architerra Homes, Foxtail & The Parkllyn community pages, Post Falls (checked November 23, 2026): Foxtail available homes $468,900–$611,600 (single-level ranch and two-story plans); The Parkllyn starting in the mid-$400,000s (available specs $470,500–$1,002,880, 1,300–3,870 sq ft)",
+        "url": "https://myarchiterra.com/"
+      },
+      {
+        "label": "U.S. Department of Housing and Urban Development (HUD), Housing for Older Persons Act of 1995 (HOPA), 42 U.S.C. § 3607(b)(2)(C): federal 55-or-older exemption requires at least 80% of occupied units to be occupied by at least one person 55 years of age or older, plus published age-verification policies",
+        "url": "https://www.hud.gov/program_offices/fair_housing_equal_opp/fair_housing_act_housing_older_persons"
+      },
+      {
+        "label": "Idaho State Tax Commission, Property Tax Reduction (Circuit Breaker) & Homeowner’s Exemption under Idaho Code § 63-602G (checked November 2026): Homeowner’s Exemption exempts 50% of assessed improvement + land value up to $125,000 on a primary residence; 2027 Circuit Breaker provides $250 to $1,500 on 2026 income of $40,030 or less for qualifying seniors 65+, widows/widowers, and disabled homeowners",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/property-tax-reduction/"
+      }
     ]
   },
   "moving-from-washington-to-north-idaho": {
@@ -502,6 +713,32 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Should I sell my Washington home before buying in North Idaho?",
         "a": "That depends on whether you need the sale proceeds to qualify or close and how much overlap you can comfortably carry. Ask your lender to compare buying after the sale with any approved contingent or overlapping purchase plan. Build in temporary housing or storage options if the two closings do not line up."
       }
+    ],
+    "sources": [
+      {
+        "label": "Idaho State Tax Commission: individual income tax, residency, and filing basics",
+        "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/online-guide/"
+      },
+      {
+        "label": "Washington Legislature: enacted SB 6346, millionaires tax",
+        "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6346-S.SL.htm"
+      },
+      {
+        "label": "Idaho State Tax Commission: homeowner property-tax guidance",
+        "url": "https://tax.idaho.gov/search-category/property-tax/homeowners/"
+      },
+      {
+        "label": "Idaho Transportation Department: 511 road conditions",
+        "url": "https://511.idaho.gov/"
+      },
+      {
+        "label": "WSDOT: real-time travel map",
+        "url": "https://wsdot.com/Travel/Real-time/Map/"
+      },
+      {
+        "label": "Idaho Department of Insurance: home and renters insurance",
+        "url": "https://doi.idaho.gov/consumers/home-renters-insurance/"
+      }
     ]
   },
   "moving-from-arizona-to-north-idaho": {
@@ -542,6 +779,32 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "Should I start with Post Falls, Coeur d’Alene, or Sandpoint?",
         "a": "Start with where you need to go in a normal week and how much property maintenance you want. Compare actual homes and daily routes in each place rather than assuming every North Idaho location provides the same access. If regular Spokane-area trips matter, evaluate those routes before adding more distant homes to the shortlist."
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Weather Service: prepare your home and vehicle for winter",
+        "url": "https://www.weather.gov/safety/winter-before"
+      },
+      {
+        "label": "Idaho Transportation Department: 511 road conditions",
+        "url": "https://511.idaho.gov/"
+      },
+      {
+        "label": "Idaho Department of Insurance: home and renters insurance",
+        "url": "https://doi.idaho.gov/consumers/home-renters-insurance/"
+      },
+      {
+        "label": "Arizona Department of Revenue: individual income tax and withholding",
+        "url": "https://azdor.gov/individuals/withholding-tax-individual"
+      },
+      {
+        "label": "Idaho State Tax Commission: individual income tax and residency",
+        "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/online-guide/"
+      },
+      {
+        "label": "Idaho State Tax Commission: homeowner property-tax guidance",
+        "url": "https://tax.idaho.gov/search-category/property-tax/homeowners/"
       }
     ]
   },
@@ -596,6 +859,48 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "What should I check before buying North Idaho acreage?",
         "a": "Start with septic feasibility, well and water availability, zoning, road access, utilities, and any road-maintenance agreements. Panhandle Health District and the Idaho Department of Water Resources should be part of due diligence before assuming a parcel can support what you want to build."
       }
+    ],
+    "sources": [
+      {
+        "label": "Coeur d’Alene Regional REALTORS® Kootenai County Market Statistics, July 2026",
+        "url": "https://www.cdarealtors.com/wp-content/uploads/sites/918/2026/08/K1Jul2026.png"
+      },
+      {
+        "label": "Coeur d’Alene Regional REALTORS® Kootenai County Activity Report, July 2026",
+        "url": "https://www.cdarealtors.com/wp-content/uploads/sites/918/2026/08/K2Jul2026.png"
+      },
+      {
+        "label": "Coeur d’Alene Regional REALTORS® Bonner County Market Statistics, July 2026",
+        "url": "https://www.cdarealtors.com/wp-content/uploads/sites/918/2026/08/BonJul2026.png"
+      },
+      {
+        "label": "Freddie Mac Primary Mortgage Market Survey",
+        "url": "https://www.freddiemac.com/pmms"
+      },
+      {
+        "label": "Realtor.com Active Listing Count — Kootenai County via FRED",
+        "url": "https://fred.stlouisfed.org/data/ACTLISCOU16055.txt"
+      },
+      {
+        "label": "Realtor.com Price-Reduced Listings — Kootenai County via FRED",
+        "url": "https://fred.stlouisfed.org/data/PRIREDCOU16055.txt"
+      },
+      {
+        "label": "National Association of Home Builders — Affordability Pressures Keep Builder Confidence Low, August 2026",
+        "url": "https://www.nahb.org/news-and-economics/press-releases/2026/08/affordability-pressures-keep-builder-confidence-low"
+      },
+      {
+        "label": "Idaho State Tax Commission — Homeowner’s Exemption",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/exemption/"
+      },
+      {
+        "label": "Panhandle Health District — Septic Permits and Records",
+        "url": "https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+      },
+      {
+        "label": "Idaho Department of Water Resources — Well Construction",
+        "url": "https://idwr.idaho.gov/wells/well-construction/"
+      }
     ]
   },
   "buying-north-idaho-home-from-out-of-state": {
@@ -624,7 +929,57 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "Remotely, you can get pre-approved, tour homes by live video, review disclosures, make offers, and sign electronically. On the ground — ideally through your agent and the local pros we bring in — you want someone physically walking the property, checking the road and access, eyeballing the roof and drainage, and pulling well and septic records. Think of it as \"remote where it's safe, local where it counts.\"",
       "Once you're pre-approved and we've zeroed in on a home, a typical purchase runs about 30 to 60 days from accepted offer to keys, depending on your loan and the property's due diligence (well, septic, survey items take a little longer). If you're paying cash, it can move faster. We'll build the timeline around your move, not the other way around."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "Idaho Code §28-50-107 — Uniform Electronic Transactions Act (electronic signatures valid)",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title28/T28CH50/SECT28-50-107/"
+      },
+      {
+        "label": "Idaho Code §51-114A — Remote Online Notarization",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title51/T51CH1/SECT51-114A/"
+      },
+      {
+        "label": "Idaho Code §54-2085 — Agency disclosure",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/"
+      },
+      {
+        "label": "Idaho Code Title 55 Ch. 25 — Property Condition Disclosure Act",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH25/"
+      },
+      {
+        "label": "Idaho Code §55-811 — Recording / constructive notice",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH8/SECT55-811/"
+      },
+      {
+        "label": "Idaho Department of Water Resources — Wells",
+        "url": "https://idwr.idaho.gov/wells/"
+      },
+      {
+        "label": "Idaho DEQ — Private Wells",
+        "url": "https://www.deq.idaho.gov/water-quality/groundwater/wells/"
+      },
+      {
+        "label": "Panhandle Health District — Septic Permits & Records",
+        "url": "https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+      },
+      {
+        "label": "Panhandle Health District — Land Development (Rathdrum Prairie Aquifer)",
+        "url": "https://panhandlehealthdistrict.org/licensing-and-permitting/land-development/"
+      },
+      {
+        "label": "Idaho State Tax Commission — Homeowner's Exemption",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/exemption/"
+      },
+      {
+        "label": "Idaho REALTORS® RE-21 Purchase & Sale Agreement",
+        "url": "https://cdn.fs.teachablecdn.com/LNuViqsLSfZlIXuLHInw"
+      },
+      {
+        "label": "FCC National Broadband Map",
+        "url": "https://broadbandmap.fcc.gov/"
+      }
+    ]
   },
   "when-to-move-coeur-dalene-month-by-month-buyer-guide": {
     "slug": "when-to-move-coeur-dalene-month-by-month-buyer-guide",
@@ -652,7 +1007,49 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "If you're still building the bigger picture of the move, the complete North Idaho relocation guide for out-of-state buyers is the starting point — this article focuses on the timing question once the decision is made.",
       "January in Coeur d'Alene averages a winter low around 25&deg;F, and the city sees roughly 42 inches of snow in an average year, per BestPlaces climate data . That is well below Boulder, well below Bozeman, and only slightly less than Spokane. The lake itself doesn't freeze — it's too big and too deep — but the surrounding mountains load up, and the ski resorts run full operations."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "BestPlaces",
+        "url": "https://www.bestplaces.net"
+      },
+      {
+        "label": "Spokane Regional Clean Air Agency",
+        "url": "https://spokanecleanair.org"
+      },
+      {
+        "label": "National Association of REALTORS®",
+        "url": "https://www.nar.realtor"
+      },
+      {
+        "label": "Federal Reserve Bank of St. Louis (FRED) / Realtor.com",
+        "url": "https://fred.stlouisfed.org"
+      },
+      {
+        "label": "Silver Mountain Resort",
+        "url": "https://www.silvermt.com"
+      },
+      {
+        "label": "Citizens Council for the Arts / North Idaho College",
+        "url": "https://artonthegreencda.com/"
+      },
+      {
+        "label": "National Interagency Fire Center",
+        "url": "https://www.nifc.gov"
+      },
+      {
+        "label": "Idaho Department of Environmental Quality",
+        "url": "https://www.deq.idaho.gov"
+      },
+      {
+        "label": "Washington Trails Association",
+        "url": "https://www.wta.org"
+      },
+      {
+        "label": "Visit Coeur d'Alene",
+        "url": "https://coeurdalene.org"
+      }
+    ]
   },
   "moving-to-north-idaho-cheapest-places-migration-best-small-towns": {
     "slug": "moving-to-north-idaho-cheapest-places-migration-best-small-towns",
@@ -679,7 +1076,29 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "Notice anything? Not a single Kootenai or Bonner County city — the heart of the North Idaho panhandle — is on that list. Lewiston (#9) sits in north-central Idaho on the Snake River; that's the closest thing to \"cheap North Idaho\" you'll find on most lists. Here's what the panhandle actually costs in May 2026 (Zillow ZHVI):",
       "These are premium prices — roughly double the cheapest southern Idaho cities, and they're not coming down. So if \"cheapest\" is your only criterion and you have a $300K–$350K budget, you should be looking at Pocatello, Burley, or Blackfoot. I'd be doing you a disservice to pretend otherwise. But that's almost never what people actually want. They want to know what's affordable for what they're trying to get — and on that question, North Idaho still wins for most of the people I talk to."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "U-Haul International",
+        "url": "https://www.uhaul.com"
+      },
+      {
+        "label": "Idaho Department of Labor",
+        "url": "https://www.labor.idaho.gov"
+      },
+      {
+        "label": "Coeur d'Alene Press",
+        "url": "https://cdapress.com"
+      },
+      {
+        "label": "Zillow Group",
+        "url": "https://www.zillow.com"
+      },
+      {
+        "label": "U.S. Census Bureau",
+        "url": "https://www.census.gov"
+      }
+    ]
   },
   "north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint": {
     "slug": "north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint",
@@ -707,7 +1126,41 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "Growth, value, and room to breathe — Rathdrum. $578,248 typical home value, 6.2% population growth (the fastest of the five), and the smart money has been flowing here for two years.",
       "Scenery so dramatic it stops feeling real — Sandpoint. $634,657 typical home value, the slowest market of the bunch at 39 days to pending, and you'll need to make peace with a 90-minute drive to most things."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "World Population Review — Idaho Cities",
+        "url": "https://worldpopulationreview.com/us-cities/idaho"
+      },
+      {
+        "label": "Zillow — Coeur d'Alene Housing Market",
+        "url": "https://www.zillow.com/home-values/136166/coeur-dalene-id/"
+      },
+      {
+        "label": "Zillow — Post Falls Housing Market",
+        "url": "https://www.zillow.com/home-values/40420/post-falls-id/"
+      },
+      {
+        "label": "Zillow — Hayden Housing Market",
+        "url": "https://www.zillow.com/home-values/18510/hayden-id/"
+      },
+      {
+        "label": "Zillow — Rathdrum Housing Market",
+        "url": "https://www.zillow.com/home-values/42632/rathdrum-id/"
+      },
+      {
+        "label": "Zillow — Sandpoint Housing Market",
+        "url": "https://www.zillow.com/home-values/6929/sandpoint-id/"
+      },
+      {
+        "label": "U.S. Census Bureau QuickFacts — Hayden city, Idaho",
+        "url": "https://www.census.gov/quickfacts/fact/table/haydencityidaho/PST045224"
+      },
+      {
+        "label": "Niche — Lakeland School District",
+        "url": "https://www.niche.com/k12/d/lakeland-school-district-id/"
+      }
+    ]
   },
   "buying-home-without-agent-nar-settlement-north-idaho": {
     "slug": "buying-home-without-agent-nar-settlement-north-idaho",
@@ -759,6 +1212,44 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Is going unrepresented riskier with new construction or model homes?",
         "a": "Yes, significantly. The on-site rep at a model home is the listing agent, obligated to the builder. They cannot advise an unrepresented buyer on pricing, upgrades, contingencies, or contract structure. New construction also involves multi-month build timelines, change orders, and walkthrough inspections that an experienced buyer's agent manages routinely. Unrepresented new-construction buyers frequently overpay on upgrades and miss inspection items."
       }
+    ],
+    "sources": [
+      {
+        "label": "NAR 2025 Profile of Home Buyers and Sellers — First-Time Buyer Share Falls",
+        "url": "https://www.nar.realtor/newsroom/first-time-home-buyer-share-falls-to-historic-low-of-21-median-age-rises-to-40"
+      },
+      {
+        "label": "NAR Consumer Guide to Open Houses and Written Agreements",
+        "url": "https://www.nar.realtor/the-facts/consumer-guide-to-open-houses-and-written-agreements"
+      },
+      {
+        "label": "NAR 2025 Profile of Home Buyers and Sellers Reveals Market Extremes",
+        "url": "https://www.nar.realtor/magazine/real-estate-news/nar-2025-profile-of-home-buyers-sellers-reveals-market-extremes"
+      },
+      {
+        "label": "Wall Street Journal — Why a Landmark Settlement on Realtor Fees Hasn't Cut Costs",
+        "url": "https://www.wsj.com/real-estate/why-a-landmark-settlement-on-realtor-fees-hasnt-cut-costs-0dd35edc"
+      },
+      {
+        "label": "RISMedia — More Unrepresented Buyers, More Experienced Agents",
+        "url": "https://www.rismedia.com/2025/10/22/more-unrepresented-buyers-more-experienced-agents-study-finds-consumer-shifts-commission-post-settlement/"
+      },
+      {
+        "label": "HousingWire — Buyer Agency Agreements Are Incomprehensible",
+        "url": "https://www.housingwire.com/articles/report-finds-buyer-agency-agreements-are-incomprehensible-look-to-avoid-nar-settlement-terms/"
+      },
+      {
+        "label": "Investopedia — First-Time Homebuyers Drop to Lowest on Record",
+        "url": "https://www.investopedia.com/first-time-home-buyers-are-at-lowest-on-record-11950552"
+      },
+      {
+        "label": "Freddie Mac Primary Mortgage Market Survey",
+        "url": "https://www.freddiemac.com/pmms"
+      },
+      {
+        "label": "r/TorontoRealEstate — Why buyers hesitate to sign a Buyer Representation Agreement",
+        "url": "https://www.reddit.com/r/TorontoRealEstate/comments/1qpr83c/for_those_buyers_who_are_hesitant_to_sign_a_buyer/"
+      }
     ]
   },
   "north-idaho-to-spokane-commute-times": {
@@ -786,7 +1277,21 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "This corridor lies east of SH-41. Do not assume every Post Falls or Rathdrum trip to Spokane passes through it. Trace the actual route and check both Idaho 511 and WSDOT real-time travel for the rest of the journey.",
       "Avoid a fixed winter delay allowance. Snow, ice, visibility, incidents, and closures vary by route and day. Evaluate the driveway grade, who clears snow, how the local road is maintained, and whether your schedule has room for a safe delay. Check official conditions before travel; a favorable summer test is only one part of the decision."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "ITD I-90 widening from SH-41 to US-95",
+        "url": "https://itd.idaho.gov/news/construction-begins-monday-to-widen-i-90-between-post-falls-and-coeur-dalene/"
+      },
+      {
+        "label": "Idaho 511 Live Road Conditions",
+        "url": "https://511.idaho.gov"
+      },
+      {
+        "label": "WSDOT Real-Time Travel",
+        "url": "https://wsdot.wa.gov/travel/real-time"
+      }
+    ]
   },
   "snowiest-cities-north-idaho-ranking": {
     "slug": "snowiest-cities-north-idaho-ranking",
@@ -838,6 +1343,36 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "Where can I look up historical snowfall for a specific North Idaho address?",
         "a": "Three reliable sources: (1) NOAA NCEI Climate Data Online — pull 1991–2020 climate normals from the nearest station; (2) NWS Spokane at weather.gov/otx covers the entire Panhandle; (3) NRCS SNOTEL network provides snowpack data for mountain and rural areas. Cross-reference all three and note which station is geographically closest to the property."
+      }
+    ],
+    "sources": [
+      {
+        "label": "NOAA NCEI U.S. Climate Normals 1991–2020",
+        "url": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals"
+      },
+      {
+        "label": "National Weather Service Spokane — Regional Climate",
+        "url": "https://www.weather.gov/otx/"
+      },
+      {
+        "label": "NRCS SNOTEL Data Network — Idaho",
+        "url": "https://www.nrcs.usda.gov/wps/portal/wcc/home/snowClimateMonitoring/snotel/"
+      },
+      {
+        "label": "Schweitzer Mountain Resort Stats and Info",
+        "url": "https://www.schweitzer.com/discover-schweitzer/stats-and-info"
+      },
+      {
+        "label": "Silver Mountain Resort — About",
+        "url": "https://www.silvermt.com/about/"
+      },
+      {
+        "label": "BestPlaces Post Falls Climate Data",
+        "url": "https://www.bestplaces.net/climate/city/idaho/post_falls"
+      },
+      {
+        "label": "BestPlaces Sandpoint Climate Data",
+        "url": "https://www.bestplaces.net/climate/city/idaho/sandpoint"
       }
     ]
   },
@@ -892,6 +1427,36 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Can I keep my current Spokane specialist if I move to North Idaho?",
         "a": "Generally yes, depending on your insurance plan. Original Medicare covers care at hospitals and providers on both sides of the Idaho-Washington border. Medicare Advantage plans and commercial insurance plans vary — some treat Spokane and Coeur d'Alene as a single regional network, others differentiate. Verify your specific plan's in-network providers on both sides of the state line before you move, especially if you have established specialist relationships you want to maintain."
       }
+    ],
+    "sources": [
+      {
+        "label": "Kootenai Health — Level II Trauma Designation",
+        "url": "https://www.kh.org/level-ii-trauma"
+      },
+      {
+        "label": "Kootenai Health — Trauma Services",
+        "url": "https://www.kh.org/emergency/trauma-services"
+      },
+      {
+        "label": "Kootenai Heart Clinics",
+        "url": "https://www.kh.org/heart-services/kootenai-heart-clinics"
+      },
+      {
+        "label": "Northwest Specialty Hospital — Imaging Services",
+        "url": "https://northwestspecialtyhospital.com/imaging"
+      },
+      {
+        "label": "Providence Sacred Heart Medical Center",
+        "url": "https://www.providence.org/locations/wa/sacred-heart-medical-center"
+      },
+      {
+        "label": "Idaho TSE Facility Designations",
+        "url": "https://healthandwelfare.idaho.gov/providers/idaho-time-sensitive-emergency/idaho-tse-facility-designations"
+      },
+      {
+        "label": "Life Flight Network — Coeur d'Alene Base Announcement",
+        "url": "https://www.lifeflight.org/newsroom/life-flight-network-to-add-helicopter-critical-care-transport-base-to-coeur-dalene-idaho"
+      }
     ]
   },
   "north-idaho-school-districts-open-enrollment-charters": {
@@ -944,6 +1509,36 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "Is homeschooling legal and easy in Idaho?",
         "a": "Yes, and yes. Idaho is one of the most homeschool-friendly states in the country — there is no state registration requirement, no curriculum approval, no required reporting, and no mandatory testing. Families can homeschool without notifying the state at all. That regulatory simplicity, combined with North Idaho's strong homeschool community and the availability of local hybrid programs, makes the region a popular destination for families pursuing homeschool or hybrid education."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Idaho State Department of Education",
+        "url": "https://www.sde.idaho.gov"
+      },
+      {
+        "label": "Idaho Public Charter School Commission — Region 1 List",
+        "url": "https://chartercommission.idaho.gov/pcsc-schools/by-region/region-1"
+      },
+      {
+        "label": "Idaho Report Card — Post Falls School District 273",
+        "url": "https://www.idahoreportcard.org/about-us/district?districtId=273"
+      },
+      {
+        "label": "Coeur d'Alene Public Schools — Attendance Zones",
+        "url": "https://www.cdaschools.org/page/attendance-zones"
+      },
+      {
+        "label": "Coeur d'Alene Charter Academy — Admission",
+        "url": "https://www.cdacharter.org/admission"
+      },
+      {
+        "label": "Idaho EdNews — Open Enrollment Law Coverage",
+        "url": "https://www.idahoednews.org/school-policy/open-enrollment-a-law-that-won-lofty-praise-but-will-likely-have-little-impact"
+      },
+      {
+        "label": "Private School Review — Kootenai County Private Schools",
+        "url": "https://www.privateschoolreview.com/idaho/kootenai-county"
       }
     ]
   },
@@ -998,6 +1593,40 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Is the Rathdrum Prairie really a different micro-climate from Sandpoint, or is that just marketing?",
         "a": "It's a genuine micro-climate difference, well documented by the National Weather Service Spokane Forecast Office, which covers both areas. The Rathdrum Prairie sits in a sheltered valley at about 2,200 feet, with storm systems generally weakened by the time they reach it. Sandpoint sits at the north end of Lake Pend Oreille with the Selkirk Range immediately behind it, creating both lake-effect and orographic snow patterns. The result is roughly double the annual snowfall and significantly longer ground cover in Sandpoint, despite being only 45 minutes north."
       }
+    ],
+    "sources": [
+      {
+        "label": "NWS Spokane Forecast Office",
+        "url": "https://www.weather.gov/otx/"
+      },
+      {
+        "label": "Idaho Transportation Department — Winter Driving",
+        "url": "https://itd.idaho.gov/travel/winter-driving/"
+      },
+      {
+        "label": "Idaho 511 — Real-Time Road Conditions",
+        "url": "https://511.idaho.gov/"
+      },
+      {
+        "label": "City of Coeur d'Alene 2023–24 Snow Plan",
+        "url": "https://www.cdaid.org/files/Engineering/2023-24_Snow_Plan.pdf"
+      },
+      {
+        "label": "City of Rathdrum Snow Removal Ordinance",
+        "url": "https://www.rathdrum.gov/pview.aspx?id=273&catid=0"
+      },
+      {
+        "label": "Schweitzer Mountain Stats and Information",
+        "url": "https://www.schweitzer.com/discover-schweitzer/stats-and-info"
+      },
+      {
+        "label": "Rathdrum Climate Data — BestPlaces",
+        "url": "https://www.bestplaces.net/climate/city/idaho/rathdrum"
+      },
+      {
+        "label": "Post Falls Climate Data — BestPlaces",
+        "url": "https://www.bestplaces.net/climate/city/idaho/post_falls"
+      }
     ]
   },
   "north-idaho-property-taxes-county-comparison": {
@@ -1050,6 +1679,24 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "Why are Shoshone and Benewah County rates higher than Kootenai or Bonner?",
         "a": "Smaller populations spread a similar baseline of taxing-district costs across fewer taxpayers. Shoshone County, with roughly 13,000 residents, and Benewah County, with roughly 9,000, both support school districts, fire districts, EMS, hospital districts, and road levies that exist regardless of population. Kootenai County's much larger tax base (180,000+ residents) allows comparable services to be funded at a lower rate per parcel. This is a structural pattern across the rural Mountain West, not specific to North Idaho."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Idaho State Tax Commission 2025 Average Property Tax Rates (EPB00129)",
+        "url": "https://tax.idaho.gov/document-mngr/reports_epb00129/"
+      },
+      {
+        "label": "Idaho Property Tax Reduction (Circuit Breaker) Program",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/reduction/"
+      },
+      {
+        "label": "Idaho State Tax Commission Property Homeowners Overview",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/"
+      },
+      {
+        "label": "Kootenai County Property Tax Rates",
+        "url": "https://kcgov.us/958/Kootenai-County-Property-Tax-Rates"
       }
     ]
   },
@@ -1104,6 +1751,48 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Is North Idaho automatically a lower-cost retirement move?",
         "a": "No. Compare the property’s carrying costs, the treatment of your own retirement income, health-plan coverage, access to your providers, and the work involved in maintaining the home. A paid-off home still has taxes, insurance, utilities, and repairs. Ask a tax professional and your health-plan provider to confirm the parts specific to you."
       }
+    ],
+    "sources": [
+      {
+        "label": "BEA / FRED: Coeur d'Alene metro regional price parity",
+        "url": "https://fred.stlouisfed.org/series/RPPALL17660"
+      },
+      {
+        "label": "BEA / FRED: Spokane-Spokane Valley metro regional price parity",
+        "url": "https://fred.stlouisfed.org/series/RPPALL44060"
+      },
+      {
+        "label": "BEA / FRED: Seattle-Tacoma-Bellevue metro regional price parity",
+        "url": "https://fred.stlouisfed.org/series/RPPALL42660"
+      },
+      {
+        "label": "BEA: how regional price parities work",
+        "url": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area"
+      },
+      {
+        "label": "CFPB: understand your Loan Estimate",
+        "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+      },
+      {
+        "label": "Idaho State Tax Commission: individual income tax",
+        "url": "https://tax.idaho.gov/pressrelease/whats-new-for-2025-income-tax-returns/"
+      },
+      {
+        "label": "Idaho State Tax Commission: homeowner exemptions",
+        "url": "https://tax.idaho.gov/search-category/property-tax/homeowners/"
+      },
+      {
+        "label": "Idaho State Tax Commission: sales and use tax",
+        "url": "https://tax.idaho.gov/taxes/sales-use/online-guide/"
+      },
+      {
+        "label": "Washington Department of Revenue: food and food ingredients",
+        "url": "https://dor.wa.gov/book/export/html/1169"
+      },
+      {
+        "label": "Washington: enacted 2026 income-tax law (ESSB 6346)",
+        "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6346-S.SL.htm"
+      }
     ]
   },
   "buying-property-prairie-wells-septic-roads": {
@@ -1156,6 +1845,28 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "What's the difference between a public road right-of-way and a private road easement?",
         "a": "A public road right-of-way is dedicated to and maintained by a public highway agency — Kootenai County, the Idaho Transportation Department, or one of the local highway districts. Maintenance, plowing, and improvements are publicly funded. A private road easement gives you legal access across someone else's property, but maintenance is entirely the responsibility of the owners or the road association. Kootenai County Code requires a minimum 60-foot private road easement and 40 feet for common driveways on new parcels."
+      }
+    ],
+    "sources": [
+      {
+        "label": "IDWR — Wells",
+        "url": "https://idwr.idaho.gov/wells/"
+      },
+      {
+        "label": "Panhandle Health District — Septic Permits and Records",
+        "url": "https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+      },
+      {
+        "label": "Panhandle Health District — Sewage System Permit Application Guidelines",
+        "url": "https://panhandlehealthdistrict.org/wp-content/uploads/2019/05/Septic-Application-Guidelines.pdf"
+      },
+      {
+        "label": "Idaho DEQ — Rathdrum Prairie Aquifer",
+        "url": "https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/"
+      },
+      {
+        "label": "Kootenai County Code 8.6.705 — Easements and Rights of Way",
+        "url": "https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-5876"
       }
     ]
   },
@@ -1210,6 +1921,36 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Should I include Post Falls in my search?",
         "a": "Include it if an Idaho location between Coeur d’Alene and the Washington border could suit your routine. Compare the specific home’s access to I-90, road and driveway conditions, insurance, dues, and ongoing maintenance. Post Falls is a useful third option to investigate, but the city name alone does not guarantee a shorter commute or lower ownership costs."
       }
+    ],
+    "sources": [
+      {
+        "label": "Idaho State Tax Commission: individual income-tax guide",
+        "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/online-guide/"
+      },
+      {
+        "label": "Idaho State Tax Commission: 5.3% rate effective January 2025",
+        "url": "https://tax.idaho.gov/pressrelease/whats-new-for-2025-income-tax-returns/"
+      },
+      {
+        "label": "Idaho State Tax Commission: sales and use tax",
+        "url": "https://tax.idaho.gov/taxes/sales-use/online-guide/"
+      },
+      {
+        "label": "Washington Department of Revenue: food and food ingredients",
+        "url": "https://dor.wa.gov/book/export/html/1169"
+      },
+      {
+        "label": "Washington: enacted 2026 income-tax law (ESSB 6346)",
+        "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6346-S.SL.htm"
+      },
+      {
+        "label": "Idaho Transportation Department: Idaho 511 road conditions",
+        "url": "https://511.idaho.gov/"
+      },
+      {
+        "label": "Washington State Department of Transportation: travel map",
+        "url": "https://wsdot.com/Travel/Real-time/Map/"
+      }
     ]
   },
   "post-falls-idaho-housing-market-2026": {
@@ -1237,7 +1978,17 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "The gap between list and sale price tells a more nuanced story. The median list price is sitting at $583,300, which means many homes are entering the market priced above where they ultimately sell. About 60.2% of homes closed under list price in recent months, and on average homes are selling for roughly 1% below asking. Sellers who price correctly from the start are getting offers. Sellers who don't are sitting.",
       "Post Falls remains more affordable than the broader Kootenai County median of $558,000, which is part of what continues to draw buyers who've been priced out of Coeur d'Alene proper. For the budget-by-budget price breakdown, see what homes actually cost in Post Falls in 2026 — and for neighborhood-level context, the Post Falls living guide ."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "Redfin Post Falls Market Data",
+        "url": "https://www.redfin.com/city/14898/ID/Post-Falls/housing-market"
+      },
+      {
+        "label": "Zillow Post Falls Home Values",
+        "url": "https://www.zillow.com/post-falls-id/home-values/"
+      }
+    ]
   },
   "how-much-do-homes-cost-post-falls-idaho": {
     "slug": "how-much-do-homes-cost-post-falls-idaho",
@@ -1265,7 +2016,25 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "The list price median of $583,300 is notably higher than the sale price median of $521,138 — which tells you something important. Sellers are still testing the market with optimistic pricing, but 60.2% of homes are closing under list. Understanding that gap is part of what makes working with a local agent worthwhile.",
       "This is the tightest part of the Post Falls market. There are typically only 18 to 28 active listings in this price range at any given time, and the well-priced ones move fast. What you're generally looking at are homes built in the 1980s through early 2000s — 3-bedroom, 2-bath properties between 1,100 and 1,400 square feet on established lots in older neighborhoods."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "Redfin & Homes.com — Post Falls, ID Housing Market & Price-Per-Square-Foot Trends (checked December 2026)",
+        "url": "https://www.homes.com/local-guide/post-falls-id/"
+      },
+      {
+        "label": "Zillow Home Value Index (ZHVI) — Post Falls, ID Typical Home Value ($530,937; checked December 2026)",
+        "url": "https://www.zillow.com/home-values/40420/post-falls-id/"
+      },
+      {
+        "label": "Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate; checked December 2026)",
+        "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/"
+      },
+      {
+        "label": "Post Falls School District 273 — District Schools & Attendance Information (checked December 2026)",
+        "url": "https://www.sd273.com"
+      }
+    ]
   },
   "how-much-do-homes-cost-coeur-dalene-idaho": {
     "slug": "how-much-do-homes-cost-coeur-dalene-idaho",
@@ -1293,7 +2062,25 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "The median list price of $619,000 sits notably above the $575,000 median sale price, and homes typically close for about 2% under list. Sellers anchor to the resort market; closings happen in the real one. Knowing which of the two markets a specific home belongs to is the entire pricing game in this city.",
       "This is the entry point for detached homes in Coeur d'Alene, and the inventory is thin. Sub-$500,000 listings concentrate in Coeur d'Alene Place in the north of the city, where the median list price is $491,000, and across the 83815 zip code, where the median list is $512,500. What you are generally looking at is a 3-bedroom, 2-bath home between 1,100 and 1,600 square feet, usually built in the 1990s or 2000s, on a standard city lot."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "Redfin & Homes.com — Coeur d’Alene, ID Housing Market & Neighborhood Median Sale/List Prices ($575,000 median sale price; checked December 2026)",
+        "url": "https://www.homes.com/local-guide/coeur-dalene-id/"
+      },
+      {
+        "label": "Zillow Home Value Index (ZHVI) — Coeur d’Alene, ID Typical Home Value ($604,956) vs. Post Falls ($530,937; checked December 2026)",
+        "url": "https://www.zillow.com/home-values/136166/coeur-dalene-id/"
+      },
+      {
+        "label": "Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate; checked December 2026)",
+        "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/"
+      },
+      {
+        "label": "Coeur d’Alene School District 271 — Public School Attendance Boundaries & District Information (checked December 2026)",
+        "url": "https://www.cdaschools.org/"
+      }
+    ]
   },
   "how-much-do-homes-cost-hayden-idaho": {
     "slug": "how-much-do-homes-cost-hayden-idaho",
@@ -1321,7 +2108,25 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "One caution on the numbers you will see elsewhere: a single low-volume month can print a median far below the market. The figure that holds up across sources is the 12-month one. A $600,000 median sale price, a $662,500 median for single-family homes, and an average of $331 per square foot (all Homes.com, last 12 months) describe the same market from three angles, and they agree with each other.",
       "This is the entry point for detached homes in Hayden, and the inventory is thin. Sub-$500,000 options concentrate in Avondale, where the median list price is $442,000 (Redfin, October 2026). What you are generally looking at is a 3-bedroom, 2-bath home between 1,100 and 1,700 square feet, usually an older resale on a standard subdivision lot."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "Homes.com — Hayden, ID Local Housing Market Guide ($600,000 12-month median sale price, $662,500 single-family median, $331/sq ft; checked December 2026)",
+        "url": "https://www.homes.com/local-guide/hayden-id/"
+      },
+      {
+        "label": "Zillow Home Value Index (ZHVI) — Hayden, ID Typical Home Value ($645,199; checked December 2026)",
+        "url": "https://www.zillow.com/home-values/18510/hayden-id/"
+      },
+      {
+        "label": "Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate; checked December 2026)",
+        "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/"
+      },
+      {
+        "label": "Coeur d’Alene School District 271 — Attendance Zones Serving Hayden & Kootenai County (checked December 2026)",
+        "url": "https://www.cdaschools.org/"
+      }
+    ]
   },
   "how-much-do-homes-cost-rathdrum-idaho": {
     "slug": "how-much-do-homes-cost-rathdrum-idaho",
@@ -1349,7 +2154,25 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "One caution on the numbers you will see elsewhere: list prices are the least consistent figure in Rathdrum. Homes.com, using its city dataset, puts the median list price at $532,282. Redfin listing data puts it near $619,000, and our five-city comparison, using a wider Rathdrum market area that includes rural large-lot listings, published $642,099. Those are different boundaries, not different facts about the same homes, so this article does not average them. It uses one source per metric: Homes.com for sale prices, Zillow for typical value, and the site comparison for the wider list figure.",
       "The sale figures agree much more closely than the list figures do. A $520,000 median sale price, a $547,435 median for single-family homes, and an average of $310 per square foot (all Homes.com, last 12 months) describe the same market from three angles, and they sit comfortably below the $578,248 typical value (Zillow, up 2.7% year-over-year in our comparison). Homes in Rathdrum sell after about 36 days on market on average (Homes.com), and the median time to pending in our comparison is 31 days."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "Homes.com — Rathdrum, ID Local Housing Market Guide ($520,000 12-month median sale price, $547,435 single-family median, $310/sq ft; checked December 2026)",
+        "url": "https://www.homes.com/local-guide/rathdrum-id/"
+      },
+      {
+        "label": "Zillow Home Value Index (ZHVI) — Rathdrum, ID Typical Home Value ($578,248; checked December 2026)",
+        "url": "https://www.zillow.com/home-values/42632/rathdrum-id/"
+      },
+      {
+        "label": "Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate; checked December 2026)",
+        "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/"
+      },
+      {
+        "label": "Lakeland Joint School District 272 — Schools & Attendance Boundaries Serving Rathdrum, Twin Lakes & Athol (checked December 2026)",
+        "url": "https://www.sd272.com"
+      }
+    ]
   },
   "how-much-do-homes-cost-sandpoint-idaho": {
     "slug": "how-much-do-homes-cost-sandpoint-idaho",
@@ -1373,11 +2196,29 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "A complete price breakdown by budget, from the in-town entry level to Lake Pend Oreille waterfront and Schweitzer, plus how Sandpoint compares to Coeur d'Alene and to the western metros buyers relocate from.",
       "The median sale price for a home in Sandpoint, Idaho is $619,080 over the last 12 months, down 3% year-over-year (Homes.com, checked October 2026). The typical home value is $634,657 (Zillow), and the median single-family sale price is $730,000 (Homes.com, last 12 months). What that buys is a mountain and lake town: Sandpoint sits on Lake Pend Oreille in Bonner County, with Schweitzer Mountain Resort about 11 miles up the road, and it is the slowest and most premium market of the five cities in our North Idaho comparison, at 39 median days to pending.",
       "Home prices are one input into the relocation decision. For the full picture — taxes, cost of living, neighborhoods, and schools — the complete North Idaho relocation guide is the starting point.",
-      "Sandpoint is several markets sharing one name. In town, it is a small residential market in the Lake Pend Oreille School District 84: the average single-family home runs about 1,978 square feet (Homes.com), the median lot is about 10,454 square feet, and 318 homes sold in the last 12 months (Homes.com). Around that core sit three premium markets that pull every average upward: Lake Pend Oreille waterfront, homes near Schweitzer, and acreage in Sagle and the surrounding county.",
+      "Sandpoint is several markets sharing one name. In town, it is a small residential market in the Lake Pend Oreille School District 84 : the average single-family home runs about 1,978 square feet ( Homes.com ), the median lot is about 10,454 square feet, and 318 homes sold in the last 12 months (Homes.com). Around that core sit three premium markets that pull every average upward: Lake Pend Oreille waterfront, homes near Schweitzer, and acreage in Sagle and the surrounding county.",
       "Read the median and the average side by side and the shape of the market is clear. The average (mean) sale price is $1,203,461 (Homes.com, last 12 months), nearly double the $619,080 median. The townhouse median tells the same story at $1,790,000 (Homes.com), because so many Sandpoint townhouses are lake or ski properties. The median is the typical buyer experience. The average is the waterfront and Schweitzer tail.",
       "List prices need the same care. Homes.com puts the median list price at $779,000, within about $12,000 of the $791,417 median list price published in our five-city comparison, so those two figures sit in the same zone. This article uses one source per metric: Homes.com for sale prices, Zillow for typical value, and the site comparison for days to pending. Homes in Sandpoint sell after about 57 days on market on average (Homes.com), and supply sits at 10.0 months (Homes.com, last 12 months), the loosest of the five cities, which is why patient buyers often have more room to negotiate here."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "Homes.com — Sandpoint, ID Local Housing Market Guide ($619,080 12-month median sale price, $730,000 single-family median, 10.0 months supply; checked December 2026)",
+        "url": "https://www.homes.com/local-guide/sandpoint-id/"
+      },
+      {
+        "label": "Zillow Home Value Index (ZHVI) — Sandpoint, ID Typical Home Value ($634,657; checked December 2026)",
+        "url": "https://www.zillow.com/home-values/6929/sandpoint-id/"
+      },
+      {
+        "label": "Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate; checked December 2026)",
+        "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/"
+      },
+      {
+        "label": "Lake Pend Oreille School District 84 — Public Schools Serving Sandpoint, Sagle, Ponderay & Dover (checked December 2026)",
+        "url": "https://www.lposd.org/"
+      }
+    ]
   },
   "buying-land-north-idaho-cost-per-acre-perc-power-access": {
     "slug": "buying-land-north-idaho-cost-per-acre-perc-power-access",
@@ -1429,6 +2270,76 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "What is different about buying land in Bonner County versus Kootenai County?",
         "a": "Three things. First, price: land lists at a lower median price per acre in Bonner County, $37,063 against $57,500 in Kootenai County (Land.com, October 2026). Second, septic still runs through the Panhandle Health District, which covers the five northern counties, but county land use rules differ. Bonner County requires a Building Location Permit for structures over 400 square feet and a Floodplain Development Permit for any man-made change in a designated flood hazard area or floodway, per the county's own published guidance. Third, wells, roads, and snow load conditions are parcel specific in both counties, so never carry a Kootenai figure north as if it were a Bonner fact."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Land.com: land market insights for Kootenai County, Idaho (median price per acre, median list price, and median lot size for current listings, checked October 2026)",
+        "url": "https://www.land.com/Kootenai-County-ID/all-land/sort-price-low/"
+      },
+      {
+        "label": "Land.com: land market insights for Bonner County, Idaho (median price per acre, median list price, and median lot size for current listings, checked October 2026)",
+        "url": "https://www.land.com/Bonner-County-ID/"
+      },
+      {
+        "label": "Kootenai Electric Cooperative: new construction process, $750 engineering fee for low-density service, $840 high density fee, and construction proposals about 2 to 4 weeks after the on-site meeting",
+        "url": "https://www.kec.com/account-services/start-stop-transfer-service/new-construction/"
+      },
+      {
+        "label": "Panhandle Health District: sewage system permit application and test hole guidelines for the five northern counties (8-foot test hole, second hole about 75 feet away)",
+        "url": "https://panhandlehealthdistrict.org/wp-content/uploads/2026/07/2026-Septic-Application-Guidelines-3.pdf"
+      },
+      {
+        "label": "Idaho Department of Water Resources: well drilling permits, licensed drillers, and the well log database",
+        "url": "https://idwr.idaho.gov/wells/"
+      },
+      {
+        "label": "Kootenai County Code 8.6.705: minimum 60-foot private road easement and 40-foot common driveway easement on new parcels",
+        "url": "https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-5876"
+      },
+      {
+        "label": "Bonner County: frequently asked questions on Building Location Permits (required for structures over 400 square feet) and Floodplain Development Permits",
+        "url": "https://www.bonnercountyid.gov/frequently-asked-questions-1"
+      },
+      {
+        "label": "Idaho Department of Environmental Quality: Spokane Valley-Rathdrum Prairie Aquifer background",
+        "url": "https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/"
+      },
+      {
+        "label": "Idaho Department of Water Resources, Water Rights Adjudication (checked November 4, 2026): Northern Idaho rights are being inventoried in the Coeur d’Alene Spokane River Basin Adjudication (CSRBA) and the Clark Fork Pend Oreille River Basin Adjudication (CFPRBA)",
+        "url": "https://idwr.idaho.gov/water-rights/adjudication/"
+      },
+      {
+        "label": "Idaho Department of Water Resources, Research Portal and Water Rights and Adjudication Search (checked November 4, 2026): search a parcel’s rights by place of use and confirm priority date, source, rate or volume, place of use, and owner of record",
+        "url": "https://research.idwr.idaho.gov/"
+      },
+      {
+        "label": "Idaho Department of Water Resources, Domestic Exemption (checked November 4, 2026): Senate Bill 1222, signed February 17, 2026 and effective that day, revised Idaho Code 42-111 and 42-227 for domestic wells",
+        "url": "https://idwr.idaho.gov/water-rights/domestic-exemption/"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 42-111 as amended by 2025 chapter 129 and 2026 chapter 2 (checked November 4, 2026): domestic purposes means use for homes, camps, campgrounds, and livestock including irrigation of up to one half acre if total use does not exceed 13,000 gallons per day, or any other purpose if total use does not exceed 2.8 acre feet per year; multiple domestic rights may not be combined to serve a single use that would not itself qualify",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title42/t42ch1/sect42-111/"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 42-222(2) to (4) (checked November 4, 2026): a water right is lost and forfeited by five years of failure to apply the water to its beneficial use, forfeited water reverts to the state, the party asserting forfeiture must prove it by clear and convincing evidence, the exceptions in 42-223 apply, and the director may grant one extension of up to five additional years if the application is made before the five year period ends",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title42/t42ch2/sect42-222/"
+      },
+      {
+        "label": "Idaho Department of Water Resources, Water Right Forms (checked November 4, 2026): the Notice of Change of Water Right Ownership is the form to notify IDWR of a change in ownership of a water right, statutory claim, or adjudication claim",
+        "url": "https://idwr.idaho.gov/about-idwr/forms/water-rights-forms/"
+      },
+      {
+        "label": "FEMA Flood Map Service Center (checked November 4, 2026): the official public source for the current Flood Insurance Rate Map panel for a parcel; parcels in a Special Flood Hazard Area, zones beginning A or V, trigger the federal mandatory flood insurance purchase requirement for a federally regulated or federally backed mortgage, and a designation can be challenged through the Letter of Map Amendment process",
+        "url": "https://msc.fema.gov"
+      },
+      {
+        "label": "Kootenai County Assessor, Agricultural Exemption, Idaho Code 63-604 (checked November 4, 2026): land must be actively devoted to agriculture as part of a bona fide for profit enterprise; parcels of five acres or less must show active devotion during the last three growing seasons and either 15 percent or more of the owner or lessee annual gross income or $1,000 or more in gross revenues in the immediately preceding year, with annual proof due April 15",
+        "url": "https://www.kcgov.us/881/Agricultural-Exemption"
+      },
+      {
+        "label": "Bonner County Assessor, Agricultural Exemption, Idaho Code 63-604 (checked November 4, 2026): the same more than five acres and five acres or less tests, with annual income proof for small parcels due April 15",
+        "url": "https://www.bonnercountyid.gov/Agriculturaldivision"
       }
     ]
   },
@@ -1483,6 +2394,32 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "How much snow does Priest River get, and what does that mean for buyers?",
         "a": "Priest River averages 72 to 81 inches of snow per year, with a table value of 77 inches in this site's snowiest cities ranking, placing it in the heavy snow zone among incorporated North Idaho towns. In practice that means planning for roof loads, snow storage, and private road and driveway clearing, especially on acreage outside town. Bonner County helps on taxes: its 0.398% overall property tax rate is the lowest in the five-county panhandle, and its 0.350% rural average is the lowest rural rate in North Idaho (Idaho State Tax Commission 2025 averages, as published in this site's county comparison)."
       }
+    ],
+    "sources": [
+      {
+        "label": "Homes.com: Priest River, ID city guide and housing trends (median sale price $409,000 over the last 12 months, up 4%; median list price $449,000; median single-family sale price $419,950; $335 average price per square foot; 67 sales; 3.6 months of supply; checked October 2026)",
+        "url": "https://www.homes.com/local-guide/priest-river-id/"
+      },
+      {
+        "label": "Wikipedia: Priest River, Idaho (population 1,696 at the 2020 census; city at the mouth of the Priest River on the Pend Oreille River; U.S. Route 2 from Sandpoint to Newport and Washington)",
+        "url": "https://en.wikipedia.org/wiki/Priest_River,_Idaho"
+      },
+      {
+        "label": "National Center for Education Statistics: West Bonner County School District 83 district detail, 2024-2025 school year (4 schools, 927 students, Priest River, Bonner County)",
+        "url": "https://nces.ed.gov/ccd/districtsearch/district_detail.asp?Search=1&Zip=83856&Miles=10&ID2=1600001&details="
+      },
+      {
+        "label": "Realtor.com: Bonner County, ID housing market report (city-level table listing Priest River at a $653,750 median listing price across 192 properties for sale, cited only in the boundary discussion)",
+        "url": "https://www.realtor.com/local/market/idaho/bonner-county"
+      },
+      {
+        "label": "Bonner County: frequently asked questions on Building Location Permits (required for structures over 400 square feet) and Floodplain Development Permits",
+        "url": "https://www.bonnercountyid.gov/frequently-asked-questions-1"
+      },
+      {
+        "label": "Land.com: land market insights for Bonner County, Idaho (median price per acre $37,063 for current listings, checked October 2026; a county listing figure, not a Priest River city figure)",
+        "url": "https://www.land.com/Bonner-County-ID/"
+      }
     ]
   },
   "north-idaho-housing-market-update": {
@@ -1536,6 +2473,32 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Will there be another North Idaho housing market update?",
         "a": "Yes. This article is the first issue of a monthly series and it is the template for the issues that follow: one source, one window, all five cities, every figure date-stamped, with list prices and sale prices labeled separately. The next issue will compare its fresh pull against the October 2026 baseline published here. A sale-to-list ratio will be added only when the source publishes that ratio for all five cities; this issue does not derive one from list and sale medians, because those are medians of different sets of homes."
       }
+    ],
+    "sources": [
+      {
+        "label": "Homes.com: Coeur d'Alene, ID city guide and housing trends (median sale price $575,000 over the last 12 months, down 2%; median list price $649,000; median single-family sale price $649,000; $407 average price per square foot; 1,010 sales; 4.6 months of supply; 46 days on market on average; checked October 25, 2026)",
+        "url": "https://www.homes.com/local-guide/coeur-dalene-id/"
+      },
+      {
+        "label": "Homes.com: Post Falls, ID city guide and housing trends (median sale price $525,000 over the last 12 months, up 4%; median list price $539,500; median single-family sale price $540,000; $302 average price per square foot; 734 sales; 2.3 months of supply; 34 days on market on average; checked October 25, 2026)",
+        "url": "https://www.homes.com/local-guide/post-falls-id/"
+      },
+      {
+        "label": "Homes.com: Hayden, ID city guide and housing trends (median sale price $600,000 over the last 12 months, up 4%; median list price $649,950; median single-family sale price $665,000; $331 average price per square foot; 129 sales; 2.7 months of supply; 32 days on market on average; checked October 25, 2026)",
+        "url": "https://www.homes.com/local-guide/hayden-id/"
+      },
+      {
+        "label": "Homes.com: Rathdrum, ID city guide and housing trends (median sale price $520,000 over the last 12 months, up 11%; median list price $532,282; median single-family sale price $547,435; $310 average price per square foot; 370 sales; 3.2 months of supply; 36 days on market on average; checked October 25, 2026)",
+        "url": "https://www.homes.com/local-guide/rathdrum-id/"
+      },
+      {
+        "label": "Homes.com: Sandpoint, ID city guide and housing trends (median sale price $616,050 over the last 12 months, down 9%; median list price $759,000; median single-family sale price $707,000; $541 average price per square foot; 331 sales; 9.0 months of supply; 62 days on market on average; checked October 25, 2026)",
+        "url": "https://www.homes.com/local-guide/sandpoint-id/"
+      },
+      {
+        "label": "Real Estate With Shirin: North Idaho city comparison, flagship five-city comparison (Zillow ZHVI typical home values: Coeur d'Alene $604,956; Post Falls $530,937; Hayden $645,199; Rathdrum $578,248; Sandpoint $634,657; a different metric from median sale price, cited only as the prior baseline)",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint"
+      }
     ]
   },
   "new-construction-north-idaho-builders-costs-process": {
@@ -1587,6 +2550,56 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "What extra costs come with building on your own land in North Idaho?",
         "a": "The land is only the first line. On raw or rural land, budget for site work, a well or water connection, septic or sewer, power extension, driveway, and permits on top of the construction contract. The NAHB 2024 survey puts site work at 7.6% of construction cost for a typical subdivision home, and rural site costs in North Idaho vary far more than that average because they depend on the parcel: distance to power, perc and septic results, slope, and road access. Our land and prairie guides linked in this article walk through those checks parcel by parcel. Get site costs estimated in writing for the specific lot before you sign a build contract."
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Association of Home Builders: Cost of Constructing a Home, 2024 Construction Cost Survey (average construction cost $428,215, about $162 per finished square foot on a 2,647 square foot home; construction is 64.4% of the average final sales price of $665,298; stage shares: interior finishes 24.1%, major systems rough-ins 19.2%, framing 16.6%, exterior finishes 13.4%, foundations 10.5%, site work 7.6%, final steps 6.5%; checked October 27, 2026)",
+        "url": "https://www.nahb.org/-/media/AB4EFC742624475A97A0A62189986FF8.ashx?utm_medium=blog&utm_source=houseplans&utm_campaign=how-much-does-it-cost-to-build-a-small-house"
+      },
+      {
+        "label": "Homes.com: Idaho New Construction Homes for Sale (Crown Reserve in Post Falls by Lennar listed at $429,950 to $509,950, 3 to 4 beds, 1,526+ square feet; Thayer Farms North in Rathdrum by Monogram Homes listed at $459,900 to $599,900, 3 to 4 beds, 1,280+ square feet; checked October 27, 2026)",
+        "url": "https://www.homes.com/idaho/new-construction/"
+      },
+      {
+        "label": "Homes.com: Post Falls, ID Homes for Sale (median sale price $525,000 over the last 12 months, up 4%; median single-family sale price $540,000; average $302 per square foot; median list price $539,500; 734 sales in the last 12 months; checked October 27, 2026)",
+        "url": "https://www.homes.com/post-falls-id/houses-for-sale/"
+      },
+      {
+        "label": "Homes.com: Rathdrum, ID Homes for Sale (median sale price $520,000 over the last 12 months; site cost guide, published October 17, 2026, records the median single-family sale price at $547,435 and 370 sales; checked October 27, 2026)",
+        "url": "https://www.homes.com/rathdrum-id/"
+      },
+      {
+        "label": "Architerra Homes (builder site): builds single-family homes in Post Falls (Foxtail and The Parkllyn) and Coeur d'Alene (The Trails and The Enclave) in North Idaho; collections are Debut, Iconic, and Signature, with Signature offered exclusively in The Enclave; model homes and move-in ready homes listed on the builder site; checked October 27, 2026)",
+        "url": "https://www.architerrahome.com/"
+      },
+      {
+        "label": "Simplicity by Hayden Homes (builder site): on-your-land builder serving North Idaho, Kootenai, Bonner, and Benewah Counties, including Coeur d'Alene, Post Falls, Hayden, and Rathdrum; checked October 27, 2026)",
+        "url": "https://www.simplicity-homes.com/mlp/inland-northwest"
+      },
+      {
+        "label": "Viking Construction (builder site): has built nearly 4,000 homes in the Spokane, WA, Coeur d'Alene, ID, and Tri-Cities, WA areas; based in Hayden, Idaho; checked October 27, 2026)",
+        "url": "https://vikinghomes.com/"
+      },
+      {
+        "label": "Monarch Custom Homes (builder site): boutique custom home builder in Coeur d'Alene and surrounding North Idaho areas; its published process covers land and home design, permitting and plans, bidding and costs, allowances and specs, construction dates, and completion; checked October 27, 2026)",
+        "url": "https://www.monarchcustomhomes.com/"
+      },
+      {
+        "label": "Atlas Building Group (builder site): Coeur d'Alene custom design-build firm building custom and semi-custom homes in North Idaho, including the Trossicks neighborhood in Rathdrum; checked October 28, 2026)",
+        "url": "https://www.atlasbuildinggroup.com/"
+      },
+      {
+        "label": "Realtor.com: New Home Communities in Rathdrum, ID (Atlas @ Trossicks by Atlas Building Group listed from $558,000, 3 to 5 beds, 1,284 to 3,085 square feet; checked October 28, 2026)",
+        "url": "https://www.realtor.com/newhomecommunities/Rathdrum_ID"
+      },
+      {
+        "label": "Kootenai County Community Development: Residential Building Plan Review Submittal Checklist (site plan drawn to scale showing lot lines, easements, utility locations including well, water, power, gas, and septic, setbacks, driveways, and water features; slope and site disturbance questions; checked October 27, 2026)",
+        "url": "https://www.kcgov.us/DocumentCenter/View/26392/Residential-Building-Plan-Review-Submittal-Checklist-PDF"
+      },
+      {
+        "label": "Kootenai County: Application and Permit Forms (building permit application may be submitted online; Fast Track Permit program offers an expedited review pathway for eligible permits; checked October 27, 2026)",
+        "url": "https://www.kcgov.us/221/Application-Permit-Forms"
       }
     ]
   },
@@ -1640,6 +2653,32 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "What should I fix or update before I list my home?",
         "a": "Start with the basics that buyers and appraisers both notice: a deep clean, decluttering, obvious deferred maintenance, and a strong first impression from the street. Beyond that, the right list depends on your city and price range. In a market with 2.3 months of supply, like Post Falls in the Homes.com data checked October 28, 2026, a well prepared home at a closed-sale price can move in the faster part of the 34 day average. In a market with 9.0 months of supply, like Sandpoint, preparation and pricing matter more, because buyers have more alternatives. Ask your agent for a prioritized list of what is worth doing and what is not before you spend money, because not every improvement returns its cost at sale."
       }
+    ],
+    "sources": [
+      {
+        "label": "Homes.com: Coeur d'Alene, ID city guide and housing trends (median sale price $575,000 over the last 12 months, down 2%; median list price $649,000; median single-family sale price $649,000; $407 average price per square foot; 1,010 sales; 4.6 months of supply; 46 days on market on average; median change from first list price 3%; checked October 28, 2026)",
+        "url": "https://www.homes.com/local-guide/coeur-dalene-id/"
+      },
+      {
+        "label": "Homes.com: Post Falls, ID city guide and housing trends (median sale price $525,000 over the last 12 months, up 4%; median list price $539,500; median single-family sale price $540,000; $302 average price per square foot; 734 sales; 2.3 months of supply; 34 days on market on average; median change from first list price 0%; checked October 28, 2026)",
+        "url": "https://www.homes.com/local-guide/post-falls-id/"
+      },
+      {
+        "label": "Homes.com: Hayden, ID city guide and housing trends (median sale price $600,000 over the last 12 months, up 4%; median list price $649,950; median single-family sale price $665,000; $331 average price per square foot; 129 sales; 2.7 months of supply; 32 days on market on average; median change from first list price 3%; checked October 28, 2026)",
+        "url": "https://www.homes.com/local-guide/hayden-id/"
+      },
+      {
+        "label": "Homes.com: Rathdrum, ID city guide and housing trends (median sale price $520,000 over the last 12 months, up 11%; median list price $532,282; median single-family sale price $547,435; $310 average price per square foot; 370 sales; 3.2 months of supply; 36 days on market on average; median change from first list price 0%; checked October 28, 2026)",
+        "url": "https://www.homes.com/local-guide/rathdrum-id/"
+      },
+      {
+        "label": "Homes.com: Sandpoint, ID city guide and housing trends (median sale price $616,050 over the last 12 months, down 9%; median list price $759,000; median single-family sale price $707,000; $541 average price per square foot; 331 sales; 9.0 months of supply; 62 days on market on average; median change from first list price 4%; checked October 28, 2026)",
+        "url": "https://www.homes.com/local-guide/sandpoint-id/"
+      },
+      {
+        "label": "Real Estate With Shirin: North Idaho city comparison, flagship five-city comparison (Zillow ZHVI typical home values: Coeur d'Alene $604,956; Post Falls $530,937; Hayden $645,199; Rathdrum $578,248; Sandpoint $634,657; a typical value describes the middle of all homes in a city and is a different metric from a median sale price or a median list price)",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint"
+      }
     ]
   },
   "earnest-money-idaho-how-much-when-due-refundable": {
@@ -1689,6 +2728,36 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "How can I avoid wire fraud when sending earnest money?",
         "a": "Follow the Consumer Financial Protection Bureau mortgage closing scam guidance. Scammers send spoofed emails posing as a real estate agent, settlement agent, or other trusted person, with false instructions for wiring closing funds. Never follow instructions contained in an email. Before wiring, verify the closing instructions, including the account name and number, with your trusted representatives either in person or by using the phone number you previously agreed to, not a number in the email. Do not email financial information. If you think you have wired money to a scammer, contact your bank or wire transfer company immediately and ask for a wire recall, and file a complaint with the FBI Internet Crime Complaint Center at ic3.gov."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Code 54-2051, Idaho Legislature: every offer to purchase must state (b) the actual form and amount of the consideration received as earnest money, and (e) a provision for division of earnest money retained as forfeited payment if the transaction does not close (checked October 29, 2026)",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch20/sect54-2051/"
+      },
+      {
+        "label": "Idaho Code 54-2045, Idaho Legislature: a broker who receives earnest money deposits it into the broker real estate trust account on or before the banking day immediately following the day of receipt, unless the parties direct otherwise in signed writing (checked October 29, 2026)",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch20/sect54-2045/"
+      },
+      {
+        "label": "Idaho Code 54-2041, via FindLaw: money is not entrusted to the broker when the parties instruct in writing to transfer it to a third party such as a title, escrow, or trust company, and the broker then keeps a record of the transfer (checked October 29, 2026)",
+        "url": "https://codes.findlaw.com/id/title-54-professions-vocations-and-businesses/id-st-sect-54-2041/"
+      },
+      {
+        "label": "Idaho REALTORS, Legal Hotline Top Questions for the Year 2022: quotes the RE-21 default section, confirms that if the seller elects the earnest money as liquidated damages it is the seller’s sole and exclusive remedy, and transaction costs are paid first",
+        "url": "https://idahorealtors.com/wp-content/uploads/2024/04/2022-Top-Questions.pdf"
+      },
+      {
+        "label": "Consumer Financial Protection Bureau: Mortgage closing scams, how to protect yourself and your closing funds (never follow wiring instructions in an email; verify the account name and number with trusted representatives in person or by the phone number you previously agreed to; contact your bank immediately and file with the FBI Internet Crime Complaint Center if it happens)",
+        "url": "https://www.consumerfinance.gov/archive/blog/mortgage-closing-scams-how-protect-yourself-and-your-closing-funds/"
+      },
+      {
+        "label": "Consumer Financial Protection Bureau: Submit documents and answer requests from the lender (lenders are generally required to verify the source of income and down payment funds, and large deposits may need documentation of the source)",
+        "url": "https://www.consumerfinance.gov/owning-a-home/close/submit-documents-and-answer-requests-from-the-lender/"
+      },
+      {
+        "label": "Real Estate With Shirin: North Idaho housing market update and selling guide baseline, Homes.com median sale prices over the last 12 months checked October 28, 2026 (Coeur d'Alene $575,000; Post Falls $525,000; Hayden $600,000; Rathdrum $520,000; Sandpoint $616,050), used only for the computed earnest money examples in this article",
+        "url": "https://www.realestatewithshirin.com/articles/selling-a-home-north-idaho-what-your-home-is-worth"
       }
     ]
   },
@@ -1742,6 +2811,68 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Does a standard homeowners policy cover earthquakes in Idaho?",
         "a": "No. The February 2026 Idaho Earthquake Guide for Insurance Agents, prepared by CREW in consultation with the Idaho Office of Emergency Management and the Idaho Geological Survey, states that standard homeowners, renters, condo, and business insurance policies do not cover earthquake damage. The Idaho Department of Insurance consumer alert says the same in plain words: flood and earthquake damage are not covered in a typical homeowners or renters policy. Earthquake damage is covered only if the policyholder buys earthquake insurance, either as an endorsement or as a separate policy. Without it, all repairs and any additional living expenses resulting from earthquake damage must be paid out of pocket."
       }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Department of Insurance, Disasters page (checked October 30, 2026): homeowner and renter policies usually do not provide coverage for damages caused by flooding; not all policies provide earthquake coverage and carriers that offer it typically require a separate, higher deductible; wildfire preparation guidance for rural homeowners; Consumer Affairs (208) 334-4319 and Consumer Hotline 1-800-721-3272",
+        "url": "https://doi.idaho.gov/consumers/home-renters-insurance/disasters/"
+      },
+      {
+        "label": "Idaho Earthquake Guide for Insurance Agents, CREW.org, February 2026, prepared in consultation with the Idaho Office of Emergency Management and the Idaho Geological Survey, funded by a FEMA National Earthquake Hazards Reduction Program grant, pages 13 and 14 (checked November 10, 2026): standard homeowners, renters, condo, and business policies do not cover earthquake damage, coverage comes only by endorsement or a separate policy, and Idaho earthquake deductibles are typically 10 to 20 percent of the insured amount; principal hazard areas are in south-central and southeastern Idaho",
+        "url": "https://www.piawest.com/wp-content/uploads/2026/02/Idaho-Earthquake-Guide-for-Insurance-Agents_CREW-IOEM-IGS.pdf"
+      },
+      {
+        "label": "Idaho Department of Insurance, March is Flood Awareness Month press release, March 19, 2026: standard homeowners policies do not cover flood damage, flood policies typically have a 30-day waiting period, and NFIP data shows just over 5,600 flood insurance policies in effect statewide",
+        "url": "https://doi.idaho.gov/pressrelease/march-is-flood-awareness-month-idahoans-urged-to-review-flood-risk-and-consider-flood-insurance/"
+      },
+      {
+        "label": "Consumer Financial Protection Bureau, What is homeowner insurance and why is it required (last reviewed August 8, 2024): lenders generally require proof of homeowner insurance when you have a mortgage, and standard homeowner insurance does not cover damage from earthquakes or floods",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-homeowners-insurance-why-is-homeowners-insurance-required-en-162/"
+      },
+      {
+        "label": "Consumer Financial Protection Bureau, force-placed homeowner insurance guidance: if you do not have insurance, or it lapses, a servicer may charge for force-placed insurance, which in many instances protects only the lender and is usually more expensive than a policy you buy yourself",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-can-i-do-if-my-mortgage-lender-servicer-is-charging-me-for-force-placed-homeowners-insurance-en-219/"
+      },
+      {
+        "label": "Insurance Information Institute, disasters your property insurance will not cover: floods and earthquakes are generally not covered by standard property policies, and flood or earthquake protection requires a separate policy or endorsement",
+        "url": "https://www.iii.org/article/are-there-any-disasters-my-property-insurance-wont-cover"
+      },
+      {
+        "label": "Insurance Information Institute, what is homeowners insurance: a standard policy insures the home structure and belongings against destructive events such as fire, covers liability for injuries and property damage to others, and provides additional living expenses coverage in all forms",
+        "url": "https://www.iii.org/article/what-is-homeowners-insurance"
+      },
+      {
+        "label": "FloodSmart, the National Flood Insurance Program consumer site (checked October 30, 2026): nearly one-third of NFIP flood insurance claims come from outside high-risk flood areas",
+        "url": "https://www.floodsmart.gov"
+      },
+      {
+        "label": "MonitorBankRates, Idaho homeowners insurance (page updated October 29, 2026, rechecked October 30, 2026): NAIC average premium for Idaho HO-3 policies is $884 per year, from the most recent NAIC data published (2021), with a median of $1,088 per year in the same compilation checked for this article",
+        "url": "https://www.monitorbankrates.com/homeowners-insurance/idaho"
+      },
+      {
+        "label": "ValuePenguin, average cost of homeowners insurance (checked October 30, 2026): Idaho quote average of $1,437 per year in its national state table for $350,000 dwelling coverage and a $1,000 deductible, while its Idaho-specific page puts the same $350,000 coverage at $1,759 per year on a different sample home",
+        "url": "https://www.valuepenguin.com/average-cost-of-homeowners-insurance"
+      },
+      {
+        "label": "ValuePenguin, best and cheapest home insurance companies in Idaho (checked October 30, 2026): Idaho average of $1,759 per year for $350,000 dwelling coverage, based on quotes for a sample Idaho home",
+        "url": "https://www.valuepenguin.com/best-cheap-homeowners-insurance-idaho"
+      },
+      {
+        "label": "Insurify, Idaho home insurance (checked October 29, 2026 for this article): quote average of $1,728 per year, $144 per month, for $300,000 dwelling coverage and a $1,000 deductible",
+        "url": "https://insurify.com/homeowners-insurance/idaho/"
+      },
+      {
+        "label": "LendingTree, Idaho home insurance costs (rechecked October 30, 2026): average cost of home insurance in Idaho is $1,975 per year, about $165 per month, based on $400,000 of coverage",
+        "url": "https://www.lendingtree.com/home-insurance/homeowners-insurance-idaho/"
+      },
+      {
+        "label": "InsuranceQuotes, Idaho home insurance rates (rates as of September 30, 2026, page updated October 27, 2026, rechecked October 30, 2026): sample home average of $2,506 per year, $209 per month, across 4 insurers and 75 Idaho ZIP codes, for a home insured for $300,000 with a $1,000 deductible",
+        "url": "https://www.insurancequotes.com/home/rates-by-state/idaho"
+      },
+      {
+        "label": "Real Estate With Shirin, selling and market update baseline: Homes.com median sale prices over the last 12 months checked October 28, 2026 (Coeur d'Alene $575,000; Post Falls $525,000; Hayden $600,000; Rathdrum $520,000; Sandpoint $616,050), used only for the NFIP coverage cap comparison in this article",
+        "url": "https://www.realestatewithshirin.com/articles/selling-a-home-north-idaho-what-your-home-is-worth"
+      }
     ]
   },
   "idaho-homestead-exemption-two-exemptions-explained": {
@@ -1788,6 +2919,60 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "Does the homestead exemption protect my home from my mortgage lender?",
         "a": "No. The creditor protection homestead does not block a consensual lien. Idaho Code 55-1005 lists the judgments the homestead is still subject to, and item (3) is debts secured by mortgages, deeds of trust, or other consensual liens executed and acknowledged by both spouses, or by an unmarried claimant. The same section also leaves the homestead subject to liens that predate it, mechanic's, laborer's, or vendor's liens, and consensual liens executed and recorded before the homestead became effective. In plain terms, it stops most unsecured creditors. It never stops your mortgage lender."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Legislature, Idaho Code 55-1003 (checked October 31, 2026): a homestead may consist of lands regardless of area, but the homestead exemption amount shall not exceed $175,000",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH10/SECT55-1003"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-1001 (checked October 31, 2026): homestead means the dwelling house or mobile home in which the owner resides or intends to reside, and net value means market value less all liens and encumbrances",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH10/SECT55-1001"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-1002, as amended in 2025 (chapter 235) (checked October 31, 2026): each spouse may separately claim a homestead exemption in the amount specified in section 55-1003, Idaho Code",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH10/SECT55-1002/"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-1004 (checked October 31, 2026): property is automatically protected from and after the time it is occupied as a principal residence; a declaration of homestead filed with the county recorder is required only for unimproved or not yet occupied land",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH10/SECT55-1004"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-1005 (checked October 31, 2026): the homestead is subject to execution or forced sale for the four judgment categories listed in that section, including mortgages, deeds of trust, and other consensual liens",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH10/SECT55-1005"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-1006 (checked October 31, 2026): a homestead is presumed abandoned if the owner vacates for a continuous period of at least six months, and a declaration of nonabandonment may be filed with the county recorder",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH10/SECT55-1006"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-1008 (checked October 31, 2026): proceeds of a voluntary sale made in good faith to acquire a new homestead, and insurance proceeds held to restore or replace homestead property, are exempt up to the 55-1003 amount for one year from receipt",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch10/sect55-1008/"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 63-602G, current text (checked October 31, 2026): the first $125,000 of the market value for assessment purposes of the homestead, or 50 percent of that market value, whichever is the lesser, shall be exempt from property taxation; an owner need make application only once if the conditions in subsection (4) are met; under subsection (5) the full amount is in effect as of January 1 of the tax year in which a complete application is submitted and approved, the exemption shall not be prorated, and to receive it for the current tax year the homeowner shall apply on or before the end of the county normal business hours on the last business day of the year",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch6/sect63-602g/"
+      },
+      {
+        "label": "Idaho Legislature, House Bill 843 (2026) status page (checked October 31, 2026): signed by the Governor on March 31, 2026, Session Law Chapter 236, effective retroactive to January 1, 2026; described as amending existing law to eliminate proration of the homestead property tax exemption",
+        "url": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0843/"
+      },
+      {
+        "label": "Idaho State Tax Commission, Homeowner's Exemption page (checked October 31, 2026): if you own and occupy a home, including a manufactured home, as your primary residence, you could qualify for a homeowner's exemption for that home and up to one acre of land; you apply with your county assessor's office; once approved it lasts until ownership changes or you no longer use the home as your primary residence; it will exempt 50 percent of the value of your home and up to one acre of land, maximum $125,000",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/exemption/"
+      },
+      {
+        "label": "Kootenai County Assessor, Homeowner's Exemption guide: effective January 1, 2021, H.B. 562 removed the former annual April 15 application deadline; there is no annual deadline to file, the office encourages applying as soon as possible, and the exemption is effective the year the application is received and approved",
+        "url": "https://www.kcgov.us/347/Homeowners-Exemption"
+      },
+      {
+        "label": "Idaho State Tax Commission, March 5, 2026 press release on the Property Tax Reduction program: the separate program reduces property taxes on an eligible homeowner's primary Idaho residence and up to one acre of land by as much as $1,500, applications are due by Wednesday, April 15, and applicants must apply every year",
+        "url": "https://tax.idaho.gov/pressrelease/want-your-property-taxes-reduced-see-if-you-qualify/"
+      },
+      {
+        "label": "Real Estate With Shirin, North Idaho property taxes county comparison: the site's published explanation of the $125,000 homeowner's exemption cap in effect since 2021 and the separate Property Tax Reduction program at $250 to $1,500, used for consistency with this guide",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison"
       }
     ]
   },
@@ -1840,6 +3025,52 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "Do I still have to pay my taxes while I appeal?",
         "a": "Yes. Idaho Code 63-511, subsection (1), checked November 1, 2026, says nothing in that section shall be construed so as to suspend the payment of property taxes pending an appeal of a board of equalization decision. Filing an appeal at the county level, or taking the board decision to the Idaho Board of Tax Appeals or district court, does not pause your tax due dates. Pay on the normal schedule while the appeal runs."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Legislature, Idaho Code 63-501A (checked November 1, 2026): a taxpayer may appeal an assessment in writing on a form provided by the county board of equalization or assessor, identifying the taxpayer, the property, and the reason; an appeal on the property roll must be filed on or before the end of the county normal business hours on the fourth Monday of June, on the subsequent roll by the fourth Monday of November, and on the missed roll before the board adjourns at its January meeting",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH5/SECT63-501A/"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 63-308, current text effective January 1, 2024 (checked November 1, 2026): the valuation assessment notice must be delivered or mailed no later than the first Monday in June for the property roll, no later than the third Monday in November for the subsequent roll, and no later than the first Monday in January for the missed roll; the notice must state the market value for assessment purposes and the right to appeal to the county board of equalization",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH3/SECT63-308/"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 63-501 (checked November 1, 2026): the county commissioners convene as a board of equalization, hear appeals received by the end of business on the fourth Monday of June, and must complete their business and adjourn on the second Monday of July for the property roll",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH5/SECT63-501/"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 63-511, as amended in 2025 by chapter 202 (checked November 1, 2026): within thirty days after mailing of notice of a board of equalization decision, or pronouncement of a decision at a hearing, an appeal may be taken to the board of tax appeals or, in the same period, to the district court for the county where the property is located; notice of appeal is filed with the county auditor; nothing in the section suspends payment of property taxes pending appeal",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH5/SECT63-511/"
+      },
+      {
+        "label": "Idaho Board of Tax Appeals (checked November 1, 2026): to appeal a property tax assessment you must first appeal to your local county board of equalization, with the form filed by the fourth Monday of June under 63-501A; a board decision is then appealable to the Board of Tax Appeals or the district court within thirty days under 63-511; a notice of appeal to the Board of Tax Appeals must be filed with the county auditor, not directly with the Board, and a separate notice is required for each parcel",
+        "url": "https://bta.idaho.gov/"
+      },
+      {
+        "label": "Kootenai County Assessor, Understanding Your Assessed Value and appeal instructions (checked November 1, 2026): the assessor must assess all property at market value as of January 1 each year; only sales that closed prior to January 1 of the current year can be considered; the assessor office phone is (208) 446-1500; a formal appeal is made only by submitting a completed appeal form by the fourth Monday of June to the Office of the County Commissioners; emailed appeal forms will not be accepted; documents should be provided a minimum of three business days before the hearing; the board role under Idaho Code 63-502 is limited to assuring market value was found, and appeals should not be based on the amount of the tax bill or ability to pay",
+        "url": "https://www.kcgov.us/DocumentCenter/View/25940/Property-Assessment-Appeal-Instructions-PDF"
+      },
+      {
+        "label": "Kootenai County, Appeal Process page (checked November 1, 2026): the only way to file an appeal is to contact the County Commissioners Office at (208) 446-1600 and submit the Commissioners Appeal Form before the fourth Monday of June; contacting the Assessor Office is not an actual step in filing an appeal, does not preserve the right to appeal, and does not start the appeal process; the assessor office can be reached at (208) 446-1500 or kcassr@kcgov.us for correcting inaccurate property information",
+        "url": "https://www.kcgov.us/1064/Appeal-Process"
+      },
+      {
+        "label": "Bonner County, Assessment Notices and Appeals (checked November 1, 2026): primary roll notices are sent no later than the first Monday of June; the appeal addresses market value only and is not a forum to protest property taxes; appeal forms are available online or from the Bonner County Commissioner Office, 1500 Hwy 2, Suite 308, Sandpoint, ID 83864; completed forms must be filed with that office on or before the fourth Monday of June at 5:00 p.m., and the office schedules the hearing; the assessor value is presumed correct and the taxpayer must show by clear and convincing evidence that they are entitled to relief; assessor phone 208-265-1440",
+        "url": "https://www.bonnercountyid.gov/AssessmentNoticesandAppeals"
+      },
+      {
+        "label": "Bonner County Board of Equalization, Property Assessment Appeal Form, 2025 form (checked November 1, 2026): one form per parcel; each appeal must include the appeal form and a copy of the assessment notice; the form must be received in the Bonner County Commissioner Office, 1500 Highway 2, Suite 308, Sandpoint, ID 83864, phone (208) 265-1438, by 5:00 p.m. on that year fourth Monday of June; appeals will not be accepted by fax; by law the board may only consider current year assessed property values, not taxes",
+        "url": "https://www.bonnercountyid.gov/media/Commissioners/Property Assessment/2025 Appeal Form/2025_BOE Appeal Form.pdf"
+      },
+      {
+        "label": "Real Estate With Shirin, North Idaho property taxes county comparison: the site published explanation of how assessed value, the homeowner exemption, and county levies fit together, used for consistency with this guide",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison"
+      },
+      {
+        "label": "Real Estate With Shirin, Idaho homestead exemption guide: the homeowner exemption under 63-602G is separate from an assessment appeal; an appeal challenges market value, not the exemption amount",
+        "url": "https://www.realestatewithshirin.com/articles/idaho-homestead-exemption-two-exemptions-explained"
       }
     ]
   },
@@ -1894,6 +3125,60 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Can I get the homeowner exemption on a manufactured home?",
         "a": "Yes, if you own the home and occupy it as your primary residence. The homeowner exemption is separate from the 63-304 declaration. It applies to the home and up to one acre of land, and it exempts the lesser of 50 percent of the assessed value or $125,000, under Idaho Code 63-602G. You apply with your county assessor. The declaration decides whether the home is taxed as real or personal property, assessed at market value as of January 1 either way. The exemption is a separate application, and owning the land is not what creates it: occupying the home as your primary residence is."
       }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Legislature, Idaho Code 63-304 (checked November 2, 2026): a manufactured home may constitute real property if the running gear is removed, it becomes permanently affixed to a foundation on land the owner owns or is purchasing (leased land only when the financing follows Freddie Mac, Fannie Mae, USDA, or similar guidelines), and the owner records a Statement of Intent to Declare the manufactured home as real property with the county recorder; assessors must then treat the home as any other site-built residence and lending institutions may treat it as real property; the Tax Commission form must have the certificate of origin or the original title attached",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch3/sect63-304/"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 63-305 (checked November 2, 2026): once converted, the home is deemed a fixture and an improvement to the real property; physical removal is prohibited without the consent of all persons or entities with an interest in the real property, established by a title report from a title insurance company; at least thirty days written notice to the county assessor and written approval from the county tax collector certifying taxes paid are required before removal; the homeowner must apply for a new certificate of title within five days of removal and the reversal declaration must be recorded first",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch3/sect63-305/"
+      },
+      {
+        "label": "Idaho Administrative Code rule 35.01.03.304, effective July 1, 2024 (checked November 2, 2026): the assessor forwards the Statement of Intent and the title or Manufacturer Statement of Origin to the Idaho Transportation Department, which cancels the title; permanently affixed, in the year of the declaration, means complying with the Idaho Manufactured Home Installation Standard (IDAPA 07.03.12); for a new home the assessor verifies sales or use tax was collected or collects it",
+        "url": "https://www.law.cornell.edu/regulations/idaho/IDAPA-35.01.03.304"
+      },
+      {
+        "label": "Consumer Financial Protection Bureau, Manufactured Housing Finance report and news release, May 2021, on 2019 Home Mortgage Disclosure Act data (checked November 2, 2026): whether the homeowner owns the underlying land plays a key role in whether the home is titled as personal or real property; around 42 percent of manufactured home purchase loans are chattel loans, secured by the home but not the land; chattel loans in general have higher interest rates and fewer consumer protections than mortgages, most manufactured home loan applications are denied, less than 4 percent of chattel originations were for refinances, and the top five lenders account for nearly 75 percent of chattel lending",
+        "url": "https://www.consumerfinance.gov/archive/newsroom/manufactured-housing-loan-borrowers-face-higher-interest-rates-risks-and-barriers-to-credit/"
+      },
+      {
+        "label": "Fannie Mae Selling Guide B5-2-02, Manufactured Housing Loan Eligibility, version dated December 10, 2025 (checked November 2, 2026): the loan must be secured by both the manufactured home and the interest in the land on which it is situated, and both the manufactured home and the land must be legally classified as real property under applicable state law",
+        "url": "https://selling-guide.fanniemae.com/sel/b5-2-02/manufactured-housing-loan-eligibility"
+      },
+      {
+        "label": "U.S. Department of Housing and Urban Development, Financing Manufactured Homes (Title I) (checked November 2, 2026): under the Title I Manufactured Home Loan Program, FHA approved lenders make loans to finance a manufactured home, a manufactured home lot, or a combination; when the home is placed on a leased lot, HUD requires an initial lease term of three years and advance written notice of at least 180 days before the lease can be terminated",
+        "url": "https://www.hud.gov/hud-partners/single-family-manuf14"
+      },
+      {
+        "label": "U.S. Department of Housing and Urban Development, Title I Insured Programs (checked November 2, 2026): Title I insures loans made by private lending institutions to finance the purchase or refinance of a manufactured home unit, a manufactured home lot, or a combination of the home and lot, including homes classified as personal property; HUD publishes current Allowable Loan Parameters for the program and adjusts Title I loan limits, so this guide publishes no dollar limit",
+        "url": "https://www.hud.gov/hud-partners/single-family-title"
+      },
+      {
+        "label": "Panhandle Health District, Sewage System Permit Application and Installation Guidelines (checked November 1, 2026): any person who constructs, alters, or extends an individual sewage disposal system must hold a valid permit from the Panhandle Health District, and some building permit applications require a valid sewage permit first; installation of a septic system on the Rathdrum Prairie Aquifer requires a minimum parcel size of five acres, or a parcel created before December 20, 1977, or a parcel within an approved municipal sewage management area",
+        "url": "https://panhandlehealthdistrict.org/wp-content/uploads/2022/06/Speculative-Site-Eval-Septic-Permit-Application-Fillable.pdf"
+      },
+      {
+        "label": "Kootenai County Code section 8.7.302, Sewage Disposal on Parcels Located Over the Rathdrum Prairie Aquifer (checked November 2, 2026): a subsurface sewage disposal system for one dwelling may be installed on a single parcel of five acres or larger, with exceptions for parcels established before December 20, 1977, replacement systems with no increase in loading, and parcels served by a municipal or community sewer system",
+        "url": "https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-13459"
+      },
+      {
+        "label": "Idaho State Tax Commission, Manufactured Housing: An Educational Guide to Property Tax (checked November 1, 2026): if a Statement of Intent to Declare the structure as real property has been completed, recorded, and filed, the home is taxed as real property; if not, it is taxed as personal property; manufactured homes are assessed at market value as of January 1 either way. The guide states the laws in effect on July 1, 2002, so this article uses it only where the current code and rule say the same thing, and directs readers to the county assessor on tax treatment questions",
+        "url": "https://www.cariboucounty.us/document_center/Department/Assessor/279BR165manufho_00000000948.pdf?t=201806190949060"
+      },
+      {
+        "label": "Real Estate With Shirin, Idaho homestead exemption guide: the homeowner exemption under Idaho Code 63-602G is separate from the 63-304 declaration; an owner who occupies a manufactured home as a primary residence may apply for the exemption on the home and up to one acre, for the lesser of 50 percent of assessed value or $125,000",
+        "url": "https://www.realestatewithshirin.com/articles/idaho-homestead-exemption-two-exemptions-explained"
+      },
+      {
+        "label": "Real Estate With Shirin, Buying Land in North Idaho: cost per acre, perc, power, and access checks that apply to any land purchase, manufactured home or site-built",
+        "url": "https://www.realestatewithshirin.com/articles/buying-land-north-idaho-cost-per-acre-perc-power-access"
+      },
+      {
+        "label": "Real Estate With Shirin, North Idaho city comparison: the flagship comparison of the five cities, used for consistency on where manufactured homes on land are most often found in the rural parts of Kootenai and Bonner Counties",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint"
+      }
     ]
   },
   "hoa-north-idaho-subdivisions-fees-rules-what-to-check": {
@@ -1946,6 +3231,52 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "What should I check before buying in a North Idaho subdivision with an HOA?",
         "a": "Check seven things, in this order. The recorded CC&Rs, bylaws, and current rules for the specific lot. The seller’s statement of account under Idaho Code 55-3205(1), which is free, due within five business days, and binding on the HOA. The current January 1 fee disclosure under 55-3205(2), because the year’s fees may not exceed it and any transfer fee must be authorized in the CC&Rs. The latest reconciled annual financial disclosure, due within sixty days of the close of the fiscal year, and an updated disclosure on request within ten business days. Recent meeting minutes, which must be kept for at least ten years, for planned special assessments, reserve projects, or rule changes. The rental and accessory dwelling unit clauses exactly as recorded, and whether they applied when the seller acquired the property. And for a new subdivision, whether the HOA was formed after July 1, 2025, and where it sits against the developer handover milestones in 55-3204A."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Legislature, Idaho Code Title 55, Chapter 32, the Homeowner’s Association Act, sections 55-3201 to 55-3213 (chapter index checked November 3, 2026): the Act was created in 2022 and amended since; older secondary sources citing sections 55-115 and 55-116 describe rules that now live in Chapter 32, principally sections 55-3205 and 55-3206",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-3205 (checked November 3, 2026): on written request the HOA must provide a statement of the member’s assessment account within five business days, showing all outstanding assessments, charges, and fees including any transfer fee, late fees, and interest, plus the amount of any transfer fee on a sale; the HOA is bound by the amounts in the statement; no fee may be charged for the statement and charging one violates the Idaho Consumer Protection Act; a transfer fee may be charged only if expressly stated in the CC&Rs, only by the HOA, with no portion to a third party; on or before January 1 each year the HOA must disclose the fees that will be charged and fees for the following calendar year may not exceed the disclosed amounts, with no surcharge or additional transfer fees; an updated financial disclosure is due within ten business days of request, and a reconciled annual financial disclosure within sixty days of the close of the fiscal year",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3205"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-3204 (checked November 3, 2026): board meetings are open to members with narrow executive session exceptions; an annual membership meeting is required; minutes of all meetings must be kept for at least ten years; board members must declare conflicts of interest at the annual meeting; assessments are determined in accordance with the governing documents or, if they are silent, with the approval of a majority of the members; unincorporated HOA bylaws must provide that no fees or assessments may be increased unless a majority of all members vote in favor; the board may not use rules for common property to expand the restrictive covenants as they apply to a member’s own property; a member who prevails in a legal action over a Chapter 32 violation is entitled to reasonable attorney’s fees",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3204"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-3204A (checked November 3, 2026): for HOAs formed after July 1, 2025, within 180 days after 75 percent of lots are conveyed to owners other than the declarant, at least one third of board seats must be offered to owner elected members; once 95 percent of the development is built and occupied, the declarant must begin turning over full control and complete it within twelve months; the declarant retains architectural review authority during declarant control except as the declaration provides otherwise",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3204A"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-3206 (checked November 3, 2026): no fine may be imposed unless the authority to fine is clearly set forth in the covenants and restrictions; a majority board vote is required; written notice must reach the member at least thirty days before the vote meeting, by personal service or certified mail; no fine may be imposed while the member is addressing the violation in good faith; no portion of any fine may increase the remuneration of a board member or the board’s agent",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3206"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-3207 (checked November 3, 2026): the statutory lien secures assessments for the reasonable costs of maintaining common areas owned and maintained by the HOA; the claim must be filed and recorded in the county, state the amount due after credits, the owner, the HOA, and a property description, be verified by oath, and a copy must be served on the owner by personal delivery or certified mail within five business days after recording",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3207"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-3211 (checked November 3, 2026): an HOA may not add, amend, or enforce a covenant that limits or prohibits renting a property, for any length of time, unless the affected owner expressly agreed in writing at the time of the addition or amendment; restrictions that already applied to the property when the owner acquired it remain enforceable",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3211"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 55-3212 (checked November 3, 2026): the same structure applies to accessory dwelling units; no added or amended ban without the owner’s written agreement, though reasonable design and use rules are allowed",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3212"
+      },
+      {
+        "label": "Real Estate With Shirin, Short-Term Rental Rules in North Idaho Cities: the city and county permit layer under Idaho Code 67-6539, which is separate from private HOA covenants; the 67-6539 limits on local permits did not remove HOA covenant restrictions on renting",
+        "url": "https://www.realestatewithshirin.com/articles/short-term-rental-rules-north-idaho-cities"
+      },
+      {
+        "label": "Real Estate With Shirin, New Construction in North Idaho: builders, costs, and process for new subdivisions, where declarant control and the 55-3204A handover deadlines matter most",
+        "url": "https://www.realestatewithshirin.com/articles/new-construction-north-idaho-builders-costs-process"
+      },
+      {
+        "label": "Real Estate With Shirin, North Idaho city comparison: the flagship comparison of the five cities, used for consistency on where subdivision buying is concentrated in Kootenai and Bonner Counties",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint"
       }
     ]
   },
@@ -2000,6 +3331,48 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Is there a property tax benefit for disabled veterans in Idaho?",
         "a": "Yes. A separate Property Tax Benefit for Disabled Veterans could reduce the property taxes on your home and up to one acre of land by as much as $1,500, and it has no income limit. For 2027, checked November 12, 2026, you must be recognized by the VA as 100 percent service-connected disabled, or receiving 100 percent compensation due to individual unemployability, as of January 1, 2027, and own and live in the Idaho home as your primary residence before April 15, 2027, with a current homeowner's exemption. A current VA letter confirming the rating is required. Apply between January 1 and April 15, 2027, except that veterans whose disability is permanent and total do not need to reapply, because the benefit renews automatically. A surviving spouse can use a granted benefit, but it is not transferable to a new property after the veteran's death."
       }
+    ],
+    "sources": [
+      {
+        "label": "Idaho State Tax Commission, Property Tax Reduction page (updated September 23, 2026, rechecked November 12, 2026): the program could reduce property taxes by $250 to $1,500 on a home and up to one acre of land; 2027 eligibility requires total 2026 income after deducting medical expenses of $40,030 or less, a qualifying status as of January 1, 2027, and ownership and primary residence before April 15, 2027 with a current homeowner's exemption; applications run January 1 to April 15, 2027 and an approved benefit appears on the December 2027 bill; the program does not reduce solid waste, irrigation, or other fees; program phone (208) 334-7736",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/reduction/"
+      },
+      {
+        "label": "Idaho State Tax Commission, Property Tax Reduction Program 2027 guide, Pub. 135 (dated September 2026, checked November 12, 2026): the program is also known as the Circuit Breaker; applicants must apply every year; income includes income reported to the applicant and a spouse, including nontaxable income, with deductions for unreimbursed medical and dental expenses and for payment or prepayment of funeral expenses; the home value limit is set by law and will be calculated in June 2027",
+        "url": "https://tax.idaho.gov/wp-content/uploads/pubs/EBR00135/EBR00135_09-22-2026.pdf"
+      },
+      {
+        "label": "Idaho State Tax Commission, 2027 Property Tax Reduction Income Brackets, EPB00168 (revised September 22, 2026, checked November 12, 2026): 2026 income of $0 to $16,110 allows a maximum benefit of $1,500, and the top bracket, $39,331 to $40,030, allows $250",
+        "url": "https://tax.idaho.gov/wp-content/uploads/pubs/EPB00168/EPB00168_09-22-2026.pdf"
+      },
+      {
+        "label": "Idaho Legislature, Idaho Code 63-705 (rechecked November 12, 2026): on and after January 1, 2023, a home assessed above the greater of $400,000 or 200 percent of the county median assessed value of homes receiving the homestead exemption is referred instead to the Property Tax Deferral program, sections 63-712 through 63-721; counties report their median by the first Monday in June; the cap does not apply to a veteran with a 100 percent service-connected disability or an individual unemployability rating paid at the 100 percent rate; the lowest bracket allows $1,500 or actual property taxes, whichever is less, prorated so the highest bracket provides $250 or actual taxes, whichever is less",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH7/SECT63-705/"
+      },
+      {
+        "label": "Idaho State Tax Commission, Property Tax Benefit for Disabled Veterans page (updated September 22, 2026, rechecked November 12, 2026): a veteran recognized by the VA as 100 percent service-connected disabled, or receiving 100 percent compensation due to individual unemployability, as of January 1, 2027, with no income limit, could have property taxes on a home and up to one acre reduced by as much as $1,500; apply January 1 to April 15, 2027, except that veterans whose disability is permanent and total do not need to reapply; a current VA letter is required; a surviving spouse can use a granted benefit, but it is not transferable to a new property after the veteran's death; the program does not reduce fees",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/veteran-benefit/"
+      },
+      {
+        "label": "Idaho State Tax Commission, Property Tax Deferral page (updated September 23, 2026, rechecked November 12, 2026): the program lets a homeowner postpone paying taxes on a home and up to one acre of land, and the taxes and interest must be paid later; apply and qualify every year between January 1 and September 7, 2027, for a deferral on 2027 taxes; if approved, the Tax Commission pays the county directly and the deferral does not appear on the property tax bill; the program does not defer fees",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/deferral/"
+      },
+      {
+        "label": "Idaho State Tax Commission, Property Tax Deferral Program 2027 brochure, Pub. 67 (dated September 22, 2026, checked November 12, 2026): total 2026 income of $63,400 or less; the home must not have a reverse mortgage or a home equity line of credit; the same qualifying status categories as the reduction program, as of January 1, 2027; deferred taxes and interest become a lien on the property and must be repaid when the property is sold or transferred, when the last surviving claimant dies, or when the property no longer qualifies for the homeowner's exemption; the fire and casualty insurance policy must show the Tax Commission as a loss payee",
+        "url": "https://tax.idaho.gov/wp-content/uploads/pubs/EBR00067/EBR00067_09-22-2026.pdf"
+      },
+      {
+        "label": "Idaho State Tax Commission, Homeowner's Exemption page (rechecked November 12, 2026): a homeowner who owns and occupies a home, including a manufactured home, as a primary residence could qualify for an exemption on that home and up to one acre of land; the exemption exempts 50 percent of the value, maximum $125,000, from property tax; apply with the county assessor, and once approved it lasts until ownership changes or the home is no longer the primary residence",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/exemption/"
+      },
+      {
+        "label": "Real Estate With Shirin, Idaho's Homestead Exemption, Explained (published October 31, 2026): the site's guide to the homeowner's exemption under Idaho Code 63-602G, including its current application timing rule, used here for the exemption mechanics this article cross-links instead of restating",
+        "url": "https://www.realestatewithshirin.com/articles/idaho-homestead-exemption-two-exemptions-explained"
+      },
+      {
+        "label": "Real Estate With Shirin, North Idaho property taxes county comparison: the site's published county level explanation of property taxes, the homeowner's exemption, and relief programs, used for consistency with this guide",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison"
+      }
     ]
   },
   "radon-north-idaho-testing-costs-mitigation": {
@@ -2053,6 +3426,28 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Is radon a problem in Kootenai County?",
         "a": "Kootenai County is EPA Zone 1, which means highest potential: a predicted average indoor radon screening level greater than 4 pCi/L. Statewide, the Idaho Department of Health and Welfare reports that about 2 out of 5 homes tested in Idaho have radon levels above 4.0 pCi/L, and high levels have been found in every Idaho county. That is a share of tested homes, not a prediction for any one house. EPA guidance is explicit that its zone map should not be used to decide whether a specific home should be tested, because levels vary house to house. The only way to know the level in a Kootenai County home is to test that home."
       }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Department of Health and Welfare, What is Radon? page (rechecked November 11, 2026): what radon is and how it enters a home, second leading cause of lung cancer and about 21,000 deaths a year, a reading of 4 pCi/L compared to smoking 8 cigarettes daily, test types and placement, free test for Idaho residents if in stock and one every two years, discounted kits and the library lending program, the action table, all cost ranges, buying and renting guidance, certified professionals through NRPP and NRSB, radon control methods not required by law in Idaho unless a city or county has adopted them, and program contacts 1-800-445-8647 and radon@dhw.idaho.gov",
+        "url": "https://healthandwelfare.idaho.gov/health-wellness/environmental-health/what-radon"
+      },
+      {
+        "label": "U.S. Environmental Protection Agency, Map of Radon Zones (checked November 11, 2026): Zone 1 is highest potential with average indoor radon levels that may be greater than 4 pCi/L, Zone 2 is moderate at 2 to 4 pCi/L, Zone 3 is low at less than 2 pCi/L, and the map should not be used to determine if a home in a given zone should be tested, because homes with elevated levels have been found in all three zones and all homes should be tested",
+        "url": "https://www.epa.gov/sites/default/files/2018-12/documents/radon-zones-map.pdf"
+      },
+      {
+        "label": "U.S. Environmental Protection Agency, EPA Map of Radon Zones for Idaho (checked November 11, 2026): the state map checked at build time for the Kootenai, Bonner, and Boundary County Zone 1 assignments stated in this article",
+        "url": "https://19january2021snapshot.epa.gov/sites/static/files/2014-08/documents/idaho.pdf"
+      },
+      {
+        "label": "U.S. Environmental Protection Agency, Consumer Guide to Radon Reduction, How to Fix Your Home (checked November 11, 2026): active subslab suction, also called subslab depressurization, is the most common and usually the most reliable radon reduction method, some radon reduction systems can reduce radon levels by up to 99 percent, and a post-mitigation test should be done within 30 days of installation but no sooner than 24 hours after the system is operating",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004BO9.txt"
+      },
+      {
+        "label": "Real Estate With Shirin, homeowners insurance guide (published October 30, 2026): the companion guide to what a standard policy covers, for buyers building their full pre-purchase check list",
+        "url": "https://www.realestatewithshirin.com/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage"
+      }
     ]
   },
   "new-construction-vs-resale-north-idaho-better-value": {
@@ -2101,6 +3496,48 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Are builder incentives worth it?",
         "a": "Only after you verify the current offer, its terms, and its expiration with the builder, and compare it on total cost. Checked November 9, 2026 on the builders’ own sites: Lennar’s Crown Reserve page invites buyers to ask about promotions through Lennar Mortgage but publishes no incentive amount or expiration date for Crown Reserve in the page checked, and Monogram’s site lists a $5,000 Monogram Match toward a new home in Cedar Park, Crown Reserve, and University Place, terms apply, with no expiration date published in the listing checked and Thayer Farms North not named among those communities. An offer tied to a preferred or affiliated lender must be compared against other lender offers on rate, buydown cost, lender fees, and price together, never on the headline rate alone. The benchmark to compare against is the Freddie Mac average of 7.18% for a 30 year fixed loan as of November 5, 2026, for conventional conforming purchase loans with 20% down and excellent credit. No incentive in this guide is guaranteed to still be available."
       }
+    ],
+    "sources": [
+      {
+        "label": "Lennar, Crown Reserve community page, Post Falls (checked November 9, 2026 on Lennar’s own site): actively selling, community price range $416,950 to $492,950, Willow plan 3 bed, 2 bath, 1,526 square feet starting at $439,950; the page invites buyers to ask about special promotions when financing through Lennar Mortgage and publishes no incentive amount or expiration date for Crown Reserve in the page checked",
+        "url": "https://www.lennar.com/new-homes/idaho/inland-northwest/post-falls/crown-reserve"
+      },
+      {
+        "label": "Monogram Homes, builder’s own site (checked November 9, 2026): Thayer Farms North, Rathdrum plan prices include Sheridan starting at $459,900 (3 bed, 2 bath, 1,512 square feet), Lexington starting at $519,900, Amarillo starting at $539,900, and Kensington starting at $559,900, with Thayer Farms North shop lots listed starting at $539,999; the site also lists a Monogram Match buyer incentive of $5,000 toward a new Monogram home on homes in Cedar Park, Crown Reserve, and University Place, terms apply, ask the team for details, with no expiration date published in the listing checked, and Thayer Farms North was not named among those communities",
+        "url": "https://www.monogrambuilt.com/"
+      },
+      {
+        "label": "Homes.com, Post Falls city guide (checked November 9, 2026): median sale price $539,900 over the last 12 months, up 6%, median list price $546,450, median single family sale price $548,500, average $304 per square foot, 801 sales in the last 12 months, homes sell after 30 days on average; this updates the $525,000 Post Falls median this site published on October 25 and 27, 2026, because the last 12 months window has rolled forward",
+        "url": "https://www.homes.com/local-guide/post-falls-id/"
+      },
+      {
+        "label": "Homes.com, Rathdrum city guide (checked November 9, 2026): median sale price $551,000 over the last 12 months, up 9%, median list price $549,700, median single family sale price $559,000, average $311 per square foot, 405 sales in the last 12 months, homes sell after 39 days on average; this updates the $520,000 Rathdrum median this site published in October 2026, because the last 12 months window has rolled forward",
+        "url": "https://www.homes.com/local-guide/rathdrum-id/"
+      },
+      {
+        "label": "National Association of Home Builders, Cost of Constructing a Home, 2024 Construction Cost Survey (checked November 9, 2026, carried from the October 27, 2026 build on this site): average construction cost $428,215, about $162 per finished square foot on a 2,647 square foot home, construction is 64.4% of the average final sales price of $665,298, stage shares of construction cost include interior finishes 24.1% (the largest stage), major systems rough-ins 19.2%, framing 16.6%, exterior finishes 13.4%, foundations 10.5%, site work 7.6%, and final steps 6.5%; national figures, used for price structure only, never as a North Idaho bid",
+        "url": "https://www.nahb.org/-/media/AB4EFC742624475A97A0A62189986FF8.ashx?utm_medium=blog&utm_source=houseplans&utm_campaign=how-much-does-it-cost-to-build-a-small-house"
+      },
+      {
+        "label": "Idaho Code, Title 39, Chapter 41, Section 39-4109 and the Idaho Energy Conservation Code at Section 39-9701 (read November 9, 2026): Idaho adopts the 2018 International Energy Conservation Code, as amended, revised, or modified by the Idaho Building Code Board and approved by the legislature; Idaho has not adopted the 2021 or 2024 IECC as its state energy code in the text checked",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title39/t39ch41/sect39-4109/"
+      },
+      {
+        "label": "U.S. Department of Energy, Building Energy Codes Program, Idaho state page (checked November 9, 2026): current residential code 2018 IECC, state amendments yes, equivalent code 2009 IECC for residential, amendments efficiency impact minus 19.9% compared with the model adopted code, effective date January 1, 2021, enforcement mandatory statewide",
+        "url": "https://www.energycodes.gov/status/states/idaho"
+      },
+      {
+        "label": "NAHB and Bank of America Home Equity, Study of Life Expectancy of Home Components, February 2007 (checked November 9, 2026): typical lifespans include asphalt shingle roof about 20 years, gas furnace 15 to 18 years in NAHB derived summaries and 15 to 20 years in the study text, heat pump about 16 years, central air conditioning 10 to 15 years, gas water heater about 10 to 13 years and electric about 11 to 14 years in summaries, standard refrigerator about 13 to 17 years, washer about 13 years; the study itself states it should be used as a general guideline only, and actual life varies with quality, installation, maintenance, and climate",
+        "url": "https://www.teamcomplete.com/wp-content/uploads/2015/12/07-NAHB-Life-Expectancy-Depreciation-Feb-2007.pdf"
+      },
+      {
+        "label": "Freddie Mac Primary Mortgage Market Survey, released November 5, 2026 (checked November 9, 2026): 30 year fixed averaged 7.18%, a third consecutive weekly decline, compared with 6.22% a year earlier; the survey covers conventional conforming purchase loans with 20% down and excellent credit, a benchmark, not a quote; the next release is scheduled after this build, so November 5 is the latest available",
+        "url": "https://www.freddiemac.com/pmms"
+      },
+      {
+        "label": "Real Estate With Shirin, New Construction in North Idaho: Builders, Costs, and Process (published October 27, 2026): the process, builder, and permit guide this article extends, which states plainly that builder warranty coverage, duration, and who services it are set by each builder contract and are not standard across builders, and that no build timeline, warranty term, or builder fee is stated as a standard",
+        "url": "https://www.realestatewithshirin.com/articles/new-construction-north-idaho-builders-costs-process"
+      }
     ]
   },
   "are-north-idaho-home-prices-falling": {
@@ -2145,6 +3582,40 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "What should I actually watch to know where North Idaho prices are going?",
         "a": "Watch the local sold data, dated, from one source at a time: the Coeur d’Alene Regional REALTORS monthly snapshot for Kootenai County, which publishes the median sale price and homes sold year to date (through September 2026: $569,900, up 4.3%, and 1,975 sold, up 4.0%, data as of October 5, 2026). Read the year to date window, not a single month, because a thin month’s median or average can move with the mix of homes that happened to close: Windermere’s third quarter report attributes a sharp September jump in Kootenai County’s average sale price to a handful of high end sales and calls it unlikely to reflect an underlying trend, while the median rose much less on its comparison. Then check closed sales of homes comparable to yours. National list prices, national indexes, and a modeled typical value are context. None of them is a North Idaho sold price."
       }
+    ],
+    "sources": [
+      {
+        "label": "Realtor.com Economic Research, October 2026 Housing Report, published November 4, 2026 (checked November 8, 2026): nationally, median list price $415,000, down 2.2% year over year, active listings up 7.4%, new listings down 7.5%, homes under contract down 10.5%, and 20.5% of listings had a price reduction in October, the highest October share since 2022; all figures are national asking prices and listing activity, not North Idaho figures and not sold prices",
+        "url": "https://www.realtor.com/research/october-2026-data/"
+      },
+      {
+        "label": "National Association of REALTORS, Existing-Home Sales, September 2026, released October 13, 2026 (re-confirmed at nar.realtor November 8, 2026): median existing home price for all housing types $417,500, up 1.3% from $412,300 in September 2025, the 39th consecutive month of year over year gains and the highest September median recorded, single family median $422,700, up 1.2%, sales at a 3.99 million seasonally adjusted annual rate, up 1.5% from August and down 2.2% year over year, unsold inventory 1.60 million at 4.8 months of supply, West region median $613,600, down 0.3% year over year with Western sales down 5.2%, a regional figure, not a North Idaho figure; the October report is scheduled for November 12, 2026, after this build, so September is the latest NAR month available",
+        "url": "https://www.nar.realtor/newsroom/existing-home-sales-increased-1-5-in-september-according-to-nar-report"
+      },
+      {
+        "label": "S&P Dow Jones Indices, S&P Cotality Case-Shiller Indices, August 2026, released October 27, 2026 (re-confirmed at the primary release November 8, 2026): National Index up 2.1% year over year, up from 1.9% in July, 10-City Composite up 3.6%, 20-City Composite up 2.7%, month over month the national index fell about 0.2% unadjusted and rose about 0.3% seasonally adjusted, Chicago up 6.7% year over year and Seattle, a metro figure, not a North Idaho figure, down 2.0%, and S&P commentary states consumer price inflation ran 3.4% year over year against the 2.1% nominal gain, so U.S. home values declined in real terms for the 15th consecutive month; Case-Shiller compares repeat sales of the same single family homes over a three month rolling window, so its August reading reflects closings from June to August",
+        "url": "https://www.prnewswire.com/news-releases/sp-cotality-case-shiller-index-reports-annual-gain-in-august-2026-302920916.html"
+      },
+      {
+        "label": "Federal Housing Finance Agency, FHFA House Price Index, August 2026, released October 27, 2026 (re-confirmed at fhfa.gov November 8, 2026): U.S. house prices up 0.3% in August and up 2.4% from August 2025 to August 2026, a repeat sales index built from homes financed with conforming mortgages backed by Fannie Mae and Freddie Mac",
+        "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-up-0.3-percent-in-august-up-2.4-percent-from-last-year"
+      },
+      {
+        "label": "Coeur d’Alene Regional REALTORS, September 2026 Market Snapshot, data as of October 5, 2026, as compiled at CDA Market Trends (checked November 8, 2026; the October snapshot had not been published there at build time): Kootenai County single family, site built homes on less than 2 acres, median sale price year to date $569,900, up 4.3% versus the same period in 2025, homes sold year to date 1,975, up 4.0%, active residential listings 1,094 compared with 1,123 a year earlier, days from listing to close for September only 80; the same page, citing Zillow Research public data as of September 2026, puts the Zillow Home Value Index typical home value for Kootenai County at $606,179, up 3.1% versus September 2025, a modeled typical value, not a median of homes that sold",
+        "url": "https://cdamarkettrends.com/"
+      },
+      {
+        "label": "Windermere Real Estate, 2026 Third Quarter Regional Real Estate Report, October 26, 2026, Spokane and Coeur d’Alene section (checked November 8, 2026): closed sales for the quarter up 4% year over year for the combined two county area, the combined average sale price rose to $638,000 in September with Kootenai County average up about 27% versus September 2025, a jump Windermere itself attributes to a handful of high end sales and calls unlikely to reflect an underlying trend, while Kootenai median sold prices rose a much smaller 6% on the quarterly comparison it reports; a brokerage analysis of MLS data, not the Coeur d’Alene Regional REALTORS snapshot, and its quarterly window is not blended with the year to date snapshot figures",
+        "url": "https://www.windermere.com/blog/2026-third-quarter-regional-real-estate-report"
+      },
+      {
+        "label": "Freddie Mac Primary Mortgage Market Survey, released November 5, 2026 (checked November 8, 2026): 30 year fixed averaged 7.18%, a third consecutive weekly decline, compared with 6.22% a year earlier; the survey covers conventional conforming purchase loans with 20% down and excellent credit, a benchmark, not a quote, and not a price statistic",
+        "url": "https://www.freddiemac.com/pmms"
+      },
+      {
+        "label": "Real Estate With Shirin, North Idaho Housing Market Update, October 2026 (published October 25, 2026): five city Homes.com baseline, last 12 months, median sale prices Coeur d’Alene $575,000, Post Falls $525,000, Hayden $600,000, Rathdrum $520,000, Sandpoint $616,050, with average days on market Hayden 32, Post Falls 34, Rathdrum 36, Coeur d’Alene 46, Sandpoint 62",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-housing-market-update"
+      }
     ]
   },
   "sell-before-holidays-or-wait-until-spring-north-idaho": {
@@ -2187,6 +3658,36 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Which homes lose the least by listing in winter?",
         "a": "Homes whose appeal is inside the house. An updated, warm, well lit interior loses the least when yards, gardens, and lake or outdoor presentation are dormant, because what a buyer falls for is still fully visible. Homes whose appeal is land, acreage, outdoor living, or a summer view lose the most presentation in a North Idaho winter and gain the most from waiting until that appeal can be seen. This is a framework for your own home, not a statistic: no seasonal price or days on market split by property type was verified for North Idaho, so none is published here. A home that will sit vacant either way also carries winter holding costs, including heat, snow care, and risk, and those belong in the decision even though no per month dollar total is stated here."
       }
+    ],
+    "sources": [
+      {
+        "label": "National Association of REALTORS, Economists Outlook, December Market Dynamics: Sales, Inventory, and Buyer Trends (checked November 7, 2026): historical national seasonal averages show December is usually the month with the fewest homes for sale, inventory typically drops about 9.4% from November to December, average existing home sales typically rise about 3.9% from November to December and then fall about 27.2% in January, December prices average about 0.5% higher than November which NAR attributes to fewer listings, first time buyers average about 31.8% of sales and all cash buyers about 21.7%, and NAR attributes December motivated buyers to year end tax incentives, January job relocations, and families wanting a child in a new school for the second term",
+        "url": "https://www.nar.realtor/news/economists-outlook/decembers-market-dynamics-sales-inventory-and-buyer-trends"
+      },
+      {
+        "label": "Realtor.com Research, The Best Time To List a Home, 2026 edition, the week of April 12 to 18 (checked November 7, 2026): built from 2018 to 2025 seasonal trends excluding 2020, with mortgage rates deliberately excluded from the score, the best national week historically shows prices 1.3% above the average week and 6.6% above the start of the year, about $5,300 above the average week and about $26,000 above the start of the year on the national median, 16.7% more views per listing, market pace about 17% faster or about 9 days, 11.9% fewer sellers than the average week, and 18.9% fewer homes with a price reduction; price reductions tend to peak in the fall, and by the end of June new sellers surge to nearly 1.4 times the start of year level",
+        "url": "https://www.realtor.com/research/best-time-to-sell-2026/"
+      },
+      {
+        "label": "Realtor.com Economic Research, October 2026 Housing Report, published November 4, 2026 (checked November 7, 2026): nationally, homes under contract down 10.5% year over year, active listings up 7.4%, new listings down 7.5% year over year, median listing price $415,000 down 2.2%, and 20.5% of listings had a price reduction in October; all figures are national, not North Idaho figures",
+        "url": "https://www.realtor.com/research/october-2026-data/"
+      },
+      {
+        "label": "Freddie Mac Primary Mortgage Market Survey, released November 5, 2026 (checked November 7, 2026): 30 year fixed averaged 7.18% as of November 5, 2026, down from 7.24% the week before, a third consecutive weekly decline, compared with 6.22% a year earlier; the survey covers conventional conforming purchase loans with 20% down and excellent credit, a benchmark, not a quote, and rates do not follow a seasonal pattern",
+        "url": "https://www.freddiemac.com/pmms"
+      },
+      {
+        "label": "Coeur d’Alene Regional REALTORS, September 2026 Market Snapshot, data as of October 5, 2026 (checked November 7, 2026; the October snapshot had not been published in the sources checked at build time): Kootenai County homes sold year to date through September 2026 were 1,975, up 4.0%, median sale price $569,900, up 4.3%, active listings 1,094 compared with 1,123 a year earlier",
+        "url": "https://cdamarkettrends.com/"
+      },
+      {
+        "label": "Real Estate With Shirin, North Idaho Housing Market Update, October 2026 (published October 25, 2026): five city Homes.com baseline, last 12 months, median sale prices Coeur d’Alene $575,000, Post Falls $525,000, Hayden $600,000, Rathdrum $520,000, Sandpoint $616,050, with average days on market Hayden 32, Post Falls 34, Rathdrum 36, Coeur d’Alene 46, Sandpoint 62; these are annual averages, not seasonal or winter figures",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-housing-market-update"
+      },
+      {
+        "label": "Real Estate With Shirin, Selling a Home in North Idaho, October 2026: pricing from closed sales, and the gap between a city median list price and its median sale price is the difference between two medians of different sets of homes, not a sale to list ratio",
+        "url": "https://www.realestatewithshirin.com/articles/selling-a-home-north-idaho-what-your-home-is-worth"
+      }
     ]
   },
   "how-much-can-you-negotiate-north-idaho-home-november-2026": {
@@ -2228,6 +3729,36 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "When does a low offer lose the house instead of starting a negotiation?",
         "a": "When the offer ignores what the specific home and its city are doing. Local closed sales were up 4.0% year to date through September 2026 (Coeur d’Alene Regional REALTORS), and the site five city baseline puts average days on market at 32 days in Hayden and 34 days in Post Falls, compared with 62 days in Sandpoint (Homes.com, last 12 months, baseline October 25, 2026). A fresh listing in a city where homes move in about a month is a different negotiation from a listing that has sat well past its city average or has already reduced its price. In the first case, a deep discount offer is likely to be set aside for a cleaner one. In the second, the days on market and the price history are the evidence for a lower offer, stated in the offer itself."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Fannie Mae Selling Guide B3-4.1-02, Interested Party Contributions, dated May 7, 2025 (checked November 6, 2026): on a conventional loan, maximum financing concessions for a principal residence or second home are 3% when loan to value is above 90%, 6% at 75.01% to 90%, and 9% at 75% or less, and 2% for an investment property at all ratios, calculated on the lower of the sales price or appraised value; contributions cannot fund the down payment, reserves, or minimum borrower contribution, cannot exceed the borrower actual closing costs, and a seller funded rate buydown counts toward the same maximum",
+        "url": "https://selling-guide.fanniemae.com/sel/b3-4.1-02/interested-party-contributions-ipcs"
+      },
+      {
+        "label": "Realtor.com Economic Research, October 2026 Housing Report, published November 4, 2026 (checked November 6, 2026): nationally, homes under contract down 10.5% year over year, active listings up 7.4%, new listings down 7.5%, median listing price $415,000 down 2.2%, 20.5% of listings had a price reduction in October, about 43% of current active listings have had a reduction at some point, delistings 4.4% of active listings compared with 4.6% a year earlier; all figures are national, not North Idaho figures",
+        "url": "https://www.realtor.com/research/october-2026-data/"
+      },
+      {
+        "label": "Freddie Mac Primary Mortgage Market Survey, released November 5, 2026 (checked November 6, 2026): 30-year fixed averaged 7.18% as of November 5, 2026, down from 7.24% the week before, a third consecutive weekly decline, compared with 6.22% a year earlier; 15-year fixed averaged 6.57%; the survey covers conventional conforming purchase loans with 20% down and excellent credit, a benchmark, not a quote",
+        "url": "https://www.freddiemac.com/pmms"
+      },
+      {
+        "label": "Coeur d’Alene Regional REALTORS, September 2026 Market Snapshot, data as of October 5, 2026 (checked November 6, 2026; the October snapshot had not been published in the sources checked at build time): Kootenai County homes sold year to date through September 2026 were 1,975, up 4.0%, median sale price $569,900, up 4.3%, active listings 1,094 compared with 1,123 a year earlier",
+        "url": "https://cdamarkettrends.com/"
+      },
+      {
+        "label": "Real Estate With Shirin, North Idaho Housing Market Update, October 2026 (published October 25, 2026): five city Homes.com baseline, last 12 months, median sale prices Coeur d’Alene $575,000, Post Falls $525,000, Hayden $600,000, Rathdrum $520,000, Sandpoint $616,050, with average days on market Hayden 32, Post Falls 34, Rathdrum 36, Coeur d’Alene 46, Sandpoint 62; Homes.com does not publish a sale to list ratio for these cities and none is derived here",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-housing-market-update"
+      },
+      {
+        "label": "Real Estate With Shirin, Selling a Home in North Idaho, October 2026: the gap between a city median list price and its median sale price is the difference between two medians of different sets of homes, not a sale to list ratio and not a negotiation discount",
+        "url": "https://www.realestatewithshirin.com/articles/selling-a-home-north-idaho-what-your-home-is-worth"
+      },
+      {
+        "label": "Real Estate With Shirin, Earnest Money in Idaho, October 2026: contract terms, delivery clocks, and forfeiture are set in the Idaho RE-21 purchase agreement the parties sign; cross linked for contract term questions rather than restated here",
+        "url": "https://www.realestatewithshirin.com/articles/earnest-money-idaho-how-much-when-due-refundable"
       }
     ]
   },
@@ -2278,6 +3809,36 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "What should a North Idaho buyer or seller do with this split picture?",
         "a": "Use each figure for what it measures. If you are buying, the national pending decline is a reason to ask about time on market and price reductions on the specific homes you are watching, not a reason to assume a discount in Kootenai County, where closed prices rose 4.3% year to date through September 2026 and listings were slightly down. If you are selling, price against closed sales in your city, not against national headlines or against asking prices. In both cases, the next local test is the October snapshot from Coeur d’Alene Regional REALTORS when it is published. Until then, the honest local answer is steady through September, with October locally unmeasured in published data."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Realtor.com Economic Research, October 2026 Housing Report, published November 4, 2026 (checked November 5, 2026): nationally, homes under contract down 10.5% year over year, the steepest annual decline since October 2023, contract signings down 17%, active listings up 7.4% year over year to 1,183,500, new listings down 7.5% year over year to 357,000, median listing price $415,000 down 2.2% year over year, 20.5% of listings with a price reduction, delistings 4.4% of active listings compared with 4.6% a year earlier; all figures are national, not North Idaho figures",
+        "url": "https://www.realtor.com/research/october-2026-data/"
+      },
+      {
+        "label": "Freddie Mac Primary Mortgage Market Survey (checked November 5, 2026): 30-year fixed rate averaged 7.24% for the week ending October 29, 2026, down from 7.32% the prior week and 7.40% two weeks earlier, up from 6.17% a year earlier; 15-year fixed averaged 6.60%; the survey is a national average for conventional conforming purchase loans with 20% down and excellent credit, not a quote for any individual buyer",
+        "url": "https://www.freddiemac.com/pmms"
+      },
+      {
+        "label": "Coeur d’Alene Regional REALTORS, September 2026 Market Snapshot, data as of October 5, 2026, as compiled at CDA Market Trends (checked November 5, 2026): Kootenai County single-family, site-built homes on less than 2 acres, median sale price year to date $569,900, up 4.3% from the same period in 2025, homes sold year to date 1,975, up 4.0%, active residential listings on October 5 were 1,094 compared with 1,123 a year earlier, days from listing to close in September 2026 were 80, down 12.1% from September 2025",
+        "url": "https://cdamarkettrends.com/"
+      },
+      {
+        "label": "Coeur d’Alene Press via Hagadone News Network, October 13, 2026 (checked November 5, 2026): reporting the same Coeur d’Alene Regional REALTORS September figures, Kootenai County median around $569,000, up 4.3%, 1,094 current listings, 1,975 homes sold this year, and Bonner County median $543,000 in the same report",
+        "url": "https://hagadonenewsnetwork.com/news/2026/oct/13/area-real-estate-market-is-steady/"
+      },
+      {
+        "label": "Real Estate With Shirin, North Idaho Housing Market Update, October 2026 (published October 25, 2026): the site baseline for the five cities from Homes.com, last 12 months, checked October 25, 2026, median sale prices Sandpoint $616,050 down 9%, Hayden $600,000 up 4%, Coeur d’Alene $575,000 down 2%, Post Falls $525,000 up 4%, Rathdrum $520,000 up 11%, with average days on market from 32 days in Hayden to 62 days in Sandpoint",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-housing-market-update"
+      },
+      {
+        "label": "Real Estate With Shirin, North Idaho city comparison, flagship five-city comparison (Zillow ZHVI typical home values: Coeur d’Alene $604,956, Post Falls $530,937, Hayden $645,199, Rathdrum $578,248, Sandpoint $634,657; a different metric from median sale price, cited only for consistency with the site baseline)",
+        "url": "https://www.realestatewithshirin.com/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint"
+      },
+      {
+        "label": "Federal Reserve staff calculations from the National Mortgage Database for the second quarter of 2026, as reported from Governor Michael Barr remarks on September 23, 2026 (checked November 5, 2026): about half of outstanding mortgages carry a rate of 4% or lower and nearly 80% carry a rate below 6%, against a new purchase rate above 7%, the mortgage rate lock-in context for why owners stay put",
+        "url": "https://themoneyoverview.com/39-about-half-of-u-s-mortgages-still-carry-rates-of-4-or-lower-keeping-owners-lo/"
       }
     ]
   },
@@ -2330,6 +3891,36 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "Can an HOA still restrict short-term rentals in North Idaho?",
         "a": "Yes, check your own documents. House Bill 583 limits what cities and counties can require. It does not cancel a private covenant, CC&R, condominium declaration, or lease term you agreed to. A homeowners association rule that bans or limits short-term rentals is a private contract question, not a city permit question, so read your CC&Rs and ask the association before you list, and get legal advice if the documents are unclear. This article is general information, not legal advice."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Legislature: House Bill 583 (2026), amending Idaho Code 67-6539 and 63-1804 (67-6539(5): no county or city shall require a license, fee, permit, certification, or registration to operate a short-term rental; 67-6539(3): the five safety items a city may still require; Section 3: effective July 1, 2026; checked October 26, 2026)",
+        "url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0583.pdf"
+      },
+      {
+        "label": "Idaho State Tax Commission: Travel and Convention Tax (current rate 2%; to offer short-term lodging you need a travel and convention tax permit, a regular seller's permit, and an auditorium district permit if you operate in a district; marketplace-only hosts are covered by the marketplace, direct bookings are not; checked October 26, 2026)",
+        "url": "https://tax.idaho.gov/taxes/taxes-on-sales/travel-and-convention-tax/"
+      },
+      {
+        "label": "Idaho State Tax Commission, December 9, 2025: Idaho Short-Term Rental Marketplaces Reminded to Charge Taxes on Booking Fees (sales tax, travel and convention tax, and auditorium district tax if applicable; marketplaces should register, collect, and send in taxes, otherwise lodging providers must get permits and send in the taxes themselves; checked October 26, 2026)",
+        "url": "https://tax.idaho.gov/pressrelease/idaho-short-term-rental-marketplaces-reminded-to-charge-taxes-on-booking-fees/"
+      },
+      {
+        "label": "City of Coeur d'Alene code library, 17.08.1030 Permit Required, Ordinance 3594 (2017) (pre-July 2026 permit text still displayed in the code library: owner applicant, permit expiring March 31, renewal by March 1, 14 days in no more than two stays without a permit; labeled history in this article, not current law where it conflicts with 67-6539; checked October 26, 2026)",
+        "url": "https://codelibrary.amlegal.com/codes/coeurdaleneid/latest/coeurdalene_id/0-0-0-12737"
+      },
+      {
+        "label": "City of Hayden Lake code library, 9-9-3 Permit Required (City of Hayden Lake, a separate city from Hayden; pre-July 2026 permit text still displayed; labeled history in this article; checked October 26, 2026)",
+        "url": "https://codelibrary.amlegal.com/codes/haydenlakeid/latest/haydenlake_id/0-0-0-2840"
+      },
+      {
+        "label": "City of Sandpoint: Notice of Public Hearing, May 20, 2026 (City Council to consider repealing and replacing Title 3, Chapter 12, Sandpoint City Code, pertaining to short-term rentals, pursuant to Idaho Code 67-6539; written testimony due May 13, 2026; checked October 26, 2026)",
+        "url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/sndpointid-meet-c21b91569ecf48fba37ef0eb448a7e48/ITEM-Attachment-001-da2942a603644799af7fc2212fd7c82e.pdf"
+      },
+      {
+        "label": "Rent Responsibly: Spring 2026 state short-term rental bills (Idaho House Bill 583 signed by Governor Brad Little on March 16, 2026, effective July 1, 2026; secondary source for the signing date only, the bill text above is the authority for the substance; checked October 26, 2026)",
+        "url": "https://www.rentresponsibly.org/spring-2026-state-short-term-rental-bills/"
       }
     ]
   },
@@ -2384,6 +3975,80 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Do I need a permit to put in riprap or fix an eroding shoreline?",
         "a": "Yes. Bank stabilization is an encroachment, and an encroachment permit from the Idaho Department of Lands is required before the work, under the Lake Protection Act and IDAPA 20.03.04. IDL encourages planting native vegetation first, and where structural control is necessary the riprap standards are in IDAPA 20.03.04: sound, dense, durable angular rock sized for anticipated wave heights, placed along the present shoreline contour at no steeper than 1.5H to 1V, over a distinct filter layer, and keyed into the bed below the high water mark. A different design needs a plan signed and stamped by an Idaho-registered professional engineer. The current fee schedule lists bank stabilization at a $550 filing fee plus a $75 publication deposit. On many navigable lakes a U.S. Army Corps of Engineers permit is also required, under Clean Water Act Section 404 and Rivers and Harbors Act Section 10. Repair of an existing, validly permitted encroachment is the narrow exception in Idaho Code 58-1305, not a general right to rebuild."
       }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Department of Lands: navigable waterways, the Lake Protection Act, and dock and encroachment permits",
+        "url": "https://www.idl.idaho.gov/lakes-rivers/"
+      },
+      {
+        "label": "Idaho Department of Lands: review encroachment permits before closing; permits stay with the parcel and must be formally assigned to the new owner",
+        "url": "https://content.govdelivery.com/accounts/IDLANDS/bulletins/426f346"
+      },
+      {
+        "label": "Idaho Department of Lands: single-family dock permitting, including U.S. Army Corps of Engineers permits on portions of Lake Pend Oreille",
+        "url": "https://www.idl.idaho.gov/wp-content/uploads/sites/2/2021/04/BrochureSingleFamilyDock.pdf"
+      },
+      {
+        "label": "Panhandle Health District: sewage system permit application and installation guidelines for the five northern counties",
+        "url": "https://panhandlehealthdistrict.org/wp-content/uploads/2026/07/2026-Septic-Application-Guidelines-3.pdf"
+      },
+      {
+        "label": "U.S. Army Corps of Engineers, Seattle District: fall drawdown elevation targets for Lake Pend Oreille (September 3, 2025)",
+        "url": "https://www.nws.usace.army.mil/Media/News-Releases/Article/4293001/army-corps-announces-fall-drawdown-elevation-targets-for-lake-pend-oreille/"
+      },
+      {
+        "label": "National Academies of Sciences, Engineering, and Medicine: The Future of Water Quality in Coeur d'Alene Lake (lake size, shoreline, and Post Falls Dam lake levels)",
+        "url": "https://www.nationalacademies.org/read/26620/chapter/3"
+      },
+      {
+        "label": "Northwest Power and Conservation Council: Lake Pend Oreille subbasin summary (largest and deepest natural lake in Idaho, shoreline and depth)",
+        "url": "https://cfw.nwcouncil.org/Content/FWProgram/ReviewCycle/fy2002mc/workplan/PendOreille/PendOreille.htm"
+      },
+      {
+        "label": "Lake Hayden (Wikipedia, citing the U.S. Geological Survey Geographic Names Information System): 3,800 acres and 40 miles of shoreline",
+        "url": "https://en.wikipedia.org/wiki/Lake_Hayden"
+      },
+      {
+        "label": "Idaho Department of Lands, Encroachment Permits page (checked November 13, 2026): an encroachment permit is required before building a dock, marina, or shoreline stabilization on a navigable lake, under the Lake Protection Act, Idaho Code Title 58, Chapter 13 and IDAPA 20.03.04, which went into effect July 1, 2026; IDL does not regulate boats or boating safety",
+        "url": "https://www.idl.idaho.gov/lakes-rivers/encroachments/"
+      },
+      {
+        "label": "Idaho Department of Lands, Encroachment Permit Fee Schedule ENC-007 (revised July 2025, checked November 13, 2026): permit assignment $300, single-family dock $425, bank stabilization and erosion control (riprap) $550 filing fee plus a $75 publication deposit",
+        "url": "https://www.idl.idaho.gov/wp-content/uploads/sites/2/2025/07/ENC-007-encroachment-permit-fee-schedule.pdf"
+      },
+      {
+        "label": "Idaho Department of Lands, Selling and Buying Lakefront Property and Encroachment Permit Assignments handout (revised June 2025, checked November 13, 2026): a permit must be recorded with the county to be valid and eligible for assignment, buyer and seller jointly submit the assignment form with a non-refundable $300 processing fee, a chain of title may be provided if the last permit holder cannot sign, assignments are typically processed in 1 to 2 months, and a buyer whose structures do not match the permit may become responsible to correct any violations",
+        "url": "https://www.idl.idaho.gov/wp-content/uploads/sites/2/2025/06/Assignments-Handout_2025.pdf"
+      },
+      {
+        "label": "Idaho Department of Lands, Bank Stabilization handout (revised June 2025, checked November 13, 2026): IDL encourages planting native vegetation first, riprap standards sit in IDAPA 20.03.04, the application fee is $550 plus a $75 publication deposit, and bank stabilization requires U.S. Army Corps of Engineers permits under Clean Water Act Section 404 and Rivers and Harbors Act Section 10 on many navigable lakes",
+        "url": "https://www.idl.idaho.gov/wp-content/uploads/sites/2/2025/06/BankStabilization-Handout_2025.pdf"
+      },
+      {
+        "label": "Idaho Administrative Code IDAPA 20.03.04.015, Encroachment Standards (checked November 13, 2026): no part of a single-family dock waterward of the high water mark may exceed 10 feet in width excluding the slip cutout, and total surface decking waterward of the high water mark may not exceed 700 square feet for a single-family dock",
+        "url": "https://www.law.cornell.edu/regulations/idaho/IDAPA-20.03.04.015"
+      },
+      {
+        "label": "Kootenai County Code 6.2.104, Vessel Operation (checked November 13, 2026): within 200 feet of any shoreline, dock, pier, other structure, or person in the water is a no-wake zone with a 5 mph speed limit on most county waters",
+        "url": "https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-12749"
+      },
+      {
+        "label": "Kootenai County Code 6.2.106, Restricted Zones (checked November 13, 2026): Coeur d’Alene Lake, Fernan Lake, and the Spokane River are automatically no-wake in their entirety whenever the Coeur d’Alene Lake gauge at Tubbs Hill reads 2,133 feet or higher",
+        "url": "https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-12787"
+      },
+      {
+        "label": "Kootenai County Code 6.2.122, Appendix of Regulations Adopted by Resolution (checked November 13, 2026): a no-excessive-wake zone runs on all other public waters between 200 and 300 feet from shoreline or any dock, pier, or structure",
+        "url": "https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-12985"
+      },
+      {
+        "label": "Bonner County, Waterways page (checked November 13, 2026): no-wake zones are areas where watercraft must operate at not more than 5 miles per hour and with no more than a 6-inch wake, and the listed limit on Bonner County waterways is 200 feet from the shoreline or structure",
+        "url": "https://www.bonnercountyid.gov/waterways"
+      },
+      {
+        "label": "Bonner County Code 3-109, Restricted Zones (checked November 13, 2026): once Lake Pend Oreille reaches flood stage of 2,063.5 feet at the Hope gauge, the no-wake zone automatically extends to 500 feet from shore on Lake Pend Oreille and the Pend Oreille River until the level drops below that reading",
+        "url": "https://codelibrary.amlegal.com/codes/bonnercountyid/latest/bonnercounty_id/0-0-0-490"
+      }
     ]
   },
   "post-falls-vs-rathdrum-which-is-right-for-you": {
@@ -2430,6 +4095,40 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       {
         "q": "What are the school districts in Post Falls and Rathdrum?",
         "a": "Post Falls is served by Post Falls School District 273. Rathdrum is served by Lakeland Joint School District 272, which also covers Spirit Lake and Athol. Both districts are in Kootenai County. School assignment depends on the exact address, so verify the school for any home you are considering directly with the district before you buy."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Zillow: Post Falls housing market and ZHVI typical home values",
+        "url": "https://www.zillow.com/home-values/40420/post-falls-id/"
+      },
+      {
+        "label": "Zillow: Rathdrum housing market and ZHVI typical home values",
+        "url": "https://www.zillow.com/home-values/42632/rathdrum-id/"
+      },
+      {
+        "label": "Homes.com: Rathdrum city guide, median sale price over the last 12 months",
+        "url": "https://www.homes.com/local-guide/rathdrum-id/"
+      },
+      {
+        "label": "Idaho State Tax Commission: 5.3% individual income tax rate effective January 2025",
+        "url": "https://tax.idaho.gov/pressrelease/whats-new-for-2025-income-tax-returns/"
+      },
+      {
+        "label": "Post Falls School District 273 (official district site)",
+        "url": "https://www.sd273.com"
+      },
+      {
+        "label": "Lakeland Joint School District 272 (official district site)",
+        "url": "https://www.sd272.com"
+      },
+      {
+        "label": "Kootenai Health (official hospital site)",
+        "url": "https://www.kh.org"
+      },
+      {
+        "label": "Idaho Transportation Department: Idaho 511 road conditions",
+        "url": "https://511.idaho.gov/"
       }
     ]
   },
@@ -2482,6 +4181,32 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "Will a seller reject my offer because I am using down payment assistance?",
         "a": "Idaho Housing answers this one itself: a seller may prefer an all-cash offer, but that does not mean they will reject an offer that uses assistance. The proof point Idaho Housing publishes is 3,230 Idahoans who bought homes with its down payment assistance in 2021 alone, a year when nearly every listing drew multiple offers. In practice, what a seller weighs is the whole package: price, contingencies, timeline, and the strength of the pre-approval behind the offer. A complete pre-approval from a participating lender and clean terms do more for acceptance than the source of your down payment money."
       }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Housing and Finance Association: down payment and closing cost assistance (up to 8% of the sales price as a second mortgage, $500 minimum own funds, $170,000 income limit, Finally Home! education)",
+        "url": "https://www.idahohousing.com/homebuyers/down-payment-closing-cost-assistance/"
+      },
+      {
+        "label": "Idaho Housing and Finance Association: the homebuyer path in eight steps, from gathering financial information to closing day",
+        "url": "https://www.idahohousing.com/homebuyers/"
+      },
+      {
+        "label": "Idaho Housing and Finance Association: home loans (conventional, FHA, veterans, and Rural Development loans; households up to $170,000)",
+        "url": "https://www.idahohousing.com/homebuyers/home-loans/"
+      },
+      {
+        "label": "Idaho Housing and Finance Association: Idaho Heroes Loan Program, lower mortgage rates and assistance for essential workers",
+        "url": "https://www.idahohousing.com/blog/lower-mortgage-rates-for-idahos-essential-workers/"
+      },
+      {
+        "label": "Consumer Financial Protection Bureau: how to decide how much to spend on your down payment (budget closing costs on top)",
+        "url": "https://www.consumerfinance.gov/archive/blog/how-decide-how-much-spend-your-down-payment/"
+      },
+      {
+        "label": "Consumer Financial Protection Bureau: review documents before closing (three business days to review the Closing Disclosure)",
+        "url": "https://www.consumerfinance.gov/owning-a-home/close/review-documents-before-closing/"
+      }
     ]
   },
   "closing-costs-idaho-what-buyers-pay": {
@@ -2532,6 +4257,32 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
         "q": "When do I find out exactly what my closing costs are?",
         "a": "Twice, in writing. Your lender must send a Loan Estimate within three business days of your application, with estimated closing costs for that specific loan. At least three business days before closing you receive the Closing Disclosure with the final numbers. The CFPB advises using those three days to compare the Closing Disclosure against the Loan Estimate line by line: by law, some fees cannot increase at all, and another group is limited to a 10 percent increase in total. If a number moved more than the rules allow, ask before you sign, not after."
       }
+    ],
+    "sources": [
+      {
+        "label": "Consumer Financial Protection Bureau (Ask CFPB): what fees or charges are paid when closing on a mortgage and who pays them",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-fees-or-charges-are-paid-when-closing-on-a-mortgage-and-who-pays-them-en-1845/"
+      },
+      {
+        "label": "Consumer Financial Protection Bureau: how to decide how much to spend on your down payment (add 2 to 5 percent of the home price for closing costs)",
+        "url": "https://www.consumerfinance.gov/archive/blog/how-decide-how-much-spend-your-down-payment/"
+      },
+      {
+        "label": "Consumer Financial Protection Bureau: review documents before closing (three business days to review the Closing Disclosure)",
+        "url": "https://www.consumerfinance.gov/owning-a-home/close/review-documents-before-closing/"
+      },
+      {
+        "label": "Bankrate: average closing costs by state, LodeStar Software Solutions data (Idaho average $3,497, 0.70% of the average sale price; updated March 2026)",
+        "url": "https://www.bankrate.com/mortgages/average-closing-costs-by-state/"
+      },
+      {
+        "label": "Old Republic Title: Real Estate Laws and Customs state by state guide, Idaho customary splits (owner’s policy seller pays, closing fees divided equally)",
+        "url": "https://media.oldrepublictitle.com/ebook/Real-Estate-Laws-and-Customs/files/basic-html/page16.html"
+      },
+      {
+        "label": "North Idaho Title: Professionals Guide to Title and Escrow, who pays what chart for local closings",
+        "url": "https://www.northidahotitle.com/wp-content/uploads/2022/08/Professionals-Guide-to-Title-and-Escrow-Handbook-NIT-2021_PAGES.pdf"
+      }
     ]
   },
   "best-realtor-north-idaho-how-to-choose": {
@@ -2554,12 +4305,30 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "paragraphs": [
       "There is no single best agent for every buyer. There is a short list of things you can actually check, and this guide runs through them, with one local agent measured against the same list.",
       "If your search is already narrowed specifically to Post Falls (83854), jump straight to our Post Falls, Idaho REALTOR® representation & builder-registration hub . If you are still deciding which town fits best across the region, the North Idaho city comparison puts all five cities side by side on price, taxes, and daily life, and the complete North Idaho relocation guide covers the move itself.",
-      "In Idaho, the first check takes a minute. An agent should publish their Idaho license number and name their brokerage plainly, the way Shirin's record does: Idaho License #1371861, Berkshire Hathaway HomeServices Jacklin Real Estate. You can confirm a license with the Idaho Real Estate Commission. An agent who is vague about either fact has failed the easiest test there is.",
-      "Membership matters for a practical reason as well. Shirin is a member of the National Association of REALTORS® and the Coeur d'Alene Association of REALTORS®. REALTOR® membership means the agent has agreed to a code of ethics beyond what state licensing requires, and local association membership is part of how an agent accesses the local MLS and its sold data, which is what honest pricing advice is built on.",
+      "In Idaho, the first check takes a minute. An agent should publish their Idaho license number and name their brokerage plainly, the way Shirin's record does: Idaho License #1371861, Berkshire Hathaway HomeServices Jacklin Real Estate. You can confirm a license directly with the Idaho Real Estate Commission , and review your statutory representation rights under Idaho Code § 54-2085 . An agent who is vague about either fact has failed the easiest test there is.",
+      "Membership matters for a practical reason as well. Shirin is a member of the National Association of REALTORS® and the Coeur d'Alene Association of REALTORS® . REALTOR® membership means the agent has agreed to a code of ethics beyond what state licensing requires, and local association membership is part of how an agent accesses the local MLS and its sold data, which is what honest pricing advice is built on.",
       "Years and transaction counts only mean something in context, so state them plainly. Shirin's figures are career totals: 11 years in real estate and 100+ transactions closed. They are not North Idaho production rankings, and you should be cautious with any agent who presents career numbers as if they were local ones. Ask instead where the recent work actually is: which cities, which price ranges, and what kind of property.",
       "For North Idaho, the useful follow-up questions are specific. Does the agent work regularly in Post Falls, Coeur d'Alene, Hayden, Rathdrum, or Sandpoint, or only list one city on a website? Do they know the difference between a home on city water and sewer and one on a well and septic? Can they explain what a budget buys in your target city right now, from recent sales rather than list prices? Our cost guides for Post Falls , Coeur d'Alene , Hayden , and Rathdrum show the level of local price detail a buyer should expect an agent to be able to talk through."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "Idaho Real Estate Commission (Division of Occupational and Professional Licenses / DOPL) — Public Real Estate License Lookup (Shirin Abplanalp, Idaho License #1371861, Berkshire Hathaway HomeServices Jacklin Real Estate; checked December 2026)",
+        "url": "https://dopl.idaho.gov/rec/"
+      },
+      {
+        "label": "Idaho Code § 54-2085 — Idaho Real Estate Brokerage Representation & Agency Disclosure Brochure Requirements (customer vs. represented client duties; checked December 2026)",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/"
+      },
+      {
+        "label": "Coeur d’Alene Regional REALTORS® — Local REALTOR® Association & MLS Governance for Kootenai County and Northern Idaho (checked December 2026)",
+        "url": "https://www.cdarealtors.com/"
+      },
+      {
+        "label": "Seniors Real Estate Specialist® (SRES®) Council — Official NAR Designation Standards for 50+ & Retirement Real Estate Transitions (checked December 2026)",
+        "url": "https://sres.realtor/"
+      }
+    ]
   },
   "best-places-to-live-in-north-idaho-2026-guide": {
     "slug": "best-places-to-live-in-north-idaho-2026-guide",
@@ -2587,7 +4356,25 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "Post Falls is the city most relocating buyers underestimate. It has the lowest typical home value of the five at $530,937 and the fastest market at 10 days to pending, both as published in the city comparison. It sits on the I-90 corridor west of Coeur d'Alene, which makes it the practical choice for anyone whose work or family life runs toward Spokane as well as into Kootenai County. Annual snowfall is 45 to 55 inches, the lightest range of the five, and the effective property tax rate is about 0.55%, the same as the other Kootenai County cities in the comparison.",
       "Choose Post Falls if your priority is what your budget buys and how easily you can get around. Go deeper with the Post Falls area page , the Post Falls cost guide , and the commute times guide ."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "Zillow Home Value Index (ZHVI) — North Idaho Five-City Typical Home Values (Post Falls $530,937, Rathdrum $578,248, Coeur d’Alene $604,956, Sandpoint $634,657, Hayden $645,199; checked December 2026)",
+        "url": "https://www.zillow.com/home-values/40420/post-falls-id/"
+      },
+      {
+        "label": "World Population Review — Idaho City Population & Annualized Growth Rates (Rathdrum 6.2% growth benchmark; checked December 2026)",
+        "url": "https://worldpopulationreview.com/us-cities/idaho"
+      },
+      {
+        "label": "Idaho State Tax Commission — Homeowner’s Property Tax Exemption (Idaho Code § 63-602G) & County Levy Guidance (checked December 2026)",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/exemption/"
+      },
+      {
+        "label": "Kootenai Health — Regional Level II Trauma Center & North Idaho Hospital Network, Coeur d’Alene (checked December 2026)",
+        "url": "https://www.kh.org/"
+      }
+    ]
   },
   "best-places-to-live-north-idaho-leaving-california": {
     "slug": "best-places-to-live-north-idaho-leaving-california",
@@ -2613,6 +4400,24 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "Yes. North Idaho consistently ranks among the top regions in the country for families, retirees, and remote workers relocating from higher-cost states. The region offers genuine four-season weather, some of the cleanest air in the Pacific Northwest, strong public schools, low crime rates compared to most California metros, and a cost of living roughly 20 to 30 percent below California averages.",
       "The trade-offs are real and worth naming honestly. Winters are real winters. You will need to own a snow shovel and know how to drive on ice. Summers can be hot and, in some years, smoky from regional wildfires. The pace is slower than Los Angeles, San Francisco, or San Diego. Dining, shopping, and entertainment options are good but not endless. If you are moving here expecting a transplanted version of your coastal California life, you will be disappointed. If you are moving here because you want a different kind of life, you will probably love it."
     ],
-    "faqs": []
+    "faqs": [],
+    "sources": [
+      {
+        "label": "Coeur d’Alene Regional REALTORS® — Kootenai & Bonner County Year-End & Monthly Market Reports (checked December 2026)",
+        "url": "https://www.cdarealtors.com/"
+      },
+      {
+        "label": "Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate & part-year residency filing rules; checked December 2026)",
+        "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/"
+      },
+      {
+        "label": "Idaho State Tax Commission — Homeowner’s Property Tax Exemption (Idaho Code § 63-602G primary residence exemption up to $125,000; checked December 2026)",
+        "url": "https://tax.idaho.gov/taxes/property/homeowners/exemption/"
+      },
+      {
+        "label": "Idaho Real Estate Commission (DOPL) — Licensed Idaho Real Estate Consumer & Representation Resources (checked December 2026)",
+        "url": "https://dopl.idaho.gov/rec/"
+      }
+    ]
   }
 }

@@ -155,6 +155,35 @@ for (const file of files) {
     fail('MISSING_VISIBLE_BROKERAGE_PHONE', `${rel} does not visibly display Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}`)
   }
 
+  // Authoritative primary sources on /articles/ routes must never carry rel="nofollow"
+  if (rel.replaceAll('\\', '/').includes('/articles/')) {
+    const anchorRe = /<a\b[^>]*>/gi
+    let anchorMatch
+    while ((anchorMatch = anchorRe.exec(html)) !== null) {
+      const tag = anchorMatch[0]
+      const hrefM = tag.match(/\bhref=["']([^"']+)["']/i)
+      const relM = tag.match(/\brel=["']([^"']+)["']/i)
+      if (!hrefM || !relM || !/\bnofollow\b/i.test(relM[1])) continue
+      try {
+        const parsed = new URL(hrefM[1], BASE_URL)
+        const host = parsed.hostname.toLowerCase()
+        if (
+          host.endsWith('.gov') ||
+          host.endsWith('.edu') ||
+          host === 'panhandlehealthdistrict.org' ||
+          host.endsWith('.panhandlehealthdistrict.org')
+        ) {
+          fail(
+            'NOFOLLOW_AUTHORITATIVE_SOURCE',
+            `${rel} places rel="${relM[1]}" on authoritative source ${hrefM[1]}`,
+          )
+        }
+      } catch {
+        // Malformed URLs are caught by validate-links.mjs
+      }
+    }
+  }
+
   // Canonical, og:url, and og:image checks
   const canonicalMatch = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)
   const ogUrlMatch = html.match(/<meta[^>]+property="og:url"[^>]+content="([^"]+)"/i)
@@ -306,6 +335,51 @@ for (const file of files) {
         if (aImg && ogImg && aImg !== ogImg) {
           fail('ARTICLE_OG_IMAGE_MISMATCH', `${rel} Article.image (${aImg}) !== og:image (${ogImg})`)
         }
+
+        // Permanent Kodecite Claim-to-Source & Entity Grounding Invariants
+        const citations = Array.isArray(node.citation) ? node.citation : []
+        const allHttpsCitations = citations.every(
+          (c) =>
+            c &&
+            typeof c === 'object' &&
+            typeof c.url === 'string' &&
+            /^https:\/\/\S+/i.test(c.url.trim()),
+        )
+        if (citations.length < 2 || !allHttpsCitations) {
+          fail(
+            'ARTICLE_MISSING_CITATION',
+            `${rel} Article.citation must contain >= 2 entries, each carrying a valid https:// url (found ${citations.length})`,
+          )
+        }
+        for (const c of citations) {
+          const cUrl = typeof c === 'string' ? c : c?.url
+          if (
+            typeof cUrl === 'string' &&
+            /^https?:\/\/(www\.)?legislature\.idaho\.gov\/?$/i.test(cUrl.trim())
+          ) {
+            fail(
+              'LAZY_ROOT_GOV_CITATION',
+              `${rel} Article.citation uses bare root ${cUrl} instead of a specific statute or bill path`,
+            )
+          }
+        }
+
+        const mentions = Array.isArray(node.mentions) ? node.mentions : []
+        const hasTypedMention = mentions.some(
+          (m) =>
+            m &&
+            typeof m === 'object' &&
+            typeof m['@type'] === 'string' &&
+            m['@type'].trim().length > 0 &&
+            typeof m.name === 'string' &&
+            m.name.trim().length > 0,
+        )
+        if (mentions.length === 0 || !hasTypedMention) {
+          fail(
+            'ARTICLE_SHALLOW_MENTIONS',
+            `${rel} Article.mentions must contain at least 1 explicitly typed entity object (@type + name)`,
+          )
+        }
       }
     })
   }
@@ -436,7 +510,7 @@ console.log(`  article nodes checked  : ${articleCount}`)
 console.log(`  marketed Place defs    : ${placeDefs.size}`)
 
 if (failures.length === 0) {
-  console.log('  ✅ single-script @graph, bare @id pointers, DOM parity, OG parity, logo, and ISO-date invariants hold')
+  console.log('  ✅ single-script @graph, bare @id pointers, DOM parity, OG parity, logo, ISO-date, and article citation/mentions invariants hold')
   console.log('')
   process.exit(0)
 }

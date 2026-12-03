@@ -2,6 +2,30 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+
+const sources = [
+  {
+    label:
+      'Redfin & Homes.com — Coeur d’Alene, ID Housing Market & Neighborhood Median Sale/List Prices ($575,000 median sale price; checked December 2026)',
+    url: 'https://www.homes.com/local-guide/coeur-dalene-id/',
+  },
+  {
+    label:
+      'Zillow Home Value Index (ZHVI) — Coeur d’Alene, ID Typical Home Value ($604,956) vs. Post Falls ($530,937; checked December 2026)',
+    url: 'https://www.zillow.com/home-values/136166/coeur-dalene-id/',
+  },
+  {
+    label:
+      'Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate; checked December 2026)',
+    url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/',
+  },
+  {
+    label:
+      'Coeur d’Alene School District 271 — Public School Attendance Boundaries & District Information (checked December 2026)',
+    url: 'https://www.cdaschools.org/',
+  },
+]
+
 export const metadata: Metadata = {
 title: "Coeur d'Alene Home Prices 2026: What Buyers Actually Pay",
 description:
@@ -88,7 +112,10 @@ const articleSchema = {
     { '@type': 'City', name: 'Seattle', sameAs: 'https://en.wikipedia.org/wiki/Seattle', containedInPlace: { '@type': 'State', name: 'Washington' } },
     { '@type': 'City', name: 'Portland', sameAs: 'https://en.wikipedia.org/wiki/Portland,_Oregon', containedInPlace: { '@type': 'State', name: 'Oregon' } },
     { '@type': 'City', name: 'Spokane', sameAs: 'https://en.wikipedia.org/wiki/Spokane,_Washington', containedInPlace: { '@type': 'State', name: 'Washington' } },
+    { '@type': 'GovernmentOrganization', name: 'Idaho State Tax Commission', url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/' },
+    { '@type': 'EducationalOrganization', name: 'Coeur d’Alene School District 271', url: 'https://www.cdaschools.org/' },
   ],
+  citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 const faqSchema = {
 '@context': 'https://schema.org',
@@ -297,7 +324,11 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                 This is the core of the Coeur d&apos;Alene market, where most local family buyers land. The Garden District lists at a median of $599,999, and established neighborhoods across midtown and the north side trade throughout this range. Expect 3 to 4 bedrooms, 2 to 3 baths, and roughly 1,500 to 2,200 square feet — a mix of well-kept older homes and newer infill construction, almost always with a garage.
 </p>
 <p className="mb-10">
-                At the $575,000 city median, a buyer gets the standard Coeur d&apos;Alene package: a real single-family home on a city lot, in Coeur d&apos;Alene School District 271, minutes from the lake and downtown. Homes in this band go pending in about 25 days at the median, so the well-priced ones still reward decisiveness.
+                At the $575,000 city median, a buyer gets the standard Coeur d&apos;Alene package: a real single-family home on a city lot, in{' '}
+                <a href="https://www.cdaschools.org/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Coeur d&apos;Alene School District 271
+                </a>
+                , minutes from the lake and downtown. Homes in this band go pending in about 25 days at the median, so the well-priced ones still reward decisiveness.
 </p>
 {/* H2: $450K-$550K */}
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -350,7 +381,11 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                 Against the metros buyers relocate from, the gap widens. The median sale price in Los Angeles County is $975,000, in Orange County approximately $1,200,000, and statewide across California $830,370. Seattle runs approximately $850,000. Coeur d&apos;Alene&apos;s $575,000 median buys a single-family home with a yard here; in those markets, it buys a condo or a small starter home, if it buys in at all.
 </p>
 <p className="mb-8">
-                Portland sits closer at $507,333, below Coeur d&apos;Alene on price — but Oregon has a progressive income tax with a top rate of 9.9%, while Idaho has a flat 5.3%. Sacramento is the closest California comparison at $483,502, but California&apos;s 13.3% top income tax rate and higher cost of living across the board change the full ownership math. Buyers who run price, income tax, and property tax together usually find Coeur d&apos;Alene cheaper to own than the sticker gap suggests.
+                Portland sits closer at $507,333, below Coeur d&apos;Alene on price — but Oregon has a progressive income tax with a top rate of 9.9%, while Idaho has a{' '}
+                <a href="https://tax.idaho.gov/taxes/income-tax/individual-income/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  flat 5.3% state income tax
+                </a>
+                . Sacramento is the closest California comparison at $483,502, but California&apos;s 13.3% top income tax rate and higher cost of living across the board change the full ownership math. Buyers who run price, income tax, and property tax together usually find Coeur d&apos;Alene cheaper to own than the sticker gap suggests.
 </p>
 {/* Chart 2: Market Comparison */}
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
@@ -500,6 +535,20 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
                       Compared to California metros, yes. Coeur d&apos;Alene&apos;s $575,000 median sale price compares to medians of $975,000 in Los Angeles County, $1,200,000 in Orange County, and $830,370 statewide in California. A $575,000 budget in Los Angeles buys a condo or small starter home. In Coeur d&apos;Alene, it buys a single-family home with a yard. Idaho also has a flat 5.3% state income tax, well below California&apos;s top rate of 13.3%.
 </p>
 </div>
+</div>
+<h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
+                Sources and Scope
+</h2>
+<div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6 mb-8">
+<ul className="space-y-3">
+{sources.map((s) => (
+<li key={s.url}>
+<a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#8B5416] hover:underline">
+{s.label}
+</a>
+</li>
+))}
+</ul>
 </div>
 {/* Closing CTA */}
 <div className="bg-[#1C1A17] rounded-sm p-8 mt-4">

@@ -43,9 +43,13 @@ const sources = [
   },
   {
     label:
+      'Idaho Department of Environmental Quality (DEQ) — Spokane Valley–Rathdrum Prairie Glacial Outwash & Aquifer Geology (checked December 2026)',
+    url: 'https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/',
+  },
+  {
+    label:
       'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX (checked November 23, 2026): 37 Active and Coming Soon 2025+ Post Falls new construction listings',
     url: IDX_NEW_CONSTRUCTION_POST_FALLS,
-    ownIdx: true,
   },
 ]
 
@@ -159,7 +163,37 @@ const articleSchema = {
   wordCount: 2100,
   about: [placeStub('postFalls')],
   spatialCoverage: placeStub('kootenai'),
-  mentions: [placeStub('postFalls'), placeStub('rathdrum'), placeStub('coeurDalene'), placeStub('kootenai')],
+  mentions: [
+    placeStub('postFalls'),
+    placeStub('rathdrum'),
+    placeStub('coeurDalene'),
+    placeStub('kootenai'),
+    {
+      '@type': 'Organization',
+      name: 'National Association of Home Builders (NAHB)',
+      url: 'https://www.nahb.org/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho Department of Health and Welfare — Radon Program',
+      url: 'https://healthandwelfare.idaho.gov/health-wellness/environmental-health/radon',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Monogram Homes',
+      url: 'https://www.monogrambuilt.com/',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Greenstone Homes',
+      url: 'https://greenstonehomes.com/community/north-place',
+    },
+    {
+      '@type': 'Place',
+      name: 'Spokane Valley–Rathdrum Prairie Aquifer',
+      sameAs: 'https://en.wikipedia.org/wiki/Spokane_Valley%E2%80%93Rathdrum_Prairie_Aquifer',
+    },
+  ],
   citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 
@@ -331,7 +365,16 @@ export default function WhatPostFallsBuildersDontIncludePage() {
                 1. Backyard Sod, Sprinklers &amp; Rathdrum Prairie Cobble
               </h2>
               <p className="mb-6">
-                In most Post Falls tract subdivisions (including standard phases in Foxtail, The Parkllyn, Montrose, North Place East, and Hayden’s base lots), the base price covers front-yard sod and front irrigation only so the streetscape looks uniform for future buyers. Step out the back slider on closing day, and you are often looking at rough-graded Rathdrum Prairie glacial gravel and river cobble.
+                In most Post Falls tract subdivisions (including standard phases in Foxtail, The Parkllyn, Montrose, North Place East, and Hayden’s base lots), the base price covers front-yard sod and front irrigation only so the streetscape looks uniform for future buyers. Step out the back slider on closing day, and you are often looking at rough-graded{' '}
+                <a
+                  href="https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  Rathdrum Prairie glacial gravel and river cobble
+                </a>
+                .
               </p>
               <p className="mb-8">
                 Because Prairie soil is rocky, finishing a backyard means screening rock, trenching sprinkler zones, bringing in screened topsoil, and laying sod — plus meeting any HOA 6-to-12-month backyard completion deadline in the CC&amp;Rs. Two smart shortcuts exist: either price the builder’s rear-yard option into your loan upfront, or compare turnkey communities like{' '}
@@ -367,14 +410,32 @@ export default function WhatPostFallsBuildersDontIncludePage() {
                 3. Lot Premiums, Structural Upgrades &amp; EPA Zone 1 Radon
               </h2>
               <p className="mb-6">
-                Nationally, the NAHB 2024 Construction Cost Survey shows interior finishes account for <strong>24.1%</strong> of total construction cost — the single largest stage of building a house. When choosing upgrades on a presale build, prioritize <strong>structural bones you can never cheaply add later</strong>: 3-car or{' '}
+                Nationally, the{' '}
+                <a
+                  href="https://www.nahb.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  NAHB 2024 Construction Cost Survey
+                </a>{' '}
+                shows interior finishes account for <strong>24.1%</strong> of total construction cost — the single largest stage of building a house. When choosing upgrades on a presale build, prioritize <strong>structural bones you can never cheaply add later</strong>: 3-car or{' '}
                 <Link href="/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho" className="text-[#8B5416] hover:underline">
                   12-to-14-ft RV-garage bays
                 </Link>
                 , covered back patios, zero-step garage entries, 9-foot ceilings, and extra electrical circuits. Cosmetic light fixtures and cabinet pulls are easy weekend swaps later.
               </p>
               <p className="mb-8">
-                Finally, verify three mechanical details on every Post Falls build: (1) confirm a full exterior <strong>central A/C condenser</strong> is included (not just “A/C prep”), (2) check for <strong>full-perimeter rain gutters</strong>, and (3) check radon prep. Per the Idaho Department of Health and Welfare, Kootenai County sits in EPA Radon Zone 1, where new-build radon-resistant features cost $300–$500 during construction versus $1,500–$3,500 for post-closing active mitigation (see our{' '}
+                Finally, verify three mechanical details on every Post Falls build: (1) confirm a full exterior <strong>central A/C condenser</strong> is included (not just “A/C prep”), (2) check for <strong>full-perimeter rain gutters</strong>, and (3) check radon prep. Per the{' '}
+                <a
+                  href="https://healthandwelfare.idaho.gov/health-wellness/environmental-health/radon"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  Idaho Department of Health and Welfare
+                </a>
+                , Kootenai County sits in EPA Radon Zone 1, where new-build radon-resistant features cost $300–$500 during construction versus $1,500–$3,500 for post-closing active mitigation (see our{' '}
                 <Link href="/articles/radon-north-idaho-testing-costs-mitigation" className="text-[#8B5416] hover:underline">
                   North Idaho radon testing &amp; mitigation guide
                 </Link>
@@ -431,7 +492,7 @@ export default function WhatPostFallsBuildersDontIncludePage() {
                       <a
                         href={s.url}
                         target="_blank"
-                        rel={s.ownIdx ? 'noopener noreferrer' : 'nofollow noopener noreferrer'}
+                        rel="noopener noreferrer"
                         className="text-sm text-[#8B5416] hover:underline"
                       >
                         {s.label}

@@ -179,6 +179,56 @@ const articleSchema = {
     placeStub('coeurDalene'),
     placeStub('rathdrum'),
     placeStub('kootenai'),
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Greenstone Homes',
+      url: 'https://greenstonehomes.com/community/trutina-at-north-place',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Viking Construction',
+      url: 'https://vikinghomes.com/north-idaho-communities/',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Hayden Homes',
+      url: 'https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls/crown-reserve',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Architerra Homes',
+      url: 'https://myarchiterra.com/',
+    },
+    {
+      '@type': 'Place',
+      name: 'Trutina at North Place, Post Falls, Idaho',
+    },
+    {
+      '@type': 'Place',
+      name: 'Montrose, Post Falls, Idaho',
+    },
+    {
+      '@type': 'Legislation',
+      name: 'Housing for Older Persons Act of 1995 (HOPA), 42 U.S.C. § 3607(b)(2)(C)',
+      legislationIdentifier: '42 U.S.C. § 3607(b)(2)(C)',
+      url: 'https://www.hud.gov/program_offices/fair_housing_equal_opp/fair_housing_act_housing_older_persons',
+    },
+    {
+      '@type': 'Legislation',
+      name: 'Idaho Code § 63-602G — Homeowner’s Property Tax Exemption',
+      legislationIdentifier: 'Idaho Code § 63-602G',
+      url: 'https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH6/SECT63-602G/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho State Tax Commission',
+      url: 'https://tax.idaho.gov/taxes/property/homeowners/property-tax-reduction/',
+    },
+    {
+      '@type': 'Organization',
+      name: 'Seniors Real Estate Specialist® (SRES®)',
+      url: 'https://sres.realtor/',
+    },
   ],
   citation: sources.map((source) => ({ '@type': 'WebPage', name: source.label, url: source.url })),
 }
@@ -322,7 +372,16 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 1. Inside Trutina at North Place: Post Falls’ Dedicated 55+ Community
               </h2>
               <p className="mb-6">
-                Built by Greenstone Homes south of Prairie Avenue between Idaho Road and Greensferry Road (near Prairie Falls Golf Club), <strong>Trutina 55+ at North Place</strong> is Post Falls’ flagship age-restricted neighborhood. Unlike massive 5,000-home Sun Belt retirement cities, Trutina is scaled as an intimate enclave inside the broader North Place master plan — surrounded by Haystack Park, Penrose Park, paved prairie walking paths, a planned <strong>Future Lodge</strong> social hub, and both ownership and elevator-served apartment rental options.
+                Built by Greenstone Homes south of Prairie Avenue between Idaho Road and Greensferry Road (near Prairie Falls Golf Club),{' '}
+                <a
+                  href="https://greenstonehomes.com/community/trutina-at-north-place"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Trutina 55+ at North Place
+                </a>{' '}
+                is Post Falls’ flagship age-restricted neighborhood. Unlike massive 5,000-home Sun Belt retirement cities, Trutina is scaled as an intimate enclave inside the broader North Place master plan — surrounded by Haystack Park, Penrose Park, paved prairie walking paths, a planned <strong>Future Lodge</strong> social hub, and both ownership and elevator-served apartment rental options.
               </p>
               <p className="mb-6">
                 On Greenstone’s Trutina page checked November 23, 2026, eight ownership floor plans are published — seven <strong>Cottage Collection</strong> homes with rear alley-entry garages (which keep garage doors off the front streetscape and create front-porch walkways) plus one <strong>Springfield Rancher</strong> with a traditional 2-car front-entry garage:
@@ -377,7 +436,16 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 Look closely at the rightmost two columns in the table above. Every Cottage plan in Trutina 55+ starts <strong>$11,000 above</strong> the bottom of Greenstone’s all-ages Cottage price schedule ($415,000 vs. $404,000 on the Hamilton; $470,000 vs. $459,000 on the Monterey), and the 1,586 sq ft Springfield Rancher starts <strong>$10,000 higher</strong> in Trutina 55+ ($527,000) than in all-ages North Place right next door ($517,000) — and $30,000 above Montrose’s $497,000 Springfield base.
               </p>
               <p className="mb-6">
-                Neither side is “overpriced” — you are paying for a specific legal and lifestyle structure under the federal <strong>Housing for Older Persons Act (HOPA)</strong>, which requires at least 80% of occupied homes to have at least one resident aged 55 or older:
+                Neither side is “overpriced” — you are paying for a specific legal and lifestyle structure under the federal{' '}
+                <a
+                  href="https://www.hud.gov/program_offices/fair_housing_equal_opp/fair_housing_act_housing_older_persons"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Housing for Older Persons Act (HOPA, 42 U.S.C. § 3607)
+                </a>
+                , which requires at least 80% of occupied homes to have at least one resident aged 55 or older:
               </p>
               <ul className="list-disc pl-6 space-y-3 mb-10">
                 <li>
@@ -427,7 +495,16 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 4. The SRES® Physical Walk-Through Checklist: “Single-Level” ≠ “Zero-Step”
               </h2>
               <p className="mb-6">
-                Floor-plan flyers flatten everything into a 2D drawing, hiding the three-inch and seven-inch elevation steps that matter most ten years into retirement. Whenever I preview a Post Falls spec home or pre-sale lot for an SRES® client — whether in person or on a live video tour for an out-of-state buyer — we verify five physical and HOA items before writing an offer:
+                Floor-plan flyers flatten everything into a 2D drawing, hiding the three-inch and seven-inch elevation steps that matter most ten years into retirement. Whenever I preview a Post Falls spec home or pre-sale lot for an{' '}
+                <a
+                  href="https://sres.realtor/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  SRES®
+                </a>{' '}
+                client — whether in person or on a live video tour for an out-of-state buyer — we verify five physical and HOA items before writing an offer:
               </p>
 
               <div className="my-8 p-6 bg-[#1C1A17] rounded-sm space-y-4">
@@ -462,6 +539,15 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                   <Link href="/articles/idaho-property-tax-relief-circuit-breaker-exemptions" className="text-[#8B5416] hover:underline">
                     Idaho Circuit Breaker &amp; Veterans property tax relief
                   </Link>{' '}
+                  administered by the{' '}
+                  <a
+                    href="https://tax.idaho.gov/taxes/property/homeowners/property-tax-reduction/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#C4842A] hover:underline"
+                  >
+                    Idaho State Tax Commission
+                  </a>{' '}
                   if eligible).
                 </p>
               </div>

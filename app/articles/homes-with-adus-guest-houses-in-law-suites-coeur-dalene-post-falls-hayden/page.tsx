@@ -36,33 +36,43 @@ const KVCORE_9660_HWY54_URL =
 const sources = [
   {
     label:
-      'Idaho Legislature — Senate Bill 1354 / Idaho Code § 67-6541 (Accessory Dwelling Units statewide municipal baseline, effective July 1, 2026; local ordinance alignment deadline February 1, 2027): covered cities may not cap ADUs below 1,000 sq ft or 75% of the primary dwelling (whichever is greater), may not require owner-occupancy, and must grant administrative/ministerial approval without public hearings',
-    url: 'https://legislature.idaho.gov/',
-    ownIdx: false,
+      'Idaho Legislature — Senate Bill 1354 (2026 Session) status & bill text: statewide municipal Accessory Dwelling Unit baseline effective July 1, 2026 with February 1, 2027 local ordinance alignment deadline (checked December 2026)',
+    url: 'https://legislature.idaho.gov/sessioninfo/2026/legislation/S1354/',
   },
   {
     label:
-      'Kootenai County Code § 8.4.301 (Accessory Living Units / ALUs in unincorporated Kootenai County): allows up to 1,000 sq ft or 50% of the primary dwelling’s habitable area (whichever is greater), excluding garage/shop area behind an 8-ft+ overhead door, subject to Panhandle Health District septic approval',
+      'Idaho Code § 67-6541 — Accessory Dwelling Units: covered cities may not cap ADUs below 1,000 sq ft or 75% of the primary dwelling (whichever is greater), may not mandate owner-occupancy, and must grant ministerial/administrative approval without public hearings (checked December 2026)',
+    url: 'https://legislature.idaho.gov/statutesrules/idstat/Title67/T67CH65/SECT67-6541/',
+  },
+  {
+    label:
+      'Idaho Code § 55-3212 — Homeowner’s Association Act (Accessory Dwelling Units): pre-existing recorded HOA covenants remain enforceable, while post-acquisition ADU bans cannot be added without the owner’s written consent (checked December 2026)',
+    url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3212/',
+  },
+  {
+    label:
+      'Kootenai County Community Development — Kootenai County Code § 8.4.301 (Accessory Living Units / ALUs in unincorporated Kootenai County): allows up to 1,000 sq ft or 50% of the primary dwelling’s habitable area (whichever is greater), excluding garage/shop area behind an 8-ft+ overhead door, subject to Panhandle Health District septic approval (checked December 2026)',
     url: 'https://www.kcgov.us/196/Community-Development',
-    ownIdx: false,
   },
   {
     label:
-      'Panhandle Health District — Spokane Valley–Rathdrum Prairie Sole-Source Aquifer Subsurface Sewage Density Rules (1 dwelling unit per 5 acres on septic over the aquifer; 10-acre minimum required for primary residence + detached/attached ALU on septic over the aquifer)',
-    url: 'https://panhandlehealthdistrict.org/environmental-health/land-development-and-sewage/',
-    ownIdx: false,
+      'Panhandle Health District — Septic Permits & Records (Spokane Valley–Rathdrum Prairie Sole-Source Aquifer subsurface sewage density rules: 1 dwelling unit per 5 acres on septic over the aquifer; 10-acre minimum required for primary residence + detached/attached ALU on septic over the aquifer; checked December 2026)',
+    url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/',
   },
   {
     label:
-      'City of Coeur d’Alene (CMC § 17.07.905), City of Post Falls (PFMC Title 18.20), and City of Hayden (HCC § 11-2-5(A)) Municipal Accessory Dwelling Unit Standards (checked December 2026 alongside Idaho Code § 67-6541 preemption)',
-    url: 'https://www.cdaid.org/',
-    ownIdx: false,
+      'Idaho Department of Environmental Quality (DEQ) — Spokane Valley–Rathdrum Prairie Sole-Source Aquifer Groundwater Protection Boundary & Rules (checked December 2026)',
+    url: 'https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/',
+  },
+  {
+    label:
+      'City of Coeur d’Alene Planning Department (CMC § 17.07.905), City of Post Falls (PFMC Title 18.20), and City of Hayden (HCC § 11-2-5(A)) Municipal Accessory Dwelling Unit Standards (checked December 2026 alongside Idaho Code § 67-6541 preemption)',
+    url: 'https://www.cdaid.org/planning',
   },
   {
     label:
       'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX (checked December 2, 2026): 27 active Kootenai County Single-Family homes tagged Other Structures=Guest House and 217 active 4+ bed / 3+ bath / 2,600+ sq ft multi-generational candidates',
     url: IDX_GUEST_HOUSE_TAGGED_KOOTENAI,
-    ownIdx: true,
   },
 ]
 
@@ -263,6 +273,49 @@ const articleSchema = {
     placeStub('sandpoint'),
     placeStub('kootenai'),
     placeStub('bonner'),
+    {
+      '@type': 'Legislation',
+      name: 'Idaho Senate Bill 1354 (2026) — Municipal Accessory Dwelling Unit Standards',
+      legislationIdentifier: 'SB 1354',
+      url: 'https://legislature.idaho.gov/sessioninfo/2026/legislation/S1354/',
+    },
+    {
+      '@type': 'Legislation',
+      name: 'Idaho Code § 67-6541 — Accessory Dwelling Units',
+      legislationIdentifier: 'Idaho Code § 67-6541',
+      url: 'https://legislature.idaho.gov/statutesrules/idstat/Title67/T67CH65/SECT67-6541/',
+    },
+    {
+      '@type': 'Legislation',
+      name: 'Idaho Code § 55-3212 — Homeowner’s Association Act Accessory Dwelling Unit Covenants',
+      legislationIdentifier: 'Idaho Code § 55-3212',
+      url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3212/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Panhandle Health District',
+      url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Kootenai County Community Development',
+      url: 'https://www.kcgov.us/196/Community-Development',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'City of Coeur d’Alene Planning Department',
+      url: 'https://www.cdaid.org/planning',
+    },
+    {
+      '@type': 'Place',
+      name: 'Spokane Valley–Rathdrum Prairie Aquifer',
+      sameAs: 'https://en.wikipedia.org/wiki/Spokane_Valley%E2%80%93Rathdrum_Prairie_Aquifer',
+    },
+    {
+      '@type': 'Organization',
+      name: 'Seniors Real Estate Specialist® (SRES®)',
+      url: 'https://sres.realtor/',
+    },
   ],
   citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
@@ -587,7 +640,24 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
                   Effective <strong>July 1, 2026</strong> (with a{' '}
                   <strong>February 1, 2027</strong> statutory deadline for covered Idaho cities to
                   bring older municipal code language into compliance), the Idaho Legislature enacted{' '}
-                  <strong>Senate Bill 1354 (Idaho Code § 67-6541)</strong>. For single-family lots on
+                  <a
+                    href="https://legislature.idaho.gov/sessioninfo/2026/legislation/S1354/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8B5416] hover:underline font-semibold"
+                  >
+                    Senate Bill 1354
+                  </a>{' '}
+                  (codified at{' '}
+                  <a
+                    href="https://legislature.idaho.gov/statutesrules/idstat/Title67/T67CH65/SECT67-6541/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8B5416] hover:underline font-semibold"
+                  >
+                    Idaho Code § 67-6541
+                  </a>
+                  ). For single-family lots on
                   municipal water and sewer in covered cities, SB 1354 swept away three legacy city
                   roadblocks:
                 </p>
@@ -624,7 +694,16 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
                   >
                     HOA CC&amp;Rs (Idaho Code § 55-3212)
                   </Link>
-                  ! While § 55-3212 prevents an HOA board from inventing a <em>new</em> ADU ban
+                  ! While{' '}
+                  <a
+                    href="https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3212/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8B5416] hover:underline font-medium"
+                  >
+                    Idaho Code § 55-3212
+                  </a>{' '}
+                  prevents an HOA board from inventing a <em>new</em> ADU ban
                   against you without your written consent after you own the home, pre-existing CC&amp;Rs
                   in 1990s–2026 subdivisions (Coeur d’Alene Place, Montrose, Crown Reserve, Hawk’s
                   Nest, etc.) that restrict lots to a single household unit still legally prohibit
@@ -789,7 +868,16 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
                   apartment for Mom and Dad inside a new 40×60 shop.
                 </p>
                 <p className="mb-6">
-                  On zoning paper alone, <strong>Kootenai County Code § 8.4.301</strong> is super
+                  On zoning paper alone,{' '}
+                  <a
+                    href="https://www.kcgov.us/196/Community-Development"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8B5416] hover:underline font-semibold"
+                  >
+                    Kootenai County Code § 8.4.301
+                  </a>{' '}
+                  is super
                   generous to shop-apartments: it allows one <strong>Accessory Living Unit (ALU)</strong>{' '}
                   up to <strong>1,000 square feet OR 50% of the habitable area of the primary
                   dwelling, whichever is GREATER</strong> — and explicitly excludes garage or shop area
@@ -798,8 +886,24 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
                 </p>
                 <p className="mb-8">
                   <strong>Here is the catch:</strong> § 8.4.301 requires written septic approval from{' '}
-                  <strong>Panhandle Health District (PHD)</strong>. Over the EPA-designated{' '}
-                  <strong>Spokane Valley–Rathdrum Prairie Sole-Source Aquifer</strong> (covering the
+                  <a
+                    href="https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8B5416] hover:underline font-semibold"
+                  >
+                    Panhandle Health District (PHD)
+                  </a>
+                  . Over the EPA-designated{' '}
+                  <a
+                    href="https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8B5416] hover:underline font-semibold"
+                  >
+                    Spokane Valley–Rathdrum Prairie Sole-Source Aquifer
+                  </a>{' '}
+                  (covering the
                   flat prairie across rural Post Falls, Rathdrum, Hayden, Dalton Gardens, and southern
                   Athol — see our{' '}
                   <Link
@@ -1145,7 +1249,7 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
                       <a
                         href={s.url}
                         target="_blank"
-                        rel={s.ownIdx ? 'noopener noreferrer' : 'nofollow noopener noreferrer'}
+                        rel="noopener noreferrer"
                         className="text-sm text-[#8B5416] hover:underline"
                       >
                         {s.label}

@@ -20,7 +20,7 @@ const sources = [
   {
     label:
       'Monogram Homes, Thayer Farms North community & builder site, Rathdrum (checked November 2026): plans start at $459,900 (Sheridan, 1,512 sq ft), with Thayer Farms North shop lots listed starting at $539,999 and published shop options featuring 24 ft × 32 ft × 12 ft structures with a 90-amp subpanel (sales office 13294 N International St, Rathdrum, ID 83858)',
-    url: 'http://monogrambuilt.com/',
+    url: 'https://www.monogrambuilt.com/',
   },
   {
     label:
@@ -34,8 +34,18 @@ const sources = [
   },
   {
     label:
-      'Panhandle Health District, Sewage Disposal Rules & Subsurface Sewage Regulations over the Spokane Valley–Rathdrum Prairie Aquifer (checked 2026): rural parcels without municipal sewer require both a primary drainfield and a protected 100% replacement/reserve drainfield area where permanent slabs, shops, and driveways cannot be built',
-    url: 'https://panhandlehealthdistrict.org/environmental-health/land-development-and-sewage/',
+      'Panhandle Health District, Septic Permits & Subsurface Sewage Regulations over the Spokane Valley–Rathdrum Prairie Aquifer (checked December 2026): rural parcels without municipal sewer require both a primary drainfield and a protected 100% replacement/reserve drainfield area where permanent slabs, shops, and driveways cannot be built',
+    url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/',
+  },
+  {
+    label:
+      'Idaho Department of Environmental Quality (DEQ) — Spokane Valley–Rathdrum Prairie Sole-Source Aquifer Protection Program (checked December 2026)',
+    url: 'https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/',
+  },
+  {
+    label:
+      'Kootenai County Community Development — Accessory Structure Building Permits & Snow-Load Engineering Requirements (checked December 2026)',
+    url: 'https://www.kcgov.us/196/Community-Development',
   },
   {
     label:
@@ -202,6 +212,44 @@ const articleSchema = {
     placeStub('coeurDalene'),
     placeStub('hayden'),
     placeStub('kootenai'),
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Monogram Homes',
+      url: 'https://www.monogrambuilt.com/',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Atlas Building Group',
+      url: 'https://www.atlasbuildinggroup.com/',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Architerra Homes',
+      url: 'https://myarchiterra.com/communities/the-parkllyn/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Panhandle Health District',
+      url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Kootenai County Community Development',
+      url: 'https://www.kcgov.us/196/Community-Development',
+    },
+    {
+      '@type': 'Place',
+      name: 'Spokane Valley–Rathdrum Prairie Aquifer',
+      sameAs: 'https://en.wikipedia.org/wiki/Spokane_Valley%E2%80%93Rathdrum_Prairie_Aquifer',
+    },
+    {
+      '@type': 'Place',
+      name: 'Thayer Farms North, Rathdrum, Idaho',
+    },
+    {
+      '@type': 'Place',
+      name: 'Crown Reserve, Post Falls, Idaho',
+    },
   ],
   citation: sources.map((source) => ({ '@type': 'WebPage', name: source.label, url: source.url })),
 }
@@ -380,7 +428,16 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                 1. Why Public Home Search Portals Show “No Matching Results” for Shops &amp; RV Bays
               </h2>
               <p className="mb-6">
-                On November 23, 2026, we ran a live audit directly against public IDX filters connected to the Coeur d’Alene MLS to test what a buyer sees when searching for a shop or RV garage in Post Falls:
+                On November 23, 2026, we ran a live audit directly against{' '}
+                <a
+                  href={IDX_SHOP_LOT_CANDIDATES_POST_FALLS}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  public IDX filters connected to the Coeur d’Alene MLS
+                </a>{' '}
+                to test what a buyer sees when searching for a shop or RV garage in Post Falls:
               </p>
               <ul className="list-disc pl-6 space-y-3 mb-6">
                 <li>
@@ -509,7 +566,25 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                   The North Idaho Shop &amp; RV-Bay Inspection Checklist
                 </p>
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed">
-                  <strong className="text-[#F5EFE6]">1. Pull the Panhandle Health septic &amp; reserve-drainfield map (and watch the 10-acre shop-apartment rule):</strong> On rural Rathdrum and Post Falls acreage over the Spokane Valley–Rathdrum Prairie Aquifer, every septic permit designates both a primary drainfield and a 100% replacement reserve area — and adding a full living-quarters apartment (ALU) inside a shop on septic over the aquifer requires a <strong>10-acre minimum parcel</strong> (5 acres main home + 5 acres ALU). Read both our{' '}
+                  <strong className="text-[#F5EFE6]">1. Pull the Panhandle Health septic &amp; reserve-drainfield map (and watch the 10-acre shop-apartment rule):</strong> On rural Rathdrum and Post Falls acreage over the{' '}
+                  <a
+                    href="https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#C4842A] hover:underline"
+                  >
+                    Spokane Valley–Rathdrum Prairie Aquifer
+                  </a>
+                  , every{' '}
+                  <a
+                    href="https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#C4842A] hover:underline"
+                  >
+                    Panhandle Health District septic permit
+                  </a>{' '}
+                  designates both a primary drainfield and a 100% replacement reserve area — and adding a full living-quarters apartment (ALU) inside a shop on septic over the aquifer requires a <strong>10-acre minimum parcel</strong> (5 acres main home + 5 acres ALU). Read both our{' '}
                   <Link href="/articles/buying-property-prairie-wells-septic-roads" className="text-[#C4842A] hover:underline">
                     Prairie wells &amp; septic guide
                   </Link>{' '}
@@ -519,10 +594,28 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                   </Link>.
                 </p>
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed">
-                  <strong className="text-[#F5EFE6]">2. Verify building permits &amp; snow-load engineering on existing shops:</strong> Unpermitted outbuildings are common on older Kootenai County acreage. Confirm Kootenai County or city building/electrical final sign-offs so appraisers and insurers count the structure properly.
+                  <strong className="text-[#F5EFE6]">2. Verify building permits &amp; snow-load engineering on existing shops:</strong> Unpermitted outbuildings are common on older Kootenai County acreage. Confirm{' '}
+                  <a
+                    href="https://www.kcgov.us/196/Community-Development"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#C4842A] hover:underline"
+                  >
+                    Kootenai County Community Development
+                  </a>{' '}
+                  or city building/electrical final sign-offs so appraisers and insurers count the structure properly.
                 </p>
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed">
-                  <strong className="text-[#F5EFE6]">3. Check subpanel amperage, not just “power in shop”:</strong> An extension-cord trench or 30-amp lighting feed won’t run a 50-amp RV shore plug, 220V welder, two-post car lift, and Level 2 EV charger simultaneously. Note how Monogram’s Thayer Farms North shop spec explicitly builds in a <strong>90-amp subpanel</strong>; many acreage buyers target 100A–200A shop service.
+                  <strong className="text-[#F5EFE6]">3. Check subpanel amperage, not just “power in shop”:</strong> An extension-cord trench or 30-amp lighting feed won’t run a 50-amp RV shore plug, 220V welder, two-post car lift, and Level 2 EV charger simultaneously. Note how{' '}
+                  <a
+                    href="https://www.monogrambuilt.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#C4842A] hover:underline"
+                  >
+                    Monogram Homes’ Thayer Farms North
+                  </a>{' '}
+                  shop spec explicitly builds in a <strong>90-amp subpanel</strong>; many acreage buyers target 100A–200A shop service.
                 </p>
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed">
                   <strong className="text-[#F5EFE6]">4. Read HOA CC&amp;Rs on exterior materials, eave height &amp; driveway clocks:</strong> Some subdivisions allow detached shops only if roof pitch, siding, and paint match the primary residence and stay below a strict ridge-height cap — and most ban outdoor RV parking beyond 24–72 hours (see our{' '}

@@ -107,6 +107,11 @@ const articleSchema = {
     { '@type': 'City', name: 'Sandpoint', sameAs: 'https://en.wikipedia.org/wiki/Sandpoint,_Idaho', containedInPlace: { '@type': 'AdministrativeArea', name: 'Bonner County', containedInPlace: { '@type': 'State', name: 'Idaho' } } },
     { '@type': 'AdministrativeArea', name: 'Kootenai County', sameAs: 'https://en.wikipedia.org/wiki/Kootenai_County,_Idaho', containedInPlace: { '@type': 'State', name: 'Idaho' } },
     { '@type': 'AdministrativeArea', name: 'Bonner County', sameAs: 'https://en.wikipedia.org/wiki/Bonner_County,_Idaho', containedInPlace: { '@type': 'State', name: 'Idaho' } },
+    { '@type': 'Legislation', name: 'Idaho Code Title 55, Chapter 32 — Homeowner’s Association Act', legislationIdentifier: 'Idaho Code Title 55, Ch. 32', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/' },
+    { '@type': 'Legislation', name: 'Idaho Code § 55-3205 — HOA Statement of Account & Annual Fee Disclosure', legislationIdentifier: 'Idaho Code § 55-3205', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3205' },
+    { '@type': 'Legislation', name: 'Idaho Code § 55-3211 — HOA Rental Covenant Rules', legislationIdentifier: 'Idaho Code § 55-3211', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3211' },
+    { '@type': 'Legislation', name: 'Idaho Code § 55-3212 — HOA Accessory Dwelling Unit Covenant Rules', legislationIdentifier: 'Idaho Code § 55-3212', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3212' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho Legislature', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/' },
   ],
   citation: sources.map((source) => ({ '@type': 'WebPage', name: source.label, url: source.url })),
 }

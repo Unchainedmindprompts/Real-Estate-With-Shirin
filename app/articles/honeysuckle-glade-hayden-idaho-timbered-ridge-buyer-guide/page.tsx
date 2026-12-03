@@ -54,11 +54,25 @@ const idxCitations = [
       'Coeur d’Alene MLS #26-10759 — 8758 Avalanche Ln, Hayden, ID 83835 (2008 End-Unit Condo comparison, Active $459,000, $310/mo condo HOA; listing courtesy of Aimee Gerome, Keller Williams Realty Coeur d’Alene; verified December 2, 2026)',
     url: KVCORE_8758_AVALANCHE_CONDO_URL,
   },
+  {
+    label:
+      'Kootenai County GIS (KC Earth) — Honeysuckle Glade parcel & subdivision street index near W Honeysuckle Ave & N Reed Rd (W Icefall Dr, N Avalanche Ln, N Frigg Ave, N Cornice Ln, Monashee Ct, N Snowflake Ln, and Snowpack Ln; checked December 2, 2026)',
+    url: 'https://gis.kcgov.us/app/kcearth/',
+  },
+  {
+    label:
+      'Idaho Code Title 55, Chapter 32 — Homeowner’s Association Act (financial disclosure, CC&R fee schedules, and declarant turnover rules; checked December 2026)',
+    url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/',
+  },
+  {
+    label:
+      'Idaho Code § 54-2085 — Idaho Real Estate Brokerage Representation & Agency Disclosure Statute (seller/builder representation vs. written buyer client representation; checked December 2026)',
+    url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/',
+  },
 ]
 
 const plainTextSources = [
   'Timbered Ridge Homes — Honeysuckle Glade (8551 Avalanche Ln, Hayden, ID 83835) published Phase 1 & Phase 2 community plat map, standard-features schedule, and $10,000 Phase 1 builder incentive notice (checked December 2, 2026; cited in plain text so buyers do not accidentally forfeit independent Visit #1 representation on a builder registration form).',
-  'Kootenai County GIS / subdivision street index for Honeysuckle Glade near W Honeysuckle Ave & N Reed Rd (W Icefall Dr, N Reed Rd, N Avalanche Ln, N Frigg Ave, N Cornice Ln, Monashee Ct, N Snowflake Ln, and Snowpack Ln; checked December 2, 2026).',
 ]
 
 export const metadata: Metadata = {
@@ -234,6 +248,42 @@ const articleSchema = {
     placeStub('coeurDalene'),
     placeStub('postFalls'),
     placeStub('kootenai'),
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Timbered Ridge Homes',
+      url: 'https://timberedridge.com/',
+    },
+    {
+      '@type': 'Place',
+      name: 'Honeysuckle Glade, Hayden, Idaho',
+    },
+    {
+      '@type': 'Place',
+      name: 'Hayden Lake',
+      sameAs: 'https://en.wikipedia.org/wiki/Hayden_Lake',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'City of Hayden',
+      url: 'https://www.haydenid.gov/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Kootenai County GIS',
+      url: 'https://gis.kcgov.us/app/kcearth/',
+    },
+    {
+      '@type': 'Legislation',
+      name: 'Idaho Code § 54-2085 — Real Estate Agency Disclosure & Client Representation',
+      legislationIdentifier: 'Idaho Code § 54-2085',
+      url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/',
+    },
+    {
+      '@type': 'Legislation',
+      name: 'Idaho Code Title 55, Chapter 32 — Homeowner’s Association Act',
+      legislationIdentifier: 'Idaho Code Title 55, Ch. 32',
+      url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/',
+    },
   ],
   citation: idxCitations.map((c) => ({ '@type': 'WebPage', name: c.label, url: c.url })),
 }
@@ -955,9 +1005,25 @@ export default function HoneysuckleGladeHaydenBuyerGuidePage() {
                 Check #2: Separating Single-Family HOA Dues from the $310/Mo 2008 Condo Association
               </h3>
               <p className="mb-6">
-                This is the #1 point of confusion for out-of-state buyers researching Honeysuckle
-                Glade online. Because the adjacent 2008 condominium phase on Avalanche Lane (such as{' '}
-                <strong>8758 Avalanche Ln</strong>, listed at $459,000) shares the Honeysuckle Glade
+                This is the #1 point of confusion for out-of-state buyers researching{' '}
+                <a
+                  href="https://gis.kcgov.us/app/kcearth/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  Honeysuckle Glade parcels on Kootenai County GIS
+                </a>
+                . Because the adjacent 2008 condominium phase on Avalanche Lane (such as{' '}
+                <a
+                  href={KVCORE_8758_AVALANCHE_CONDO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  8758 Avalanche Ln
+                </a>
+                , listed at $459,000) shares the Honeysuckle Glade
                 name and carries a <strong>$310/month condominium HOA assessment</strong> (covering
                 building exteriors, snow, lawn, and water), search engines frequently conflate the
                 2008 condo association with Timbered Ridge’s 2026 detached single-family release.
@@ -970,6 +1036,15 @@ export default function HoneysuckleGladeHaydenBuyerGuidePage() {
                   schedule for the pickleball court and gazebo park, front-yard lawn/snow maintenance
                   matrix, and short-/long-term rental rules
                 </strong>{' '}
+                under{' '}
+                <a
+                  href="https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  Idaho’s Homeowner’s Association Act (Title 55, Ch. 32)
+                </a>{' '}
                 (see our{' '}
                 <Link
                   href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check"
@@ -1003,7 +1078,16 @@ export default function HoneysuckleGladeHaydenBuyerGuidePage() {
                 Here is the quiet rule every Facebook ad leaves out: when you type your name, email,
                 and phone number into a builder’s “Request Floor Plans” landing page — or walk into
                 an open model home unannounced — you are registering directly with the builder’s
-                Windermere listing team. Under Idaho brokerage law, those agents represent the{' '}
+                Windermere listing team. Under{' '}
+                <a
+                  href="https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  Idaho brokerage law (Idaho Code § 54-2085)
+                </a>
+                , those agents represent the{' '}
                 <strong>seller/builder</strong>, not you. Most North Idaho builders enforce strict{' '}
                 <strong>first-contact registration policies</strong> that refuse buyer-agent
                 cooperation if you inquired directly first (see how representation works post-settlement

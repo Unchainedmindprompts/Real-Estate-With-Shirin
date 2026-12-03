@@ -3,6 +3,29 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
+const sources = [
+  {
+    label:
+      'Coeur d’Alene Regional REALTORS® — Kootenai & Bonner County Year-End & Monthly Market Reports (checked December 2026)',
+    url: 'https://www.cdarealtors.com/',
+  },
+  {
+    label:
+      'Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate & part-year residency filing rules; checked December 2026)',
+    url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/',
+  },
+  {
+    label:
+      'Idaho State Tax Commission — Homeowner’s Property Tax Exemption (Idaho Code § 63-602G primary residence exemption up to $125,000; checked December 2026)',
+    url: 'https://tax.idaho.gov/taxes/property/homeowners/exemption/',
+  },
+  {
+    label:
+      'Idaho Real Estate Commission (DOPL) — Licensed Idaho Real Estate Consumer & Representation Resources (checked December 2026)',
+    url: 'https://dopl.idaho.gov/rec/',
+  },
+]
+
 export const metadata: Metadata = {
   title: 'Best Places to Live in North Idaho for People Leaving California (2026 Relocation Guide) | Shirin Abplanalp',
   description: "A 2026 relocation guide for Californians moving to North Idaho. Compare Coeur d'Alene, Post Falls, Hayden, and Sandpoint for cost, lifestyle, taxes, and community.",
@@ -113,7 +136,17 @@ const articleSchema = {
     {
       '@type': 'GovernmentOrganization',
       name: 'Idaho Real Estate Commission',
-      url: 'https://irec.idaho.gov',
+      url: 'https://dopl.idaho.gov/rec/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho State Tax Commission',
+      url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/',
+    },
+    {
+      '@type': 'Organization',
+      name: 'Coeur d’Alene Regional REALTORS®',
+      url: 'https://www.cdarealtors.com/',
     },
     {
       '@type': 'Organization',
@@ -128,9 +161,7 @@ const articleSchema = {
     sameAs: 'https://en.wikipedia.org/wiki/Idaho_Panhandle',
     containedInPlace: { '@type': 'State', name: 'Idaho' },
   },
-  citation: [
-    { '@type': 'WebPage', name: "Coeur d'Alene Regional Realtors 2025 Year-End Market Report", url: 'https://www.cdarealtors.com' },
-  ],
+  citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 
 const faqSchema = {
@@ -367,7 +398,19 @@ export default function BestPlacesNorthIdahoCaliforniaPage() {
                 The move is bigger than most Californians anticipate. Not because it is difficult logistically, but because the day-to-day rhythm of life is genuinely different. Here is what to expect on the practical side.
               </p>
               <p className="mb-6">
-                <strong className="text-[#1C1A17]">Taxes.</strong> Idaho has a flat 5.3 percent state income tax. That is lower than California&apos;s progressive system, which tops out at 13.3 percent, but it is not zero. Anyone telling you Idaho has no state income tax is thinking of Washington, Nevada, or Texas. The bigger financial story is the combination: lower income tax, dramatically lower home prices, lower property taxes in dollar terms (even though the rates are similar, the home values are so much lower that the actual bill drops meaningfully), lower sales tax, and lower fees across the board for things like vehicle registration.
+                <strong className="text-[#1C1A17]">Taxes.</strong> Idaho has a{' '}
+                <a href="https://tax.idaho.gov/taxes/income-tax/individual-income/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  flat 5.3 percent state income tax
+                </a>
+                . That is lower than California&apos;s progressive system, which tops out at 13.3 percent, but it is not zero. Anyone telling you Idaho has no state income tax is thinking of Washington, Nevada, or Texas. The bigger financial story is the combination: lower income tax, dramatically lower home prices (tracked monthly by{' '}
+                <a href="https://www.cdarealtors.com/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Coeur d&apos;Alene Regional REALTORS®
+                </a>
+                ), lower{' '}
+                <a href="https://tax.idaho.gov/taxes/property/homeowners/exemption/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  primary-residence property taxes in dollar terms
+                </a>{' '}
+                (even though the rates are similar, the home values are so much lower that the actual bill drops meaningfully), lower sales tax, and lower fees across the board for things like vehicle registration.
               </p>
               <p className="mb-6">
                 <strong className="text-[#1C1A17]">Home prices.</strong> This is where the savings show up most. A family selling a 1,400-square-foot home in San Diego for $900,000 can buy a 2,800-square-foot home on a half-acre in Post Falls for $600,000 and pocket the difference. That math is what drives most of the moves I see.
@@ -436,6 +479,21 @@ export default function BestPlacesNorthIdahoCaliforniaPage() {
                     There is no single number, but most families moving here comfortably need enough cash to cover a down payment on a home in the $500,000 to $700,000 range, moving costs, and a financial cushion for the transition period. Many Californians arrive with significant equity from their California home sale, which often makes the move financially straightforward.
                   </p>
                 </div>
+              </div>
+
+              <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
+                Sources and Scope
+              </h2>
+              <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6 mb-8">
+                <ul className="space-y-3">
+                  {sources.map((s) => (
+                    <li key={s.url}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#8B5416] hover:underline">
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
             </article>

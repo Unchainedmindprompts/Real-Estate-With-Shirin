@@ -99,6 +99,8 @@ const articleSchema = {
       sameAs: 'https://en.wikipedia.org/wiki/Sandpoint,_Idaho',
       containedInPlace: { '@type': 'AdministrativeArea', name: 'Bonner County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
     },
+    { '@type': 'Organization', name: 'Coeur d’Alene Regional REALTORS®', url: 'https://www.cdarealtors.com/' },
+    { '@type': 'Organization', name: 'Homes.com Housing Market Data', url: 'https://www.homes.com/local-guide/coeur-dalene-id/' },
   ],
   spatialCoverage: {
     '@type': 'AdministrativeArea',
@@ -137,6 +139,8 @@ const articleSchema = {
       sameAs: 'https://en.wikipedia.org/wiki/Sandpoint,_Idaho',
       containedInPlace: { '@type': 'AdministrativeArea', name: 'Bonner County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
     },
+    { '@type': 'Organization', name: 'Coeur d’Alene Regional REALTORS®', url: 'https://www.cdarealtors.com/' },
+    { '@type': 'Organization', name: 'Homes.com Housing Market Data', url: 'https://www.homes.com/local-guide/coeur-dalene-id/' },
   ],
   citation: sources.map((source) => ({ '@type': 'WebPage', name: source.label, url: source.url })),
 }

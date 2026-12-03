@@ -142,6 +142,13 @@ const articleSchema = {
       sameAs: 'https://en.wikipedia.org/wiki/Sandpoint,_Idaho',
       containedInPlace: { '@type': 'AdministrativeArea', name: 'Bonner County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
     },
+    { '@type': 'GovernmentOrganization', name: 'Panhandle Health District', url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho Department of Water Resources (IDWR)', url: 'https://idwr.idaho.gov/wells/' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho Department of Environmental Quality (DEQ)', url: 'https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/' },
+    { '@type': 'Organization', name: 'Kootenai Electric Cooperative', url: 'https://www.kec.com/' },
+    { '@type': 'Legislation', name: 'Idaho Code § 42-111 — Domestic Water Right Exemption', legislationIdentifier: 'Idaho Code § 42-111', url: 'https://legislature.idaho.gov/statutesrules/idstat/title42/t42ch1/sect42-111/' },
+    { '@type': 'Legislation', name: 'Idaho Code § 42-222 — Water Right Forfeiture', legislationIdentifier: 'Idaho Code § 42-222', url: 'https://legislature.idaho.gov/statutesrules/idstat/title42/t42ch2/sect42-222/' },
+    { '@type': 'Place', name: 'Spokane Valley–Rathdrum Prairie Aquifer', sameAs: 'https://en.wikipedia.org/wiki/Spokane_Valley%E2%80%93Rathdrum_Prairie_Aquifer' },
   ],
   spatialCoverage: [
     {
@@ -186,6 +193,13 @@ const articleSchema = {
       sameAs: 'https://en.wikipedia.org/wiki/Sandpoint,_Idaho',
       containedInPlace: { '@type': 'AdministrativeArea', name: 'Bonner County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
     },
+    { '@type': 'GovernmentOrganization', name: 'Panhandle Health District', url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho Department of Water Resources (IDWR)', url: 'https://idwr.idaho.gov/wells/' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho Department of Environmental Quality (DEQ)', url: 'https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/' },
+    { '@type': 'Organization', name: 'Kootenai Electric Cooperative', url: 'https://www.kec.com/' },
+    { '@type': 'Legislation', name: 'Idaho Code § 42-111 — Domestic Water Right Exemption', legislationIdentifier: 'Idaho Code § 42-111', url: 'https://legislature.idaho.gov/statutesrules/idstat/title42/t42ch1/sect42-111/' },
+    { '@type': 'Legislation', name: 'Idaho Code § 42-222 — Water Right Forfeiture', legislationIdentifier: 'Idaho Code § 42-222', url: 'https://legislature.idaho.gov/statutesrules/idstat/title42/t42ch2/sect42-222/' },
+    { '@type': 'Place', name: 'Spokane Valley–Rathdrum Prairie Aquifer', sameAs: 'https://en.wikipedia.org/wiki/Spokane_Valley%E2%80%93Rathdrum_Prairie_Aquifer' },
   ],
   citation: sources.map((source) => ({ '@type': 'WebPage', name: source.label, url: source.url })),
 }

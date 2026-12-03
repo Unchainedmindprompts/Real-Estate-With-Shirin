@@ -1,7 +1,31 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+
+const sources = [
+  {
+    label:
+      'Zillow Home Value Index (ZHVI) — North Idaho Five-City Typical Home Values (Post Falls $530,937, Rathdrum $578,248, Coeur d’Alene $604,956, Sandpoint $634,657, Hayden $645,199; checked December 2026)',
+    url: 'https://www.zillow.com/home-values/40420/post-falls-id/',
+  },
+  {
+    label:
+      'World Population Review — Idaho City Population & Annualized Growth Rates (Rathdrum 6.2% growth benchmark; checked December 2026)',
+    url: 'https://worldpopulationreview.com/us-cities/idaho',
+  },
+  {
+    label:
+      'Idaho State Tax Commission — Homeowner’s Property Tax Exemption (Idaho Code § 63-602G) & County Levy Guidance (checked December 2026)',
+    url: 'https://tax.idaho.gov/taxes/property/homeowners/exemption/',
+  },
+  {
+    label:
+      'Kootenai Health — Regional Level II Trauma Center & North Idaho Hospital Network, Coeur d’Alene (checked December 2026)',
+    url: 'https://www.kh.org/',
+  },
+]
+
 export const metadata: Metadata = {
 title: "Best Places to Live in North Idaho (2026 Guide)",
 description:
@@ -72,37 +96,50 @@ const articleSchema = {
     containedInPlace: { '@type': 'State', name: 'Idaho' },
   },
   mentions: [
+    placeStub('postFalls'),
+    placeStub('coeurDalene'),
+    placeStub('hayden'),
+    placeStub('rathdrum'),
+    placeStub('sandpoint'),
+    placeStub('kootenai'),
+    placeStub('bonner'),
     {
-      '@type': 'City',
-      name: 'Post Falls',
-      sameAs: 'https://en.wikipedia.org/wiki/Post_Falls,_Idaho',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'Kootenai County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho State Tax Commission',
+      url: 'https://tax.idaho.gov/taxes/property/homeowners/exemption/',
     },
     {
-      '@type': 'City',
-      name: "Coeur d'Alene",
-      sameAs: 'https://en.wikipedia.org/wiki/Coeur_d%27Alene,_Idaho',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'Kootenai County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
+      '@type': 'Organization',
+      name: 'Kootenai Health',
+      url: 'https://www.kh.org/',
     },
     {
-      '@type': 'City',
-      name: 'Hayden',
-      sameAs: 'https://en.wikipedia.org/wiki/Hayden,_Idaho',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'Kootenai County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
+      '@type': 'EducationalOrganization',
+      name: 'Coeur d’Alene School District 271',
+      url: 'https://www.cdaschools.org/',
     },
     {
-      '@type': 'City',
-      name: 'Rathdrum',
-      sameAs: 'https://en.wikipedia.org/wiki/Rathdrum,_Idaho',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'Kootenai County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
+      '@type': 'EducationalOrganization',
+      name: 'Post Falls School District 273',
+      url: 'https://www.sd273.com',
     },
     {
-      '@type': 'City',
-      name: 'Sandpoint',
-      sameAs: 'https://en.wikipedia.org/wiki/Sandpoint,_Idaho',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'Bonner County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
+      '@type': 'EducationalOrganization',
+      name: 'Lakeland Joint School District 272',
+      url: 'https://www.sd272.com',
+    },
+    {
+      '@type': 'Place',
+      name: 'Lake Pend Oreille',
+      sameAs: 'https://en.wikipedia.org/wiki/Lake_Pend_Oreille',
+    },
+    {
+      '@type': 'Place',
+      name: 'Hayden Lake',
+      sameAs: 'https://en.wikipedia.org/wiki/Hayden_Lake',
     },
   ],
+  citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 const faqSchema = {
 '@context': 'https://schema.org',
@@ -280,7 +317,11 @@ style={{ width: `${item.width}%`, backgroundColor: '#C4842A' }}
                 2. Coeur d&apos;Alene: The Lake and Downtown Choice
 </h2>
 <p className="mb-6">
-                Coeur d&apos;Alene is the name most people outside Idaho know first, and the premium is the lake and the downtown. Its typical home value is $604,956, with 25 days to pending, 50 to 60 inches of annual snowfall, and an effective property tax rate of about 0.55%, all as published in the city comparison. It is the walkable choice of the five: restaurants, shops, and the lake in one place, with Kootenai Health close by, which is one reason the comparison notes retirees often choose between Coeur d&apos;Alene and Sandpoint.
+                Coeur d&apos;Alene is the name most people outside Idaho know first, and the premium is the lake and the downtown. Its typical home value is $604,956, with 25 days to pending, 50 to 60 inches of annual snowfall, and an effective property tax rate of about 0.55%, all as published in the city comparison. It is the walkable choice of the five: restaurants, shops, and the lake in one place, with{' '}
+                <a href="https://www.kh.org/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Kootenai Health
+                </a>{' '}
+                close by, which is one reason the comparison notes retirees often choose between Coeur d&apos;Alene and Sandpoint.
 </p>
 <p className="mb-10">
                 Choose Coeur d&apos;Alene if daily life on foot and immediate lake access matter more to you than the lowest price. Go deeper with the{' '}<a href="/areas/coeur-dalene-idaho" className="text-[#8B5416] hover:underline">Coeur d&apos;Alene area page</a>, the{' '}<a href="/articles/how-much-do-homes-cost-coeur-dalene-idaho" className="text-[#8B5416] hover:underline">Coeur d&apos;Alene cost guide</a>, and the{' '}<a href="/articles/north-idaho-healthcare-kootenai-spokane" className="text-[#8B5416] hover:underline">healthcare guide</a>.
@@ -334,7 +375,7 @@ style={{ width: `${item.width}%`, backgroundColor: '#C4842A' }}
                 Decide by the Factor That Matters Most to You
 </h2>
 <p className="mb-6">
-                If price is the deciding factor, start with Post Falls and Rathdrum and read the per city cost guides linked in the sections above. If taxes are the concern, read the{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#8B5416] hover:underline">property taxes county comparison</a>: the rates across these cities are close, about 0.55% in Kootenai County and about 0.58% in Bonner County as published in the comparison, so the tax bill follows the home value more than the city name. If winter is the concern, read the{' '}<a href="/articles/snowiest-cities-north-idaho-ranking" className="text-[#8B5416] hover:underline">snowfall ranking</a>{' '}before you fall in love with a town.
+                If price is the deciding factor, start with Post Falls and Rathdrum and read the per city cost guides linked in the sections above. If taxes are the concern, read the{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#8B5416] hover:underline">property taxes county comparison</a>{' '}alongside the{' '}<a href="https://tax.idaho.gov/taxes/property/homeowners/exemption/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho State Tax Commission homeowner exemption rules</a>: the rates across these cities are close, about 0.55% in Kootenai County and about 0.58% in Bonner County as published in the comparison, so the tax bill follows the home value more than the city name. If winter is the concern, read the{' '}<a href="/articles/snowiest-cities-north-idaho-ranking" className="text-[#8B5416] hover:underline">snowfall ranking</a>{' '}before you fall in love with a town.
 </p>
 <p className="mb-10">
                 If schools are the concern, read the{' '}<a href="/articles/north-idaho-school-districts-open-enrollment-charters" className="text-[#8B5416] hover:underline">school districts guide</a>. If a commute is the concern, read the{' '}<a href="/articles/north-idaho-to-spokane-commute-times" className="text-[#8B5416] hover:underline">commute times guide</a>{' '}and test the route at the hour you would actually drive it. If healthcare access matters, read the{' '}<a href="/articles/north-idaho-healthcare-kootenai-spokane" className="text-[#8B5416] hover:underline">healthcare guide</a>. Each of those guides is a spoke of this hub, and each goes deeper than a ranking can.
@@ -383,6 +424,20 @@ style={{ width: `${item.width}%`, backgroundColor: '#C4842A' }}
                       Sandpoint gets the most snow of the five main cities, at 80 to 100+ inches a year in this site&apos;s published city comparison, well above Coeur d&apos;Alene and Rathdrum at 50 to 60 inches, Hayden at 55 to 65 inches, and Post Falls at 45 to 55 inches. Snow is a daily life decision in North Idaho, not a footnote: it affects winter driving, roof and driveway upkeep, and how a town feels from November through March. The snowiest cities ranking and the microclimates guide on this site go deeper before you choose.
 </p>
 </div>
+</div>
+<h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
+                Sources and Scope
+</h2>
+<div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6 mb-8">
+<ul className="space-y-3">
+{sources.map((s) => (
+<li key={s.url}>
+<a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#8B5416] hover:underline">
+{s.label}
+</a>
+</li>
+))}
+</ul>
 </div>
 <div className="bg-[#1C1A17] rounded-sm p-8 mt-4">
 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">From Shirin</p>

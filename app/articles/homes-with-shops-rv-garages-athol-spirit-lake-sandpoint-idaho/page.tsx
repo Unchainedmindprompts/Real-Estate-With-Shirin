@@ -24,33 +24,33 @@ const ogImageUrl =
 const sources = [
   {
     label:
-      'Bonner County Planning Department — Building Location Permits (BLP) & Bonner County Revised Code Title 11 (BCRC 11-101 to 11-104 & 11-219, checked November 30, 2026): unincorporated Bonner County has had no adopted structural building codes since 1997; non-habitable detached accessory structures <= 400 sq ft (no sewage) are BLP-exempt (setbacks still apply), structures > 400 sq ft to <= 1,080 sq ft (no sewage) require a Small Structure Permit, and shops > 1,080 sq ft or with plumbing/ADU space require a full BLP',
-    url: 'https://www.bonnercountyid.gov/building-location-permit',
-    ownIdx: false,
+      'Bonner County Planning Department — Building Location Permits (BLP) & Bonner County Revised Code Title 11 (BCRC 11-101 to 11-104 & 11-219, checked December 2026): unincorporated Bonner County has had no adopted structural building codes since 1997; non-habitable detached accessory structures <= 400 sq ft (no sewage) are BLP-exempt (setbacks still apply), structures > 400 sq ft to <= 1,080 sq ft (no sewage) require a Small Structure Permit, and shops > 1,080 sq ft or with plumbing/ADU space require a full BLP',
+    url: 'https://www.bonnercountyid.gov/departments/Planning',
   },
   {
     label:
-      'State of Idaho Division of Occupational and Professional Licenses (DOPL, checked November 2026): state-level electrical, plumbing, and HVAC permits and inspections apply to residential shops and outbuildings even in unincorporated counties without structural building codes',
+      'State of Idaho Division of Occupational and Professional Licenses (DOPL, checked December 2026): state-level electrical, plumbing, and HVAC permits and inspections apply to residential shops and outbuildings even in unincorporated counties without structural building codes',
     url: 'https://dopl.idaho.gov/',
-    ownIdx: false,
   },
   {
     label:
-      'Kootenai County Community Development & Remington Water District (checked November 2026): unincorporated Kootenai County (Athol, Spirit Lake) requires full structural building permits over 200 sq ft and parcel-specific snow-load engineering; Remington Water District serves northern Kootenai tracts between Athol and Spirit Lake',
+      'Kootenai County Community Development & Remington Water District (checked December 2026): unincorporated Kootenai County (Athol, Spirit Lake) requires full structural building permits over 200 sq ft and parcel-specific snow-load engineering; Remington Water District serves northern Kootenai tracts between Athol and Spirit Lake',
     url: 'https://www.kcgov.us/196/Community-Development',
-    ownIdx: false,
   },
   {
     label:
-      'Panhandle Health District — Individual Septic & Reserve Drainfield Standards for Kootenai and Bonner Counties (checked November 2026): shop slabs, pole buildings, and RV pads cannot encroach on primary septic drainfields or required 100% replacement areas, and adding a shop bathroom or ADU requires septic capacity approval',
-    url: 'https://panhandlehealthdistrict.org/environmental-health/land-development-and-sewage/',
-    ownIdx: false,
+      'Panhandle Health District — Septic Permits & Reserve Drainfield Standards for Kootenai and Bonner Counties (checked December 2026): shop slabs, pole buildings, and RV pads cannot encroach on primary septic drainfields or required 100% replacement areas, and adding a shop bathroom or ADU requires septic capacity approval',
+    url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/',
+  },
+  {
+    label:
+      'Idaho Department of Water Resources (IDWR) — Well Construction & Driller Well Log Database (checked December 2026): public parcel and section well logs showing static water depth and GPM yield across northern Kootenai and Bonner Counties',
+    url: 'https://idwr.idaho.gov/wells/',
   },
   {
     label:
       'Coeur d’Alene / Selkirk MLS via BHHS Jacklin kvCORE IDX live filter check (checked November 30, 2026): Active + Coming Soon single-family homes returned 221 results on 0.50+ acres in Bonner County ($225,000+), 7 results on 0.25+ acres in Sandpoint ($429,000–$4.75M), and 259 results on 0.50+ acres across Kootenai County',
     url: IDX_SHOP_LOT_CANDIDATES_BONNER_HALF_ACRE,
-    ownIdx: true,
   },
 ]
 
@@ -232,6 +232,41 @@ const articleSchema = {
     placeStub('rathdrum'),
     placeStub('postFalls'),
     placeStub('coeurDalene'),
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Bonner County Planning Department',
+      url: 'https://www.bonnercountyid.gov/departments/Planning',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Kootenai County Community Development',
+      url: 'https://www.kcgov.us/196/Community-Development',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho Division of Occupational and Professional Licenses (DOPL)',
+      url: 'https://dopl.idaho.gov/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Panhandle Health District',
+      url: 'https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/',
+    },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho Department of Water Resources (IDWR)',
+      url: 'https://idwr.idaho.gov/wells/',
+    },
+    {
+      '@type': 'Place',
+      name: 'Lake Pend Oreille',
+      sameAs: 'https://en.wikipedia.org/wiki/Lake_Pend_Oreille',
+    },
+    {
+      '@type': 'Place',
+      name: 'Farragut State Park',
+      sameAs: 'https://en.wikipedia.org/wiki/Farragut_State_Park',
+    },
   ],
   citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
@@ -577,7 +612,16 @@ export default function ShopsAndRvGaragesHwy95NorthPage() {
                   <strong>over 400 sq ft up to 1,080 sq ft</strong> (no sewage) require a{' '}
                   <strong>Small Structure Permit</strong>; and any shop{' '}
                   <strong>over 1,080 sq ft</strong> — or any structure with plumbing/sewage utilities or
-                  habitable ADU quarters — requires a <strong>full Building Location Permit</strong> (if
+                  habitable ADU quarters — requires a{' '}
+                  <a
+                    href="https://www.bonnercountyid.gov/departments/Planning"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8B5416] hover:underline font-semibold"
+                  >
+                    full Bonner County Building Location Permit
+                  </a>{' '}
+                  (if
                   you are planning a heated shop with living quarters or a detached guest casita for
                   family, see our{' '}
                   <Link
@@ -596,9 +640,25 @@ export default function ShopsAndRvGaragesHwy95NorthPage() {
                   First, incorporated cities such as the <strong>City of Sandpoint</strong> and{' '}
                   <strong>City of Ponderay</strong> DO enforce full municipal structural building codes.
                   Second, even on unrestricted unincorporated Sagle or Blanchard acreage, the{' '}
-                  <strong>State of Idaho (DOPL)</strong> still permits and inspects{' '}
+                  <a
+                    href="https://dopl.idaho.gov/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8B5416] hover:underline font-semibold"
+                  >
+                    State of Idaho (DOPL)
+                  </a>{' '}
+                  still permits and inspects{' '}
                   <strong>electrical, plumbing, and HVAC</strong> installations, and{' '}
-                  <strong>Panhandle Health District</strong> regulates every septic hookup!
+                  <a
+                    href="https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8B5416] hover:underline font-semibold"
+                  >
+                    Panhandle Health District
+                  </a>{' '}
+                  regulates every septic hookup!
                 </li>
               </ul>
 
@@ -737,8 +797,16 @@ export default function ShopsAndRvGaragesHwy95NorthPage() {
                   Select tracts around Athol connect to the <strong>Remington Water District</strong>{' '}
                   (which requires district sign-off before plumbing a shop bath or frost-free hydrant).
                   Outside water districts in Spirit Lake, Blanchard, and Sagle, static water tables vary
-                  dramatically — neighbor well logs on the Idaho Department of Water Resources (IDWR)
-                  database can shift from 180 feet at 20 GPM to 550+ feet at 3 GPM requiring an indoor
+                  dramatically — neighbor well logs on the{' '}
+                  <a
+                    href="https://idwr.idaho.gov/wells/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8B5416] hover:underline font-medium"
+                  >
+                    Idaho Department of Water Resources (IDWR) well database
+                  </a>{' '}
+                  can shift from 180 feet at 20 GPM to 550+ feet at 3 GPM requiring an indoor
                   cistern and booster pump.
                 </li>
                 <li>
@@ -812,7 +880,7 @@ export default function ShopsAndRvGaragesHwy95NorthPage() {
                       <a
                         href={source.url}
                         target="_blank"
-                        rel={source.ownIdx ? 'noopener noreferrer' : 'nofollow noopener noreferrer'}
+                        rel="noopener noreferrer"
                         className="text-sm text-[#8B5416] hover:underline"
                       >
                         {source.label}

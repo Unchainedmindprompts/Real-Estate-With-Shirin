@@ -2,6 +2,30 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+
+const sources = [
+  {
+    label:
+      'Homes.com — Hayden, ID Local Housing Market Guide ($600,000 12-month median sale price, $662,500 single-family median, $331/sq ft; checked December 2026)',
+    url: 'https://www.homes.com/local-guide/hayden-id/',
+  },
+  {
+    label:
+      'Zillow Home Value Index (ZHVI) — Hayden, ID Typical Home Value ($645,199; checked December 2026)',
+    url: 'https://www.zillow.com/home-values/18510/hayden-id/',
+  },
+  {
+    label:
+      'Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate; checked December 2026)',
+    url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/',
+  },
+  {
+    label:
+      'Coeur d’Alene School District 271 — Attendance Zones Serving Hayden & Kootenai County (checked December 2026)',
+    url: 'https://www.cdaschools.org/',
+  },
+]
+
 export const metadata: Metadata = {
 title: "Hayden Home Prices 2026: What Buyers Actually Pay",
 description:
@@ -100,7 +124,11 @@ const articleSchema = {
     { '@type': 'City', name: 'Seattle', sameAs: 'https://en.wikipedia.org/wiki/Seattle', containedInPlace: { '@type': 'State', name: 'Washington' } },
     { '@type': 'City', name: 'Portland', sameAs: 'https://en.wikipedia.org/wiki/Portland,_Oregon', containedInPlace: { '@type': 'State', name: 'Oregon' } },
     { '@type': 'City', name: 'Spokane', sameAs: 'https://en.wikipedia.org/wiki/Spokane,_Washington', containedInPlace: { '@type': 'State', name: 'Washington' } },
+    { '@type': 'Place', name: 'Hayden Lake', sameAs: 'https://en.wikipedia.org/wiki/Hayden_Lake' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho State Tax Commission', url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/' },
+    { '@type': 'EducationalOrganization', name: 'Coeur d’Alene School District 271', url: 'https://www.cdaschools.org/' },
   ],
+  citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 const faqSchema = {
 '@context': 'https://schema.org',
@@ -310,7 +338,15 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                 This is the core of the Hayden market. Ramsey-Woodland lists at a median of $524,750 (Redfin, October 2026), and established neighborhoods across the city trade throughout this range. Expect 3 to 4 bedrooms, 2 to 3 baths, and roughly 1,600 to 2,300 square feet, with the larger lots Hayden is known for and almost always a garage.
 </p>
 <p className="mb-10">
-                At the $600,000 city median, a buyer gets the standard Hayden package: a real single-family home on a generous lot, in or near Coeur d&apos;Alene School District 271, minutes from Hayden Lake and from Coeur d&apos;Alene. Homes in Hayden sell after about 32 days on market on average (Homes.com), and most close for about 2% under list (Redfin), so the well-priced ones still reward decisiveness without the frenzy of a few years ago.
+                At the $600,000 city median, a buyer gets the standard Hayden package: a real single-family home on a generous lot, in or near{' '}
+                <a href="https://www.cdaschools.org/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Coeur d&apos;Alene School District 271
+                </a>
+                , minutes from Hayden Lake and from Coeur d&apos;Alene. Homes in Hayden sell after about 32 days on market on average (
+                <a href="https://www.homes.com/local-guide/hayden-id/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Homes.com
+                </a>
+                ), and most close for about 2% under list (Redfin), so the well-priced ones still reward decisiveness without the frenzy of a few years ago.
 </p>
 {/* H2: $650K-$850K */}
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -363,7 +399,11 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                 Against the metros buyers relocate from, the picture changes. The median sale price in Los Angeles County is $975,000, in Orange County approximately $1,200,000, and statewide across California $830,370. Seattle runs approximately $850,000. Hayden&apos;s $600,000 median buys a single-family home with a yard and a garage here. In those markets, it buys a condo or a small starter home, if it buys in at all.
 </p>
 <p className="mb-8">
-                Portland sits at $507,333, below Hayden on price, but Oregon has a progressive income tax with a top rate of 9.9%, while Idaho has a flat 5.3%. Sacramento is the closest California comparison at $483,502, but California&apos;s 13.3% top income tax rate changes the full ownership math. Buyers who run price, income tax, and property tax together usually find the gap narrower, and often reversed, than the sticker prices suggest.
+                Portland sits at $507,333, below Hayden on price, but Oregon has a progressive income tax with a top rate of 9.9%, while Idaho has a{' '}
+                <a href="https://tax.idaho.gov/taxes/income-tax/individual-income/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  flat 5.3% state income tax
+                </a>
+                . Sacramento is the closest California comparison at $483,502, but California&apos;s 13.3% top income tax rate changes the full ownership math. Buyers who run price, income tax, and property tax together usually find the gap narrower, and often reversed, than the sticker prices suggest.
 </p>
 {/* Chart 2: Market Comparison */}
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
@@ -513,6 +553,20 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
                       They are two different places. Hayden is the city of about 17,500 people directly north of Coeur d&apos;Alene, with a $600,000 median sale price. Hayden Lake is the lake itself and the small community on its shore, where the median list price is $1,372,500. A search for Hayden and a search for Hayden Lake return very different homes at very different prices, so be specific about which one you mean.
 </p>
 </div>
+</div>
+<h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
+                Sources and Scope
+</h2>
+<div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6 mb-8">
+<ul className="space-y-3">
+{sources.map((s) => (
+<li key={s.url}>
+<a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#8B5416] hover:underline">
+{s.label}
+</a>
+</li>
+))}
+</ul>
 </div>
 {/* Closing CTA */}
 <div className="bg-[#1C1A17] rounded-sm p-8 mt-4">

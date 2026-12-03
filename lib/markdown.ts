@@ -233,6 +233,14 @@ function renderArticleMarkdown(slug: string): string | null {
     }
   }
 
+  if (rec.sources && rec.sources.length > 0) {
+    lines.push('## Primary Sources & Citations', '')
+    for (const src of rec.sources) {
+      lines.push(`- [${src.label}](${src.url})`)
+    }
+    lines.push('')
+  }
+
   lines.push(
     '---',
     `Next steps: [Talk through your North Idaho purchase or sale with ${AGENT_NAME}](${BASE_URL}/contact) · Direct: ${PHONE_DISPLAY} (${PHONE}) · Email: ${EMAIL} · [Explore all North Idaho guides](${BASE_URL}/articles).`,

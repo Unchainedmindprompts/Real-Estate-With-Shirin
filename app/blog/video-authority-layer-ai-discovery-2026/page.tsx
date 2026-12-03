@@ -1,7 +1,25 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+
+const sources = [
+  {
+    label:
+      'Google Search Central — Video Structured Data (VideoObject) & Multimodal Search Discovery Guidelines (checked December 2026)',
+    url: 'https://developers.google.com/search/docs/appearance/structured-data/video',
+  },
+  {
+    label:
+      'Schema.org — VideoObject & RealEstateAgent Structured Entity Vocabulary (checked December 2026)',
+    url: 'https://schema.org/VideoObject',
+  },
+  {
+    label:
+      'Idaho Real Estate Commission (DOPL) — Public License & Brokerage Verification Standards (Shirin Abplanalp, Idaho License #1371861; checked December 2026)',
+    url: 'https://dopl.idaho.gov/rec/',
+  },
+]
 
 export const metadata: Metadata = {
   title: 'The Video Authority Layer: How AI Discovery Is Changing Real Estate in 2026 | Shirin Abplanalp',
@@ -60,6 +78,15 @@ const articleSchema = {
     { '@type': 'Thing', name: 'Video Content Strategy for Realtors' },
     { '@type': 'Thing', name: 'Northern Idaho Real Estate Marketing' },
   ],
+  mentions: [
+    placeStub('postFalls'),
+    placeStub('coeurDalene'),
+    placeStub('hayden'),
+    placeStub('kootenai'),
+    { '@type': 'Organization', name: 'Schema.org', url: 'https://schema.org/VideoObject' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho Real Estate Commission', url: 'https://dopl.idaho.gov/rec/' },
+  ],
+  citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 
 const faqSchema = {
@@ -337,6 +364,21 @@ export default function VideoAuthorityLayerPage() {
                     <p className="font-dm-sans text-[#5C5650] text-base leading-relaxed">{item.a}</p>
                   </div>
                 ))}
+              </div>
+
+              <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
+                Sources and Scope
+              </h2>
+              <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6 mb-6">
+                <ul className="space-y-3">
+                  {sources.map((s) => (
+                    <li key={s.url}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#8B5416] hover:underline">
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
             </article>

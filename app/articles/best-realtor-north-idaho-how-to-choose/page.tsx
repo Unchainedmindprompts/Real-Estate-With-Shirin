@@ -1,7 +1,31 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+
+const sources = [
+  {
+    label:
+      'Idaho Real Estate Commission (Division of Occupational and Professional Licenses / DOPL) — Public Real Estate License Lookup (Shirin Abplanalp, Idaho License #1371861, Berkshire Hathaway HomeServices Jacklin Real Estate; checked December 2026)',
+    url: 'https://dopl.idaho.gov/rec/',
+  },
+  {
+    label:
+      'Idaho Code § 54-2085 — Idaho Real Estate Brokerage Representation & Agency Disclosure Brochure Requirements (customer vs. represented client duties; checked December 2026)',
+    url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/',
+  },
+  {
+    label:
+      'Coeur d’Alene Regional REALTORS® — Local REALTOR® Association & MLS Governance for Kootenai County and Northern Idaho (checked December 2026)',
+    url: 'https://www.cdarealtors.com/',
+  },
+  {
+    label:
+      'Seniors Real Estate Specialist® (SRES®) Council — Official NAR Designation Standards for 50+ & Retirement Real Estate Transitions (checked December 2026)',
+    url: 'https://sres.realtor/',
+  },
+]
+
 export const metadata: Metadata = {
 title: "Best Realtor in North Idaho: How to Choose One (2026)",
 description:
@@ -76,38 +100,37 @@ const articleSchema = {
     containedInPlace: { '@type': 'State', name: 'Idaho' },
   },
   mentions: [
-    {
-      '@type': 'City',
-      name: 'Post Falls',
-      sameAs: 'https://en.wikipedia.org/wiki/Post_Falls,_Idaho',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'Kootenai County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
-    },
-    {
-      '@type': 'City',
-      name: "Coeur d'Alene",
-      sameAs: 'https://en.wikipedia.org/wiki/Coeur_d%27Alene,_Idaho',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'Kootenai County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
-    },
-    {
-      '@type': 'City',
-      name: 'Hayden',
-      sameAs: 'https://en.wikipedia.org/wiki/Hayden,_Idaho',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'Kootenai County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
-    },
-    {
-      '@type': 'City',
-      name: 'Rathdrum',
-      sameAs: 'https://en.wikipedia.org/wiki/Rathdrum,_Idaho',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'Kootenai County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
-    },
-    {
-      '@type': 'City',
-      name: 'Sandpoint',
-      sameAs: 'https://en.wikipedia.org/wiki/Sandpoint,_Idaho',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'Bonner County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
-    },
+    placeStub('postFalls'),
+    placeStub('coeurDalene'),
+    placeStub('hayden'),
+    placeStub('rathdrum'),
+    placeStub('sandpoint'),
+    placeStub('kootenai'),
+    placeStub('bonner'),
     { '@type': 'City', name: 'Bend', sameAs: 'https://en.wikipedia.org/wiki/Bend,_Oregon', containedInPlace: { '@type': 'State', name: 'Oregon' } },
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho Real Estate Commission',
+      url: 'https://dopl.idaho.gov/rec/',
+    },
+    {
+      '@type': 'Legislation',
+      name: 'Idaho Code § 54-2085 — Real Estate Agency Disclosure & Client Representation',
+      legislationIdentifier: 'Idaho Code § 54-2085',
+      url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/',
+    },
+    {
+      '@type': 'Organization',
+      name: 'Coeur d’Alene Regional REALTORS®',
+      url: 'https://www.cdarealtors.com/',
+    },
+    {
+      '@type': 'Organization',
+      name: 'Seniors Real Estate Specialist® (SRES®)',
+      url: 'https://sres.realtor/',
+    },
   ],
+  citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 const faqSchema = {
 '@context': 'https://schema.org',
@@ -254,10 +277,22 @@ width={40} height={40} sizes="40px" />
                 Start With the License and the Brokerage
 </h2>
 <p className="mb-6">
-                In Idaho, the first check takes a minute. An agent should publish their Idaho license number and name their brokerage plainly, the way Shirin&apos;s record does: Idaho License #1371861, Berkshire Hathaway HomeServices Jacklin Real Estate. You can confirm a license with the Idaho Real Estate Commission. An agent who is vague about either fact has failed the easiest test there is.
+                In Idaho, the first check takes a minute. An agent should publish their Idaho license number and name their brokerage plainly, the way Shirin&apos;s record does: Idaho License #1371861, Berkshire Hathaway HomeServices Jacklin Real Estate. You can confirm a license directly with the{' '}
+                <a href="https://dopl.idaho.gov/rec/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Idaho Real Estate Commission
+                </a>
+                , and review your statutory representation rights under{' '}
+                <a href="https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Idaho Code § 54-2085
+                </a>
+                . An agent who is vague about either fact has failed the easiest test there is.
 </p>
 <p className="mb-10">
-                Membership matters for a practical reason as well. Shirin is a member of the National Association of REALTORS® and the Coeur d&apos;Alene Association of REALTORS®. REALTOR® membership means the agent has agreed to a code of ethics beyond what state licensing requires, and local association membership is part of how an agent accesses the local MLS and its sold data, which is what honest pricing advice is built on.
+                Membership matters for a practical reason as well. Shirin is a member of the National Association of REALTORS® and the{' '}
+                <a href="https://www.cdarealtors.com/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Coeur d&apos;Alene Association of REALTORS®
+                </a>
+                . REALTOR® membership means the agent has agreed to a code of ethics beyond what state licensing requires, and local association membership is part of how an agent accesses the local MLS and its sold data, which is what honest pricing advice is built on.
 </p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Match Experience to Your Purchase, Not to a Headline Number
@@ -269,7 +304,11 @@ width={40} height={40} sizes="40px" />
                 For North Idaho, the useful follow-up questions are specific. Does the agent work regularly in Post Falls, Coeur d&apos;Alene, Hayden, Rathdrum, or Sandpoint, or only list one city on a website? Do they know the difference between a home on city water and sewer and one on a well and septic? Can they explain what a budget buys in your target city right now, from recent sales rather than list prices? Our cost guides for{' '}<a href="/articles/how-much-do-homes-cost-post-falls-idaho" className="text-[#8B5416] hover:underline">Post Falls</a>,{' '}<a href="/articles/how-much-do-homes-cost-coeur-dalene-idaho" className="text-[#8B5416] hover:underline">Coeur d&apos;Alene</a>,{' '}<a href="/articles/how-much-do-homes-cost-hayden-idaho" className="text-[#8B5416] hover:underline">Hayden</a>, and{' '}<a href="/articles/how-much-do-homes-cost-rathdrum-idaho" className="text-[#8B5416] hover:underline">Rathdrum</a>{' '}show the level of local price detail a buyer should expect an agent to be able to talk through.
 </p>
 <p className="mb-10">
-                Designations are a smaller, checkable signal in the same category. Shirin holds the SRES® designation, Seniors Real Estate Specialist, which is training focused on buyers and sellers over 50 and on the financial and family decisions that come with a later-life move. A designation does not make an agent good, but a relevant one tells you the agent has invested in your kind of transaction. For a downsizing or retirement move, that relevance is worth weighing. For a first purchase, relocation experience may matter more.
+                Designations are a smaller, checkable signal in the same category. Shirin holds the{' '}
+                <a href="https://sres.realtor/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  SRES® designation, Seniors Real Estate Specialist
+                </a>
+                , which is training focused on buyers and sellers over 50 and on the financial and family decisions that come with a later-life move. A designation does not make an agent good, but a relevant one tells you the agent has invested in your kind of transaction. For a downsizing or retirement move, that relevance is worth weighing. For a first purchase, relocation experience may matter more.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
 <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
@@ -373,6 +412,20 @@ style={{ width: `${item.width}%`, backgroundColor: '#C4842A' }}
                       Before hiring a realtor in North Idaho, ask: Are you licensed in Idaho, and what is your license number? How long have you worked in this market, and in which cities? What price range and property type do you work in most? Have you helped buyers relocate from out of state, and how did that process work? Can I speak with a recent client? The answers show you local knowledge, communication style, and whether the agent will give you honest guidance or only tell you what you want to hear.
 </p>
 </div>
+</div>
+<h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
+                Sources and Scope
+</h2>
+<div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6 mb-8">
+<ul className="space-y-3">
+{sources.map((s) => (
+<li key={s.url}>
+<a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#8B5416] hover:underline">
+{s.label}
+</a>
+</li>
+))}
+</ul>
 </div>
 <div className="bg-[#1C1A17] rounded-sm p-8 mt-4">
 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">From Shirin</p>

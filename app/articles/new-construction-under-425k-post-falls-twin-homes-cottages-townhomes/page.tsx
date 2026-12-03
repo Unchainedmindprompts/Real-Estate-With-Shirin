@@ -166,7 +166,45 @@ const articleSchema = {
   wordCount: 2150,
   about: [placeStub('postFalls')],
   spatialCoverage: placeStub('kootenai'),
-  mentions: [placeStub('postFalls'), placeStub('coeurDalene'), placeStub('rathdrum'), placeStub('kootenai')],
+  mentions: [
+    placeStub('postFalls'),
+    placeStub('coeurDalene'),
+    placeStub('rathdrum'),
+    placeStub('kootenai'),
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Viking Construction',
+      url: 'https://vikinghomes.com/wildflower-meadows-post-falls-community-in-north-idaho/',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Greenstone Homes',
+      url: 'https://greenstonehomes.com/community/north-place',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Millworx',
+      url: 'https://www.millworx.community/listings/residential',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Hayden Homes',
+      url: 'https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls/crown-reserve',
+    },
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Architerra Homes',
+      url: 'https://myarchiterra.com/',
+    },
+    {
+      '@type': 'Place',
+      name: 'Wildflower Meadows, Post Falls, Idaho',
+    },
+    {
+      '@type': 'Place',
+      name: 'North Place, Post Falls, Idaho',
+    },
+  ],
   citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 
@@ -342,7 +380,25 @@ export default function NewConstructionUnder425kPostFallsPage() {
                 1. Wildflower Meadows by Viking ($375,556–$376,220 · Sub-$400K Winner)
               </h2>
               <p className="mb-6">
-                On N Wilhelm Way in west-central Post Falls, Viking Construction’s <strong>Riverview Twin Homes</strong> (`1485 N Wilhelm Way` and neighboring lots) stood as the lowest-priced brand-new residential homes on the Post Falls MLS on November 23, 2026 at <strong>$375,556 to $376,220</strong>.
+                On N Wilhelm Way in west-central Post Falls,{' '}
+                <a
+                  href="https://vikinghomes.com/wildflower-meadows-post-falls-community-in-north-idaho/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Viking Construction’s Riverview Twin Homes
+                </a>{' '}
+                (`1485 N Wilhelm Way` and neighboring lots) stood as the lowest-priced brand-new residential homes on the{' '}
+                <a
+                  href={IDX_NEW_CONSTRUCTION_POST_FALLS}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  Post Falls MLS
+                </a>{' '}
+                on November 23, 2026 at <strong>$375,556 to $376,220</strong>.
               </p>
               <p className="mb-8">
                 Each half delivers <strong>1,161 square feet, 2 bedrooms, and 2 bathrooms all on a single level</strong>. Because it is a fee-simple zero-lot-line twin home rather than a condo unit, you hold title to the land under your home — a major advantage if you are using FHA, VA, or{' '}
@@ -356,7 +412,16 @@ export default function NewConstructionUnder425kPostFallsPage() {
                 2. North Place &amp; Trutina Cottages by Greenstone ($404,000–$419,000 · Zero Shared Walls)
               </h2>
               <p className="mb-6">
-                If sharing even one party wall is a dealbreaker, Greenstone’s alley-loaded <strong>Cottage Collection</strong> south of Prairie Avenue gives you a completely detached, single-level home under $425,000. On Greenstone’s all-ages North Place schedule (checked November 23, 2026), the <strong>Hamilton (998 sq ft, 2 bed / 2 bath, 1-car alley garage)</strong> starts at <strong>$404,000</strong>, and the larger <strong>Victoria (1,248 sq ft, 2 bed / 2 bath, 1-car alley garage)</strong> starts at <strong>$419,000</strong>.
+                If sharing even one party wall is a dealbreaker,{' '}
+                <a
+                  href="https://greenstonehomes.com/community/north-place"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Greenstone’s alley-loaded Cottage Collection at North Place
+                </a>{' '}
+                south of Prairie Avenue gives you a completely detached, single-level home under $425,000. On Greenstone’s all-ages North Place schedule (checked November 23, 2026), the <strong>Hamilton (998 sq ft, 2 bed / 2 bath, 1-car alley garage)</strong> starts at <strong>$404,000</strong>, and the larger <strong>Victoria (1,248 sq ft, 2 bed / 2 bath, 1-car alley garage)</strong> starts at <strong>$419,000</strong>.
               </p>
               <p className="mb-8">
                 Buyers aged 55+ can also purchase the Hamilton inside age-qualified <strong>Trutina at North Place</strong> starting at <strong>$415,000</strong> (read our{' '}
@@ -370,7 +435,16 @@ export default function NewConstructionUnder425kPostFallsPage() {
                 3. Millworx Live-Work Townhomes ($405,000 Start · $420,000 Active Spec) &amp; Crown Reserve ($414,990+)
               </h2>
               <p className="mb-6">
-                Prefer contemporary urban architecture and extra square footage over a prairie subdivision? <strong>Millworx</strong> — redeveloping the historic 50+ acre Idaho Veneer site near E Millworx Loop and E Railroad Avenue in central Post Falls — starts at <strong>$405,000</strong>, with active Garden Middle residence <strong>1227 E Millworx Loop listed at $420,000</strong> (1,364+ sq ft, 2.5 baths, plus a published $5,000 Limited Builder Incentive).
+                Prefer contemporary urban architecture and extra square footage over a prairie subdivision?{' '}
+                <a
+                  href="https://www.millworx.community/listings/residential"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Millworx
+                </a>{' '}
+                — redeveloping the historic 50+ acre Idaho Veneer site near E Millworx Loop and E Railroad Avenue in central Post Falls — starts at <strong>$405,000</strong>, with active Garden Middle residence <strong>1227 E Millworx Loop listed at $420,000</strong> (1,364+ sq ft, 2.5 baths, plus a published $5,000 Limited Builder Incentive).
               </p>
               <p className="mb-8">
                 Meanwhile, buyers who need <strong>3 bedrooms, a 2-car garage, and a detached yard</strong> right under the $425K mark should compare entry plans at{' '}
@@ -434,7 +508,7 @@ export default function NewConstructionUnder425kPostFallsPage() {
                       <a
                         href={s.url}
                         target="_blank"
-                        rel={s.ownIdx ? 'noopener noreferrer' : 'nofollow noopener noreferrer'}
+                        rel="noopener noreferrer"
                         className="text-sm text-[#8B5416] hover:underline"
                       >
                         {s.label}

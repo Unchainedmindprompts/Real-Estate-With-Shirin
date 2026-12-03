@@ -2,6 +2,30 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+
+const sources = [
+  {
+    label:
+      'Homes.com — Rathdrum, ID Local Housing Market Guide ($520,000 12-month median sale price, $547,435 single-family median, $310/sq ft; checked December 2026)',
+    url: 'https://www.homes.com/local-guide/rathdrum-id/',
+  },
+  {
+    label:
+      'Zillow Home Value Index (ZHVI) — Rathdrum, ID Typical Home Value ($578,248; checked December 2026)',
+    url: 'https://www.zillow.com/home-values/42632/rathdrum-id/',
+  },
+  {
+    label:
+      'Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate; checked December 2026)',
+    url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/',
+  },
+  {
+    label:
+      'Lakeland Joint School District 272 — Schools & Attendance Boundaries Serving Rathdrum, Twin Lakes & Athol (checked December 2026)',
+    url: 'https://www.sd272.com',
+  },
+]
+
 export const metadata: Metadata = {
 title: "Rathdrum Home Prices 2026: What Buyers Actually Pay",
 description:
@@ -100,7 +124,10 @@ const articleSchema = {
     { '@type': 'City', name: 'Seattle', sameAs: 'https://en.wikipedia.org/wiki/Seattle', containedInPlace: { '@type': 'State', name: 'Washington' } },
     { '@type': 'City', name: 'Portland', sameAs: 'https://en.wikipedia.org/wiki/Portland,_Oregon', containedInPlace: { '@type': 'State', name: 'Oregon' } },
     { '@type': 'City', name: 'Spokane', sameAs: 'https://en.wikipedia.org/wiki/Spokane,_Washington', containedInPlace: { '@type': 'State', name: 'Washington' } },
+    { '@type': 'GovernmentOrganization', name: 'Idaho State Tax Commission', url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/' },
+    { '@type': 'EducationalOrganization', name: 'Lakeland Joint School District 272', url: 'https://www.sd272.com' },
   ],
+  citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 const faqSchema = {
 '@context': 'https://schema.org',
@@ -303,7 +330,15 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                 What Does $450,000–$550,000 Get You in Rathdrum?
 </h2>
 <p className="mb-6">
-                This band contains the city median. At the $520,000 median sale price, a buyer gets the standard Rathdrum package: a 3-bedroom single-family home, typically 1,400 to 1,900 square feet, on a city or prairie lot, in the Lakeland School District 272, about 20 minutes from Coeur d&apos;Alene. Most resale inventory sits in this range, in established neighborhoods and in the first waves of the prairie subdivisions.
+                This band contains the city median. At the $520,000 median sale price (
+                <a href="https://www.homes.com/local-guide/rathdrum-id/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Homes.com
+                </a>
+                ), a buyer gets the standard Rathdrum package: a 3-bedroom single-family home, typically 1,400 to 1,900 square feet, on a city or prairie lot, in the{' '}
+                <a href="https://www.sd272.com" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Lakeland School District 272
+                </a>
+                , about 20 minutes from Coeur d&apos;Alene. Most resale inventory sits in this range, in established neighborhoods and in the first waves of the prairie subdivisions.
 </p>
 <p className="mb-10">
                 This is also where Rathdrum makes its value case against its neighbors. The median sale price in Post Falls is $521,138, almost identical, and in Coeur d&apos;Alene it is $575,000. The same budget in Rathdrum tends to buy a newer home, because so much of the housing stock was built during the recent growth.
@@ -354,7 +389,11 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                 Against the metros buyers relocate from, the picture changes. The median sale price in Los Angeles County is $975,000, in Orange County approximately $1,200,000, and statewide across California $830,370. Seattle runs approximately $850,000. Rathdrum&apos;s $520,000 median buys a single-family home with a yard and a garage here. In those markets, it buys a condo or a small starter home, if it buys in at all.
 </p>
 <p className="mb-8">
-                Portland sits at $507,333, close to Rathdrum on price, but Oregon has a progressive income tax with a top rate of 9.9%, while Idaho has a flat 5.3%. Sacramento is the closest California comparison at $483,502, but California&apos;s 13.3% top income tax rate changes the full ownership math. Buyers who run price, income tax, and property tax together usually find the gap narrower, and often reversed, than the sticker prices suggest.
+                Portland sits at $507,333, close to Rathdrum on price, but Oregon has a progressive income tax with a top rate of 9.9%, while Idaho has a{' '}
+                <a href="https://tax.idaho.gov/taxes/income-tax/individual-income/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  flat 5.3% state income tax
+                </a>
+                . Sacramento is the closest California comparison at $483,502, but California&apos;s 13.3% top income tax rate changes the full ownership math. Buyers who run price, income tax, and property tax together usually find the gap narrower, and often reversed, than the sticker prices suggest.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
 <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
@@ -500,6 +539,20 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
                       Because they draw the boundary differently. Homes.com, using its city dataset, puts the Rathdrum median list price at $532,282. Redfin listing data puts it near $619,000, and our five-city comparison, using a wider Rathdrum market area that includes rural large-lot listings, published $642,099. Those are different market areas, not different facts about the same homes. The sale figures agree much more closely: the median sale price is $520,000 over the last 12 months (Homes.com).
 </p>
 </div>
+</div>
+<h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
+                Sources and Scope
+</h2>
+<div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6 mb-8">
+<ul className="space-y-3">
+{sources.map((s) => (
+<li key={s.url}>
+<a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#8B5416] hover:underline">
+{s.label}
+</a>
+</li>
+))}
+</ul>
 </div>
 <div className="bg-[#1C1A17] rounded-sm p-8 mt-4">
 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">From Shirin</p>

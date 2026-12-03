@@ -2,6 +2,30 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+
+const sources = [
+  {
+    label:
+      'Homes.com — Sandpoint, ID Local Housing Market Guide ($619,080 12-month median sale price, $730,000 single-family median, 10.0 months supply; checked December 2026)',
+    url: 'https://www.homes.com/local-guide/sandpoint-id/',
+  },
+  {
+    label:
+      'Zillow Home Value Index (ZHVI) — Sandpoint, ID Typical Home Value ($634,657; checked December 2026)',
+    url: 'https://www.zillow.com/home-values/6929/sandpoint-id/',
+  },
+  {
+    label:
+      'Idaho State Tax Commission — Individual Income Tax (5.3% flat Idaho individual income tax rate; checked December 2026)',
+    url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/',
+  },
+  {
+    label:
+      'Lake Pend Oreille School District 84 — Public Schools Serving Sandpoint, Sagle, Ponderay & Dover (checked December 2026)',
+    url: 'https://www.lposd.org/',
+  },
+]
+
 export const metadata: Metadata = {
 title: "Sandpoint Home Prices 2026: What Buyers Actually Pay",
 description:
@@ -107,7 +131,12 @@ const articleSchema = {
     { '@type': 'City', name: 'Seattle', sameAs: 'https://en.wikipedia.org/wiki/Seattle', containedInPlace: { '@type': 'State', name: 'Washington' } },
     { '@type': 'City', name: 'Portland', sameAs: 'https://en.wikipedia.org/wiki/Portland,_Oregon', containedInPlace: { '@type': 'State', name: 'Oregon' } },
     { '@type': 'City', name: 'Spokane', sameAs: 'https://en.wikipedia.org/wiki/Spokane,_Washington', containedInPlace: { '@type': 'State', name: 'Washington' } },
+    { '@type': 'Place', name: 'Lake Pend Oreille', sameAs: 'https://en.wikipedia.org/wiki/Lake_Pend_Oreille' },
+    { '@type': 'Place', name: 'Schweitzer Mountain Resort', sameAs: 'https://en.wikipedia.org/wiki/Schweitzer_Mountain' },
+    { '@type': 'GovernmentOrganization', name: 'Idaho State Tax Commission', url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/' },
+    { '@type': 'EducationalOrganization', name: 'Lake Pend Oreille School District 84', url: 'https://www.lposd.org/' },
   ],
+  citation: sources.map((s) => ({ '@type': 'WebPage', name: s.label, url: s.url })),
 }
 const faqSchema = {
 '@context': 'https://schema.org',
@@ -268,7 +297,15 @@ width={40} height={40} sizes="40px" />
                 The Sandpoint Price Landscape at a Glance
 </h2>
 <p className="mb-6">
-                Sandpoint is several markets sharing one name. In town, it is a small residential market in the Lake Pend Oreille School District 84: the average single-family home runs about 1,978 square feet (Homes.com), the median lot is about 10,454 square feet, and 318 homes sold in the last 12 months (Homes.com). Around that core sit three premium markets that pull every average upward: Lake Pend Oreille waterfront, homes near Schweitzer, and acreage in Sagle and the surrounding county.
+                Sandpoint is several markets sharing one name. In town, it is a small residential market in the{' '}
+                <a href="https://www.lposd.org/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Lake Pend Oreille School District 84
+                </a>
+                : the average single-family home runs about 1,978 square feet (
+                <a href="https://www.homes.com/local-guide/sandpoint-id/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  Homes.com
+                </a>
+                ), the median lot is about 10,454 square feet, and 318 homes sold in the last 12 months (Homes.com). Around that core sit three premium markets that pull every average upward: Lake Pend Oreille waterfront, homes near Schweitzer, and acreage in Sagle and the surrounding county.
 </p>
 <p className="mb-6">
                 Read the median and the average side by side and the shape of the market is clear. The average (mean) sale price is $1,203,461 (Homes.com, last 12 months), nearly double the $619,080 median. The townhouse median tells the same story at $1,790,000 (Homes.com), because so many Sandpoint townhouses are lake or ski properties. The median is the typical buyer experience. The average is the waterfront and Schweitzer tail.
@@ -362,7 +399,11 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                 Against the metros buyers relocate from, the picture changes. The median sale price in Los Angeles County is $975,000, in Orange County approximately $1,200,000, and statewide across California $830,370. Seattle runs approximately $850,000. Sandpoint&apos;s $619,080 median buys a single-family home with a yard here. In those markets, it buys a condo or a small starter home, if it buys in at all.
 </p>
 <p className="mb-8">
-                Portland sits at $507,333, below Sandpoint on price, but Oregon has a progressive income tax with a top rate of 9.9%, while Idaho has a flat 5.3%. Sacramento is the closest California comparison at $483,502, but California&apos;s 13.3% top income tax rate changes the full ownership math. Sandpoint is not the value play in North Idaho. Rathdrum and Post Falls are. Sandpoint is the lifestyle play, and its prices should be read that way.
+                Portland sits at $507,333, below Sandpoint on price, but Oregon has a progressive income tax with a top rate of 9.9%, while Idaho has a{' '}
+                <a href="https://tax.idaho.gov/taxes/income-tax/individual-income/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
+                  flat 5.3% state income tax
+                </a>
+                . Sacramento is the closest California comparison at $483,502, but California&apos;s 13.3% top income tax rate changes the full ownership math. Sandpoint is not the value play in North Idaho. Rathdrum and Post Falls are. Sandpoint is the lifestyle play, and its prices should be read that way.
 </p>
 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
 <h3 className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-5">
@@ -508,6 +549,20 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
                       Because they draw the boundary differently and count a different mix of homes. Homes.com puts the Sandpoint median list price at $779,000, and our five-city comparison published $791,417, so those two list figures sit in the same zone. Realtor.com Economic Research for August 2026 put the median listing price at $893,750 and the median sold price at $523,437, both far outside the other sources, most likely because its boundary pulls in a different mix of Schweitzer and lakefront inventory. This article uses one source per metric and does not average them. The widest gap of all is inside Sandpoint itself: the average sale price is $1,203,461 (Homes.com), nearly double the $619,080 median, because waterfront and Schweitzer sales pull the average up.
 </p>
 </div>
+</div>
+<h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
+                Sources and Scope
+</h2>
+<div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6 mb-8">
+<ul className="space-y-3">
+{sources.map((s) => (
+<li key={s.url}>
+<a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#8B5416] hover:underline">
+{s.label}
+</a>
+</li>
+))}
+</ul>
 </div>
 <div className="bg-[#1C1A17] rounded-sm p-8 mt-4">
 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">From Shirin</p>

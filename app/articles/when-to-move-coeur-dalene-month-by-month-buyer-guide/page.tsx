@@ -100,7 +100,7 @@ const articleSchema = {
     { '@type': 'SkiResort', name: 'Lookout Pass Ski Area', sameAs: 'https://en.wikipedia.org/wiki/Lookout_Pass_Ski_Area' },
     { '@type': 'LodgingBusiness', name: "Coeur d'Alene Resort", url: 'https://www.cdaresort.com' },
     { '@type': 'CollegeOrUniversity', name: 'North Idaho College', sameAs: 'https://en.wikipedia.org/wiki/North_Idaho_College' },
-    { '@type': 'TouristAttraction', name: 'Art on the Green', url: 'http://artonthegreencda.com/' },
+    { '@type': 'TouristAttraction', name: 'Art on the Green', url: 'https://artonthegreencda.com/' },
     { '@type': 'TouristAttraction', name: "Holiday Light Show: A Coeur d'Alene Christmas", url: 'https://coeurdalene.org/events/holiday-light-show-a-coeur-dalene-christmas/' },
     { '@type': 'Place', name: 'Centennial Trail', sameAs: 'https://en.wikipedia.org/wiki/North_Idaho_Centennial_Trail' },
     { '@type': 'Place', name: 'Tubbs Hill' },
@@ -152,8 +152,8 @@ const articleSchema = {
     {
       '@type': 'WebPage',
       name: 'Art on the Green — North Idaho College',
-      url: 'http://artonthegreencda.com/',
-      publisher: { '@type': 'Organization', name: 'Citizens Council for the Arts / North Idaho College', url: 'http://artonthegreencda.com/' },
+      url: 'https://artonthegreencda.com/',
+      publisher: { '@type': 'Organization', name: 'Citizens Council for the Arts / North Idaho College', url: 'https://artonthegreencda.com/' },
     },
     {
       '@type': 'WebPage',
@@ -399,7 +399,7 @@ export default function WhenToMoveCdAPage() {
 
               <h3 className="font-cormorant text-2xl text-[#1C1A17] mt-10 mb-3 font-semibold">Peak Summer</h3>
               <p className="mb-6">Highs in the low-to-mid 80s, occasionally pushing 90. Low humidity. The lake is perfect &mdash; warm enough to swim, big enough to find space if you know where to go. Higgins Point, Arrow Point, and Sanders Beach are full but functional. If you&rsquo;ve got a boat, a paddleboard, or a kayak, this is your stretch.</p>
-              <p className="mb-10">The outdoor calendar is stacked. Fourth of July is a full community event &mdash; fireworks over the lake, the entire downtown turns out.{' '}<a href="http://artonthegreencda.com/" target="_blank" rel="noopener noreferrer" className={linkClass}>Art on the Green</a>{' '}at North Idaho College runs in early August and pulls in artists from across the region &mdash; free entry, longest-running juried arts festival in North Idaho. Live music shows up at most of the venues. Mountain biking peaks: Silver Mountain&rsquo;s bike park is running full operations, Canfield and Beacon Hill are dialed, and if you&rsquo;ll drive 45 minutes you open up trail networks around Moscow Mountain and the St. Joe River corridor that most people never find.</p>
+              <p className="mb-10">The outdoor calendar is stacked. Fourth of July is a full community event &mdash; fireworks over the lake, the entire downtown turns out.{' '}<a href="https://artonthegreencda.com/" target="_blank" rel="noopener noreferrer" className={linkClass}>Art on the Green</a>{' '}at North Idaho College runs in early August and pulls in artists from across the region &mdash; free entry, longest-running juried arts festival in North Idaho. Live music shows up at most of the venues. Mountain biking peaks: Silver Mountain&rsquo;s bike park is running full operations, Canfield and Beacon Hill are dialed, and if you&rsquo;ll drive 45 minutes you open up trail networks around Moscow Mountain and the St. Joe River corridor that most people never find.</p>
 
               <h3 className="font-cormorant text-2xl text-[#1C1A17] mt-10 mb-3 font-semibold">The Wildfire Smoke Conversation</h3>
               <p className="mb-6">One honest caveat: wildfire smoke. Some years it barely registers. Other years &mdash; typically late July through August &mdash; regional fire smoke settles into the valley and drops air quality for days or even weeks at a stretch.</p>

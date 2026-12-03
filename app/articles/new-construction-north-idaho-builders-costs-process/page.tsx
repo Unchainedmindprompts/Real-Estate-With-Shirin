@@ -9,13 +9,13 @@ const sources = [
   { label: 'Homes.com: Post Falls, ID Homes for Sale (median sale price $525,000 over the last 12 months, up 4%; median single-family sale price $540,000; average $302 per square foot; median list price $539,500; 734 sales in the last 12 months; checked October 27, 2026)', url: 'https://www.homes.com/post-falls-id/houses-for-sale/' },
   { label: 'Homes.com: Rathdrum, ID Homes for Sale (median sale price $520,000 over the last 12 months; site cost guide, published October 17, 2026, records the median single-family sale price at $547,435 and 370 sales; checked October 27, 2026)', url: 'https://www.homes.com/rathdrum-id/' },
   { label: 'Architerra Homes (builder site): builds single-family homes in Post Falls (Foxtail and The Parkllyn) and Coeur d\'Alene (The Trails and The Enclave) in North Idaho; collections are Debut, Iconic, and Signature, with Signature offered exclusively in The Enclave; model homes and move-in ready homes listed on the builder site; checked October 27, 2026)', url: 'https://www.architerrahome.com/' },
-  { label: 'Simplicity by Hayden Homes (builder site): on-your-land builder serving North Idaho, Kootenai, Bonner, and Benewah Counties, including Coeur d\'Alene, Post Falls, Hayden, and Rathdrum; checked October 27, 2026)', url: 'http://www.simplicity-homes.com/mlp/inland-northwest' },
-  { label: 'Viking Construction (builder site): has built nearly 4,000 homes in the Spokane, WA, Coeur d\'Alene, ID, and Tri-Cities, WA areas; based in Hayden, Idaho; checked October 27, 2026)', url: 'http://www.vikinghomes.com/' },
+  { label: 'Simplicity by Hayden Homes (builder site): on-your-land builder serving North Idaho, Kootenai, Bonner, and Benewah Counties, including Coeur d\'Alene, Post Falls, Hayden, and Rathdrum; checked October 27, 2026)', url: 'https://www.simplicity-homes.com/mlp/inland-northwest' },
+  { label: 'Viking Construction (builder site): has built nearly 4,000 homes in the Spokane, WA, Coeur d\'Alene, ID, and Tri-Cities, WA areas; based in Hayden, Idaho; checked October 27, 2026)', url: 'https://vikinghomes.com/' },
   { label: 'Monarch Custom Homes (builder site): boutique custom home builder in Coeur d\'Alene and surrounding North Idaho areas; its published process covers land and home design, permitting and plans, bidding and costs, allowances and specs, construction dates, and completion; checked October 27, 2026)', url: 'https://www.monarchcustomhomes.com/' },
   { label: 'Atlas Building Group (builder site): Coeur d\'Alene custom design-build firm building custom and semi-custom homes in North Idaho, including the Trossicks neighborhood in Rathdrum; checked October 28, 2026)', url: 'https://www.atlasbuildinggroup.com/' },
   { label: 'Realtor.com: New Home Communities in Rathdrum, ID (Atlas @ Trossicks by Atlas Building Group listed from $558,000, 3 to 5 beds, 1,284 to 3,085 square feet; checked October 28, 2026)', url: 'https://www.realtor.com/newhomecommunities/Rathdrum_ID' },
   { label: 'Kootenai County Community Development: Residential Building Plan Review Submittal Checklist (site plan drawn to scale showing lot lines, easements, utility locations including well, water, power, gas, and septic, setbacks, driveways, and water features; slope and site disturbance questions; checked October 27, 2026)', url: 'https://www.kcgov.us/DocumentCenter/View/26392/Residential-Building-Plan-Review-Submittal-Checklist-PDF' },
-  { label: 'Kootenai County: Application and Permit Forms (building permit application may be submitted online; Fast Track Permit program offers an expedited review pathway for eligible permits; checked October 27, 2026)', url: 'http://www.kcgov.us/221/Application-Permit-Forms' },
+  { label: 'Kootenai County: Application and Permit Forms (building permit application may be submitted online; Fast Track Permit program offers an expedited review pathway for eligible permits; checked October 27, 2026)', url: 'https://www.kcgov.us/221/Application-Permit-Forms' },
 ]
 export const metadata: Metadata = {
 title: "New Construction in North Idaho: Builders, Costs, and Process",
@@ -136,6 +136,11 @@ const articleSchema = {
       sameAs: 'https://en.wikipedia.org/wiki/Hayden,_Idaho',
       containedInPlace: { '@type': 'AdministrativeArea', name: 'Kootenai County', containedInPlace: { '@type': 'State', name: 'Idaho' } },
     },
+    { '@type': 'Organization', name: 'National Association of Home Builders (NAHB)', url: 'https://www.nahb.org/' },
+    { '@type': 'HomeAndConstructionBusiness', name: 'Architerra Homes', url: 'https://myarchiterra.com/' },
+    { '@type': 'HomeAndConstructionBusiness', name: 'Viking Construction', url: 'https://vikinghomes.com/' },
+    { '@type': 'HomeAndConstructionBusiness', name: 'Atlas Building Group', url: 'https://www.atlasbuildinggroup.com/' },
+    { '@type': 'GovernmentOrganization', name: 'Kootenai County Community Development', url: 'https://www.kcgov.us/196/Community-Development' },
   ],
   citation: sources.map((source) => ({ '@type': 'WebPage', name: source.label, url: source.url })),
 }

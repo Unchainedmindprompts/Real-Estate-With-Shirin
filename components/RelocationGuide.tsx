@@ -15,11 +15,26 @@ type GuideProps = {
   imageAlt: string
   faqs: FAQ[]
   sources: Source[]
+  mentions?: Record<string, unknown>[]
   children: ReactNode
 }
 
-export default function RelocationGuide({ slug, title, description, datePublished, dateModified, image, imageAlt, faqs, sources, children }: GuideProps) {
+export default function RelocationGuide({ slug, title, description, datePublished, dateModified, image, imageAlt, faqs, sources, mentions = [], children }: GuideProps) {
   const url = `${BASE_URL}/articles/${slug}`
+  const defaultMentions: Record<string, unknown>[] = [
+    placeStub('postFalls'),
+    placeStub('coeurDalene'),
+    placeStub('hayden'),
+    placeStub('rathdrum'),
+    placeStub('sandpoint'),
+    placeStub('kootenai'),
+    placeStub('bonner'),
+    {
+      '@type': 'GovernmentOrganization',
+      name: 'Idaho State Tax Commission',
+      url: 'https://tax.idaho.gov/taxes/income-tax/individual-income/online-guide/',
+    },
+  ]
   const graph = jsonLdGraph([
     {
       '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title,
@@ -34,6 +49,7 @@ export default function RelocationGuide({ slug, title, description, datePublishe
       mainEntityOfPage: { '@id': `${url}#webpage` },
       isPartOf: { '@id': `${BASE_URL}/articles` },
       about: [placeStub('northIdaho'), placeStub('postFalls'), placeStub('coeurDalene')],
+      mentions: [...defaultMentions, ...mentions],
       image: `${BASE_URL}${image}`,
       citation: sources.map(({ name, url: sourceUrl }) => ({ '@type': 'WebPage', name, url: sourceUrl })),
     },
