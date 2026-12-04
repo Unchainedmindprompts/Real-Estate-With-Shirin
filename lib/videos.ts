@@ -1,32 +1,77 @@
 // Single source of truth for Shirin's videos.
 //
-// To add a video:
-//   1. Add an object to the `videos` array below
-//   2. Drop the thumbnail image at /public/images/videos/<filename>.jpg
-//
 // Each entry produces a VideoObject JSON-LD block on /videos with @id keyed to
-// the page URL + #slug — that makes realestatewithshirin.com the canonical
-// source for the video (not YouTube/Vimeo/etc).
+// the page URL + #slug — making realestatewithshirin.com the canonical structured
+// entity home for each video alongside Shirin's @ThisIsNorthIdaho YouTube channel.
 //
 // The schema wires into the existing entity graph by reference:
 //   creator/author → #agent (Shirin Person)
 //   publisher     → #business (Real Estate With Shirin)
-//   isPartOf      → /videos#collection (the page itself)
+//   isPartOf      → /videos#collection (the CollectionPage itself)
 
 export type Video = {
-  slug: string                  // url anchor, e.g. "welcome-to-north-idaho"
+  slug: string                  // url anchor, e.g. "11059-armonia-way-hayden-35ft-rv-shop-tour"
   title: string
   description: string
-  contentUrl: string            // canonical hosted URL (e.g. https://www.youtube.com/watch?v=xxxxx)
-  embedUrl: string              // iframe URL (e.g. https://www.youtube-nocookie.com/embed/xxxxx)
-  thumbnail: string             // path under /public (e.g. /images/videos/welcome.jpg)
-  publishedAt: string           // ISO 8601 date — YYYY-MM-DD
-  duration: string              // ISO 8601 duration — PT<H>H<M>M<S>S, e.g. PT2M30S
-  transcript: string            // visible transcript or detailed summary — required
+  contentUrl: string            // canonical YouTube watch URL
+  embedUrl: string              // privacy-enhanced iframe URL (youtube-nocookie.com)
+  thumbnail: string             // path under /public
+  publishedAt: string           // ISO 8601 datetime with timezone offset (-08:00)
+  duration: string              // ISO 8601 duration — PT<H>H<M>M<S>S
+  transcript: string            // visible scene-by-scene transcript & dimension summary
+  guideHref?: string
+  guideLabel?: string
+  listingHref?: string
+  listingLabel?: string
+  courtesyNote?: string
 }
 
 export const videos: Video[] = [
-  // No videos yet. Add entries here when ready.
+  {
+    slug: '11059-armonia-way-hayden-35ft-rv-shop-tour',
+    title: '11059 N. Armonia Way (Hayden, ID) — New Construction Home + 35-Foot Heated RV Shop Tour',
+    description:
+      'Take a 34-second day-to-twilight architectural tour of 11059 N. Armonia Way in Hayden’s Wyoming Estates (MLS #26-9005 · 3,549 sq ft · 4 bed / 3 bath · 0.27 ac), featuring a detached mini-split heated and cooled RV shop tape-measured at 35 ft 0 in clear interior depth × 21 ft 0 in width × 14 ft 3 in ceiling behind a 12-ft high-lift door—field-tested on-site with a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT. Built by West Cliff Homes; listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate.',
+    contentUrl: 'https://www.youtube.com/watch?v=2ye-tc9Ty-M',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/2ye-tc9Ty-M?rel=0',
+    thumbnail: '/images/hayden-rv-fit-test/wyoming-estates-35ft-heated-rv-shop-hayden.webp',
+    publishedAt: '2026-12-03T19:14:35-08:00',
+    duration: 'PT34S',
+    guideHref: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens#wyoming-estates-fit-test',
+    guideLabel: 'Read Full Hayden RV-Shop Tape-Measure Guide',
+    listingHref: 'https://shirinabplanalp.jacklinrealestate.com/property/263-269005-11059-n-armonia-way-hayden-lake-ID-83835',
+    listingLabel: 'View 11059 N. Armonia Way on MLS ($1.46M)',
+    courtesyNote:
+      'Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-9005).',
+    transcript: [
+      '[00:00–00:06] Day-to-twilight exterior architectural reveal of 11059 N. Armonia Way in Hayden, Idaho (Wyoming Estates) — 3,549 sq ft, 4 bedrooms, 3 baths on a manicured 0.27-acre in-town lot with white board-and-batten siding, warm cedar accents, 3-car house garage, and wide horizontal wood privacy gate leading to the matching detached RV shop.',
+      '[00:06–00:14] Interior tour of the vaulted great room with floor-to-ceiling stone fireplace and custom built-ins, flowing into the gourmet chef’s kitchen featuring an oversized quartz island, custom cabinetry, professional-grade range, and walk-in pantry.',
+      '[00:14–00:21] Main-level spa primary suite with dual vanities, freestanding soaking tub, walk-in tile shower, and covered rear patio opening onto the fenced backyard.',
+      '[00:21–00:34] Gated paved side-yard RV drive and on-site fit test inside the detached heated and air-conditioned RV shop: tape-measured at 35 ft 0 in (420") clear interior depth × 21 ft 0 in (252") drywall-to-drywall width × 14 ft 3 in (171") ceiling height behind a 12 ft 0 in high-lift overhead door, equipped with Samsung WindFree mini-split HVAC, recessed LED strip lighting, and a 50-amp NEMA 14-50R (125/250V) RV shore-power outlet — shown with Shirin Abplanalp and a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked completely inside with 10 ft 10 in of length margin to spare.',
+    ].join('\n\n'),
+  },
+  {
+    slug: '11033-armonia-way-hayden-rv-garage-tour',
+    title: '11033 N. Armonia Way (Hayden, ID) — Contemporary Home + Detached Heated RV Garage Tour',
+    description:
+      'Tour 11033 N. Armonia Way in Hayden’s Wyoming Estates (MLS #26-11002 · 3,397 sq ft · 3 bed + office / 3.5 bath · 0.27 ac), showcasing paved double-gated side-yard RV parking, vaulted open-concept living with an expansive quartz island kitchen, and a matching detached heated and cooled RV garage/shop (12-ft high-lift door, 14 ft 3 in ceiling, 26 ft 5 in tape-measured interior depth, and 50A RV shore power) fit-tested on-site with a 24 ft 2 in Sprinter 170 EXT. Built by West Cliff Homes; listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate.',
+    contentUrl: 'https://www.youtube.com/watch?v=FQptYFsoqtY',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/FQptYFsoqtY?rel=0',
+    thumbnail: '/images/hayden-rv-fit-test/11033-armonia-charcoal-26ft-rv-shop-shirin.webp',
+    publishedAt: '2026-12-03T19:05:52-08:00',
+    duration: 'PT20S',
+    guideHref: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens#wyoming-estates-fit-test',
+    guideLabel: 'Compare 11059 vs. 11033 Shop Depth Math',
+    listingHref: 'https://shirinabplanalp.jacklinrealestate.com/property/263-2611002-11033-n-armonia-way-hayden-ID-83835',
+    listingLabel: 'View 11033 N. Armonia Way on MLS ($1.44M)',
+    courtesyNote:
+      'Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-11002).',
+    transcript: [
+      '[00:00–00:05] Charcoal-and-stone contemporary front elevation of 11033 N. Armonia Way in Hayden’s Wyoming Estates (3,397 sq ft, 3 bedrooms + dedicated office, 3.5 baths on 0.27 acres), highlighting the wide driveway and double cedar side-yard RV gates.',
+      '[00:05–00:12] Vaulted open-concept great room with statement fireplace and natural light, opening to an expansive quartz island and custom cabinetry kitchen with designer lighting and walk-in storage.',
+      '[00:12–00:20] Paver walkway and gated side-yard pad leading to the matching charcoal detached heated and cooled RV garage/shop — verified on-site with Shirin Abplanalp and a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked inside: 12 ft 0 in high-lift overhead door (~10 ft wide opening, ~14+ ft interior width), 14 ft 3 in ceiling height, 26 ft 5 in (317") tape-measured clear interior depth (~27 inches combined front/rear buffer for the bare van), mini-split heat/AC, dedicated subpanel, and 50-amp NEMA 14-50R RV shore power.',
+    ].join('\n\n'),
+  },
 ]
 
 export function getVideoBySlug(slug: string): Video | undefined {

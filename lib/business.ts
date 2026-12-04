@@ -55,6 +55,8 @@ export const PHONE_DISPLAY = '(208) 660-7468'
 export const EMAIL = 'dreamlifeinidaho@gmail.com'
 export const INSTAGRAM_HANDLE = '@thisisnorthidaho'
 export const INSTAGRAM_URL = 'https://www.instagram.com/thisisnorthidaho/'
+export const YOUTUBE_HANDLE = '@ThisIsNorthIdaho'
+export const YOUTUBE_URL = 'https://www.youtube.com/@ThisIsNorthIdaho'
 export const KVCORE_URL = 'https://shirinabplanalp.jacklinrealestate.com/'
 
 // Canonical media assets

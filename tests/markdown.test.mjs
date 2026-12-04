@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { isNegotiablePath, prefersMarkdown, renderMarkdownForPath } from '../lib/markdown.ts'
+import { videos } from '../lib/videos.ts'
 
 test('prefersMarkdown follows RFC 9110 quality weights without hijacking browser HTML requests', () => {
   assert.equal(prefersMarkdown('text/markdown'), true)
@@ -94,4 +95,29 @@ test('llms.txt, llms-full.txt, next.config.ts rewrites, proxy.ts, and /privacy m
   assert.match(privacy, /Idaho Real Estate Commission/)
   assert.match(privacy, /Fair Housing/)
   assert.match(privacy, /Coeur d’Alene Multiple Listing Service/)
+})
+
+test('videos library and /videos.md + Hayden RV-shop Markdown mirrors expose indexable YouTube tours and transcripts', () => {
+  assert.ok(videos.length >= 2, `expected >= 2 videos, found ${videos.length}`)
+  const v11059 = videos.find((v) => v.slug === '11059-armonia-way-hayden-35ft-rv-shop-tour')
+  const v11033 = videos.find((v) => v.slug === '11033-armonia-way-hayden-rv-garage-tour')
+  assert.ok(v11059 && v11033, 'expected both 11059 and 11033 Armonia Way video entries')
+  assert.doesNotMatch(v11033.transcript, /waterfall/i, '11033 transcript must not claim waterfall island')
+
+  const videosMd = renderMarkdownForPath('/videos.md')
+  assert.equal(videosMd.status, 200)
+  assert.match(videosMd.body, /2ye-tc9Ty-M/)
+  assert.match(videosMd.body, /FQptYFsoqtY/)
+  assert.match(videosMd.body, /@ThisIsNorthIdaho/)
+  assert.match(videosMd.body, /Jennifer Mandel/)
+  assert.doesNotMatch(videosMd.body, /noindex/i)
+
+  const haydenGuideMd = renderMarkdownForPath(
+    '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens.md',
+  )
+  assert.equal(haydenGuideMd.status, 200)
+  assert.match(haydenGuideMd.body, /## On-Site Video Walkthroughs/)
+  assert.match(haydenGuideMd.body, /2ye-tc9Ty-M/)
+  assert.match(haydenGuideMd.body, /FQptYFsoqtY/)
+  assert.match(haydenGuideMd.body, /## Primary Sources & Citations/)
 })

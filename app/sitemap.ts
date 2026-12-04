@@ -69,13 +69,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/relocating-to-north-idaho`, lastModified: pageLastModified('app/relocating-to-north-idaho/page.tsx'), changeFrequency: 'monthly', priority: 0.95 },
     { url: `${baseUrl}/articles`, lastModified: gitLastModified('app/articles/page.tsx'), changeFrequency: 'weekly', priority: 0.7 },
     ...articleEntries,
-    // /blog/video-authority-layer-ai-discovery-2026 is omitted while /videos is
-    // empty — the post is noindex'd so crawlers are not told a video library
-    // exists. Restore this entry (and drop the robots block on that page) once
-    // real videos are published.
-    // /videos is intentionally omitted while lib/videos.ts is empty — the page is
-    // noindex'd until it has real content. Restore this entry (and drop the
-    // `robots` block in app/videos/page.tsx) once videos are published.
+    // /blog/video-authority-layer-ai-discovery-2026 remains noindex and omitted
+    // from sitemap.ts (archived editorial note).
+    { url: `${baseUrl}/videos`, lastModified: gitLastModified('app/videos/page.tsx'), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/contact`, lastModified: gitLastModified('app/contact/page.tsx'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/privacy`, lastModified: gitLastModified('app/privacy/page.tsx'), changeFrequency: 'yearly', priority: 0.4 },
   ]

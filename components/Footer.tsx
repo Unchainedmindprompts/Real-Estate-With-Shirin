@@ -20,6 +20,8 @@ import {
   PHONE_DISPLAY,
   PHONE_HREF,
   SERVICE_AREA_LINKS,
+  YOUTUBE_HANDLE,
+  YOUTUBE_URL,
 } from '@/lib/business'
 
 export default function Footer() {
@@ -68,6 +70,7 @@ export default function Footer() {
                   { label: 'Sell', href: '/sellers' },
                   { label: 'About', href: '/about' },
                   { label: 'Articles', href: '/articles' },
+                  { label: 'Videos', href: '/videos' },
                   { label: 'Contact', href: '/contact' },
                   { label: 'Privacy & Disclosures', href: '/privacy' },
                 ].map((link) => (
@@ -169,6 +172,19 @@ export default function Footer() {
                     onMouseLeave={(e) => (e.currentTarget.style.color = '#C4BDB4')}
                   >
                     Instagram · {INSTAGRAM_HANDLE}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={YOUTUBE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm transition-colors"
+                    style={{ color: '#C4BDB4', fontFamily: "'DM Sans', system-ui, sans-serif" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = '#C4842A')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = '#C4BDB4')}
+                  >
+                    YouTube · {YOUTUBE_HANDLE}
                   </a>
                 </li>
                 <li className="text-sm" style={{ color: '#C4BDB4', fontFamily: "'DM Sans', system-ui, sans-serif" }}>

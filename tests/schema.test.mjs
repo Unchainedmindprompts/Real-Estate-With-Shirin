@@ -16,18 +16,27 @@ import {
   jsonLdGraph,
   serializeJsonLd,
 } from '../lib/schema-ids.ts'
-import { EMAIL, LICENSE_NUMBER, PHONE } from '../lib/business.ts'
+import { EMAIL, LICENSE_NUMBER, PHONE, YOUTUBE_URL } from '../lib/business.ts'
 
 test('3-entity real estate graph cleanly separates #business, #agent, and #jacklin-real-estate', () => {
   assert.equal(BUSINESS_BASE_NODE['@type'], 'RealEstateAgent')
   assert.equal(BUSINESS_BASE_NODE['@id'], BUSINESS_ID)
   assert.equal(BUSINESS_BASE_NODE.founder['@id'], AGENT_ID)
   assert.equal(BUSINESS_BASE_NODE.memberOf['@id'], JACKLIN_ID)
+  assert.ok(
+    BUSINESS_BASE_NODE.sameAs.includes('https://www.youtube.com/@ThisIsNorthIdaho'),
+    'BUSINESS_BASE_NODE.sameAs must include @ThisIsNorthIdaho YouTube channel',
+  )
 
   assert.equal(AGENT_NODE['@type'], 'Person')
   assert.equal(AGENT_NODE['@id'], AGENT_ID)
   assert.equal(AGENT_NODE.worksFor['@id'], JACKLIN_ID)
   assert.equal(AGENT_NODE.affiliation['@id'], BUSINESS_ID)
+  assert.equal(YOUTUBE_URL, 'https://www.youtube.com/@ThisIsNorthIdaho')
+  assert.ok(
+    AGENT_NODE.sameAs.includes('https://www.youtube.com/@ThisIsNorthIdaho'),
+    'AGENT_NODE.sameAs must include @ThisIsNorthIdaho YouTube channel',
+  )
   assert.ok(
     !JSON.stringify(AGENT_NODE).includes('Bend Premier'),
     'AGENT_NODE must stay anchored to North Idaho & BHHS Jacklin without former Oregon brokerage',

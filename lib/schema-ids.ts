@@ -28,6 +28,8 @@ import {
   EMAIL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
+  YOUTUBE_HANDLE,
+  YOUTUBE_URL,
   KVCORE_URL,
   AGENT_IMAGE,
   LOGO_URL,
@@ -56,6 +58,8 @@ export {
   EMAIL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
+  YOUTUBE_HANDLE,
+  YOUTUBE_URL,
   KVCORE_URL,
   AGENT_IMAGE,
   LOGO_URL,
@@ -291,6 +295,7 @@ export const BUSINESS_BASE_NODE = {
     'https://www.bbb.org/us/id/post-falls/profile/real-estate-agent/real-estate-with-shirin-1296-1000195359',
     'https://www.facebook.com/ShirinRealty',
     INSTAGRAM_URL,
+    YOUTUBE_URL,
   ],
 } as const
 
@@ -337,6 +342,7 @@ export const AGENT_NODE = {
     'https://www.realty.com/a/Shirin-Abplanalp-1777925821520',
     'https://www.linkedin.com/in/shirinrealty/',
     'https://members.cdarealtors.com/directory/Details/shirin-abplanalp-4150054',
+    YOUTUBE_URL,
   ],
 } as const
 

@@ -33,11 +33,11 @@ export const ARTICLES_INDEX: ArticleEntry[] = [
   {
     "href": "/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens",
     "title": "Homes with Shops & RV Garages in Coeur d\u2019Alene, Dalton Gardens & Hayden: On-Site Sprinter Fit Test, 1\u20132 Acre Tracts & Wakeboat Math",
-    "excerpt": "Real-world tape-measure & 24-ft Sprinter 170 EXT fit test inside two Hayden detached RV shops (Wyoming Estates: 35\u20190\u201d vs. 26\u20195\u201d interior depth), plus Dalton Gardens\u2019 1\u20132.5 acre no-HOA shop rules and Coeur d\u2019Alene HOA walls.",
+    "excerpt": "Real-world tape-measure & 24-ft Sprinter 170 EXT fit test + 1080p video walkthroughs inside two Hayden detached RV shops (Wyoming Estates: 35\u20190\u201d vs. 26\u20195\u201d interior depth), plus Dalton Gardens\u2019 1\u20132.5 acre no-HOA shop rules and Coeur d\u2019Alene HOA walls.",
     "category": "Buyer Guides",
     "rawCategory": "North Idaho Buyer Guides",
     "readTime": "14 min read",
-    "date": "December 1, 2026",
+    "date": "December 3, 2026",
     "badge": "Updated \u2014 December 2026"
   },
   {

@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import VideoPlayer from '@/components/VideoPlayer'
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import {
   AGENT_AUTHOR_STUB,
@@ -9,7 +10,8 @@ import {
   placeStub,
   serializeJsonLd,
 } from '@/lib/schema-ids'
-import { LICENSE_SHORT_LABEL, PHONE_DISPLAY, PHONE_HREF } from '@/lib/business'
+import { LICENSE_SHORT_LABEL, PHONE_DISPLAY, PHONE_HREF, YOUTUBE_HANDLE, YOUTUBE_URL } from '@/lib/business'
+import { videos } from '@/lib/videos'
 import {
   IDX_SHOP_LOT_CANDIDATES_COEUR_DALENE,
   IDX_SHOP_LOT_CANDIDATES_HAYDEN,
@@ -83,7 +85,7 @@ export const metadata: Metadata = {
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-30T00:00:00-08:00',
-    modifiedTime: '2026-12-01T14:30:00-08:00',
+    modifiedTime: '2026-12-03T20:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [ogImageUrl],
   },
@@ -222,6 +224,48 @@ const faqs = [
   },
 ]
 
+const armonia11059Video = videos.find((v) => v.slug === '11059-armonia-way-hayden-35ft-rv-shop-tour')!
+const armonia11033Video = videos.find((v) => v.slug === '11033-armonia-way-hayden-rv-garage-tour')!
+
+const articleVideoSchemas = [
+  {
+    '@type': 'VideoObject',
+    '@id': `${articleUrl}#video-11059-armonia`,
+    name: armonia11059Video.title,
+    description: armonia11059Video.description,
+    thumbnailUrl: `https://www.realestatewithshirin.com${armonia11059Video.thumbnail}`,
+    uploadDate: armonia11059Video.publishedAt,
+    duration: armonia11059Video.duration,
+    contentUrl: armonia11059Video.contentUrl,
+    embedUrl: armonia11059Video.embedUrl,
+    url: `${articleUrl}#wyoming-estates-fit-test`,
+    transcript: armonia11059Video.transcript,
+    isPartOf: { '@id': `${articleUrl}#article` },
+    creator: AGENT_AUTHOR_STUB,
+    author: AGENT_AUTHOR_STUB,
+    publisher: BRAND_PUBLISHER_STUB,
+    inLanguage: 'en-US',
+  },
+  {
+    '@type': 'VideoObject',
+    '@id': `${articleUrl}#video-11033-armonia`,
+    name: armonia11033Video.title,
+    description: armonia11033Video.description,
+    thumbnailUrl: `https://www.realestatewithshirin.com${armonia11033Video.thumbnail}`,
+    uploadDate: armonia11033Video.publishedAt,
+    duration: armonia11033Video.duration,
+    contentUrl: armonia11033Video.contentUrl,
+    embedUrl: armonia11033Video.embedUrl,
+    url: `${articleUrl}#wyoming-estates-fit-test`,
+    transcript: armonia11033Video.transcript,
+    isPartOf: { '@id': `${articleUrl}#article` },
+    creator: AGENT_AUTHOR_STUB,
+    author: AGENT_AUTHOR_STUB,
+    publisher: BRAND_PUBLISHER_STUB,
+    inLanguage: 'en-US',
+  },
+]
+
 const articleSchema = {
   '@type': 'Article',
   '@id': `${articleUrl}#article`,
@@ -240,10 +284,14 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-11-30T00:00:00-08:00',
-  dateModified: '2026-12-01T14:30:00-08:00',
+  dateModified: '2026-12-03T20:00:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
+  video: [
+    { '@id': `${articleUrl}#video-11059-armonia` },
+    { '@id': `${articleUrl}#video-11033-armonia` },
+  ],
   keywords: [
     'homes with RV garage Coeur dAlene Idaho',
     'homes for sale with shop Hayden Idaho',
@@ -351,7 +399,9 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])),
+          __html: serializeJsonLd(
+            jsonLdGraph([articleSchema, ...articleVideoSchemas, faqSchema, breadcrumbSchema]),
+          ),
         }}
       />
 
@@ -468,7 +518,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                 <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
                 <p className="font-dm-sans text-xs text-[#66605A]">
                   Licensed REALTOR® &amp; SRES® · BHHS Jacklin Real Estate (Riverstone, CdA) ·{' '}
-                  {LICENSE_SHORT_LABEL} · Updated Dec 1, 2026
+                  {LICENSE_SHORT_LABEL} · Updated Dec 3, 2026
                 </p>
               </div>
             </div>
@@ -689,6 +739,104 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                     depth), you back straight in with bikes mounted and still have over eight feet left
                     for toolboxes, skis, and a workbench.
                   </p>
+                </div>
+
+                {/* Click-to-Play 1080p 60fps Video Walkthroughs */}
+                <div className="my-8 border border-[#E8DDD0] bg-[#F5EFE6] rounded-sm p-5 sm:p-6">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                    <div>
+                      <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-1">
+                        Click-to-Play Video Tours · {YOUTUBE_HANDLE}
+                      </p>
+                      <h3 className="font-cormorant text-2xl sm:text-[26px] text-[#1C1A17] font-semibold leading-snug">
+                        On-Site 1080p 60fps Video Walkthroughs: Compare Both Wyoming Estates RV-Shop Homes
+                      </h3>
+                    </div>
+                    <a
+                      href={YOUTUBE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-dm-sans font-semibold text-[#8B5416] hover:underline"
+                    >
+                      YouTube · {YOUTUBE_HANDLE} ↗
+                    </a>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="bg-[#FAFAF8] border border-[#E8DDD0] rounded-sm overflow-hidden flex flex-col">
+                      <VideoPlayer
+                        embedUrl="https://www.youtube-nocookie.com/embed/2ye-tc9Ty-M?rel=0"
+                        thumbnail="/images/hayden-rv-fit-test/wyoming-estates-35ft-heated-rv-shop-hayden.webp"
+                        title="11059 N. Armonia Way Hayden ID — Home + 35-Foot Heated RV Shop Tour"
+                      />
+                      <div className="p-4 text-xs text-[#5C5650] leading-relaxed border-t border-[#E8DDD0] flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                          <p className="font-semibold text-[#1C1A17] mb-1">
+                            11059 N. Armonia Way · 35’0” Clear Shop Depth (MLS #26-9005)
+                          </p>
+                          <p>
+                            34s · 1080p 60fps day-to-twilight tour of the 3,549 sq ft home and
+                            21’0” × 35’0” heated/cooled RV shop with Sprinter 170 EXT parked inside.
+                            Built by West Cliff Homes; listing courtesy of Jennifer Mandel, BHHS
+                            Jacklin Real Estate.
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-4 font-semibold text-[#8B5416] pt-1">
+                          <a
+                            href="https://www.youtube.com/watch?v=2ye-tc9Ty-M"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:underline"
+                          >
+                            Watch on YouTube ↗
+                          </a>
+                          <Link
+                            href="/videos#11059-armonia-way-hayden-35ft-rv-shop-tour"
+                            className="hover:underline"
+                          >
+                            Full Transcript &amp; Video Page →
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-[#FAFAF8] border border-[#E8DDD0] rounded-sm overflow-hidden flex flex-col">
+                      <VideoPlayer
+                        embedUrl="https://www.youtube-nocookie.com/embed/FQptYFsoqtY?rel=0"
+                        thumbnail="/images/hayden-rv-fit-test/11033-armonia-charcoal-26ft-rv-shop-shirin.webp"
+                        title="11033 N. Armonia Way Hayden ID — Contemporary Home + Detached Heated RV Garage Tour"
+                      />
+                      <div className="p-4 text-xs text-[#5C5650] leading-relaxed border-t border-[#E8DDD0] flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                          <p className="font-semibold text-[#1C1A17] mb-1">
+                            11033 N. Armonia Way · 26’5” Clear Shop Depth (MLS #26-11002)
+                          </p>
+                          <p>
+                            20s · 1080p 60fps tour of the 3,397 sq ft contemporary home, gated side-yard
+                            RV pad, and 26’5”-deep heated/cooled shop fit-tested with our 24’2” Sprinter.
+                            Built by West Cliff Homes; listing courtesy of Jennifer Mandel, BHHS
+                            Jacklin Real Estate.
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-4 font-semibold text-[#8B5416] pt-1">
+                          <a
+                            href="https://www.youtube.com/watch?v=FQptYFsoqtY"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:underline"
+                          >
+                            Watch on YouTube ↗
+                          </a>
+                          <Link
+                            href="/videos#11033-armonia-way-hayden-rv-garage-tour"
+                            className="hover:underline"
+                          >
+                            Full Transcript &amp; Video Page →
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Sculpted 4K Photo Gallery Pair 1: Curb Appeal & Gated Side-Yard RV Access */}

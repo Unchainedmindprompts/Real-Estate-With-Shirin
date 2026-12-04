@@ -164,11 +164,11 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
   "homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens": {
     "slug": "homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens",
     "title": "Homes with Shops & RV Garages in Coeur d’Alene, Dalton Gardens & Hayden: On-Site Sprinter Fit Test, 1–2 Acre Tracts & Wakeboat Math",
-    "excerpt": "Real-world tape-measure & 24-ft Sprinter 170 EXT fit test inside two Hayden detached RV shops (Wyoming Estates: 35’0” vs. 26’5” interior depth), plus Dalton Gardens’ 1–2.5 acre no-HOA shop rules and Coeur d’Alene HOA walls.",
+    "excerpt": "Real-world tape-measure & 24-ft Sprinter 170 EXT fit test + 1080p video walkthroughs inside two Hayden detached RV shops (Wyoming Estates: 35’0” vs. 26’5” interior depth), plus Dalton Gardens’ 1–2.5 acre no-HOA shop rules and Coeur d’Alene HOA walls.",
     "category": "North Idaho Buyer Guides",
-    "date": "December 1, 2026",
+    "date": "December 3, 2026",
     "publishedIso": "2026-11-30T00:00:00-08:00",
-    "modifiedIso": "2026-12-01T14:30:00-08:00",
+    "modifiedIso": "2026-12-03T20:00:00-08:00",
     "headings": [
       "1. Field-Tested in Hayden (Dec 1, 2026): Tape-Measuring & Parking a 24-Foot Sprinter 170 EXT Inside Two Wyoming Estates Detached RV Shops",
       "2. Why Searching “RV Garage Coeur d’Alene” Hits an HOA Wall — and Where to Look 5 Minutes North",

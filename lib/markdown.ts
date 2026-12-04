@@ -20,11 +20,14 @@ import {
   PHONE,
   PHONE_DISPLAY,
   SERVICE_AREA_LINKS,
+  YOUTUBE_HANDLE,
+  YOUTUBE_URL,
 } from './business.ts'
 import { ARTICLES_INDEX } from './articles-index.ts'
 import { ARTICLE_MARKDOWN_DATA } from './articles-markdown-data.ts'
 import { IDX_NEW_CONSTRUCTION_POST_FALLS, IDX_SEARCH_BY_AREA } from './idx-search.ts'
 import { POST_FALLS_COMMUNITIES, POST_FALLS_SAMPLE_HOMES } from './post-falls-new-construction.ts'
+import { videos } from './videos.ts'
 
 const NON_NEGOTIATED_EXT =
   /\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm|pdf|xml|json|txt|css|js|mjs|ico|woff2?|map)$/i
@@ -172,6 +175,51 @@ function renderPostFallsNewConstructionMarkdown(): string {
   )
 }
 
+function renderVideosMarkdown(): string {
+  const canonicalUrl = `${BASE_URL}/videos`
+  const lines: string[] = [
+    '# North Idaho Real Estate & RV-Shop Home Video Tours',
+    '',
+    `Filmed and narrated by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & SRES® (${LICENSE_LABEL}) with ${BROKERAGE_NAME}. Official YouTube Channel: [${YOUTUBE_HANDLE}](${YOUTUBE_URL}).`,
+    '',
+    '## Published Video Walkthroughs & Fit Tests',
+    '',
+  ]
+
+  for (const v of videos) {
+    lines.push(`### ${v.title}`, '')
+    lines.push(`- **Watch on YouTube:** ${v.contentUrl}`)
+    lines.push(`- **Canonical Section:** ${canonicalUrl}#${v.slug}`)
+    lines.push(`- **Duration:** \`${v.duration}\` · **Published:** \`${v.publishedAt}\``)
+    if (v.guideHref) {
+      lines.push(`- **Companion Buyer Guide:** [${v.guideLabel || v.guideHref}](${BASE_URL}${v.guideHref})`)
+    }
+    if (v.listingHref) {
+      lines.push(`- **MLS Property Page:** [${v.listingLabel || v.listingHref}](${v.listingHref})`)
+    }
+    if (v.courtesyNote) {
+      lines.push(`- **Attribution:** ${v.courtesyNote}`)
+    }
+    lines.push('', v.description, '', '#### Scene-by-Scene Transcript & Verified Dimensions', '', v.transcript, '')
+  }
+
+  lines.push(
+    '---',
+    `Want a private, unedited video walkthrough of a specific North Idaho home, street, or RV shop bay? [Contact ${AGENT_NAME}](${BASE_URL}/contact) at ${PHONE_DISPLAY} (${PHONE}) or subscribe on YouTube at [${YOUTUBE_HANDLE}](${YOUTUBE_URL}).`,
+  )
+
+  return frontmatter(
+    {
+      title: 'North Idaho Real Estate & RV-Shop Home Video Tours | Shirin Abplanalp',
+      description:
+        'Watch 1080p 60fps North Idaho home, shop, and RV-garage video walkthroughs with Shirin Abplanalp, REALTOR® & SRES® — including on-site tape-measured Hayden detached RV shop tours.',
+      canonical_url: canonicalUrl,
+      author: AGENT_NAME,
+    },
+    lines.join('\n'),
+  )
+}
+
 function renderArticlesIndexMarkdown(): string {
   const lines: string[] = [
     '# North Idaho Real Estate Articles & Buyer Research Library',
@@ -226,6 +274,22 @@ function renderArticleMarkdown(slug: string): string | null {
     }
   }
 
+  const relatedVideos = videos.filter((v) => v.guideHref?.startsWith(`/articles/${rec.slug}`))
+  if (relatedVideos.length > 0) {
+    lines.push(
+      `## On-Site Video Walkthroughs (${YOUTUBE_HANDLE})`,
+      '',
+      `Watch on-site 1080p 60fps walkthroughs on [${BASE_URL}/videos](${BASE_URL}/videos) or [${YOUTUBE_HANDLE} on YouTube](${YOUTUBE_URL}):`,
+      '',
+    )
+    for (const v of relatedVideos) {
+      lines.push(
+        `- **[${v.title}](${v.contentUrl})** (\`${v.duration}\` · [Transcript & Details](${BASE_URL}/videos#${v.slug}))${v.courtesyNote ? ` — ${v.courtesyNote}` : ''}`,
+      )
+    }
+    lines.push('')
+  }
+
   if (rec.faqs.length > 0) {
     lines.push('## Frequently Asked Questions', '')
     for (const faq of rec.faqs) {
@@ -272,7 +336,7 @@ const STATIC_PAGES: Record<string, { title: string; description: string; robots?
 - **${CAREER_TRANSACTIONS_STAT}** ${CAREER_TRANSACTIONS_LABEL}
 - **${CAREER_TOP_PRODUCER_STAT}** ${CAREER_TOP_PRODUCER_LABEL}
 - **Brokerage:** ${BROKERAGE_NAME} (Office: ${BROKERAGE_PHONE_DISPLAY})
-- **Direct Contact:** ${PHONE_DISPLAY} (${PHONE}) · ${EMAIL}
+- **Direct Contact:** ${PHONE_DISPLAY} (${PHONE}) · ${EMAIL} · YouTube: [${YOUTUBE_HANDLE}](${YOUTUBE_URL})
 
 ## Core Services
 
@@ -291,6 +355,7 @@ ${SERVICE_AREA_LINKS.map((s) => `- [${s.label}](${BASE_URL}${s.href})`).join('\n
 - Concise LLM guide & agent instructions: ${BASE_URL}/llms.txt
 - Comprehensive LLM reference: ${BASE_URL}/llms-full.txt
 - Capability descriptor: ${BASE_URL}/.well-known/agent.json
+- North Idaho Video Tours: ${BASE_URL}/videos
 - About Shirin: ${BASE_URL}/about
 - Contact (phone or email inquiry): ${BASE_URL}/contact
 - Privacy Policy & Real Estate Disclosures: ${BASE_URL}/privacy`,
@@ -645,22 +710,13 @@ Under Idaho Code § 54-2085, licensed Idaho real estate professionals provide th
 - **MLS & Market Data Accuracy:** Published price bands, builder specifications, tax summaries, and MLS references are compiled from public records, builder releases, and the Coeur d'Alene MLS as of each page's stated date, are deemed reliable for consumer education, and are not guaranteed. Buyers and sellers must independently verify property measurements, utilities, HOA/CC&Rs, school boundaries, and tax assessments during due diligence.`,
   },
 
-  '/videos': {
-    title: `North Idaho Video Walkthroughs & Guides | ${BRAND_NAME}`,
-    description: `Upcoming North Idaho neighborhood video tours and buyer briefings from ${AGENT_NAME}.`,
-    robots: 'noindex, follow',
-    body: `# North Idaho Video Library (Coming Soon)
-
-${AGENT_NAME}’s public on-site video library at ${BASE_URL}/videos is currently being prepared (marked \`noindex\` until episodes are published). While public episodes are in production, out-of-state buyers can request **private, unedited property and street video walkthroughs** directly through [${BASE_URL}/buyers](${BASE_URL}/buyers) or [${BASE_URL}/contact](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
-  },
-
   '/blog/video-authority-layer-ai-discovery-2026': {
     title: `Editorial Note | ${BRAND_NAME}`,
-    description: `Archived editorial note while the ${BRAND_NAME} video library is unpublished.`,
+    description: `Archived editorial note on ${BRAND_NAME}.`,
     robots: 'noindex, nofollow',
     body: `# Archived Editorial Note
 
-This page is currently marked \`noindex\` while the public video collection at ${BASE_URL}/videos is unpublished. For active, verified North Idaho real estate research, explore [${BASE_URL}/articles](${BASE_URL}/articles) or [${BASE_URL}/llms.txt](${BASE_URL}/llms.txt).`,
+This page is marked \`noindex\`. For active North Idaho video walkthroughs, visit [${BASE_URL}/videos](${BASE_URL}/videos), explore [${BASE_URL}/articles](${BASE_URL}/articles), or read [${BASE_URL}/llms.txt](${BASE_URL}/llms.txt).`,
   },
 }
 
@@ -676,6 +732,14 @@ export function renderMarkdownForPath(rawPathname: string): {
   if (pathname.endsWith('.md')) {
     pathname = pathname.slice(0, -3) || '/'
     if (pathname === '/index') pathname = '/'
+  }
+
+  if (pathname === '/videos') {
+    return {
+      status: 200,
+      canonicalUrl: `${BASE_URL}/videos`,
+      body: renderVideosMarkdown(),
+    }
   }
 
   if (pathname === '/areas/post-falls-idaho/new-construction') {
@@ -740,6 +804,7 @@ The requested path (\`${rawPathname}\`) does not exist on **${BRAND_NAME}** (${B
 - **Buying in North Idaho:** ${BASE_URL}/buyers
 - **New Construction Homes in Post Falls, Idaho:** ${BASE_URL}/areas/post-falls-idaho/new-construction
 - **North Idaho Research Library (${ARTICLES_INDEX.length} guides):** ${BASE_URL}/articles
+- **North Idaho Video Tours (${YOUTUBE_HANDLE}):** ${BASE_URL}/videos
 - **Contact ${AGENT_NAME} (${PHONE_DISPLAY}):** ${BASE_URL}/contact
 `,
   }
