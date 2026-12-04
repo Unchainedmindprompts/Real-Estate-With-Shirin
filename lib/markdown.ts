@@ -603,7 +603,7 @@ Set on the northern edge of the Rathdrum Prairie against Rathdrum Mountain, Rath
 ## Key Buyer Considerations in Rathdrum
 
 - **Subdivisions & Lake Pockets:** Newer communities such as Radiant Lake, Golden Spike Estates, and Thayer Farms alongside established in-town neighborhoods.
-- **Shops, RV Garages & Small Acreage:** Popular with buyers bringing fifth-wheels, boats, high-roof camper vans, or home workshops — see [Homes With Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho).
+- **Shops, RV Garages & Small Acreage:** Popular with buyers bringing fifth-wheels, boats, high-roof camper vans, or home workshops — see [Homes With Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho) and [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint).
 - **Utilities Check:** In-town subdivisions typically connect to city water and sewer, whereas surrounding prairie parcels rely on private/shared wells and septic systems that require dedicated inspection.
 
 Next step: [Contact Shirin about Rathdrum listings](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
@@ -638,7 +638,7 @@ Kootenai County is the economic and population center of North Idaho (~191,864 r
 - **Housing Diversity:** Walkable downtown neighborhoods, master-planned subdivisions, 55+ active-adult communities, Rathdrum Prairie acreage over the Spokane Valley–Rathdrum Prairie Aquifer, and Lake Coeur d'Alene / Hayden Lake / Spokane River waterfront.
 - **Healthcare & Airport:** Anchored locally by Kootenai Health in Coeur d'Alene and connected via I-90 to Spokane International Airport (GEG).
 
-Explore [Post Falls New Construction](${BASE_URL}/areas/post-falls-idaho/new-construction), [CdA, Dalton Gardens & Hayden Shops / RV Garages](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens), [Post Falls & Rathdrum Shops / RV Garages](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho), [North Idaho Property Taxes](${BASE_URL}/articles/north-idaho-property-taxes-county-comparison), or [Contact Shirin](${BASE_URL}/contact).`,
+Explore [Post Falls New Construction](${BASE_URL}/areas/post-falls-idaho/new-construction), [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint), [CdA, Dalton Gardens & Hayden Shops / RV Garages](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens), [Post Falls & Rathdrum Shops / RV Garages](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho), [North Idaho Property Taxes](${BASE_URL}/articles/north-idaho-property-taxes-county-comparison), or [Contact Shirin](${BASE_URL}/contact).`,
   },
 
   '/areas/bonner-county': {
@@ -651,7 +651,7 @@ Immediately north of Kootenai County, Bonner County centers on [Sandpoint](${BAS
 ## Buying Smart in Bonner County
 
 - **Waterfront & Shoreline Rules:** Docks, shoreline setbacks, and USACE water-level management on Lake Pend Oreille and the Pend Oreille River require specialized pre-offer verification — see [Buying Lakefront Property in North Idaho](${BASE_URL}/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille).
-- **Acreage, Shops, Wells & BLP Permits:** Verify Idaho Department of Water Resources well logs, Panhandle Health District septic permits, Bonner County Building Location Permits (BLPs), State of Idaho DOPL electrical/plumbing permits, and engineered snow-load trusses — see [Homes with Shops & RV Garages in Athol, Spirit Lake, Sagle & Sandpoint](${BASE_URL}/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho) and [Buying Land in North Idaho](${BASE_URL}/articles/buying-land-north-idaho-cost-per-acre-perc-power-access).
+- **Acreage, Shops, Wells & BLP Permits:** Verify Idaho Department of Water Resources well logs, Panhandle Health District septic permits, Bonner County Building Location Permits (BLPs), State of Idaho DOPL electrical/plumbing permits, and engineered snow-load trusses — see [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint), [Homes with Shops & RV Garages in Athol, Spirit Lake, Sagle & Sandpoint](${BASE_URL}/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho), and [Buying Land in North Idaho](${BASE_URL}/articles/buying-land-north-idaho-cost-per-acre-perc-power-access).
 
 Next step: [Contact Shirin](${BASE_URL}/contact) at ${PHONE_DISPLAY} to discuss Bonner County properties.`,
   },

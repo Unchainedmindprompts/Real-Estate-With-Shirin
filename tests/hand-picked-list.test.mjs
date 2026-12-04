@@ -20,8 +20,14 @@ const project = resolve(import.meta.dirname, '..')
 
 const EXACT_SEVEN_KEYS = ['name', 'email', 'phone', 'helpType', 'message', 'website', 'requestId']
 
-test('HandPickedListCard payload passes validateInquiry across all 4 variants with exact 7-key contract', () => {
-  const variants = ['rv-shop', 'adu-multigen', 'new-construction', 'senior-single-level']
+test('HandPickedListCard payload passes validateInquiry across all 5 variants with exact 7-key contract', () => {
+  const variants = [
+    'rv-shop',
+    'adu-multigen',
+    'new-construction',
+    'senior-single-level',
+    'barndominium',
+  ]
 
   for (const variant of variants) {
     const cfg = HAND_PICKED_CONFIGS[variant]
@@ -60,6 +66,30 @@ test('HandPickedListCard payload passes validateInquiry across all 4 variants wi
 
   assert.equal(HAND_PICKED_CONFIGS['rv-shop'].defaultBudget, '$700K–$1M')
   assert.equal(HAND_PICKED_CONFIGS['adu-multigen'].defaultBudget, '$700K–$1M')
+  assert.equal(HAND_PICKED_CONFIGS['barndominium'].defaultBudget, '$700K–$1M')
+
+  const barndoPayload = buildHandPickedInquiryPayload({
+    variant: 'barndominium',
+    sourcePath: '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint',
+    selectedChips: [
+      'Move-In-Ready Permitted Barndo / Shouse',
+      'Integrated 12–14 Ft RV / Boat / Shop Bay',
+    ],
+    budget: '$700K–$1M',
+    corridor: normalizeCorridor('Post Falls & Rathdrum'),
+    name: 'Alex & Dana',
+    email: 'alex@northidahotest.org',
+    phone: '',
+    note: '2,200 sq ft radiant single-level living + 40x60 shop bay',
+    website: '',
+    requestId: crypto.randomUUID(),
+  })
+  assert.ok(
+    barndoPayload.message.includes(
+      '[Hand-Picked MLS Match List Request — Barndominiums, Shouses & Barndo-Ready Acreage]',
+    ),
+  )
+  assert.ok(validateInquiry(barndoPayload) !== null)
 })
 
 test('HandPickedListCard email-only submission, zero-chip fallback, CRLF stripping, and honeypot rejection work cleanly', () => {

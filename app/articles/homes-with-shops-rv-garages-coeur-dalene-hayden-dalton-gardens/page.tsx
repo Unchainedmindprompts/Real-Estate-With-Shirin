@@ -1527,6 +1527,19 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                       </Link>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link
+                        href="/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint"
+                        className="block group"
+                      >
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Barndominiums &amp; Shop-Homes (“Shouses”)
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          Zero-result portal fix, snow loads, septic &amp; 50%+ loans
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/areas/coeur-dalene-idaho" className="block group">
                         <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                           Coeur d’Alene Real Estate Guide

@@ -11,6 +11,16 @@ export interface ArticleEntry {
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    "href": "/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint",
+    "title": "Barndominiums & Shop-Homes (\u201cShouses\u201d) in North Idaho: Why Portals Return Zero Results, Snow Loads, Septic & Lending Rules",
+    "excerpt": "Why Zillow and public MLS filters return 0 Idaho results for barndominiums and shouses, Idaho Code \u00a7 39-4116 ag-barn permit traps, Kootenai vs. Bonner snow loads (43\u2013150+ psf), 50%+ living ratio loans, and 444 active 1\u201320 acre parcels.",
+    "category": "Buyer Guides",
+    "rawCategory": "Barndominiums & Shop-Homes \u00b7 SRES\u00ae",
+    "readTime": "14 min read",
+    "date": "December 3, 2026",
+    "badge": "New \u2014 December 2026"
+  },
+  {
     "href": "/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden",
     "title": "Homes with ADUs, Guest Houses & In-Law Suites in Coeur d\u2019Alene, Post Falls & Hayden: 2026\u20132027 Zoning, Shop Apartments & the 10-Acre Septic Trap",
     "excerpt": "Why Zillow and public MLS checkboxes miss 80% of North Idaho ADU & shop-apartment homes, how Idaho\u2019s 2026 SB 1354 rewrote city ADU rules (1,000+ sq ft / 75% by right), why Rathdrum Prairie Aquifer septic requires 10 acres for an ALU, and SRES\u00ae zero-step casita checks.",

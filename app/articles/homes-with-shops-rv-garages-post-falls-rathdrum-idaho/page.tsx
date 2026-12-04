@@ -810,6 +810,19 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                       </Link>
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link
+                        href="/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint"
+                        className="block group"
+                      >
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Barndominiums &amp; Shop-Homes (“Shouses”)
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          Broken MLS filters, § 39-4116 permits, snow loads &amp; 50%+ loans
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/areas/post-falls-idaho/new-construction" className="block group">
                         <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
                           Post Falls New Construction Hub

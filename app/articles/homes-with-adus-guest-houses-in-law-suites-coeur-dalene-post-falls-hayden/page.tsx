@@ -1432,6 +1432,19 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
                     </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link
+                        href="/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint"
+                        className="block group"
+                      >
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Barndominiums &amp; Shop-Homes (“Shouses”)
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          Idaho Code § 39-4116 permits, snow loads &amp; radiant slabs
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link
                         href="/articles/55-plus-single-level-new-construction-post-falls-idaho"
                         className="block group"
                       >

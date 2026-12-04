@@ -112,6 +112,7 @@ export default function BonnerCountyAreaPage() {
             'Buying in Bonner County requires a sharper rural due-diligence checklist than suburban Kootenai County: legal easements, winter road plowing, well flow, septic perc, power runs, and wildfire insurance all need answers before closing.',
           ],
           marketLinks: [
+            { label: 'Barndominiums & Shop-Homes: Bonner BLP & Snow-Load Rules', href: '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint' },
             { label: 'Shops & RV Garages: Sagle, Sandpoint & Bonner BLP Rules', href: '/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho' },
             { label: 'Buying Land in North Idaho Guide', href: '/articles/buying-land-north-idaho-cost-per-acre-perc-power-access' },
             { label: 'Priest River Real Estate Guide', href: '/articles/priest-river-idaho-real-estate-guide' },

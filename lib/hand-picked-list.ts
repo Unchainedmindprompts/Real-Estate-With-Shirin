@@ -6,6 +6,7 @@ export type HandPickedVariant =
   | 'adu-multigen'
   | 'new-construction'
   | 'senior-single-level'
+  | 'barndominium'
 
 export const HAND_PICKED_BUDGETS = [
   'Under $500K',
@@ -98,6 +99,22 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
     ],
     defaultBudget: '$500K–$700K',
     notePlaceholder: 'e.g. Zero-step garage entry, close to Kootenai Health, or downsizing…',
+  },
+  barndominium: {
+    label: 'Barndominiums, Shouses & Barndo-Ready Acreage',
+    eyebrow: 'ZERO-RESULT PORTAL FIX · PRIVATE MLS REMARKS PULL',
+    headline: 'Want Shirin’s Hand-Picked List of Permitted North Idaho Barndominiums, Shouses & Barndo-Ready Land?',
+    subhead:
+      'Selecting “Barndominium” or “Shouse” on public portals returns 0 Idaho results because Coeur d’Alene MLS hides shop-homes inside agent remarks. Tap what you want below — Shirin will personally pull active permitted shouses and unrestricted 1–20 acre homesites.',
+    chips: [
+      'Move-In-Ready Permitted Barndo / Shouse',
+      'Integrated 12–14 Ft RV / Boat / Shop Bay',
+      'Single-Level Radiant-Floor Living (Zero Stairs)',
+      '1–20 Ac Unrestricted Land to Build',
+      'Conventional / Construction-Loan Eligible',
+    ],
+    defaultBudget: '$700K–$1M',
+    notePlaceholder: 'e.g. 2,000+ sq ft living + 40x60 shop, 2–5 flat acres near Rathdrum/Hayden, or timeline…',
   },
 }
 

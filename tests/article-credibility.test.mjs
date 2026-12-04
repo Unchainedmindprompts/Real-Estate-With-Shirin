@@ -17,8 +17,8 @@ function findHtmlFiles(dir, acc = []) {
   return acc
 }
 
-test('all 58 /articles/* source files and Markdown mirrors carry >= 2 https:// primary citations and zero gov/edu nofollow attributes', () => {
-  assert.ok(ARTICLES_INDEX.length >= 58, `expected >= 58 articles, found ${ARTICLES_INDEX.length}`)
+test('all 59+ /articles/* source files and Markdown mirrors carry >= 2 https:// primary citations and zero gov/edu nofollow attributes', () => {
+  assert.ok(ARTICLES_INDEX.length >= 59, `expected >= 59 articles, found ${ARTICLES_INDEX.length}`)
 
   for (const entry of ARTICLES_INDEX) {
     const slug = entry.href.replace(/^\/articles\//, '')
@@ -32,6 +32,15 @@ test('all 58 /articles/* source files and Markdown mirrors carry >= 2 https:// p
       /['"`]https?:\/\/(?:www\.)?legislature\.idaho\.gov\/?['"`]/i,
       `${pagePath} must cite a specific Idaho statute or bill URL rather than bare root legislature.idaho.gov`,
     )
+
+    // Barndominium & Shouse standing non-equestrian guardrail
+    if (slug === 'barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint') {
+      assert.doesNotMatch(
+        src,
+        /\b(?:horse|horses|equestrian|livestock)\b/i,
+        `${pagePath} must remain 100% focused on residential barndominiums, shouses, and RV/workshop homesites (no horse/equestrian/livestock positioning)`,
+      )
+    }
 
     // Timbered Ridge standing compliance guardrail
     if (slug === 'honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide') {
@@ -149,5 +158,5 @@ test('built .next/server/app Article JSON-LD graphs and /articles/ HTML satisfy 
     }
   }
 
-  assert.ok(articleNodes >= 60, `expected >= 60 compiled Article nodes across site, found ${articleNodes}`)
+  assert.ok(articleNodes >= 61, `expected >= 61 compiled Article nodes across site, found ${articleNodes}`)
 })

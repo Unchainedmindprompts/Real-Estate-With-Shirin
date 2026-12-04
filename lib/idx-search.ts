@@ -169,3 +169,28 @@ export const IDX_MULTIGEN_CANDIDATES_KOOTENAI =
   "&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=" +
   "&sortby=listings.price+ASC&rtype=grid" +
   `&display=${encodeURIComponent("Kootenai")}&pak=${encodeURIComponent("county:g40_c2mp0qu7")}`;
+
+// Verified live on shirinabplanalp.jacklinrealestate.com on 2026-12-03:
+// `Architectural Style=Barndominium` and `Architectural Style=Shouse` return 0
+// results in Kootenai County and Bonner County because Coeur d'Alene MLS (263-)
+// agents classify shop-homes under standard Single Family styles and describe
+// the post-frame/shouse build in remarks. Structured `Other Structures=Workshop`
+// + 1+ acre SFH + 1–20 acre Land (`types[]=5`) cleanly surface active workshop
+// homes and buildable residential barndominium homesites across both counties:
+export const IDX_WORKSHOP_HOMES_KOOTENAI =
+  "https://shirinabplanalp.jacklinrealestate.com/index.php?advanced=1&min=0&max=100000000&beds=0&baths=0&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57&minfootage=0&maxfootage=30000&minacres=0&maxacres=0&yearbuilt=0&maxyearbuilt=0&walkscore=0&sortby=listings.price+ASC&rtype=grid&keywords=Other%20Structures%3DWorkshop&display=Kootenai&pak=county%3Ag40_c2mp0qu7";
+
+export const IDX_WORKSHOP_HOMES_BONNER =
+  "https://shirinabplanalp.jacklinrealestate.com/index.php?advanced=1&min=0&max=100000000&beds=0&baths=0&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57&minfootage=0&maxfootage=30000&minacres=0&maxacres=0&yearbuilt=0&maxyearbuilt=0&walkscore=0&sortby=listings.price+ASC&rtype=grid&keywords=Other%20Structures%3DWorkshop&display=Bonner&pak=county%3Ag40_c2t4f8v8";
+
+export const IDX_ONE_ACRE_SFH_KOOTENAI =
+  "https://shirinabplanalp.jacklinrealestate.com/index.php?advanced=1&min=0&max=100000000&beds=0&baths=0&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57&minfootage=0&maxfootage=30000&minacres=1&maxacres=0&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=&sortby=listings.price+ASC&rtype=grid&display=Kootenai&pak=county%3Ag40_c2mp0qu7";
+
+export const IDX_ONE_ACRE_SFH_BONNER =
+  "https://shirinabplanalp.jacklinrealestate.com/index.php?advanced=1&min=0&max=100000000&beds=0&baths=0&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57&minfootage=0&maxfootage=30000&minacres=1&maxacres=0&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=&sortby=listings.price+ASC&rtype=grid&display=Bonner&pak=county%3Ag40_c2t4f8v8";
+
+export const IDX_BARNDO_LAND_KOOTENAI_1_TO_20_AC =
+  "https://shirinabplanalp.jacklinrealestate.com/index.php?advanced=1&min=0&max=100000000&beds=0&baths=0&types%5B%5D=5&statuses%5B%5D=0&statuses%5B%5D=57&minfootage=0&maxfootage=30000&minacres=1&maxacres=20&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=&sortby=listings.price+ASC&rtype=grid&display=Kootenai&pak=county%3Ag40_c2mp0qu7";
+
+export const IDX_BARNDO_LAND_BONNER_1_TO_20_AC =
+  "https://shirinabplanalp.jacklinrealestate.com/index.php?advanced=1&min=0&max=100000000&beds=0&baths=0&types%5B%5D=5&statuses%5B%5D=0&statuses%5B%5D=57&minfootage=0&maxfootage=30000&minacres=1&maxacres=20&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=&sortby=listings.price+ASC&rtype=grid&display=Bonner&pak=county%3Ag40_c2t4f8v8";

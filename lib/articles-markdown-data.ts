@@ -17,6 +17,103 @@ export interface ArticleMarkdownRecord {
 }
 
 export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
+  "barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint": {
+    "slug": "barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint",
+    "title": "Barndominiums & Shop-Homes (“Shouses”) in North Idaho: Why Portals Return Zero Results, Snow Loads, Septic & Lending Rules",
+    "excerpt": "Why Zillow and public MLS filters return 0 Idaho results for barndominiums and shouses, Idaho Code § 39-4116 ag-barn permit traps, Kootenai vs. Bonner snow loads (43–150+ psf), 50%+ living ratio loans, and 444 active 1–20 acre parcels.",
+    "category": "Barndominiums & Shop-Homes · SRES®",
+    "date": "December 3, 2026",
+    "publishedIso": "2026-12-03T20:45:00-08:00",
+    "modifiedIso": "2026-12-03T20:45:00-08:00",
+    "headings": [
+      "1. Why Zillow & Public IDX Return Zero Results for North Idaho Barndominiums & Shouses",
+      "2. Trap #1: The Unpermitted “Ag Pole-Barn Conversion” (Idaho Code § 39-4116 vs. Group R-3 Dwelling Permits)",
+      "3. Kootenai County vs. Bonner County Barndominium Permits & Snow-Load Matrix (43 psf to 150+ psf)",
+      "4. Financing & Appraising a Barndominium in North Idaho (The 50%+ Living-Space Rule & 80% LTV Construction Loans)",
+      "5. Why Slab-on-Grade Radiant Barndominiums Are Quietly Huge With 55+ & SRES® Buyers",
+      "Primary Sources, Statutory Citations & Scope"
+    ],
+    "paragraphs": [
+      "Every week, relocating buyers from Washington, California, Arizona, and Texas ask the same question: “Why can’t we find any barndominiums or shouses for sale in North Idaho on Zillow?” The properties exist — Post Falls is literally the corporate home of one of the Pacific Northwest’s largest engineered post-frame builders — yet public MLS architectural filters return zero Idaho matches . Even more important, buying an unpermitted “pole-barn conversion” or ordering a low-snow southern barndo kit can derail financing, insurance, and structural safety before your first winter.",
+      "On December 3, 2026 , we audited every public search filter on our BHHS Jacklin kvCORE IDX feed across Kootenai County ( Post Falls , Rathdrum , Hayden , and Coeur d’Alene ) and Bonner County ( Sandpoint and surrounding wooded acreage). What we uncovered explains why out-of-state buyers think North Idaho has zero shop-homes on the market:",
+      "Use these six verified kvCORE URLs to browse active North Idaho workshop homes, 1+ acre single-family resales, and 1–20 acre buildable barndominium homesites right now:",
+      "Before you fall in love with a glossy steel-sided “shop with living quarters” on 5 rural acres, check the building permit file on day one. Under Idaho Code § 39-4116 , Idaho exempts genuine agricultural storage structures from standard International Building Code requirements — but the statute explicitly excludes any building used for human habitation .",
+      "Every year in North Idaho, we spot resale listings where a previous owner pulled a low-cost agricultural or cold-storage pole-building permit, waited until final sign-off, and then framed an unpermitted 1,200-square-foot apartment inside one end of the shop. When a buyer tries to close on that property with a conventional mortgage, four red flags surface simultaneously:",
+      "1. Fire-Rated Vapor & Drywall Separation: Because a true shouse shares a roof with motor vehicles, fuel tanks, welders, and solvents, IRC Group R-3 residential code requires continuous 5/8-inch Type X fire-rated drywall on walls/ceilings separating the shop bay from living/sleeping rooms, tight carbon-monoxide/fume sealing, and a self-closing, tight-fitting solid-core or fire-rated passage door (never a hollow interior door or open loft balcony overlooking an active vehicle bay)."
+    ],
+    "faqs": [
+      {
+        "q": "Why do Zillow, Redfin, and North Idaho MLS portals show zero barndominiums for sale in Coeur d’Alene, Rathdrum, or Sandpoint?",
+        "a": "On our December 3, 2026 live audit of the BHHS Jacklin kvCORE IDX feed, selecting “Architectural Style = Barndominium” or “Architectural Style = Shouse” returned 0 active listings in Kootenai County and 0 in Bonner County — and typing “Barndominium” into the plain keyword box was ignored, dumping all 728 Kootenai single-family listings unfiltered. That happens because only neighboring Spokane WA MLS (84- prefix) routinely uses those two style checkboxes, while Coeur d’Alene MLS (263- Idaho) agents list post-frame homes and shouses under standard Ranch, Contemporary, or Custom single-family styles and write “barndominium,” “shouse,” or “post-frame shop home” inside agent remarks. Using structured “Other Structures = Workshop” filters (113 Kootenai and 57 Bonner homes) plus a custom backend MLS remarks search uncovers the real inventory."
+      },
+      {
+        "q": "Are barndominiums and shop-homes (“shouses”) legal to build in Kootenai County and Bonner County, Idaho?",
+        "a": "Yes — on unrestricted rural and acreage parcels outside subdivisions with restrictive HOA covenants, residential post-frame and steel-sided shop-homes are legal in both Kootenai County and Bonner County when permitted as residential dwellings. Under Idaho Code § 39-4116, Idaho’s agricultural building-code exemption explicitly excludes any structure used for human habitation. In unincorporated Kootenai County, a barndominium requires a full International Residential Code (IRC Group R-3) building permit, 24-inch frost-depth foundation design, fire separation between shop and living bays, and parcel-specific snow-load engineering. In unincorporated Bonner County, you must secure a Bonner County Building Location Permit (BLP), Panhandle Health District septic approval, and State of Idaho DOPL electrical, plumbing, and HVAC permits."
+      },
+      {
+        "q": "Can you convert an agricultural pole barn into a barndominium in North Idaho without a residential building permit?",
+        "a": "No — and unpermitted “ag-barn conversions” are the single biggest escrow killer in the North Idaho shop-home market. Under Idaho Code § 39-4116, an agricultural exempt permit applies strictly to non-habitable farm and implement storage. Converting part of an ag-exempt pole building into living quarters without a Group R-3 residential building permit, 5/8-inch Type X fire-rated drywall separation from fuel-vapor vehicle bays, egress windows, energy-code insulation, State DOPL trade finals, and a Panhandle Health District bedroom-rated septic permit creates an unpermitted dwelling that conventional lenders will not finance and insurers can refuse to cover."
+      },
+      {
+        "q": "What snow load do North Idaho barndominiums require, and why do online southern barndo kits fail?",
+        "a": "Most $29,000-to-$59,000 “barndominium shell kits” advertised online from Texas, Oklahoma, or Tennessee are engineered for 10-to-20 psf snow loads and high wind — not Inland Northwest wet snowpack. Per University of Idaho ground snow-load tables and county GIS maps, ground snow loads start near ~43 psf in Coeur d’Alene, jump to ~87 psf across Rathdrum, and climb from 70 psf to 150+ psf across Bonner County benches and Sandpoint foothills. Kootenai County mandates stamped structural engineering by an Idaho-licensed engineer above 70 psf. Even in unincorporated Bonner County (where the county issues a Building Location Permit rather than performing framing inspections), engineering trusses, columns, and foundations to your parcel’s exact snow load — and hiring an independent structural inspector — protects both roof integrity and future resale."
+      },
+      {
+        "q": "How do you finance a barndominium or shouse in North Idaho, and what is the 50% living-area rule?",
+        "a": "Conventional mortgage underwriters and rural construction-to-permanent lenders want the property to appraise as a primary single-family residence with an oversized garage/workshop — not a commercial warehouse with a studio apartment tucked in the corner. As a practical rule of thumb, keeping finished, heated residential living space at 50% or more of total under-roof square footage (for example, 2,200 sq ft of living quarters paired with a 2,000 sq ft RV/boat bay) on a permanent perimeter/slab foundation gives you the widest conventional 30-year fixed and 80% LTV construction-loan options. When buyers want a massive 3,600–4,800 sq ft shop paired with a modest 1,400 sq ft home, building a separate stick-frame primary residence plus a detached post-frame shop often appraises cleaner and unlocks better mortgage rates."
+      },
+      {
+        "q": "Why are single-level radiant-slab barndominiums becoming so popular with 55+ downsizers in North Idaho?",
+        "a": "As a certified Seniors Real Estate Specialist® (SRES®), I see more active 55+ couples choosing luxury single-level shouses every year for three practical winter reasons: (1) slab-on-grade construction eliminates exterior porch steps and interior basement stairs completely; (2) hydronic radiant tubing poured inside the insulated concrete slab keeps tile and luxury-vinyl floors evenly warm underfoot all winter with zero blowing dust; and (3) an integrated, heated 12-to-14-foot RV and wakeboat bay lets you walk straight from your kitchen mudroom into your Sprinter camper van or boat plugged into 50-amp shore power — never scraping ice or climbing a ladder in January."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Code § 39-4116 — Local Government Adoption & Enforcement of Building Codes: agricultural building exemption explicitly excludes any structure used for human habitation, requiring Group R-3 residential dwelling permits for barndominiums and shop-homes (checked December 2026)",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title39/T39CH41/SECT39-4116/"
+      },
+      {
+        "label": "University of Idaho — Ground Snow Loads for Idaho (2015 / current engineering reference): regional ground and roof snow-load tables spanning ~43 psf in Coeur d’Alene to 87 psf in Rathdrum and 70–150+ psf across Bonner County elevations (checked December 2026)",
+        "url": "https://www.lib.uidaho.edu/digital/idahosnow/GroundSnowLoadsforIdaho2015.pdf"
+      },
+      {
+        "label": "Kootenai County Community Development — Building Division Permits, 24-Inch Frost Depth & Parcel-Specific Snow-Load Engineering Standards (stamped structural engineering required above 70 psf; checked December 2026)",
+        "url": "https://www.kcgov.us/196/Community-Development"
+      },
+      {
+        "label": "Kootenai County Code (Title 8 Land Use & Building Regulations) — Residential Dwelling, Setback & Accessory Structure Standards in Unincorporated Kootenai County (checked December 2026)",
+        "url": "https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/overview"
+      },
+      {
+        "label": "Bonner County Planning Department — Building Location Permit (BLP) FAQ & Submittal Requirements (setback, floodplain, approach & fire-district review on structures over 400 sq ft in unincorporated Bonner County; checked December 2026)",
+        "url": "https://www.bonnercountyid.gov/frequently-asked-questions-1"
+      },
+      {
+        "label": "Bonner County Revised Code (Title 12 Land Use Regulations) — Rural & Agricultural/Forestry Residential Setback, Lot-Size & Floodplain Standards (checked December 2026)",
+        "url": "https://codelibrary.amlegal.com/codes/bonnercountyid/latest/overview"
+      },
+      {
+        "label": "State of Idaho Division of Occupational and Professional Licenses (DOPL) — Statewide Electrical, Plumbing & HVAC Permitting and Inspection Authority for Residential Shop-Homes (checked December 2026)",
+        "url": "https://dopl.idaho.gov/"
+      },
+      {
+        "label": "Panhandle Health District — Septic Permits & Records (bedroom-rated subsurface sewage disposal permits, 100% replacement reserve drainfields, and 5-acre / 10-acre Spokane Valley–Rathdrum Prairie Aquifer density rules; checked December 2026)",
+        "url": "https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+      },
+      {
+        "label": "Idaho Department of Environmental Quality (DEQ) — Spokane Valley–Rathdrum Prairie Sole-Source Aquifer Groundwater Protection Boundary (checked December 2026)",
+        "url": "https://www.deq.idaho.gov/water-quality/groundwater/rathdrum-prairie-aquifer/"
+      },
+      {
+        "label": "Steel Structures America (Post Falls, Idaho — Corporate HQ at 3635 E. Covington Ave & Design Center at 7728 Corn Maze Way): engineered Northwest post-frame residential shop-homes and custom RV/workshop structures (checked December 2026)",
+        "url": "https://www.steelstructuresamerica.com/"
+      },
+      {
+        "label": "Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX live filter audit (checked December 3, 2026): Architectural Style=Barndominium and Shouse return 0 results in Kootenai & Bonner Counties, while Other Structures=Workshop returns 113 Kootenai SFH ($399K+) & 57 Bonner SFH ($468K+) alongside 444 active 1–20 acre land parcels",
+        "url": "https://shirinabplanalp.jacklinrealestate.com/index.php?advanced=1&min=0&max=100000000&beds=0&baths=0&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57&minfootage=0&maxfootage=30000&minacres=0&maxacres=0&yearbuilt=0&maxyearbuilt=0&walkscore=0&sortby=listings.price+ASC&rtype=grid&keywords=Other%20Structures%3DWorkshop&display=Kootenai&pak=county%3Ag40_c2mp0qu7"
+      }
+    ]
+  },
   "homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden": {
     "slug": "homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden",
     "title": "Homes with ADUs, Guest Houses & In-Law Suites in Coeur d’Alene, Post Falls & Hayden: 2026–2027 Zoning, Shop Apartments & the 10-Acre Septic Trap",
