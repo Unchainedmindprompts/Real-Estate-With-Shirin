@@ -24,12 +24,18 @@ export interface HandPickedListCardProps {
   variant: HandPickedVariant
   sourcePath: string
   defaultArea?: string
+  eyebrowOverride?: string
+  headlineOverride?: string
+  subheadOverride?: string
 }
 
 export default function HandPickedListCard({
   variant,
   sourcePath,
   defaultArea,
+  eyebrowOverride,
+  headlineOverride,
+  subheadOverride,
 }: HandPickedListCardProps) {
   const uid = useId()
   const config = HAND_PICKED_CONFIGS[variant]
@@ -168,7 +174,7 @@ export default function HandPickedListCard({
           </div>
           <div className="min-w-0">
             <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E2B872] truncate">
-              {config.eyebrow}
+              {eyebrowOverride ?? config.eyebrow}
             </p>
             <p className="font-cormorant text-xl sm:text-[22px] text-[#FAF7F1] font-semibold leading-tight mt-0.5">
               {AGENT_NAME} <span className="text-[#E2B872] font-normal">· REALTOR®, SRES®</span>
@@ -193,10 +199,10 @@ export default function HandPickedListCard({
           id={`${uid}-heading`}
           className="font-cormorant text-2xl sm:text-[31px] text-[#1C1A17] font-semibold leading-[1.14] mb-2.5"
         >
-          {config.headline}
+          {headlineOverride ?? config.headline}
         </h3>
         <p className="font-dm-sans text-sm sm:text-[15px] text-[#5C5650] leading-relaxed mb-6">
-          {config.subhead}
+          {subheadOverride ?? config.subhead}
         </p>
 
         {status === 'accepted' ? (

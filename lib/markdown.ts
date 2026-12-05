@@ -27,6 +27,11 @@ import { ARTICLES_INDEX } from './articles-index.ts'
 import { ARTICLE_MARKDOWN_DATA } from './articles-markdown-data.ts'
 import { IDX_NEW_CONSTRUCTION_POST_FALLS, IDX_SEARCH_BY_AREA } from './idx-search.ts'
 import { POST_FALLS_COMMUNITIES, POST_FALLS_SAMPLE_HOMES } from './post-falls-new-construction.ts'
+import {
+  RV_DIRECTORY_FAQS,
+  RV_DIRECTORY_SOURCES,
+  RV_GARAGE_DIRECTORY_ENTRIES,
+} from './rv-garage-directory.ts'
 import { videos } from './videos.ts'
 
 const NON_NEGOTIATED_EXT =
@@ -175,6 +180,79 @@ function renderPostFallsNewConstructionMarkdown(): string {
   )
 }
 
+function renderRvGarageDirectoryMarkdown(): string {
+  const canonicalUrl = `${BASE_URL}/rv-garage-directory`
+  const lines: string[] = [
+    '# North Idaho Verified RV Garage & Shop Directory (2026 Door, Depth & Sprinter Fit Specs)',
+    '',
+    `Curated by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & SRES® (${LICENSE_LABEL}) with ${BROKERAGE_NAME} (${BROKERAGE_ADDRESS_LINE} · Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}).`,
+    '',
+    'Filterable engineering and fit-test directory covering **Active Verified** tape-measured RV-shop listings, **Builder / Coming Soon** RV-bay floor plans, and **Subdivision & Municipal Code Benchmarks** across Hayden, Post Falls, Rathdrum, Dalton Gardens, Coeur d’Alene, and Sandpoint.',
+    '',
+    '## Summary Table (All 10 Verified Entries)',
+    '',
+    '| Folio | Entry | City | Tier | Door Class | Max Depth Class | Verification |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
+    ...RV_GARAGE_DIRECTORY_ENTRIES.map(
+      (e) =>
+        `| **${e.folio}** | ${e.title} | ${e.city} | ${e.tierBadgeLabel} | ${e.maxDoorHeightFt} ft | ~${e.maxBayDepthFt} ft | ${e.verificationStamp} |`,
+    ),
+    '',
+    '## Detailed Entry Specifications & Fit-Test Verdicts',
+    '',
+  ]
+
+  for (const e of RV_GARAGE_DIRECTORY_ENTRIES) {
+    lines.push(`### Folio ${e.folio} — ${e.title} (${e.city}, ID)`, '')
+    lines.push(`- **Subtitle:** ${e.subtitle}`)
+    lines.push(`- **Tier & Basis:** ${e.tierBadgeLabel} (${e.measurementBasis})`)
+    lines.push(`- **Price / Market Context:** ${e.priceContext}`)
+    lines.push(`- **Garage Bay L × W × Ceiling:** ${e.bayDimensions}`)
+    lines.push(`- **Door Opening & Track Clearance:** ${e.doorOpening}`)
+    lines.push(`- **Sprinter / Boat / Coach Verdict:** ${e.sprinterFitVerdict}`)
+    lines.push(`- **Shore Power, HVAC & Water:** ${e.utilities}`)
+    lines.push(`- **Lot, Sewer/Septic & HOA/Permit Rules:** ${e.lotAndHoaNotes}`)
+    lines.push(`- **Verification Stamp:** ${e.verificationStamp}`)
+    if (e.courtesyAttribution) {
+      lines.push(`- **MLS Courtesy Attribution:** ${e.courtesyAttribution}`)
+    }
+    if (e.video) {
+      lines.push(
+        `- **On-Site Video Walkthrough (${e.video.durationLabel}):** [Watch on YouTube](${e.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${e.video.slug})`,
+      )
+    }
+    lines.push(`- **Live MLS / Property Link:** [${e.idxLabel}](${e.idxHref})`)
+    lines.push(`- **Companion Buyer Guide:** [${e.guideLabel}](${BASE_URL}${e.guideHref})`, '')
+  }
+
+  lines.push('## Frequently Asked Questions', '')
+  for (const faq of RV_DIRECTORY_FAQS) {
+    lines.push(`### ${faq.q}`, '', faq.a, '')
+  }
+
+  lines.push('## Primary Sources & Statutory Citations', '')
+  for (const s of RV_DIRECTORY_SOURCES) {
+    lines.push(`- [${s.label}](${s.url})`)
+  }
+  lines.push(
+    '',
+    '---',
+    `Next steps: [Request custom Coeur d’Alene MLS RV-bay alerts or Visit #1 builder registration with ${AGENT_NAME}](${BASE_URL}/contact) · Direct: ${PHONE_DISPLAY} (${PHONE}) · Email: ${EMAIL}. ${BHHS_FRANCHISEE_DISCLOSURE}`,
+  )
+
+  return frontmatter(
+    {
+      title:
+        'North Idaho Verified RV Garage & Shop Directory (2026 Door, Depth & Sprinter Fit Specs) | Shirin Abplanalp',
+      description:
+        'Filter 10 verified North Idaho RV-garage homes, builder shop-lot series, and non-HOA shop corridors across Hayden, Post Falls, Rathdrum, Dalton Gardens, Coeur d’Alene, and Sandpoint.',
+      canonical_url: canonicalUrl,
+      author: AGENT_NAME,
+    },
+    lines.join('\n'),
+  )
+}
+
 function renderVideosMarkdown(): string {
   const canonicalUrl = `${BASE_URL}/videos`
   const lines: string[] = [
@@ -205,7 +283,7 @@ function renderVideosMarkdown(): string {
 
   lines.push(
     '---',
-    `Want a private, unedited video walkthrough of a specific North Idaho home, street, or RV shop bay? [Contact ${AGENT_NAME}](${BASE_URL}/contact) at ${PHONE_DISPLAY} (${PHONE}) or subscribe on YouTube at [${YOUTUBE_HANDLE}](${YOUTUBE_URL}).`,
+    `Want a private, unedited video walkthrough of a specific North Idaho home, street, or RV shop bay? Filter all 10 verified benchmarks in the [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory), [Contact ${AGENT_NAME}](${BASE_URL}/contact) at ${PHONE_DISPLAY} (${PHONE}), or subscribe on YouTube at [${YOUTUBE_HANDLE}](${YOUTUBE_URL}).`,
   )
 
   return frontmatter(
@@ -355,6 +433,7 @@ ${SERVICE_AREA_LINKS.map((s) => `- [${s.label}](${BASE_URL}${s.href})`).join('\n
 - Concise LLM guide & agent instructions: ${BASE_URL}/llms.txt
 - Comprehensive LLM reference: ${BASE_URL}/llms-full.txt
 - Capability descriptor: ${BASE_URL}/.well-known/agent.json
+- Verified RV Garage & Shop Directory: ${BASE_URL}/rv-garage-directory
 - North Idaho Video Tours: ${BASE_URL}/videos
 - About Shirin: ${BASE_URL}/about
 - Contact (phone or email inquiry): ${BASE_URL}/contact
@@ -461,6 +540,7 @@ Buying in Kootenai or Bonner County involves variables that rarely show up in po
 ## Useful Buyer Starting Points
 
 - Live MLS search: ${KVCORE_URL}
+- Verified RV Garage & Shop Directory: ${BASE_URL}/rv-garage-directory
 - Post Falls new construction hub: ${BASE_URL}/areas/post-falls-idaho/new-construction
 - Out-of-state buying step-by-step: ${BASE_URL}/articles/buying-north-idaho-home-from-out-of-state
 - Contact Shirin: ${BASE_URL}/contact (${PHONE_DISPLAY})`,
@@ -734,6 +814,14 @@ export function renderMarkdownForPath(rawPathname: string): {
     if (pathname === '/index') pathname = '/'
   }
 
+  if (pathname === '/rv-garage-directory') {
+    return {
+      status: 200,
+      canonicalUrl: `${BASE_URL}/rv-garage-directory`,
+      body: renderRvGarageDirectoryMarkdown(),
+    }
+  }
+
   if (pathname === '/videos') {
     return {
       status: 200,
@@ -801,6 +889,7 @@ The requested path (\`${rawPathname}\`) does not exist on **${BRAND_NAME}** (${B
 - **XML Sitemap (all active canonical URLs):** ${BASE_URL}/sitemap.xml
 - **Homepage:** ${BASE_URL}
 - **Post Falls, Idaho REALTOR® Hub:** ${BASE_URL}/post-falls-realtor
+- **Verified RV Garage & Shop Directory:** ${BASE_URL}/rv-garage-directory
 - **Buying in North Idaho:** ${BASE_URL}/buyers
 - **New Construction Homes in Post Falls, Idaho:** ${BASE_URL}/areas/post-falls-idaho/new-construction
 - **North Idaho Research Library (${ARTICLES_INDEX.length} guides):** ${BASE_URL}/articles

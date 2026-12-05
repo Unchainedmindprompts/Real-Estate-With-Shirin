@@ -1314,6 +1314,18 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                     </p>
                   </Link>
                 </div>
+                <div className="mt-4 pt-4 border-t border-[#E8DDD0] flex flex-wrap items-center justify-between gap-3">
+                  <p className="font-dm-sans text-xs text-[#5C5650]">
+                    Filter both tape-measured Wyoming Estates RV shops alongside 8 other North Idaho
+                    builder &amp; corridor benchmarks in one interactive index:
+                  </p>
+                  <Link
+                    href="/rv-garage-directory"
+                    className="inline-flex items-center font-dm-sans text-xs font-semibold uppercase tracking-wider text-[#1C1A17] bg-[#C4842A] hover:bg-[#D39337] px-4 py-2 rounded-sm transition-colors"
+                  >
+                    Open Verified RV Garage Directory →
+                  </Link>
+                </div>
               </div>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

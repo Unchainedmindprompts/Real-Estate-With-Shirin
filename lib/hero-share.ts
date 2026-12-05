@@ -32,7 +32,7 @@ export function heroMetadata(path: string, title: string, description: string, c
     description,
     alternates: { canonical: BASE_URL + path },
     openGraph: {
-      title, description, url: shareOrigin + path, siteName: BRAND_NAME,
+      title, description, url: BASE_URL + path, siteName: BRAND_NAME,
       type: 'website', locale: 'en_US', images: [image],
     },
     twitter: { card: 'summary_large_image', title, description, images: [image] },

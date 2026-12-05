@@ -8,9 +8,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/audit-schema-ids.mjs && node scripts/audit-graph-invariants.mjs",
+    "postbuild": "node scripts/audit-schema-ids.mjs && node scripts/audit-graph-invariants.mjs && node scripts/audit-kodecite-site.mjs",
     "audit:schema": "node scripts/audit-schema-ids.mjs",
     "audit:graph": "node scripts/audit-graph-invariants.mjs",
+    "audit:kodecite": "node scripts/audit-kodecite-site.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "validate:source": "node scripts/validate-source-assets.mjs",

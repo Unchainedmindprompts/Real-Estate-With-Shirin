@@ -1170,6 +1170,12 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                   >
                     Request Your Custom Barndo &amp; Land Search →
                   </Link>
+                  <Link
+                    href="/rv-garage-directory"
+                    className="inline-block text-center border border-[#C4842A] text-[#E2B872] hover:bg-[#2C2A27] font-dm-sans font-semibold text-sm py-3 px-5 transition-colors"
+                  >
+                    Open Verified RV Garage Directory →
+                  </Link>
                   <a
                     href={IDX_WORKSHOP_HOMES_KOOTENAI}
                     target="_blank"

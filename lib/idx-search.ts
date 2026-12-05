@@ -194,3 +194,15 @@ export const IDX_BARNDO_LAND_KOOTENAI_1_TO_20_AC =
 
 export const IDX_BARNDO_LAND_BONNER_1_TO_20_AC =
   "https://shirinabplanalp.jacklinrealestate.com/index.php?advanced=1&min=0&max=100000000&beds=0&baths=0&types%5B%5D=5&statuses%5B%5D=0&statuses%5B%5D=57&minfootage=0&maxfootage=30000&minacres=1&maxacres=20&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=&sortby=listings.price+ASC&rtype=grid&display=Bonner&pak=county%3Ag40_c2t4f8v8";
+
+// Verified live on shirinabplanalp.jacklinrealestate.com on 2026-12-05:
+// Dalton Gardens City (`pak=city:g30_c2kzwc6z`) Active (`0`) + Coming Soon (`57`)
+// Single-Family (`types[]=1`) returns 6 live listings ($799,000–$1,500,000).
+export const IDX_SHOP_LOT_CANDIDATES_DALTON_GARDENS =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0&maxacres=0" +
+  "&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Dalton Gardens")}&pak=${encodeURIComponent("city:g30_c2kzwc6z")}`;

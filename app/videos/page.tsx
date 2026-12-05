@@ -132,6 +132,17 @@ export default function VideosPage() {
               Subscribe on YouTube ({YOUTUBE_HANDLE}) ↗
             </a>
             <Link
+              href="/rv-garage-directory"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-colors hover:border-[#C4842A] rounded-sm"
+              style={{
+                borderColor: 'rgba(196, 132, 42, 0.65)',
+                color: '#FAF7F1',
+                fontFamily: "'DM Sans', system-ui, sans-serif",
+              }}
+            >
+              Filter Verified RV Garage Directory →
+            </Link>
+            <Link
               href="/buyers"
               className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-colors hover:border-[#C4842A] rounded-sm"
               style={{
