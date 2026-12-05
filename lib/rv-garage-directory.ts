@@ -22,6 +22,7 @@ export type DirectoryCity =
   | 'Post Falls'
   | 'Rathdrum'
   | "Coeur d'Alene"
+  | 'Kootenai County'
   | 'Sandpoint'
 
 export type RigBadgeStatus = 'pass' | 'warn' | 'no'
@@ -105,6 +106,16 @@ export const DIRECTORY_CITIES: readonly DirectoryCity[] = [
   'Post Falls',
   'Rathdrum',
   "Coeur d'Alene",
+  'Kootenai County',
+  'Sandpoint',
+] as const
+
+export const TOWN_CHEAT_SHEET_CITIES: readonly DirectoryCity[] = [
+  'Hayden',
+  'Dalton Gardens',
+  'Post Falls',
+  'Rathdrum',
+  "Coeur d'Alene",
   'Sandpoint',
 ] as const
 
@@ -117,6 +128,7 @@ export const RIG_FILTER_OPTIONS: readonly { key: RigFilterKey; label: string }[]
 
 const video11059 = getVideoBySlug('11059-armonia-way-hayden-35ft-rv-shop-tour')!
 const video11033 = getVideoBySlug('11033-armonia-way-hayden-rv-garage-tour')!
+const video25817 = getVideoBySlug('25817-dickens-rd-north-idaho-barndominium-rv-shop-tour')!
 
 export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
   {
@@ -282,6 +294,98 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens#wyoming-estates-fit-test',
     guideLabel: 'Compare 11059 vs. 11033',
   },
+  {
+    id: '25817-dickens-rd-bunco-ranch',
+    title: '25817 N. Dickens Rd · Bunco Ranch',
+    subtitle: 'Custom 5.08-Acre Barndominium + 2,300+ Sq Ft Pull-Through Heated RV Shop',
+    city: 'Kootenai County',
+    placeKey: 'kootenai',
+    streetAddress: '25817 N. Dickens Rd',
+    postalCode: '83801',
+    priceLabel: '$998,000',
+    mlsNumber: 'MLS #26-10504',
+    homeSummary: '2,422 sq ft living · 3 bd / 3 ba + loft · 5.08 wooded ac',
+    verificationStamp: 'Sprinter Fit-Tested: Dec 5, 2026',
+    clearDepthStat: { value: '2,300+ sf', sub: 'Pull-through shop (MLS)' },
+    clearWidthStat: { value: 'Sprinter Tested', sub: 'Diagonal indoor park' },
+    doorHeightStat: { value: '14’ 0"', sub: '14’×14’ + 10’×14’ + 8’×8’' },
+    powerClimateStat: { value: '50A + Gas Heat', sub: 'Modine Hot Dawg' },
+    fitsRigs: ['sprinter', 'wakeboat', 'fifth-wheel'],
+    rigBadges: [
+      { status: 'pass', label: '✓ 24’2" Sprinter + Rack (Diagonal Indoor Park)' },
+      { status: 'pass', label: '✓ Wakeboat + Trailer (Pull-Through)' },
+      { status: 'pass', label: '✓ 14’×14’ Door (5th-Wheel / Class A Height)' },
+    ],
+    oneLineTakeaway:
+      '2,300+ sq ft (MLS spec · physical Sprinter fit-test) drywall-finished pull-through shop w/ 14’×14’, 10’×14’ & rear 8’×8’ doors — plus 2,422 sq ft custom living (50%+ lending ratio).',
+    expandedDetails: [
+      {
+        label: 'Lot & Living',
+        text: '5.08 wooded acres in Bunco Ranch (Northern Kootenai County) w/ paved drive, wrap-around covered timber porch & 2,422 sq ft custom home (vaulted great room, wood stove, quartz kitchen, central A/C, upper loft).',
+      },
+      {
+        label: 'Power & HVAC',
+        text: 'Verified 50-amp RV power service, ceiling-hung Modine Hot Dawg gas unit heater, high-lift door tracks & LED bay lighting (no interior water spigot observed).',
+      },
+      {
+        label: 'Measurement Note',
+        text: '2,300+ sq ft shop is MLS-published spec (exact wall-to-wall interior inches not tape-measured on site); physically fit-tested Dec 5, 2026 parking our 24’2" Sprinter 170 EXT diagonally indoors with massive clearance to spare.',
+      },
+    ],
+    courtesyAttribution:
+      'Listing courtesy of Brad Jordan & Kaitlyn Jordan, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-10504).',
+    photos: [
+      {
+        src: '/images/dickens-barndo-fit-test/25817-dickens-barndominium-exterior-sprinter-hero.webp',
+        alt: '25817 N. Dickens Rd custom North Idaho barndominium on 5.08 wooded acres in Bunco Ranch with wrap-around timber porch and 24 ft 2 in Sprinter 170 EXT on site',
+        caption: '5.08 wooded acres · 2,422 sq ft custom living + 2,300+ sq ft pull-through RV shop',
+        width: 2400,
+        height: 1350,
+      },
+      {
+        src: '/images/dickens-barndo-fit-test/25817-dickens-sprinter-inside-2300sqft-heated-shop.webp',
+        alt: '24 ft 2 in high-roof Mercedes-Benz Sprinter 170 EXT parked diagonally inside the 2,300+ sq ft drywall-finished heated pull-through shop at 25817 N. Dickens Rd',
+        caption: '24’2" Sprinter 170 EXT parked diagonally inside 2,300+ sq ft heated shop',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/dickens-barndo-fit-test/25817-dickens-shirin-14ft-rv-door-sprinter-fit-test.webp',
+        alt: 'Shirin Abplanalp at the 14 ft by 14 ft insulated overhead RV door at 25817 N. Dickens Rd with the Sprinter 170 EXT inside',
+        caption: '14’×14’ primary RV bay door + high-lift tracks (Class A / 5th-wheel height)',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/dickens-barndo-fit-test/25817-dickens-outside-14x14-10x14-shop-doors.webp',
+        alt: 'Exterior view of the 14x14 and 10x14 insulated steel roll-up shop doors and paved apron at 25817 N. Dickens Rd',
+        caption: '14’×14’ + 10’×14’ front insulated steel roll-up doors (+ rear 8’×8’ pull-through)',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/dickens-barndo-fit-test/25817-dickens-modine-gas-unit-shop-heater.webp',
+        alt: 'Ceiling-hung Modine Hot Dawg gas unit heater mounted inside the finished RV shop bay at 25817 N. Dickens Rd',
+        caption: 'Verified ceiling-hung Modine Hot Dawg gas unit heater & 50A RV power service',
+        width: 1920,
+        height: 1280,
+      },
+    ],
+    video: {
+      slug: video25817.slug,
+      embedUrl: video25817.embedUrl,
+      watchUrl: video25817.contentUrl,
+      thumbnail: video25817.thumbnail,
+      title: video25817.title,
+      durationLabel: '31s · 1080p Tour',
+    },
+    idxHref:
+      'https://shirinabplanalp.jacklinrealestate.com/property/263-2610504-25817-n-dickens-rd-athol-ID-83801',
+    idxLabel: 'View Live MLS Listing ($998K)',
+    guideHref:
+      '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint#dickens-barndominium-fit-test',
+    guideLabel: 'Barndominium Fit-Test Case Study',
+  },
 ] as const
 
 export const RV_TOWN_CHEAT_SHEETS: readonly RvTownCheatSheet[] = [
@@ -403,6 +507,11 @@ export const RV_DIRECTORY_FAQS = [
 ] as const
 
 export const RV_DIRECTORY_SOURCES = [
+  {
+    label:
+      'On-Site Physical 24 ft 2 in Sprinter 170 EXT Fit Test — 25817 N. Dickens Rd, Bunco Ranch, Northern Kootenai County, ID (MLS #26-10504, Active $998,000 · 2,422 sq ft living + 2,300+ sq ft pull-through heated RV shop on 5.08 acres; listing courtesy of Brad Jordan & Kaitlyn Jordan, Berkshire Hathaway HomeServices Jacklin Real Estate; verified December 5, 2026)',
+    url: 'https://shirinabplanalp.jacklinrealestate.com/property/263-2610504-25817-n-dickens-rd-athol-ID-83801',
+  },
   {
     label:
       'On-Site Tape-Measure & 24 ft 2 in Sprinter 170 EXT Fit Test — 11059 N. Armonia Way (MLS #26-9005, Active $1,460,000) & 11033 N. Armonia Way (MLS #26-11002, Active $1,440,000), Wyoming Estates, Hayden, ID (built by West Cliff Homes; listings courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate; field-tested Dec 1, 2026, MLS status checked Dec 5, 2026)',

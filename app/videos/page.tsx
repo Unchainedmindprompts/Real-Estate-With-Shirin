@@ -113,9 +113,10 @@ export default function VideosPage() {
               color: '#E8DDD0',
             }}
           >
-            Real-world architectural tours, tape-measured detached RV shop fit tests, and neighborhood
-            walkthroughs across Hayden, Post Falls, and Coeur d&apos;Alene &mdash; filmed for local and
-            out-of-state buyers who want the real dimensions before booking a flight.
+            Real-world architectural tours, tape-measured RV shop &amp; 5-acre barndominium fit tests,
+            and neighborhood walkthroughs across Hayden, Post Falls, Kootenai County, and Coeur
+            d&apos;Alene &mdash; filmed for local and out-of-state buyers who want the real dimensions
+            before booking a flight.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a

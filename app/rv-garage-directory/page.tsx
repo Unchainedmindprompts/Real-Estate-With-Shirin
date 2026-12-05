@@ -78,6 +78,7 @@ export const metadata: Metadata = {
 
 const video11059 = getVideoBySlug('11059-armonia-way-hayden-35ft-rv-shop-tour')!
 const video11033 = getVideoBySlug('11033-armonia-way-hayden-rv-garage-tour')!
+const video25817 = getVideoBySlug('25817-dickens-rd-north-idaho-barndominium-rv-shop-tour')!
 
 const collectionPageSchema = {
   '@type': 'CollectionPage',
@@ -100,6 +101,7 @@ const collectionPageSchema = {
   hasPart: [
     { '@id': `${PAGE_URL}#video-11059-armonia` },
     { '@id': `${PAGE_URL}#video-11033-armonia` },
+    { '@id': `${PAGE_URL}#video-25817-dickens` },
   ],
   primaryImageOfPage: {
     '@type': 'ImageObject',
@@ -275,6 +277,24 @@ const directoryVideoNodes = [
     embedUrl: video11033.embedUrl,
     url: `${PAGE_URL}#11033-armonia-way-wyoming-estates`,
     transcript: video11033.transcript,
+    isPartOf: { '@id': `${PAGE_URL}#webpage` },
+    creator: AGENT_AUTHOR_STUB,
+    author: AGENT_AUTHOR_STUB,
+    publisher: BRAND_PUBLISHER_STUB,
+    inLanguage: 'en-US',
+  },
+  {
+    '@type': 'VideoObject',
+    '@id': `${PAGE_URL}#video-25817-dickens`,
+    name: video25817.title,
+    description: video25817.description,
+    thumbnailUrl: `${BASE_URL}${video25817.thumbnail}`,
+    uploadDate: video25817.publishedAt,
+    duration: video25817.duration,
+    contentUrl: video25817.contentUrl,
+    embedUrl: video25817.embedUrl,
+    url: `${PAGE_URL}#25817-dickens-rd-bunco-ranch`,
+    transcript: video25817.transcript,
     isPartOf: { '@id': `${PAGE_URL}#webpage` },
     creator: AGENT_AUTHOR_STUB,
     author: AGENT_AUTHOR_STUB,
@@ -530,7 +550,9 @@ export default function RvGarageDirectoryPage() {
             Direct: {PHONE_DISPLAY}; Email: {EMAIL}). Active tape-measured Hayden listings (11059 N.
             Armonia Way, MLS #26-9005, and 11033 N. Armonia Way, MLS #26-11002) are built by West
             Cliff Homes and listed courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices
-            Jacklin Real Estate. All prices, statuses, municipal lot-coverage rules, and builder
+            Jacklin Real Estate; active Bunco Ranch barndominium listing 25817 N. Dickens Rd (MLS
+            #26-10504) is listed courtesy of Brad Jordan &amp; Kaitlyn Jordan, Berkshire Hathaway
+            HomeServices Jacklin Real Estate. All prices, statuses, municipal lot-coverage rules, and builder
             specifications reflect point-in-time verification as dated on each card, are subject to
             change or prior sale without notice, and must be independently verified by the buyer
             during inspection and contract review. Browsing this directory or requesting a custom

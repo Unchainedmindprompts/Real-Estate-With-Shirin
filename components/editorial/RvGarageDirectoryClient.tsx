@@ -324,6 +324,7 @@ export default function RvGarageDirectoryClient({
 
   const filteredTowns = townCheatSheets.filter((town) => {
     if (rigFilter !== 'all' && !town.fitsRigs.includes(rigFilter)) return false
+    if (cityFilter === 'Kootenai County') return town.city !== 'Sandpoint'
     if (cityFilter !== 'all' && town.city !== cityFilter) return false
     return true
   })
@@ -365,7 +366,7 @@ export default function RvGarageDirectoryClient({
             htmlFor={citySelectId}
             className="font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#66605A]"
           >
-            Town
+            Location
           </label>
           <select
             id={citySelectId}
@@ -373,7 +374,7 @@ export default function RvGarageDirectoryClient({
             onChange={(e) => setCityFilter(e.target.value as 'all' | DirectoryCity)}
             className="rounded-sm border border-[#D8CCB8] bg-white px-3 py-2 font-dm-sans text-xs font-semibold text-[#1C1A17] focus:outline-none focus:border-[#8B5416]"
           >
-            <option value="all">All 6 Towns</option>
+            <option value="all">All North Idaho</option>
             {DIRECTORY_CITIES.map((city) => (
               <option key={city} value={city}>
                 {city}
@@ -393,25 +394,25 @@ export default function RvGarageDirectoryClient({
         </div>
       </div>
 
-      {/* Section A — On-Site Tape-Measured Homes */}
+      {/* Section A — On-Site Sprinter Fit-Tested & Measured Homes */}
       <section aria-labelledby="measured-homes-heading" className="space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2
             id="measured-homes-heading"
             className="font-cormorant text-2xl sm:text-3xl text-[#1C1A17] font-semibold"
           >
-            On-Site Tape-Measured Homes ({filteredHomes.length})
+            On-Site Sprinter Fit-Tested &amp; Measured Homes ({filteredHomes.length})
           </h2>
           <p className="font-dm-sans text-xs text-[#66605A]">
-            Personally measured drywall-to-door w/ 24’2” Sprinter 170 EXT
+            Personally verified on site w/ 24’2” Mercedes-Benz Sprinter 170 EXT
           </p>
         </div>
 
         {filteredHomes.length === 0 ? (
           <div className="p-5 rounded-sm border border-[#D8CCB8] bg-[#FAF7F1] flex flex-wrap items-center justify-between gap-3">
             <p className="font-dm-sans text-sm text-[#3E3934]">
-              Today’s 2 field-measured Hayden listings have 12’0” doors — see the matching town
-              pockets below or{' '}
+              Today’s 3 field-tested homes are in Hayden and Northern Kootenai County — see the
+              matching town pockets below or{' '}
               <a
                 href="#rv-alert-signup"
                 className="font-semibold text-[#8B5416] underline underline-offset-4"

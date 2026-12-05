@@ -97,20 +97,31 @@ test('llms.txt, llms-full.txt, next.config.ts rewrites, proxy.ts, and /privacy m
   assert.match(privacy, /Coeur d’Alene Multiple Listing Service/)
 })
 
-test('videos library and /videos.md + Hayden RV-shop Markdown mirrors expose indexable YouTube tours and transcripts', () => {
-  assert.ok(videos.length >= 2, `expected >= 2 videos, found ${videos.length}`)
+test('videos library and /videos.md + Hayden RV-shop & Barndominium Markdown mirrors expose indexable YouTube tours and transcripts', () => {
+  assert.ok(videos.length >= 3, `expected >= 3 videos, found ${videos.length}`)
+  const v25817 = videos.find((v) => v.slug === '25817-dickens-rd-north-idaho-barndominium-rv-shop-tour')
   const v11059 = videos.find((v) => v.slug === '11059-armonia-way-hayden-35ft-rv-shop-tour')
   const v11033 = videos.find((v) => v.slug === '11033-armonia-way-hayden-rv-garage-tour')
-  assert.ok(v11059 && v11033, 'expected both 11059 and 11033 Armonia Way video entries')
+  assert.ok(v25817 && v11059 && v11033, 'expected Dickens Rd + 11059 & 11033 Armonia Way video entries')
   assert.doesNotMatch(v11033.transcript, /waterfall/i, '11033 transcript must not claim waterfall island')
 
   const videosMd = renderMarkdownForPath('/videos.md')
   assert.equal(videosMd.status, 200)
+  assert.match(videosMd.body, /gt3Q8gIIlDY/)
   assert.match(videosMd.body, /2ye-tc9Ty-M/)
   assert.match(videosMd.body, /FQptYFsoqtY/)
   assert.match(videosMd.body, /@ThisIsNorthIdaho/)
+  assert.match(videosMd.body, /Brad Jordan & Kaitlyn Jordan/)
   assert.match(videosMd.body, /Jennifer Mandel/)
   assert.doesNotMatch(videosMd.body, /noindex/i)
+
+  const barndoGuideMd = renderMarkdownForPath(
+    '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint.md',
+  )
+  assert.equal(barndoGuideMd.status, 200)
+  assert.match(barndoGuideMd.body, /## On-Site Video Walkthroughs/)
+  assert.match(barndoGuideMd.body, /gt3Q8gIIlDY/)
+  assert.match(barndoGuideMd.body, /Brad Jordan & Kaitlyn Jordan/)
 
   const haydenGuideMd = renderMarkdownForPath(
     '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens.md',

@@ -28,6 +28,30 @@ export type Video = {
 
 export const videos: Video[] = [
   {
+    slug: '25817-dickens-rd-north-idaho-barndominium-rv-shop-tour',
+    title: 'North Idaho Barndominium + 2,300 Sq Ft Heated RV Shop Fit-Test (24-Ft Sprinter Inside!) | N. Idaho',
+    description:
+      'Take a 31-second on-site walkthrough and physical Sprinter fit test of 25817 N. Dickens Rd in Bunco Ranch, Northern Kootenai County, Idaho (MLS #26-10504 · Active at $998,000 · 2,422 sq ft custom residential living · 3 bed / 3 bath + upper flex loft on 5.08 wooded acres), featuring an integrated 2,300+ sq ft drywall-finished pull-through heated RV shop with 14×14, 10×14, and rear 8×8 insulated roll-up doors, high-lift tracks, 50-amp RV power, and a ceiling-hung Modine Hot Dawg gas unit heater — shown with a 24 ft 2 in high-roof Mercedes-Benz Sprinter 170 EXT parked diagonally indoors with massive clearance to spare. Listing courtesy of Brad Jordan & Kaitlyn Jordan, Berkshire Hathaway HomeServices Jacklin Real Estate.',
+    contentUrl: 'https://www.youtube.com/watch?v=gt3Q8gIIlDY',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/gt3Q8gIIlDY?rel=0',
+    thumbnail: '/images/dickens-barndo-fit-test/25817-dickens-shirin-14ft-rv-door-sprinter-fit-test.webp',
+    publishedAt: '2026-12-05T11:55:00-08:00',
+    duration: 'PT31S',
+    guideHref:
+      '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint#dickens-barndominium-fit-test',
+    guideLabel: 'Read Full North Idaho Barndominium Fit-Test Guide',
+    listingHref:
+      'https://shirinabplanalp.jacklinrealestate.com/property/263-2610504-25817-n-dickens-rd-athol-ID-83801',
+    listingLabel: 'View 25817 N. Dickens Rd on MLS ($998,000)',
+    courtesyNote:
+      'Listing courtesy of Brad Jordan & Kaitlyn Jordan, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-10504).',
+    transcript: [
+      '[00:00–00:08] Paved driveway approach and exterior reveal of 25817 N. Dickens Rd in Bunco Ranch (Northern Kootenai County, ID · MLS #26-10504 · $998,000) on 5.08 timbered acres, highlighting the wrap-around covered timber porch, 2,422 sq ft custom residential home (50%+ living-to-shop ratio for residential mortgage underwriting), and integrated 2,300+ sq ft drywall-finished RV/workshop wing framed with 14×14 and 10×14 front insulated steel roll-up doors.',
+      '[00:08–00:19] On-site physical fit test with Shirin Abplanalp at the 14 ft × 14 ft overhead RV door and inside the 2,300+ sq ft (MLS spec) pull-through shop bay: a 24 ft 2 in high-roof Mercedes-Benz Sprinter 170 EXT (with rooftop A/C, solar array, and rear hitch rack) parks diagonally indoors beneath high-lift door tracks, LED bay lighting, 50-amp RV shore-power service, a ceiling-hung Modine Hot Dawg gas unit heater, and a rear 8×8 pull-through roll-up door.',
+      '[00:19–00:31] Interior residential tour of the 3-bedroom, 3-bath custom living wing featuring a two-story vaulted tongue-and-groove great room with wood stove, chef’s quartz island kitchen, central air conditioning, and upper flex loft with custom iron railing overlooking the living area.',
+    ].join('\n\n'),
+  },
+  {
     slug: '11059-armonia-way-hayden-35ft-rv-shop-tour',
     title: '11059 N. Armonia Way (Hayden, ID) — New Construction Home + 35-Foot Heated RV Shop Tour',
     description:
