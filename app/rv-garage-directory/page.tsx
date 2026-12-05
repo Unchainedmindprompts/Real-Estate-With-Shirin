@@ -14,16 +14,13 @@ import {
   BROKERAGE_PHONE_DISPLAY,
   EMAIL,
   LICENSE_LABEL,
-  LICENSE_SHORT_LABEL,
   PHONE_DISPLAY,
-  PHONE_HREF,
-  YOUTUBE_HANDLE,
-  YOUTUBE_URL,
 } from '@/lib/business'
 import {
   RV_DIRECTORY_FAQS,
   RV_DIRECTORY_SOURCES,
-  RV_GARAGE_DIRECTORY_ENTRIES,
+  RV_MEASURED_HOMES,
+  RV_TOWN_CHEAT_SHEETS,
 } from '@/lib/rv-garage-directory'
 import {
   AGENT_AUTHOR_STUB,
@@ -46,7 +43,7 @@ const OG_IMAGE_URL = `${BASE_URL}/images/hayden-rv-fit-test/wyoming-estates-35ft
 const PAGE_TITLE =
   'North Idaho Verified RV Garage & Shop Directory (2026 Door, Depth & Sprinter Fit Specs) | Shirin Abplanalp'
 const PAGE_DESCRIPTION =
-  'Filter 10 verified North Idaho RV-garage homes, builder shop-lot series, and non-HOA shop corridors across Hayden, Post Falls, Rathdrum, Dalton Gardens, Coeur d’Alene, and Sandpoint — with real tape-measured interior depth, 12-ft vs. 14-ft door heights, and 50A shore-power notes.'
+  'Real drywall-to-door tape measurements on active North Idaho RV-shop homes plus a 6-town buyer cheat sheet across Hayden, Dalton Gardens, Post Falls, Rathdrum, Coeur d’Alene, and Sandpoint.'
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -139,10 +136,6 @@ const collectionPageSchema = {
       name: 'Monogram Homes',
     },
     {
-      '@type': 'HomeAndConstructionBusiness',
-      name: 'Timbered Ridge Homes',
-    },
-    {
       '@type': 'Legislation',
       name: 'Idaho Code § 54-2053 — Real Estate Advertising & Brokerage Attribution',
       legislationIdentifier: 'Idaho Code § 54-2053',
@@ -199,44 +192,57 @@ const directoryServiceSchema = {
   areaServed: MARKET_AREA_SERVED,
 }
 
+const allDirectoryListItems = [
+  ...RV_MEASURED_HOMES.map((home) => ({
+    id: home.id,
+    name: home.title,
+  })),
+  ...RV_TOWN_CHEAT_SHEETS.map((town) => ({
+    id: town.id,
+    name: `${town.city} RV Garage & Detached Shop Corridor`,
+  })),
+]
+
 const directoryItemListSchema = {
   '@type': 'ItemList',
   '@id': `${PAGE_URL}#directory-list`,
   name: 'North Idaho Verified RV Garage & Shop Directory Entries',
-  numberOfItems: RV_GARAGE_DIRECTORY_ENTRIES.length,
+  numberOfItems: allDirectoryListItems.length,
   itemListOrder: 'https://schema.org/ItemListOrderAscending',
-  itemListElement: RV_GARAGE_DIRECTORY_ENTRIES.map((entry, idx) => ({
+  itemListElement: allDirectoryListItems.map((entry, idx) => ({
     '@type': 'ListItem',
     position: idx + 1,
-    name: entry.title,
+    name: entry.name,
     item: { '@id': `${PAGE_URL}#entry-${entry.id}` },
   })),
 }
 
-const directoryEntryPlaceNodes = RV_GARAGE_DIRECTORY_ENTRIES.map((entry) => {
-  const node: Record<string, unknown> = {
-    '@type': 'Place',
-    '@id': `${PAGE_URL}#entry-${entry.id}`,
-    name: entry.title,
-    description: `${entry.subtitle} — ${entry.bayDimensions} · ${entry.doorOpening}`,
-    url: `${PAGE_URL}#${entry.id}`,
-    containedInPlace: placeStub(entry.placeKey),
-  }
-  if (entry.streetAddress && entry.postalCode) {
-    node.address = {
-      '@type': 'PostalAddress',
-      streetAddress: entry.streetAddress,
-      addressLocality: entry.city,
-      addressRegion: 'ID',
-      postalCode: entry.postalCode,
-      addressCountry: 'US',
-    }
-  }
-  if (entry.photos && entry.photos.length > 0) {
-    node.image = `${BASE_URL}${entry.photos[0].src}`
-  }
-  return node
-})
+const measuredHomePlaceNodes = RV_MEASURED_HOMES.map((home) => ({
+  '@type': 'Place',
+  '@id': `${PAGE_URL}#entry-${home.id}`,
+  name: home.title,
+  description: `${home.subtitle} — ${home.clearDepthStat.value} clear depth × ${home.clearWidthStat.value} clear width × ${home.doorHeightStat.value} door (${home.powerClimateStat.value}). ${home.oneLineTakeaway}`,
+  url: `${PAGE_URL}#${home.id}`,
+  containedInPlace: placeStub(home.placeKey),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: home.streetAddress,
+    addressLocality: home.city,
+    addressRegion: 'ID',
+    postalCode: home.postalCode,
+    addressCountry: 'US',
+  },
+  image: `${BASE_URL}${home.photos[0].src}`,
+}))
+
+const townCorridorPlaceNodes = RV_TOWN_CHEAT_SHEETS.map((town) => ({
+  '@type': 'Place',
+  '@id': `${PAGE_URL}#entry-${town.id}`,
+  name: `${town.city} RV Garage & Detached Shop Corridor`,
+  description: `${town.typicalSetup} · ${town.whereToLook} · ${town.watchOutFor}`,
+  url: `${PAGE_URL}#${town.id}`,
+  containedInPlace: placeStub(town.placeKey),
+}))
 
 const directoryVideoNodes = [
   {
@@ -314,7 +320,8 @@ export default function RvGarageDirectoryPage() {
               collectionPageSchema,
               directoryServiceSchema,
               directoryItemListSchema,
-              ...directoryEntryPlaceNodes,
+              ...measuredHomePlaceNodes,
+              ...townCorridorPlaceNodes,
               ...directoryVideoNodes,
               breadcrumbSchema,
               faqSchema,
@@ -323,12 +330,12 @@ export default function RvGarageDirectoryPage() {
         }}
       />
 
-      {/* Full-Bleed Architectural Field-Test Hero */}
+      {/* Tightened Field-Test Hero */}
       <section
         className="w-full bg-[#14231B] pt-[84px]"
         aria-labelledby="rv-directory-hero-title"
       >
-        <div className="relative w-full aspect-[2816/2005] max-h-[640px] overflow-hidden bg-[#14231B]">
+        <div className="relative w-full aspect-[2816/2005] max-h-[440px] overflow-hidden bg-[#14231B]">
           <Image
             src="/images/hayden-rv-fit-test/wyoming-estates-35ft-heated-rv-shop-hayden.webp"
             alt="Shirin Abplanalp inside the tape-measured 35-foot-deep heated RV shop at 11059 N. Armonia Way in Hayden, Idaho with a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked completely inside"
@@ -340,39 +347,31 @@ export default function RvGarageDirectoryPage() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#14231B] via-[#14231B]/25 to-transparent"
+            className="absolute inset-0 bg-gradient-to-t from-[#14231B] via-[#14231B]/20 to-transparent"
           />
         </div>
 
         <div className="bg-[#14231B] border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-6 py-8 md:py-10">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <nav
-                className="text-[11px] uppercase tracking-[0.16em] font-dm-sans flex flex-wrap items-center gap-2"
-                style={{ color: 'rgba(250, 247, 241, 0.78)' }}
-                aria-label="Breadcrumb"
-              >
-                <Link href="/" className="hover:text-[#E2B872] transition-colors">
-                  Home
-                </Link>
-                <span aria-hidden="true">·</span>
-                <Link href="/buyers" className="hover:text-[#E2B872] transition-colors">
-                  Buyers
-                </Link>
-                <span aria-hidden="true">·</span>
-                <span style={{ color: '#FAF7F1' }}>Verified RV Garage &amp; Shop Directory</span>
-              </nav>
-              <span
-                className="text-[11px] uppercase tracking-[0.16em] font-dm-sans"
-                style={{ color: '#E2B872' }}
-              >
-                10 Verified North Idaho Benchmarks · Checked Dec 5, 2026
-              </span>
-            </div>
+          <div className="max-w-6xl mx-auto px-6 py-6 md:py-8">
+            <nav
+              className="text-[11px] uppercase tracking-[0.16em] font-dm-sans flex flex-wrap items-center gap-2 mb-3"
+              style={{ color: 'rgba(250, 247, 241, 0.78)' }}
+              aria-label="Breadcrumb"
+            >
+              <Link href="/" className="hover:text-[#E2B872] transition-colors">
+                Home
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/buyers" className="hover:text-[#E2B872] transition-colors">
+                Buyers
+              </Link>
+              <span aria-hidden="true">·</span>
+              <span style={{ color: '#FAF7F1' }}>Verified RV Garage &amp; Shop Directory</span>
+            </nav>
 
             <h1
               id="rv-directory-hero-title"
-              className="font-cormorant text-3xl sm:text-5xl lg:text-[54px] leading-[1.06] font-medium mb-4"
+              className="font-cormorant text-3xl sm:text-5xl lg:text-[52px] leading-[1.06] font-medium mb-3"
               style={{ color: '#FAF7F1' }}
             >
               North Idaho Verified{' '}
@@ -383,138 +382,26 @@ export default function RvGarageDirectoryPage() {
             </h1>
 
             <p
-              className="text-sm md:text-base font-dm-sans max-w-4xl leading-relaxed mb-6"
+              className="text-sm md:text-base font-dm-sans max-w-3xl leading-relaxed"
               style={{ color: 'rgba(250, 247, 241, 0.88)' }}
             >
-              Listing portals quote exterior slab footprints (<em>“20×30 shop”</em>) instead of
-              usable drywall-to-door interior depth and fail to filter 12-ft vs. 14-ft overhead
-              doors. Filter Shirin’s curated field index across{' '}
-              <strong style={{ color: '#FAF7F1' }}>
-                Hayden, Post Falls, Rathdrum, Dalton Gardens, Coeur d’Alene, and Sandpoint
-              </strong>{' '}
-              by inventory tier, door clearance, bay depth, and 50-amp shore power.
+              Real drywall-to-door tape measurements on active RV-shop homes, plus where to hunt by
+              town across North Idaho.
             </p>
-
-            <div className="flex flex-wrap items-center gap-3.5">
-              <a
-                href="#directory-filter-deck"
-                className="inline-flex items-center justify-center bg-[#C4842A] hover:bg-[#D39337] text-[#1C1A17] font-dm-sans text-xs font-semibold uppercase tracking-[0.14em] px-5 py-3 rounded-sm transition-colors"
-              >
-                Filter All 10 RV-Bay Entries ↓
-              </a>
-              <a
-                href="#rv-alert-signup"
-                className="inline-flex items-center justify-center border border-[#E2B872]/55 hover:border-[#E2B872] text-[#FAF7F1] font-dm-sans text-xs font-semibold uppercase tracking-[0.14em] px-5 py-3 rounded-sm transition-colors"
-              >
-                Get Custom RV-Bay MLS Alerts ↓
-              </a>
-              <a
-                href={YOUTUBE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-dm-sans text-xs font-semibold text-[#E2B872] hover:underline ml-1"
-              >
-                Watch Fit Tests on YouTube ({YOUTUBE_HANDLE}) ↗
-              </a>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 4-Stat Engineering & Rig Clearance Strip */}
-      <section className="bg-[#1C1A17] py-7 border-b border-[#2C2A27]">
+      {/* 1-Row Rig Picker + Measured Homes + 6-Town Grid */}
+      <section
+        id="directory-filter-deck"
+        className="scroll-mt-24 bg-[#F0E9DC] py-10 md:py-12 border-b border-[#E2D8C6]"
+      >
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="text-center">
-              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">3 Tiers</p>
-              <p className="font-dm-sans text-xs text-[#C4BDB4] mt-1 uppercase tracking-wide">
-                Active · Builder · Corridor
-              </p>
-              <p className="font-dm-sans text-xs text-[#9AA3AF] mt-0.5">
-                2 On-Site Tested · 4 Builder · 4 Benchmarks
-              </p>
-            </div>
-            <div className="text-center">
-              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">12’0” vs. 14’0”</p>
-              <p className="font-dm-sans text-xs text-[#C4BDB4] mt-1 uppercase tracking-wide">
-                Door Clearance Split
-              </p>
-              <p className="font-dm-sans text-xs text-[#9AA3AF] mt-0.5">
-                Sprinter / Boat vs. Class A / 5th-Wheel
-              </p>
-            </div>
-            <div className="text-center">
-              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">35’0” vs. 26’5”</p>
-              <p className="font-dm-sans text-xs text-[#C4BDB4] mt-1 uppercase tracking-wide">
-                Drywall-to-Door Reality
-              </p>
-              <p className="font-dm-sans text-xs text-[#9AA3AF] mt-0.5">
-                Why Nominal “30-Ft” Callouts Mislead
-              </p>
-            </div>
-            <div className="text-center">
-              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">6 Corridors</p>
-              <p className="font-dm-sans text-xs text-[#C4BDB4] mt-1 uppercase tracking-wide">
-                Kootenai &amp; Bonner Coverage
-              </p>
-              <p className="font-dm-sans text-xs text-[#9AA3AF] mt-0.5">
-                Hayden · PF · Rathdrum · Dalton · CdA · Sandpoint
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How Measurement Tiers Work + Advisor Band */}
-      <section className="bg-[#F5EFE6] py-10 border-b border-[#E5DCCB]">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-            <div className="lg:col-span-2">
-              <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#8B5416] mb-2">
-                Honest Measurement Methodology · Zero Guesswork
-              </p>
-              <p className="font-dm-sans text-[15px] text-[#3E3934] leading-relaxed">
-                Every entry below declares its exact measurement basis up front:{' '}
-                <strong>Tier 1 (Active Verified)</strong> listings were personally tape-measured
-                drywall-to-door and fit-tested on site with our{' '}
-                <strong>24 ft 2 in Mercedes-Benz Sprinter 170 EXT 3500</strong>;{' '}
-                <strong>Tier 2 (Builder / Coming Soon)</strong> documents published Post Falls,
-                Rathdrum, and Hayden builder floor plans where Shirin registers and verifies clear
-                door upgrades prior to Visit #1; and{' '}
-                <strong>Tier 3 (Subdivision &amp; Municipal Reference)</strong> maps North Idaho’s
-                premier shop corridors alongside live MLS search feeds.
-              </p>
-            </div>
-            <div className="bg-[#FAF7F1] border border-[#DCD2C2] rounded-sm p-4 flex items-center gap-3.5">
-              <Image
-                src="/images/shirin-headshot-studio.webp"
-                alt="Shirin Abplanalp, licensed REALTOR and SRES at BHHS Jacklin Real Estate"
-                width={52}
-                height={52}
-                sizes="52px"
-                className="w-13 h-13 rounded-full object-cover shrink-0"
-              />
-              <div>
-                <p className="font-dm-sans text-sm font-semibold text-[#1C1A17]">{AGENT_NAME}</p>
-                <p className="font-dm-sans text-xs text-[#66605A]">
-                  REALTOR® &amp; SRES® · {LICENSE_SHORT_LABEL}
-                </p>
-                <a
-                  href={PHONE_HREF}
-                  className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
-                >
-                  Direct / Text: {PHONE_DISPLAY}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive Filter Deck + 10 Directory Entries */}
-      <section id="directory-filter-deck" className="scroll-mt-24 bg-[#F0E9DC] py-14 border-b border-[#E2D8C6]">
-        <div className="max-w-6xl mx-auto px-6">
-          <RvGarageDirectoryClient entries={RV_GARAGE_DIRECTORY_ENTRIES} />
+          <RvGarageDirectoryClient
+            measuredHomes={RV_MEASURED_HOMES}
+            townCheatSheets={RV_TOWN_CHEAT_SHEETS}
+          />
         </div>
       </section>
 
@@ -640,16 +527,16 @@ export default function RvGarageDirectoryPage() {
             <strong className="text-[#1C1A17]">MLS, Builder &amp; Brokerage Disclosures:</strong>{' '}
             Curated by {AGENT_NAME} ({LICENSE_LABEL}, {AGENT_DESIGNATION_FULL}) with{' '}
             {BROKERAGE_NAME}, {BROKERAGE_ADDRESS_LINE} (Brokerage Office: {BROKERAGE_PHONE_DISPLAY};
-            Direct: {PHONE_DISPLAY}; Email: {EMAIL}). Active MLS listings in Tier 1 (11059 N.
+            Direct: {PHONE_DISPLAY}; Email: {EMAIL}). Active tape-measured Hayden listings (11059 N.
             Armonia Way, MLS #26-9005, and 11033 N. Armonia Way, MLS #26-11002) are built by West
             Cliff Homes and listed courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices
-            Jacklin Real Estate. All prices, incentives, statuses, municipal lot-coverage rules, and
-            builder specifications reflect point-in-time verification as dated on each card, are
-            subject to change or prior sale without notice, and must be independently verified by
-            the buyer during inspection and contract review. Browsing this directory or requesting a
-            custom MLS list initiates a human conversation and does not establish an Idaho brokerage
-            agency relationship (Idaho Code § 54-2085) until a written representation agreement is
-            signed. {BHHS_FRANCHISEE_DISCLOSURE}
+            Jacklin Real Estate. All prices, statuses, municipal lot-coverage rules, and builder
+            specifications reflect point-in-time verification as dated on each card, are subject to
+            change or prior sale without notice, and must be independently verified by the buyer
+            during inspection and contract review. Browsing this directory or requesting a custom
+            MLS list initiates a human conversation and does not establish an Idaho brokerage agency
+            relationship (Idaho Code § 54-2085) until a written representation agreement is signed.{' '}
+            {BHHS_FRANCHISEE_DISCLOSURE}
           </p>
         </div>
       </section>

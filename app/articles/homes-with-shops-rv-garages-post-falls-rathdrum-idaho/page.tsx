@@ -670,8 +670,8 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                 </div>
                 <div className="mt-4 pt-4 border-t border-[#E8DDD0] flex flex-wrap items-center justify-between gap-3">
                   <p className="font-dm-sans text-xs text-[#5C5650]">
-                    Want to filter all 10 verified North Idaho RV-bay homes, builder shop lots, and
-                    corridors by door height (12’ vs. 14’) and bay depth?
+                    Want to filter Shirin’s tape-measured North Idaho RV-shop homes and 6-town shop
+                    cheat sheets by rig size (Sprinter, wakeboat, or 5th-wheel)?
                   </p>
                   <Link
                     href="/rv-garage-directory"

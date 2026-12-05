@@ -30,7 +30,8 @@ import { POST_FALLS_COMMUNITIES, POST_FALLS_SAMPLE_HOMES } from './post-falls-ne
 import {
   RV_DIRECTORY_FAQS,
   RV_DIRECTORY_SOURCES,
-  RV_GARAGE_DIRECTORY_ENTRIES,
+  RV_MEASURED_HOMES,
+  RV_TOWN_CHEAT_SHEETS,
 } from './rv-garage-directory.ts'
 import { videos } from './videos.ts'
 
@@ -187,43 +188,50 @@ function renderRvGarageDirectoryMarkdown(): string {
     '',
     `Curated by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & SRES® (${LICENSE_LABEL}) with ${BROKERAGE_NAME} (${BROKERAGE_ADDRESS_LINE} · Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}).`,
     '',
-    'Filterable engineering and fit-test directory covering **Active Verified** tape-measured RV-shop listings, **Builder / Coming Soon** RV-bay floor plans, and **Subdivision & Municipal Code Benchmarks** across Hayden, Post Falls, Rathdrum, Dalton Gardens, Coeur d’Alene, and Sandpoint.',
+    'Real drywall-to-door tape measurements on active RV-shop homes, plus a 6-town cheat sheet across Hayden, Dalton Gardens, Post Falls, Rathdrum, Coeur d’Alene, and Sandpoint.',
     '',
-    '## Summary Table (All 10 Verified Entries)',
+    '## Active On-Site Tape-Measured Homes',
     '',
-    '| Folio | Entry | City | Tier | Door Class | Max Depth Class | Verification |',
+    '| Home | City | Price | Clear Depth | Clear Width | Door Height | Power & Climate |',
     '| --- | --- | --- | --- | --- | --- | --- |',
-    ...RV_GARAGE_DIRECTORY_ENTRIES.map(
-      (e) =>
-        `| **${e.folio}** | ${e.title} | ${e.city} | ${e.tierBadgeLabel} | ${e.maxDoorHeightFt} ft | ~${e.maxBayDepthFt} ft | ${e.verificationStamp} |`,
+    ...RV_MEASURED_HOMES.map(
+      (h) =>
+        `| **${h.title}** (${h.mlsNumber}) | ${h.city} | ${h.priceLabel} | ${h.clearDepthStat.value} (${h.clearDepthStat.sub}) | ${h.clearWidthStat.value} | ${h.doorHeightStat.value} | ${h.powerClimateStat.value} |`,
     ),
-    '',
-    '## Detailed Entry Specifications & Fit-Test Verdicts',
     '',
   ]
 
-  for (const e of RV_GARAGE_DIRECTORY_ENTRIES) {
-    lines.push(`### Folio ${e.folio} — ${e.title} (${e.city}, ID)`, '')
-    lines.push(`- **Subtitle:** ${e.subtitle}`)
-    lines.push(`- **Tier & Basis:** ${e.tierBadgeLabel} (${e.measurementBasis})`)
-    lines.push(`- **Price / Market Context:** ${e.priceContext}`)
-    lines.push(`- **Garage Bay L × W × Ceiling:** ${e.bayDimensions}`)
-    lines.push(`- **Door Opening & Track Clearance:** ${e.doorOpening}`)
-    lines.push(`- **Sprinter / Boat / Coach Verdict:** ${e.sprinterFitVerdict}`)
-    lines.push(`- **Shore Power, HVAC & Water:** ${e.utilities}`)
-    lines.push(`- **Lot, Sewer/Septic & HOA/Permit Rules:** ${e.lotAndHoaNotes}`)
-    lines.push(`- **Verification Stamp:** ${e.verificationStamp}`)
-    if (e.courtesyAttribution) {
-      lines.push(`- **MLS Courtesy Attribution:** ${e.courtesyAttribution}`)
+  for (const h of RV_MEASURED_HOMES) {
+    lines.push(`### ${h.title} (${h.city}, ID · ${h.priceLabel} · ${h.mlsNumber})`, '')
+    lines.push(`- **Subtitle:** ${h.subtitle} (${h.homeSummary})`)
+    lines.push(`- **Verification:** ${h.verificationStamp}`)
+    lines.push(
+      `- **Measured Clear Specs:** ${h.clearDepthStat.value} clear depth (${h.clearDepthStat.sub}) × ${h.clearWidthStat.value} clear width (${h.clearWidthStat.sub}) × ${h.doorHeightStat.value} door (${h.doorHeightStat.sub}) · ${h.powerClimateStat.value}`,
+    )
+    lines.push(`- **Rig Fit Summary:** ${h.rigBadges.map((b) => b.label).join(' · ')}`)
+    lines.push(`- **Takeaway:** ${h.oneLineTakeaway}`)
+    for (const detail of h.expandedDetails) {
+      lines.push(`- **${detail.label}:** ${detail.text}`)
     }
-    if (e.video) {
-      lines.push(
-        `- **On-Site Video Walkthrough (${e.video.durationLabel}):** [Watch on YouTube](${e.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${e.video.slug})`,
-      )
-    }
-    lines.push(`- **Live MLS / Property Link:** [${e.idxLabel}](${e.idxHref})`)
-    lines.push(`- **Companion Buyer Guide:** [${e.guideLabel}](${BASE_URL}${e.guideHref})`, '')
+    lines.push(`- **MLS Courtesy Attribution:** ${h.courtesyAttribution}`)
+    lines.push(
+      `- **On-Site Video Walkthrough (${h.video.durationLabel}):** [Watch on YouTube](${h.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${h.video.slug})`,
+    )
+    lines.push(`- **Live MLS Listing:** [${h.idxLabel}](${h.idxHref})`)
+    lines.push(`- **Companion Buyer Guide:** [${h.guideLabel}](${BASE_URL}${h.guideHref})`, '')
   }
+
+  lines.push(
+    '## Where to Hunt by Town (6 North Idaho Corridors)',
+    '',
+    '| Town | Typical Setup | Where to Look | Local Rule / Watch-Out | Live MLS Search |',
+    '| --- | --- | --- | --- | --- |',
+    ...RV_TOWN_CHEAT_SHEETS.map(
+      (t) =>
+        `| **${t.city}** (${t.verificationStamp}) | ${t.typicalSetup} | ${t.whereToLook} | ${t.watchOutFor} | [${t.idxLabel}](${t.idxHref}) |`,
+    ),
+    '',
+  )
 
   lines.push('## Frequently Asked Questions', '')
   for (const faq of RV_DIRECTORY_FAQS) {
@@ -245,7 +253,7 @@ function renderRvGarageDirectoryMarkdown(): string {
       title:
         'North Idaho Verified RV Garage & Shop Directory (2026 Door, Depth & Sprinter Fit Specs) | Shirin Abplanalp',
       description:
-        'Filter 10 verified North Idaho RV-garage homes, builder shop-lot series, and non-HOA shop corridors across Hayden, Post Falls, Rathdrum, Dalton Gardens, Coeur d’Alene, and Sandpoint.',
+        'Real drywall-to-door tape measurements on active North Idaho RV-shop homes plus a 6-town buyer cheat sheet across Hayden, Dalton Gardens, Post Falls, Rathdrum, Coeur d’Alene, and Sandpoint.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -283,7 +291,7 @@ function renderVideosMarkdown(): string {
 
   lines.push(
     '---',
-    `Want a private, unedited video walkthrough of a specific North Idaho home, street, or RV shop bay? Filter all 10 verified benchmarks in the [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory), [Contact ${AGENT_NAME}](${BASE_URL}/contact) at ${PHONE_DISPLAY} (${PHONE}), or subscribe on YouTube at [${YOUTUBE_HANDLE}](${YOUTUBE_URL}).`,
+    `Want a private, unedited video walkthrough of a specific North Idaho home, street, or RV shop bay? Filter tape-measured RV-shop homes and 6-town shop cheat sheets in the [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory), [Contact ${AGENT_NAME}](${BASE_URL}/contact) at ${PHONE_DISPLAY} (${PHONE}), or subscribe on YouTube at [${YOUTUBE_HANDLE}](${YOUTUBE_URL}).`,
   )
 
   return frontmatter(

@@ -38,7 +38,7 @@ Reach for **Real Estate With Shirin** when a buyer, seller, or relocating househ
 
 - [Homepage](https://www.realestatewithshirin.com/)
 - [Post Falls, Idaho REALTOR® — Buyer, Seller & New Construction Agent](https://www.realestatewithshirin.com/post-falls-realtor)
-- [North Idaho Verified RV Garage & Shop Directory (10 Door, Depth & Fit-Test Benchmarks)](https://www.realestatewithshirin.com/rv-garage-directory)
+- [North Idaho Verified RV Garage & Shop Directory (Tape-Measured RV Bays & 6-Town Shop Cheat Sheet)](https://www.realestatewithshirin.com/rv-garage-directory)
 - [North Idaho Real Estate & RV-Shop Video Tours](https://www.realestatewithshirin.com/videos)
 - [About Shirin Abplanalp](https://www.realestatewithshirin.com/about)
 - [Buying in North Idaho](https://www.realestatewithshirin.com/buyers)
@@ -167,22 +167,27 @@ Builder sales representatives inside Post Falls model homes represent the seller
 
 ---
 
-## North Idaho Verified RV Garage & Shop Directory (10 Benchmarks)
+## North Idaho Verified RV Garage & Shop Directory (On-Site Tape-Measured Homes + 6-Town Cheat Sheet)
 
 Canonical page: https://www.realestatewithshirin.com/rv-garage-directory (Markdown mirror: https://www.realestatewithshirin.com/rv-garage-directory.md)
 
-| Folio | Entry | City | Tier | Door Class | Max Depth Class | Verification |
-| --- | --- | --- | --- | --- | --- | --- |
-| 01 | 11059 N. Armonia Way · Wyoming Estates | Hayden | Active Verified · Tape-Measured on Site | 12 ft | ~35 ft | Field-Verified on Site: Dec 1, 2026 · MLS Status Checked: Dec 5, 2026 |
-| 02 | 11033 N. Armonia Way · Wyoming Estates | Hayden | Active Verified · Tape-Measured on Site | 12 ft | ~26.4 ft | Field-Verified on Site: Dec 1, 2026 · MLS Status Checked: Dec 5, 2026 |
-| 03 | Atlas @ Trossicks & Semi-Custom Super-Bay Plans · Atlas Building Group | Rathdrum | Builder / Coming Soon · 14-Ft Super-Bay Series | 14 ft | ~46 ft | Builder Specs Verified: Nov 23, 2026 |
-| 04 | Thayer Farms North · Monogram Homes Shop-Lot Series | Rathdrum | Builder / Coming Soon · Pre-Approved Shop Lots | 12 ft | ~32 ft | Builder Specs Verified: Nov 24, 2026 |
-| 05 | Crown Reserve (19-Lot Park Enclave) · Monogram Stratford & Lexington RV Plans | Post Falls | Builder / Coming Soon · 32-Ft Attached RV Option | 12 ft | ~32 ft | Builder Specs Verified: Nov 24, 2026 |
-| 06 | Trail Creek Estates · Timbered Ridge Half-Acre Shop & ADU Series | Hayden | Builder / Coming Soon · ~0.50-Acre Shop Homesites | 14 ft | ~48 ft | Builder Specs Verified: Nov 30, 2026 |
-| 07 | Millsap Landing · Central Post Falls Attached RV-Bay Reference | Post Falls | Subdivision & Floorplan Reference · Infill RV Bay | 12 ft | ~35 ft | Subdivision Reference Verified: Nov 23, 2026 |
-| 08 | Dalton Gardens 1–2.5 Acre No-HOA Detached Shop Corridor | Dalton Gardens | Subdivision & Municipal Code Benchmark · 1–2.5 Ac Grid | 14 ft | ~50 ft | Municipal Code & Live MLS Verified: Dec 5, 2026 |
-| 09 | Outer Coeur d'Alene Foothills & County Islands Reference | Coeur d'Alene | Subdivision & Municipal Code Benchmark · Non-HOA Pockets | 14 ft | ~40 ft | Corridor & MLS Verified: Dec 1, 2026 |
-| 10 | Sandpoint, Sagle & Selle Valley Gable-Entry RV Barn Benchmark | Sandpoint | Subdivision & Municipal Code Benchmark · Heavy-Snow Bonner Spec | 14 ft | ~48 ft | County Code & MLS Verified: Nov 30, 2026 |
+### Active On-Site Tape-Measured RV-Shop Homes
+
+| Home | City | Price | Clear Depth | Clear Width | Door Height | Power & Climate | Fit Summary |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 11059 N. Armonia Way · Wyoming Estates (MLS #26-9005) | Hayden | $1,460,000 | 35’ 0" (vs. MLS “36’”) | 21’ 0" | 12’ 0" | 50A + Mini-Split | Backs a 24’2" Sprinter 170 EXT straight in with rear hitch bikes still mounted and leaves 8+ ft of rear workbench room. |
+| 11033 N. Armonia Way · Wyoming Estates (MLS #26-11002) | Hayden | $1,440,000 | 26’ 5" (vs. MLS “30’”) | ~14’+ | 12’ 0" | 50A + Mini-Split | Fits a bare 24’2" Sprinter cleanly (~27" total front/rear margin), but you must unpin a rear hitch bike rack before shutting the door. |
+
+### Where to Hunt by Town (6 North Idaho Corridors)
+
+| Town | Typical Setup | Where to Look | Local Rule / Watch-Out |
+| --- | --- | --- | --- |
+| Hayden | 12'–14' detached heated RV shops (0.27–2+ ac) | Wyoming Estates turnkey specs + Trail Creek 0.5-ac custom shop lots | Nominal “20×30” slab callouts losing ~3.5 ft inside |
+| Dalton Gardens | 12'–14' doors · 30×40 to 40×60 detached shops (1–2.5 ac) | Flat no-HOA grid tracts 5 min north of Coeur d'Alene | 40% city lot-coverage cap (counts driveways!) + 25-ft ridge limit |
+| Post Falls | Attached 12-ft class RV bays on low-upkeep city-sewer lots | Millsap Landing infill + Monogram Crown Reserve 32-ft RV option | Standard master-planned HOAs ban detached metal shops |
+| Rathdrum | 14-ft super-bays (~16×46) & 0.5–5 ac detached prairie shops | Atlas @ Trossicks (14' doors), Thayer Farms shop lots (confirm 12' door upgrade) & Prairie acreage | 100% septic reserve drainfield blocks rear shop slabs |
+| Coeur d'Alene | Tuck-under daylight bays & terraced foothill shops (0.25–5 ac) | Non-HOA county islands, Canfield, Nettleton Gulch & East CdA | In-town 24–72 hr HOA driveway bans + steep foothill trailer scrape |
+| Sandpoint | 36×48 to 40×60 heavy-snow RV & Pend Oreille boat barns | Sagle, Selle Valley & rural Bonner 1–10+ ac timbered tracts | Put RV doors on GABLE end (snow slides) + no Bonner framing code since 1997 (check BLP & trusses) |
 
 ---
 
