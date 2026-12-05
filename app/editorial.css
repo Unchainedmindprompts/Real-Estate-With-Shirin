@@ -21,10 +21,12 @@
   font-family: var(--sans);
   line-height: 1.6;
 }
-:where(.ed-page) h1, :where(.ed-page) h2, :where(.ed-page) h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
-:where(.ed-page) p, :where(.ed-page) dl, :where(.ed-page) dd, :where(.ed-page) dt, :where(.ed-page) ul { margin: 0; }
-:where(.ed-page) button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
-:where(.ed-page) a { color: inherit; text-decoration: none; }
+@layer base {
+  :where(.ed-page) h1, :where(.ed-page) h2, :where(.ed-page) h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+  :where(.ed-page) p, :where(.ed-page) dl, :where(.ed-page) dd, :where(.ed-page) dt, :where(.ed-page) ul { margin: 0; }
+  :where(.ed-page) button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+  :where(.ed-page) a { color: inherit; text-decoration: none; }
+}
 .ed-page :focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
 
 .ed-container { width: min(100% - 48px, 1340px); margin: 0 auto; }

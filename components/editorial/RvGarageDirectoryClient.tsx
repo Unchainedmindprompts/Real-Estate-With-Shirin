@@ -20,9 +20,9 @@ interface RvGarageDirectoryClientProps {
 }
 
 const RIG_BADGE_STYLES: Record<RigBadgeStatus, string> = {
-  pass: 'bg-[#14231B] border-[#14231B] text-[#E6F4EC]',
+  pass: 'bg-[#E7F4ED] border-[#2D6A4F]/45 text-[#123824]',
   warn: 'bg-[#FFF6E5] border-[#D99B26]/65 text-[#7A4B00]',
-  no: 'bg-[#EFECE6] border-[#D5CEC2] text-[#66605A]',
+  no: 'bg-[#F2EFE9] border-[#D5CEC2] text-[#5C5650]',
 }
 
 function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
@@ -47,7 +47,10 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
           <span className="font-dm-sans text-xs font-medium text-[#5C5650]">
             {home.city}, ID · {home.homeSummary}
           </span>
-          <span className="inline-flex items-center px-2.5 py-1 rounded-sm bg-[#14231B] text-[#E2B872] font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em]">
+          <span
+            style={{ color: '#E2B872' }}
+            className="inline-flex items-center px-2.5 py-1 rounded-sm bg-[#14231B] text-[#E2B872] font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em]"
+          >
             {home.verificationStamp}
           </span>
         </div>
@@ -217,6 +220,7 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
               href={home.idxHref}
               target="_blank"
               rel="noopener noreferrer"
+              style={{ color: '#FAF7F1' }}
               className="inline-flex items-center justify-center bg-[#1C1A17] hover:bg-[#2E2A25] text-[#FAF7F1] font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] px-4 py-2.5 rounded-sm transition-colors"
             >
               View Live MLS Listing ↗
@@ -269,6 +273,7 @@ function TownCheatSheetCard({ town }: { town: RvTownCheatSheet }) {
             href={town.idxHref}
             target="_blank"
             rel="noopener noreferrer"
+            style={{ color: '#FAF7F1' }}
             className="inline-flex items-center justify-center bg-[#14231B] hover:bg-[#1E3328] text-[#FAF7F1] font-dm-sans text-[11px] font-semibold uppercase tracking-[0.11em] px-3 py-2 rounded-sm transition-colors"
           >
             {town.idxLabel} ↗
@@ -342,6 +347,7 @@ export default function RvGarageDirectoryClient({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setRigFilter(option.key)}
+                style={{ color: active ? '#FAF7F1' : '#2E2A26' }}
                 className={`px-3.5 py-2 rounded-sm font-dm-sans text-xs border transition-colors cursor-pointer ${
                   active
                     ? 'bg-[#14231B] border-[#14231B] text-[#FAF7F1] font-semibold'
