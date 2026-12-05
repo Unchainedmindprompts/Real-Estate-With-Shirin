@@ -20,13 +20,14 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
   "barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint": {
     "slug": "barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint",
     "title": "Barndominiums & Shop-Homes (“Shouses”) in North Idaho: Why Portals Return Zero Results, Snow Loads, Septic & Lending Rules",
-    "excerpt": "Why Zillow and public MLS filters return 0 Idaho results for barndominiums and shouses, Idaho Code § 39-4116 ag-barn permit traps, Kootenai vs. Bonner snow loads (43–150+ psf), 50%+ living ratio loans, and 444 active 1–20 acre parcels.",
+    "excerpt": "On-site 24-ft Sprinter fit test inside an active $998K 5-acre Kootenai County barndominium (2,300+ sq ft heated 14×14 RV shop), why MLS style filters return 0 results, Idaho Code § 39-4116 permit traps, snow loads, and 50%+ living ratio loans.",
     "category": "Barndominiums & Shop-Homes · SRES®",
-    "date": "December 3, 2026",
+    "date": "December 5, 2026",
     "publishedIso": "2026-12-03T20:45:00-08:00",
-    "modifiedIso": "2026-12-03T20:45:00-08:00",
+    "modifiedIso": "2026-12-05T11:55:00-08:00",
     "headings": [
       "1. Why Zillow & Public IDX Return Zero Results for North Idaho Barndominiums & Shouses",
+      "25817 N. Dickens Rd · Bunco Ranch (Northern Kootenai County · 5.08 Wooded Acres)",
       "2. Trap #1: The Unpermitted “Ag Pole-Barn Conversion” (Idaho Code § 39-4116 vs. Group R-3 Dwelling Permits)",
       "3. Kootenai County vs. Bonner County Barndominium Permits & Snow-Load Matrix (43 psf to 150+ psf)",
       "4. Financing & Appraising a Barndominium in North Idaho (The 50%+ Living-Space Rule & 80% LTV Construction Loans)",
@@ -34,12 +35,12 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       "Primary Sources, Statutory Citations & Scope"
     ],
     "paragraphs": [
+      "On-site fit test above: 25817 N. Dickens Rd in Bunco Ranch (Northern Kootenai County, ID · MLS #26-10504 · Active at $998,000) pairing 2,422 sq ft of custom residential living with an integrated 2,300+ sq ft heated pull-through RV shop (14’×14’ & 10’×14’ doors) on 5.08 wooded acres, filmed on site with our 24’2” Sprinter 170 EXT. Listing courtesy of Brad Jordan & Kaitlyn Jordan, BHHS Jacklin Real Estate. Jump to video & shop photos ↓",
       "Every week, relocating buyers from Washington, California, Arizona, and Texas ask the same question: “Why can’t we find any barndominiums or shouses for sale in North Idaho on Zillow?” The properties exist — Post Falls is literally the corporate home of one of the Pacific Northwest’s largest engineered post-frame builders — yet public MLS architectural filters return zero Idaho matches . Even more important, buying an unpermitted “pole-barn conversion” or ordering a low-snow southern barndo kit can derail financing, insurance, and structural safety before your first winter.",
       "On December 3, 2026 , we audited every public search filter on our BHHS Jacklin kvCORE IDX feed across Kootenai County ( Post Falls , Rathdrum , Hayden , and Coeur d’Alene ) and Bonner County ( Sandpoint and surrounding wooded acreage). What we uncovered explains why out-of-state buyers think North Idaho has zero shop-homes on the market:",
       "Use these six verified kvCORE URLs to browse active North Idaho workshop homes, 1+ acre single-family resales, and 1–20 acre buildable barndominium homesites right now:",
-      "Before you fall in love with a glossy steel-sided “shop with living quarters” on 5 rural acres, check the building permit file on day one. Under Idaho Code § 39-4116 , Idaho exempts genuine agricultural storage structures from standard International Building Code requirements — but the statute explicitly excludes any building used for human habitation .",
-      "Every year in North Idaho, we spot resale listings where a previous owner pulled a low-cost agricultural or cold-storage pole-building permit, waited until final sign-off, and then framed an unpermitted 1,200-square-foot apartment inside one end of the shop. When a buyer tries to close on that property with a conventional mortgage, four red flags surface simultaneously:",
-      "1. Fire-Rated Vapor & Drywall Separation: Because a true shouse shares a roof with motor vehicles, fuel tanks, welders, and solvents, IRC Group R-3 residential code requires continuous 5/8-inch Type X fire-rated drywall on walls/ceilings separating the shop bay from living/sleeping rooms, tight carbon-monoxide/fume sealing, and a self-closing, tight-fitting solid-core or fire-rated passage door (never a hollow interior door or open loft balcony overlooking an active vehicle bay)."
+      "2,422 sq ft custom residential living (3 bed / 3 bath + upper flex loft · 50%+ living ratio) + 2,300+ sq ft drywall-finished pull-through heated RV shop",
+      "Why this listing is the textbook example: Even though it is a true custom residential barndominium on 5.08 wooded acres with a paved driveway and wrap-around covered timber porch, checking Architectural Style = Barndominium on public portals misses it completely. Better yet, its 2,422 sq ft of custom finished living space paired with a 2,300+ sq ft shop (MLS spec · physical Sprinter fit-test) clears the 50%+ residential living-to-shop threshold conventional lenders look for."
     ],
     "faqs": [
       {

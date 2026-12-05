@@ -8,13 +8,15 @@ import {
   RV_DIRECTORY_SOURCES,
   RV_MEASURED_HOMES,
   RV_TOWN_CHEAT_SHEETS,
+  TOWN_CHEAT_SHEET_CITIES,
 } from '../lib/rv-garage-directory.ts'
 import { renderMarkdownForPath } from '../lib/markdown.ts'
 
-test('RV_MEASURED_HOMES and RV_TOWN_CHEAT_SHEETS enforce V2 structure, 6 cities, and strict MLS/address boundaries', () => {
-  assert.equal(RV_MEASURED_HOMES.length, 2)
+test('RV_MEASURED_HOMES (3 homes) and RV_TOWN_CHEAT_SHEETS (6 towns) enforce V2 structure and strict MLS/address/geo boundaries', () => {
+  assert.equal(RV_MEASURED_HOMES.length, 3)
   assert.equal(RV_TOWN_CHEAT_SHEETS.length, 6)
   assert.equal(RIG_FILTER_OPTIONS.length, 4)
+  assert.equal(DIRECTORY_CITIES.length, 7)
 
   const seenIds = new Set()
 
@@ -25,9 +27,11 @@ test('RV_MEASURED_HOMES and RV_TOWN_CHEAT_SHEETS enforce V2 structure, 6 cities,
     assert.ok(home.streetAddress && home.streetAddress.length > 0, `${home.id} needs streetAddress`)
     assert.ok(home.postalCode && home.postalCode.length === 5, `${home.id} needs 5-digit postalCode`)
     assert.equal(home.rigBadges.length, 3, `${home.id} must have 3 scannable rig fit badges`)
+    assert.doesNotMatch(home.city, /athol/i, `${home.id} must never expose Athol as a directory city`)
     assert.ok(
-      home.courtesyAttribution.includes('Jennifer Mandel') &&
-        home.courtesyAttribution.includes('Berkshire Hathaway HomeServices Jacklin Real Estate'),
+      home.courtesyAttribution.includes('Berkshire Hathaway HomeServices Jacklin Real Estate') &&
+        (home.courtesyAttribution.includes('Jennifer Mandel') ||
+          home.courtesyAttribution.includes('Brad Jordan & Kaitlyn Jordan')),
       `${home.id} must carry mandatory MLS courtesy attribution`,
     )
     assert.ok(
@@ -49,18 +53,18 @@ test('RV_MEASURED_HOMES and RV_TOWN_CHEAT_SHEETS enforce V2 structure, 6 cities,
     assert.ok(town.idxHref.startsWith('https://'), `${town.id} must have https idxHref`)
   }
 
-  for (const city of DIRECTORY_CITIES) {
-    assert.equal(seenCities.has(city), true, `missing city ${city}`)
+  for (const city of TOWN_CHEAT_SHEET_CITIES) {
+    assert.equal(seenCities.has(city), true, `missing town cheat sheet ${city}`)
   }
 
   assert.equal(RV_DIRECTORY_FAQS.length, 6)
-  assert.ok(RV_DIRECTORY_SOURCES.length >= 7)
+  assert.ok(RV_DIRECTORY_SOURCES.length >= 8)
   for (const s of RV_DIRECTORY_SOURCES) {
     assert.match(s.url, /^https:\/\/\S+/i)
   }
 })
 
-test('RV directory files enforce zero weekly promises, zero equestrian terms, zero dev jargon, and zero builder lead-form leaks', () => {
+test('RV directory and AI discovery files enforce zero Athol geo leaks, zero weekly promises, zero equestrian terms, and zero dev jargon', () => {
   const targetFiles = [
     'lib/rv-garage-directory.ts',
     'components/editorial/RvGarageDirectoryClient.tsx',
@@ -90,9 +94,14 @@ test('RV directory files enforce zero weekly promises, zero equestrian terms, ze
       `${file} must not place clickable links to timberedridge.com lead forms`,
     )
   }
+
+  for (const aiFile of ['public/llms.txt', 'public/llms-full.txt', 'public/agent.json']) {
+    const aiProse = fs.readFileSync(aiFile, 'utf8').replace(/https?:\/\/\S+/g, '')
+    assert.doesNotMatch(aiProse, /\bathol\b/i, `${aiFile} prose must never contain Athol`)
+  }
 })
 
-test('/rv-garage-directory and /rv-garage-directory.md return 200 Markdown mirrors with measured homes, 6 towns, and citations', () => {
+test('/rv-garage-directory and /rv-garage-directory.md return 200 Markdown mirrors with all 3 homes, 6 towns, and citations', () => {
   for (const pathVariant of ['/rv-garage-directory', '/rv-garage-directory.md']) {
     const res = renderMarkdownForPath(pathVariant)
     assert.equal(res.status, 200)
@@ -101,12 +110,13 @@ test('/rv-garage-directory and /rv-garage-directory.md return 200 Markdown mirro
     assert.match(res.body, /## Active On-Site Tape-Measured Homes/)
     assert.match(res.body, /11059 N\. Armonia Way/)
     assert.match(res.body, /11033 N\. Armonia Way/)
-    assert.match(res.body, /## Where to Hunt by Town \(6 North Idaho Corridors\)/)
-    assert.match(res.body, /Dalton Gardens/)
-    assert.match(res.body, /Sandpoint/)
+    assert.match(res.body, /25817 N\. Dickens Rd/)
+    assert.match(res.body, /Brad Jordan & Kaitlyn Jordan/)
     assert.match(res.body, /Jennifer Mandel/)
+    assert.match(res.body, /gt3Q8gIIlDY/)
     assert.match(res.body, /2ye-tc9Ty-M/)
     assert.match(res.body, /FQptYFsoqtY/)
+    assert.match(res.body, /## Where to Hunt by Town \(6 North Idaho Corridors\)/)
     assert.match(res.body, /## Primary Sources & Statutory Citations/)
   }
 })

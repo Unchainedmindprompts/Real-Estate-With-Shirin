@@ -13,12 +13,12 @@ export const ARTICLES_INDEX: ArticleEntry[] = [
   {
     "href": "/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint",
     "title": "Barndominiums & Shop-Homes (\u201cShouses\u201d) in North Idaho: Why Portals Return Zero Results, Snow Loads, Septic & Lending Rules",
-    "excerpt": "Why Zillow and public MLS filters return 0 Idaho results for barndominiums and shouses, Idaho Code \u00a7 39-4116 ag-barn permit traps, Kootenai vs. Bonner snow loads (43\u2013150+ psf), 50%+ living ratio loans, and 444 active 1\u201320 acre parcels.",
+    "excerpt": "On-site 24-ft Sprinter fit test inside an active $998K 5-acre Kootenai County barndominium (2,300+ sq ft heated 14\u00d714 RV shop), why MLS style filters return 0 results, Idaho Code \u00a7 39-4116 permit traps, snow loads, and 50%+ living ratio loans.",
     "category": "Buyer Guides",
     "rawCategory": "Barndominiums & Shop-Homes \u00b7 SRES\u00ae",
-    "readTime": "14 min read",
-    "date": "December 3, 2026",
-    "badge": "New \u2014 December 2026"
+    "readTime": "15 min read",
+    "date": "December 5, 2026",
+    "badge": "Updated \u2014 December 2026"
   },
   {
     "href": "/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden",

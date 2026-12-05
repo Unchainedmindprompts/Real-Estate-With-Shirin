@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import VideoPlayer from '@/components/VideoPlayer'
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import {
   AGENT_AUTHOR_STUB,
@@ -24,12 +25,24 @@ import {
   IDX_WORKSHOP_HOMES_BONNER,
   IDX_WORKSHOP_HOMES_KOOTENAI,
 } from '@/lib/idx-search'
+import { getVideoBySlug } from '@/lib/videos'
 
 const articleUrl =
   'https://www.realestatewithshirin.com/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint'
-const ogImageUrl = 'https://www.realestatewithshirin.com/images/share/north-idaho-barndominium-shouse.jpg'
+const ogImageUrl =
+  'https://www.realestatewithshirin.com/images/dickens-barndo-fit-test/25817-dickens-barndominium-og-1200x630.jpg'
+const dickensListingUrl =
+  'https://shirinabplanalp.jacklinrealestate.com/property/263-2610504-25817-n-dickens-rd-athol-ID-83801'
+const dickensBarndoVideo = getVideoBySlug(
+  '25817-dickens-rd-north-idaho-barndominium-rv-shop-tour',
+)!
 
 const sources = [
+  {
+    label:
+      'On-Site Physical 24 ft 2 in Sprinter 170 EXT Fit Test & Video Walkthrough — 25817 N. Dickens Rd, Bunco Ranch, Northern Kootenai County, ID (MLS #26-10504, Active $998,000 · 2,422 sq ft living + 2,300+ sq ft pull-through heated RV shop on 5.08 acres; listing courtesy of Brad Jordan & Kaitlyn Jordan, Berkshire Hathaway HomeServices Jacklin Real Estate; verified December 5, 2026)',
+    url: dickensListingUrl,
+  },
   {
     label:
       'Idaho Code § 39-4116 — Local Government Adoption & Enforcement of Building Codes: agricultural building exemption explicitly excludes any structure used for human habitation, requiring Group R-3 residential dwelling permits for barndominiums and shop-homes (checked December 2026)',
@@ -103,7 +116,7 @@ export const metadata: Metadata = {
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-03T20:45:00-08:00',
-    modifiedTime: '2026-12-03T20:45:00-08:00',
+    modifiedTime: '2026-12-05T11:55:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [ogImageUrl],
   },
@@ -240,28 +253,48 @@ const faqs = [
   },
 ]
 
+const dickensVideoSchema = {
+  '@type': 'VideoObject',
+  '@id': `${articleUrl}#video-25817-dickens-barndominium`,
+  name: dickensBarndoVideo.title,
+  description: dickensBarndoVideo.description,
+  thumbnailUrl: `https://www.realestatewithshirin.com${dickensBarndoVideo.thumbnail}`,
+  uploadDate: dickensBarndoVideo.publishedAt,
+  duration: dickensBarndoVideo.duration,
+  contentUrl: dickensBarndoVideo.contentUrl,
+  embedUrl: dickensBarndoVideo.embedUrl,
+  url: `${articleUrl}#dickens-barndominium-fit-test`,
+  transcript: dickensBarndoVideo.transcript,
+  isPartOf: { '@id': `${articleUrl}#article` },
+  creator: AGENT_AUTHOR_STUB,
+  author: AGENT_AUTHOR_STUB,
+  publisher: BRAND_PUBLISHER_STUB,
+  inLanguage: 'en-US',
+}
+
 const articleSchema = {
   '@type': 'Article',
   '@id': `${articleUrl}#article`,
   headline:
     'Barndominiums & Shop-Homes (“Shouses”) in North Idaho: Why Portals Return Zero Results, Snow Loads, Septic & Lending Rules (2026 Guide)',
   description:
-    'Authoritative North Idaho buyer’s guide to residential barndominiums and post-frame shop-homes (“shouses”) across Coeur d’Alene, Rathdrum, Post Falls, Hayden, and Sandpoint — covering broken MLS filters, Idaho Code § 39-4116 permits, Kootenai vs. Bonner snow loads, 50%+ living ratio lending, and SRES® step-free design.',
+    'Authoritative North Idaho buyer’s guide to residential barndominiums and post-frame shop-homes (“shouses”) across Coeur d’Alene, Rathdrum, Post Falls, Hayden, and Sandpoint — featuring an on-site 24-ft Sprinter fit test inside a 2,300+ sq ft heated RV shop on 5.08 acres, broken MLS filters, Idaho Code § 39-4116 permits, snow loads, and 50%+ living ratio lending.',
   image: {
     '@type': 'ImageObject',
     url: ogImageUrl,
     width: 1200,
     height: 630,
     caption:
-      'Architectural watercolor illustration of a modern North Idaho residential barndominium and shop-home (“shouse”) pairing warm timber-and-stone single-level living quarters with integrated 14-foot RV and workshop bays.',
+      'On-site camera-original exterior photograph of 25817 N. Dickens Rd in Bunco Ranch (Northern Kootenai County, ID · MLS #26-10504 · $998,000) with Shirin Abplanalp’s 24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked beside the 2,422 sq ft custom barndominium and 2,300+ sq ft heated 14×14 RV shop on 5.08 wooded acres (listing courtesy of Brad Jordan & Kaitlyn Jordan, BHHS Jacklin Real Estate).',
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-12-03T20:45:00-08:00',
-  dateModified: '2026-12-03T20:45:00-08:00',
+  dateModified: '2026-12-05T11:55:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
+  video: [{ '@id': `${articleUrl}#video-25817-dickens-barndominium` }],
   keywords: [
     'barndominiums for sale North Idaho',
     'shouse for sale Coeur dAlene Rathdrum Sandpoint',
@@ -272,7 +305,7 @@ const articleSchema = {
     'barndominium financing Idaho 50 percent rule',
   ],
   articleSection: 'Buyer Resources',
-  wordCount: 3250,
+  wordCount: 3550,
   about: [
     placeStub('coeurDalene'),
     placeStub('postFalls'),
@@ -388,20 +421,23 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])),
+          __html: serializeJsonLd(
+            jsonLdGraph([articleSchema, dickensVideoSchema, faqSchema, breadcrumbSchema]),
+          ),
         }}
       />
 
-      {/* Full-Width Architectural Hero + Title Band */}
+      {/* Full-Width Camera-Original Barndominium Hero + Title Band */}
       <section
         className="w-full bg-[#1C1A17] pt-[84px]"
         aria-labelledby="north-idaho-barndominium-hero-title"
       >
         <div className="relative w-full aspect-[16/9] max-h-[680px] overflow-hidden bg-[#1C1A17]">
           <Image
-            src="/images/editorial/north-idaho-barndominium-shouse-hero.webp"
-            alt="Architectural watercolor illustration of a North Idaho residential barndominium and shop-home pairing warm timber-and-stone living quarters with integrated 14-foot RV and workshop bays against forested mountains"
+            src="/images/dickens-barndo-fit-test/25817-dickens-barndominium-exterior-sprinter-hero.webp"
+            alt="25817 N. Dickens Rd custom North Idaho barndominium on 5.08 wooded acres in Bunco Ranch (Northern Kootenai County, ID) with wrap-around timber porch, 14x14 and 10x14 RV shop doors, and a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT on site"
             fill
+            unoptimized
             sizes="100vw"
             className="object-cover object-center"
             priority
@@ -444,7 +480,7 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                 className="text-[11px] uppercase tracking-[0.16em] font-dm-sans"
                 style={{ color: '#E2B872' }}
               >
-                Verified Dec 3, 2026 · Kootenai &amp; Bonner Authority Guide
+                Verified Dec 5, 2026 · Kootenai &amp; Bonner Authority Guide
               </span>
             </div>
 
@@ -465,11 +501,18 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
               className="text-xs md:text-sm font-dm-sans leading-relaxed"
               style={{ color: 'rgba(250, 247, 241, 0.82)' }}
             >
-              <strong style={{ color: '#FAF7F1' }}>Architectural concept above:</strong> Editorial
-              illustration of a Northwest residential shop-home (“shouse”) pairing single-level
-              timber-and-stone living quarters with integrated 14-foot RV, wakeboat, and heated
-              workshop bays on 1–20 acres across Rathdrum, Hayden, Post Falls, Coeur d’Alene, and
-              Sandpoint.
+              <strong style={{ color: '#FAF7F1' }}>On-site fit test above:</strong>{' '}
+              25817 N. Dickens Rd in Bunco Ranch (Northern Kootenai County, ID · MLS #26-10504 ·
+              Active at $998,000) pairing 2,422 sq ft of custom residential living with an
+              integrated 2,300+ sq ft heated pull-through RV shop (14’×14’ &amp; 10’×14’ doors) on
+              5.08 wooded acres, filmed on site with our 24’2” Sprinter 170 EXT. Listing courtesy of
+              Brad Jordan &amp; Kaitlyn Jordan, BHHS Jacklin Real Estate.{' '}
+              <a
+                href="#dickens-barndominium-fit-test"
+                className="underline text-[#E2B872] hover:text-white"
+              >
+                Jump to video &amp; shop photos ↓
+              </a>
             </p>
           </div>
         </div>
@@ -765,6 +808,185 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                   variant="barndominium"
                   sourcePath="/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint"
                 />
+              </div>
+
+              {/* On-Site Barndominium Fit-Test Case Study (#dickens-barndominium-fit-test) */}
+              <div
+                id="dickens-barndominium-fit-test"
+                className="scroll-mt-28 my-12 rounded-sm border border-[#D8CBB8] bg-[#F5EFE6] overflow-hidden"
+              >
+                <div className="bg-[#1C1A17] px-6 py-5 border-b border-white/10">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.15em] text-[#C4842A]">
+                      On-Site Barndominium Fit-Test Case Study · Checked December 5, 2026
+                    </span>
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-sm bg-[#14231B] text-[#E2B872] font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em]">
+                      Active · $998,000 · MLS #26-10504
+                    </span>
+                  </div>
+                  <h2 className="font-cormorant text-2xl sm:text-3xl text-[#FAF7F1] font-semibold leading-snug">
+                    25817 N. Dickens Rd · Bunco Ranch (Northern Kootenai County · 5.08 Wooded Acres)
+                  </h2>
+                  <p className="font-dm-sans text-xs sm:text-sm text-[#D6CEC2] mt-1">
+                    2,422 sq ft custom residential living (3 bed / 3 bath + upper flex loft · 50%+
+                    living ratio) + 2,300+ sq ft drywall-finished pull-through heated RV shop
+                  </p>
+                </div>
+
+                <div className="p-6 space-y-6">
+                  {/* Click-to-Play VideoPlayer */}
+                  <div>
+                    <VideoPlayer
+                      embedUrl={dickensBarndoVideo.embedUrl}
+                      thumbnail={dickensBarndoVideo.thumbnail}
+                      title={dickensBarndoVideo.title}
+                    />
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-dm-sans text-[#4A443E]">
+                      <span className="font-semibold text-[#1C1A17]">
+                        31s · 1080p On-Site Sprinter Fit-Test Tour
+                      </span>
+                      <div className="flex flex-wrap items-center gap-4 font-semibold text-[#8B5416]">
+                        <a
+                          href={dickensBarndoVideo.contentUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:underline"
+                        >
+                          Watch on YouTube ↗
+                        </a>
+                        <Link
+                          href={`/videos#${dickensBarndoVideo.slug}`}
+                          className="hover:underline"
+                        >
+                          Full Transcript →
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 4-Photo Nikon Z8 Camera-Original Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <figure className="bg-white border border-[#E5DCCB] rounded-sm overflow-hidden">
+                      <div className="relative aspect-[3/2] bg-[#1C1A17]">
+                        <Image
+                          src="/images/dickens-barndo-fit-test/25817-dickens-sprinter-inside-2300sqft-heated-shop.webp"
+                          alt="24 ft 2 in high-roof Mercedes-Benz Sprinter 170 EXT parked diagonally inside the 2,300+ sq ft drywall-finished heated pull-through shop at 25817 N. Dickens Rd"
+                          fill
+                          unoptimized
+                          sizes="(max-width: 640px) 100vw, 360px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="p-3 font-dm-sans text-xs text-[#4A443E] leading-snug">
+                        <strong className="text-[#1C1A17]">Diagonal Indoor Park:</strong> 24’2”
+                        Sprinter 170 EXT (w/ rooftop A/C, solar &amp; rear hitch rack) inside the
+                        2,300+ sq ft drywall-finished pull-through bay.
+                      </figcaption>
+                    </figure>
+
+                    <figure className="bg-white border border-[#E5DCCB] rounded-sm overflow-hidden">
+                      <div className="relative aspect-[3/2] bg-[#1C1A17]">
+                        <Image
+                          src="/images/dickens-barndo-fit-test/25817-dickens-shirin-14ft-rv-door-sprinter-fit-test.webp"
+                          alt="Shirin Abplanalp standing at the 14 ft by 14 ft insulated overhead RV door at 25817 N. Dickens Rd with the Sprinter 170 EXT parked inside"
+                          fill
+                          unoptimized
+                          sizes="(max-width: 640px) 100vw, 360px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="p-3 font-dm-sans text-xs text-[#4A443E] leading-snug">
+                        <strong className="text-[#1C1A17]">14’×14’ + 10’×14’ + Rear 8’×8’:</strong>{' '}
+                        Three insulated steel roll-up doors w/ high-lift ceiling tracks for Class A,
+                        fifth-wheel, or boat pull-through.
+                      </figcaption>
+                    </figure>
+
+                    <figure className="bg-white border border-[#E5DCCB] rounded-sm overflow-hidden">
+                      <div className="relative aspect-[3/2] bg-[#1C1A17]">
+                        <Image
+                          src="/images/dickens-barndo-fit-test/25817-dickens-modine-gas-unit-shop-heater.webp"
+                          alt="Ceiling-hung Modine Hot Dawg gas unit heater inside the finished RV shop bay at 25817 N. Dickens Rd"
+                          fill
+                          unoptimized
+                          sizes="(max-width: 640px) 100vw, 360px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="p-3 font-dm-sans text-xs text-[#4A443E] leading-snug">
+                        <strong className="text-[#1C1A17]">50A Power &amp; Gas Heat:</strong>{' '}
+                        Verified ceiling-hung Modine Hot Dawg gas unit heater, 50-amp RV power
+                        service &amp; LED bay lighting.
+                      </figcaption>
+                    </figure>
+
+                    <figure className="bg-white border border-[#E5DCCB] rounded-sm overflow-hidden">
+                      <div className="relative aspect-[3/2] bg-[#1C1A17]">
+                        <Image
+                          src="/images/dickens-barndo-fit-test/25817-dickens-vaulted-living-loft-iron-railing.webp"
+                          alt="Two-story vaulted residential living room, wood stove, and upper flex loft with custom iron railing inside 25817 N. Dickens Rd"
+                          fill
+                          unoptimized
+                          sizes="(max-width: 640px) 100vw, 360px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="p-3 font-dm-sans text-xs text-[#4A443E] leading-snug">
+                        <strong className="text-[#1C1A17]">50%+ Residential Living Ratio:</strong>{' '}
+                        2,422 sq ft custom home (vaulted great room w/ wood stove, quartz kitchen,
+                        central A/C &amp; iron-railing loft).
+                      </figcaption>
+                    </figure>
+                  </div>
+
+                  {/* Transparent Fit-Test & Spec Summary */}
+                  <div className="bg-white border border-[#E5DCCB] rounded-sm p-4 sm:p-5 space-y-2.5 text-sm text-[#3E3934] leading-relaxed">
+                    <p>
+                      <strong className="text-[#1C1A17]">Why this listing is the textbook example:</strong>{' '}
+                      Even though it is a true custom residential barndominium on{' '}
+                      <strong>5.08 wooded acres</strong> with a paved driveway and wrap-around
+                      covered timber porch, checking <code>Architectural Style = Barndominium</code>{' '}
+                      on public portals misses it completely. Better yet, its{' '}
+                      <strong>2,422 sq ft of custom finished living space</strong> paired with a{' '}
+                      <strong>2,300+ sq ft shop (MLS spec · physical Sprinter fit-test)</strong>{' '}
+                      clears the 50%+ residential living-to-shop threshold conventional lenders look
+                      for.
+                    </p>
+                    <p className="text-xs text-[#5C5650]">
+                      <strong className="text-[#1C1A17]">Field-verification scope:</strong> Exact
+                      wall-to-wall interior inches were not tape-measured on site; we physically
+                      parked our 24’2” high-roof Sprinter 170 EXT diagonally indoors with massive
+                      floor and overhead clearance to spare and verified the 14’×14’, 10’×14’, and
+                      rear 8’×8’ insulated roll-up doors with high-lift tracks, 50-amp RV power,
+                      ceiling-hung Modine Hot Dawg gas unit heater, and LED bay lighting (no interior
+                      shop water spigot observed).
+                    </p>
+                  </div>
+
+                  {/* Attribution + Action Buttons */}
+                  <div className="pt-3 border-t border-[#E5DCCB] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <p className="font-dm-sans text-xs text-[#66605A] leading-relaxed">
+                      Listing courtesy of Brad Jordan &amp; Kaitlyn Jordan, Berkshire Hathaway
+                      HomeServices Jacklin Real Estate (MLS #26-10504).
+                    </p>
+                    <div className="flex flex-wrap items-center gap-3 shrink-0">
+                      <a
+                        href={dickensListingUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center bg-[#1C1A17] hover:bg-[#2E2A25] text-[#FAF7F1] font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] px-4 py-2.5 rounded-sm transition-colors"
+                      >
+                        View Live MLS Listing ($998K) ↗
+                      </a>
+                      <Link
+                        href="/rv-garage-directory#25817-dickens-rd-bunco-ranch"
+                        className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
+                      >
+                        Compare in RV Directory →
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Section 2: Trap #1 — Unpermitted Ag Pole Barn Conversion */}
@@ -1231,15 +1453,17 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                 </ul>
               </div>
               <p className="text-xs text-[#66605A] leading-relaxed mb-6">
-                Published December 3, 2026 by Shirin Abplanalp, licensed REALTOR® (
-                {LICENSE_SHORT_LABEL}) &amp; Certified SRES® at {BROKERAGE_NAME}. Statutory,
+                Published December 3, 2026 (updated December 5, 2026) by Shirin Abplanalp, licensed
+                REALTOR® ({LICENSE_SHORT_LABEL}) &amp; Certified SRES® at {BROKERAGE_NAME}. Featured
+                active listing 25817 N. Dickens Rd (MLS #26-10504) is listed courtesy of Brad Jordan
+                &amp; Kaitlyn Jordan, Berkshire Hathaway HomeServices Jacklin Real Estate. Statutory,
                 engineering, septic, and lending summaries (Idaho Code § 39-4116, University of
                 Idaho ground snow-load tables, Kootenai County Community Development, Bonner County
                 Building Location Permits, State of Idaho DOPL trade permits, and Panhandle Health
                 District subsurface sewage rules) are provided for general buyer education only and
                 do not constitute legal, structural engineering, code-compliance, or mortgage
-                underwriting advice. Active MLS counts reflect BHHS Jacklin kvCORE IDX checks on
-                December 3, 2026 and change daily. Always verify parcel-specific zoning, recorded
+                underwriting advice. Active MLS counts reflect BHHS Jacklin kvCORE IDX checks in
+                December 2026 and change daily. Always verify parcel-specific zoning, recorded
                 CC&amp;Rs, snow-load requirements, and permit finals directly with the governing
                 agencies prior to removing contingencies.
               </p>
