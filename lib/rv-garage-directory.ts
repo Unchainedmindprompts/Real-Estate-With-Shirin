@@ -157,8 +157,8 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       'Backs a 24’2" Sprinter 170 EXT straight in with rear hitch bikes still mounted and leaves 8+ ft of rear workbench room.',
     expandedDetails: [
       {
-        label: 'Lot & Access',
-        text: '0.27-acre flat in-town Hayden lot near Hayden Lake Country Club; wide wood privacy gate & paved side-yard RV drive.',
+        label: 'Lot & Approach Geometry',
+        text: '0.27-acre flat in-town Hayden lot near Hayden Lake Country Club; aligned wide horizontal wood RV gate & straight paved side-yard run directly into the 12-ft shop door (zero corner S-curve).',
       },
       {
         label: 'Power & HVAC',
@@ -249,8 +249,8 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       'Fits a bare 24’2" Sprinter cleanly (~27" total front/rear margin), but you must unpin a rear hitch bike rack before shutting the door.',
     expandedDetails: [
       {
-        label: 'Lot & Access',
-        text: '0.27-acre flat Hayden lot w/ double cedar RV gates and long paved side pad that hides a rig behind the fence line.',
+        label: 'Lot & Approach Geometry',
+        text: '0.27-acre flat Hayden lot w/ double cedar RV gates and long straight paved side-yard pad aligned ahead of the 12-ft shop door (zero rear-house offset).',
       },
       {
         label: 'Power & HVAC',
@@ -320,8 +320,8 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       '2,300+ sq ft (MLS spec · physical Sprinter fit-test) drywall-finished pull-through shop w/ 14’×14’, 10’×14’ & rear 8’×8’ doors — plus 2,422 sq ft custom living (50%+ lending ratio).',
     expandedDetails: [
       {
-        label: 'Lot & Living',
-        text: '5.08 wooded acres in Bunco Ranch (Northern Kootenai County) w/ paved drive, wrap-around covered timber porch & 2,422 sq ft custom home (vaulted great room, wood stove, quartz kitchen, central A/C, upper loft).',
+        label: 'Lot & Approach Geometry',
+        text: '5.08 wooded acres in Bunco Ranch (Northern Kootenai County) w/ wide sweeping paved acreage apron ahead of the 14’×14’ & 10’×14’ doors + rear 8’×8’ pull-through (zero side-yard eave pinch) & 2,422 sq ft custom home.',
       },
       {
         label: 'Power & HVAC',
@@ -397,7 +397,8 @@ export const RV_TOWN_CHEAT_SHEETS: readonly RvTownCheatSheet[] = [
     fitsRigs: ['sprinter', 'wakeboat', 'fifth-wheel'],
     typicalSetup: "12'–14' detached heated RV shops (0.27–2+ ac)",
     whereToLook: 'Wyoming Estates turnkey specs + Trail Creek 0.5-ac custom shop lots',
-    watchOutFor: 'Nominal “20×30” slab callouts losing ~3.5 ft inside',
+    watchOutFor:
+      'Nominal “20×30” slabs losing ~3.5 ft inside + 5-ft setback side-yard eave/courtyard pinch points',
     idxHref: IDX_SHOP_LOT_CANDIDATES_HAYDEN,
     idxLabel: '26 Hayden 0.25+ Ac Homes',
     guideHref: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens',
@@ -425,7 +426,8 @@ export const RV_TOWN_CHEAT_SHEETS: readonly RvTownCheatSheet[] = [
     fitsRigs: ['sprinter', 'wakeboat'],
     typicalSetup: 'Attached 12-ft class RV bays on low-upkeep city-sewer lots',
     whereToLook: 'Millsap Landing infill + Monogram Crown Reserve 32-ft RV option',
-    watchOutFor: 'Standard master-planned HOAs ban detached metal shops',
+    watchOutFor:
+      'Master-planned HOAs ban metal shops; on infill detached shops verify eave sky-width & rear-corner door offset',
     idxHref: IDX_SHOP_LOT_CANDIDATES_POST_FALLS,
     idxLabel: 'Post Falls 0.25+ Ac Homes',
     guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
@@ -440,7 +442,8 @@ export const RV_TOWN_CHEAT_SHEETS: readonly RvTownCheatSheet[] = [
     typicalSetup: '14-ft super-bays (~16×46) & 0.5–5 ac detached prairie shops',
     whereToLook:
       "Atlas @ Trossicks (14' doors), Thayer Farms shop lots (confirm 12' door upgrade) & Prairie acreage",
-    watchOutFor: '100% septic reserve drainfield blocks rear shop slabs',
+    watchOutFor:
+      '100% septic reserve blocks rear slabs + check courtyard turning apron depth for 47-ft hooked-up boat/trailer rigs',
     idxHref: IDX_SHOP_LOT_CANDIDATES_RATHDRUM,
     idxLabel: 'Rathdrum 0.25+ Ac Homes',
     guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',

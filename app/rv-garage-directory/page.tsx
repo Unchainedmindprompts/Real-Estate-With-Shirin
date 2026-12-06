@@ -438,10 +438,30 @@ export default function RvGarageDirectoryPage() {
 
           {/* Connected Deep-Dive Series Strip */}
           <div className="mt-12">
-            <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#8B5416] mb-4">
-              Companion North Idaho Shop, RV-Garage &amp; Shouse Research Guides
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#8B5416]">
+                Companion North Idaho Shop, RV-Garage &amp; Shouse Research Guides
+              </p>
+              <Link
+                href="/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho"
+                className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
+              >
+                New Field Survey: Side-Yard Pinch Points, Eave Overhangs &amp; Turning Math →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <Link
+                href="/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho"
+                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#C4842A]/60 hover:border-[#8B5416] transition-colors group"
+              >
+                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
+                  Field Survey · Must-Read
+                </p>
+                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
+                  Driveway Pinch Points, Eaves &amp; Turning Traps
+                </p>
+              </Link>
+
               <Link
                 href="/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho"
                 className="p-4 rounded-sm bg-[#FAF7F1] border border-[#DCD2C2] hover:border-[#8B5416] transition-colors group"

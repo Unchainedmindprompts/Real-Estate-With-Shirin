@@ -17,6 +17,91 @@ export interface ArticleMarkdownRecord {
 }
 
 export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
+  "rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho": {
+    "slug": "rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho",
+    "title": "Why “Has an RV Shop” on the MLS Isn’t Enough: Side-Yard Pinch Points, Eave Overhangs & Turning-Radius Traps in North Idaho",
+    "excerpt": "Field-photographed guide to the 4 driveway clearances 2D floorplans hide: 8’6” boat/trailer width vs. house roof eaves (Idaho Code § 49-1010), 5-ft setback door offsets, 20-ft courtyard traps for 47-ft truck+boat rigs, and motorized trailer dolly workarounds.",
+    "category": "RV Shops & Lot Geometry",
+    "date": "December 6, 2026",
+    "publishedIso": "2026-12-06T13:25:00-08:00",
+    "modifiedIso": "2026-12-06T13:25:00-08:00",
+    "headings": [
+      "First, Let’s Talk About the Three Rigs Buyers Actually Put Inside a 30-Foot Backyard Shop",
+      "1. Why Local Zoning Creates the “Half-Hidden Backyard Shop” (10-Ft House vs. 5-Ft Shop Setbacks)",
+      "2. The 4 On-the-Ground Clearances MLS Listings & Floorplan PDFs Never Show",
+      "3. Comparing the 3 North Idaho Shop Approach Geometries Side by Side",
+      "4. Shirin’s 6-Point Pre-Offer Approach & Rig-Fit Lot Walk (Before Earnest Money Goes Hard)",
+      "Primary Sources, Municipal Codes & Scope"
+    ],
+    "paragraphs": [
+      "When relocating buyers shop for a North Idaho home with a detached 24’×28’ to 24’×32’ shop from Seattle, California, Arizona, or Texas, they almost always ask the right interior questions: “Is the overhead door 12 feet tall? How deep is the bay? Is there 50-amp power?” Almost nobody thinks to ask whether a hooked-up 47-foot truck-and-boat rig or a 10-foot-tall Class B Sprinter van can physically thread the side yard and swing into that door without clipping a rain gutter or jackknifing against the back patio.",
+      "Important perspective before we dive in: An offset “tucked-back” backyard shop (like the anonymous framing-stage example photographed in this guide) is not a flawed or poorly built home. In fact, many homeowners prefer hiding a tall overhead shop door behind the house for cleaner street curb appeal, and the layout is fantastic for a heated woodshop, a two-post car lift, SxS/UTVs, snowmobiles, motorcycles, or a boat moved unhooked with a powered motorized trailer dolly ( Trailer Valet / Parkit360 ). It only becomes an expensive heartbreak when a buyer commits sight-unseen off a 2D floorplan PDF expecting to back a hooked-up wakeboat or travel trailer straight in every weekend.",
+      "Nobody is trying to park a 40-foot diesel pusher or a 42-foot fifth-wheel inside a 24’×30’ suburban backyard shop — those rigs belong in 45-to-60-foot super-bays or 1–5 acre pole barns (which you can filter directly in our Verified North Idaho RV Garage & Shop Directory ). Where smart buyers get blindsided is assuming that if their 22-foot wakeboat , 24-foot travel trailer , or 24-foot Sprinter camper van fits the interior dimensions of a 30-foot shop with feet to spare, backing it into the backyard will be easy too:",
+      "If you drive new-construction and recent resale neighborhoods across Hayden , Post Falls , and Rathdrum , you will spot the exact same lot geometry over and over: a beautiful craftsman rancher up front, a narrow concrete ribbon squeezing past the side fence, and a tall detached RV-door shop in the back corner whose left half sits directly behind the rear wall of the house.",
+      "Builders aren’t doing that by accident — municipal setback tables incentivize it. In both the City of Hayden (Hayden City Code § 11-2-3) and the City of Post Falls (Municipal Code Table 18.20.040) , residential zoning commonly sets the principal home’s interior side-yard setback around 7 to 10 feet , while allowing a detached rear accessory structure to step outward to a 5-foot interior side-yard setback once positioned behind the front or rear plane of the house.",
+      "On a 65-to-80-foot-wide quarter-acre city lot, maximizing the width of the main floor plan (to fit a 3-car front garage plus a wide kitchen/great room) leaves a 10-to-11-foot side alley along the fence. Stepping a 24-foot-wide shop out to the 5-foot rear side line means the shop’s 10-to-12-foot overhead door cannot align with the 10.5-foot side alley — putting roughly 40% to 55% of the shop door directly behind the house corner :"
+    ],
+    "faqs": [
+      {
+        "q": "Why are so many new-construction North Idaho backyard RV shops half-hidden behind the back corner of the house?",
+        "a": "Municipal zoning in cities like Hayden (Hayden City Code § 11-2-3) and Post Falls (Post Falls Municipal Code Table 18.20.040) typically requires a 7-to-10-foot interior side-yard setback for the main residence, while allowing detached single-story accessory shops to step outward to a 5-foot side-yard setback behind the home. On a 65-to-80-foot-wide suburban lot, builders push the main house toward the center to fit a 3-car front garage and push the detached 24×30 shop to the 5-foot side line — leaving roughly half of the shop’s overhead door tucked directly behind the rear wall of the house."
+      },
+      {
+        "q": "Why can a 10.5-foot concrete side yard still block an 8.5-foot boat trailer or high-roof Sprinter camper van?",
+        "a": "Because tape-measuring foundation-to-fence at ankle height ignores the sky above 8 feet. Under Idaho Code § 49-1010, wakeboat trailers and travel trailers run right up to 8 ft 6 in (102 inches) wide, and tow mirrors span ~9 ft 6 in to 10 feet. Meanwhile, a typical North Idaho architectural roof overhang plus rain gutter projects 16 to 24 inches outward from the house wall right at 8 ft 6 in to 9 ft 0 in height — shrinking a 10 ft 6 in concrete strip down to ~8 ft 6 in of usable high-roof sky clearance. That is why the City of Post Falls explicitly requires residential site plans to dimension both foundation setbacks and roof eave-line setbacks."
+      },
+      {
+        "q": "Why won’t a 22-foot wakeboat or 24-foot travel trailer back into a 30-foot backyard shop when there is a 20-foot concrete courtyard in front of it?",
+        "a": "Unhooked, a 22-foot wakeboat (~26 feet on the trailer) fits inside a 30-to-32-foot bay easily. The problem is backing it in while hitched to a 21-foot crew-cab pickup (~47 feet total hooked-up length). When half the shop door sits behind the rear corner of the house and the courtyard between the house’s back wall and the shop door is only 18 to 22 feet deep, your pickup’s front bumper reaches the back of the house long before the trailer’s tandem axles swing straight in front of the door opening."
+      },
+      {
+        "q": "Is an offset backyard shop a bad property to buy in Hayden, Post Falls, or Rathdrum?",
+        "a": "Not at all — as long as it matches how you actually plan to use the building. Many homeowners love an offset backyard shop because it hides a tall 12-foot overhead door from the street while delivering a heated workshop, two-post car lift, gym, SxS/UTV bay, or winter storage. Even boat and camper-trailer owners successfully use offset shops when they unhook in the front driveway or side pad and walk the trailer through the turn using a motorized trailer mover (such as a Trailer Valet or Parkit360) on flat concrete. It is only a costly mistake when an out-of-state buyer assumes from a 2D floorplan PDF that they can back a 47-foot hooked-up truck-and-boat rig straight inside every weekend."
+      },
+      {
+        "q": "Can I just pour a wider concrete turning apron in Dalton Gardens or rural Kootenai County to fix a tight shop turn?",
+        "a": "Check two local rules before assuming you can add concrete later: (1) In the City of Dalton Gardens, total impervious lot coverage is capped at 40% of the parcel — and paved driveways, side RV pads, and concrete turning aprons count toward that 40% ceiling right alongside the house and shop roofs; and (2) across unincorporated Kootenai County, Rathdrum Prairie acreage, and Dalton Gardens parcels on individual septic systems, Panhandle Health District prohibits driving, parking, or pouring concrete over both your active septic drainfield and your 100% replacement reserve area."
+      },
+      {
+        "q": "What does Shirin measure during a pre-offer RV-shop driveway & approach walk for out-of-state buyers?",
+        "a": "Before you wire earnest money or lock a non-refundable builder lot deposit, I walk the parcel on video with a tape measure to verify six real-world numbers that never appear on MLS sheets: (1) clear gate opening width and swing direction, (2) foundation-to-fence width AND eave/gutter-to-fence sky width at 9–11 feet high, (3) lateral offset between the side-yard lane and the shop door centerline, (4) clear courtyard apron depth from the shop door to the back of the house, (5) street-curb and driveway breakover slope for low boat prop guards, and (6) true drywall-to-door interior shop depth and clear door height."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Idaho Code § 49-1010 — Size of Vehicles and Loads: 8 ft 6 in (102-inch) legal width benchmark for travel trailers, enclosed toy trailers, and wakeboat trailers on Idaho highways (checked December 2026)",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title49/T49CH10/SECT49-1010/"
+      },
+      {
+        "label": "City of Post Falls Community Development — Residential Site Plan Submittal & Table 18.20.040 Dimensional Standards (requiring both foundation wall setbacks and roof eave-line setbacks on building site plans; checked December 2026)",
+        "url": "https://www.postfalls.gov/"
+      },
+      {
+        "label": "City of Hayden Planning & Building — Hayden City Code § 11-2-3 Residential Principal Side-Yard Setbacks vs. 5-Foot Detached Accessory Structure Side/Rear Setback Standards (checked December 2026)",
+        "url": "https://www.haydenid.gov/"
+      },
+      {
+        "label": "City of Dalton Gardens Municipal Code — 40% Maximum Parcel Coverage Rule (counting house, detached shop, patios, and paved concrete/asphalt driveways and turning aprons; checked December 2026)",
+        "url": "https://daltongardens.govoffice.com/"
+      },
+      {
+        "label": "Kootenai County Community Development — Unincorporated Residential Accessory Building Permits & Setback Rules (checked December 2026)",
+        "url": "https://www.kcgov.us/196/Community-Development"
+      },
+      {
+        "label": "Kootenai County Code § 8.6.705 — Private Road & Common Driveway Easement Width Standards (checked December 2026)",
+        "url": "https://codelibrary.amlegal.com/codes/kootenaicountyid/latest/kootenaicounty_id/0-0-0-5876"
+      },
+      {
+        "label": "Panhandle Health District — Subsurface Sewage Disposal Permits & 100% Replacement Drainfield Protection (prohibiting heavy vehicle/trailer compaction or paving over active and reserve drainfields; checked December 2026)",
+        "url": "https://panhandlehealthdistrict.org/licensing-and-permitting/septic-permits-and-records/"
+      },
+      {
+        "label": "On-Site North Idaho Approach & Sprinter 170 EXT Field Comparisons — 11059 N. Armonia Way (MLS #26-9005, listing courtesy of Jennifer Mandel, BHHS Jacklin Real Estate) & 25817 N. Dickens Rd (MLS #26-10504, listing courtesy of Brad Jordan & Kaitlyn Jordan, BHHS Jacklin Real Estate; verified December 2026)",
+        "url": "https://www.realestatewithshirin.com/rv-garage-directory"
+      }
+    ]
+  },
   "barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint": {
     "slug": "barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint",
     "title": "Barndominiums & Shop-Homes (“Shouses”) in North Idaho: Why Portals Return Zero Results, Snow Loads, Septic & Lending Rules",

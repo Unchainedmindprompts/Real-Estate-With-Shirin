@@ -69,6 +69,7 @@ test('RV directory and AI discovery files enforce zero Athol geo leaks, zero wee
     'lib/rv-garage-directory.ts',
     'components/editorial/RvGarageDirectoryClient.tsx',
     'app/rv-garage-directory/page.tsx',
+    'app/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho/page.tsx',
   ]
 
   for (const file of targetFiles) {

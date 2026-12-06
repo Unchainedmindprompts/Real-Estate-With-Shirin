@@ -224,6 +224,8 @@ function renderRvGarageDirectoryMarkdown(): string {
   lines.push(
     '## Where to Hunt by Town (6 North Idaho Corridors)',
     '',
+    `Companion field survey: [Why “Has an RV Shop” Isn’t Enough: Side-Yard Pinch Points, Eave Overhangs & Turning-Radius Traps](${BASE_URL}/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho)`,
+    '',
     '| Town | Typical Setup | Where to Look | Local Rule / Watch-Out | Live MLS Search |',
     '| --- | --- | --- | --- | --- |',
     ...RV_TOWN_CHEAT_SHEETS.map(

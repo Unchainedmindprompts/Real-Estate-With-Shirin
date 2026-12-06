@@ -670,8 +670,14 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                 </div>
                 <div className="mt-4 pt-4 border-t border-[#E8DDD0] flex flex-wrap items-center justify-between gap-3">
                   <p className="font-dm-sans text-xs text-[#5C5650]">
-                    Want to filter Shirin’s tape-measured North Idaho RV-shop homes and 6-town shop
-                    cheat sheets by rig size (Sprinter, wakeboat, or 5th-wheel)?
+                    Buying off a 2D floorplan? Check{' '}
+                    <Link
+                      href="/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho"
+                      className="font-semibold text-[#8B5416] underline underline-offset-2"
+                    >
+                      Side-Yard Pinch Points, Eave Overhangs &amp; Turning-Radius Traps →
+                    </Link>{' '}
+                    or filter all 3 field-tested homes &amp; 6 towns:
                   </p>
                   <Link
                     href="/rv-garage-directory"

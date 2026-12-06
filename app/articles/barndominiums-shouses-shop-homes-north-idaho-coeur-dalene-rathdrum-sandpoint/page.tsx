@@ -1600,16 +1600,29 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                   </p>
                   <div className="space-y-4">
                     <Link
-                      href="/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens"
+                      href="/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho"
                       className="block group"
                     >
                       <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
-                        CdA, Dalton Gardens &amp; Hayden RV-Shop Guide
+                        Driveway Pinch Points, Eaves &amp; Turning Math
                       </p>
                       <p className="font-dm-sans text-xs text-[#66605A] mt-1">
-                        On-site Sprinter fit test, video tours &amp; 40% lot cap
+                        Why acreage aprons beat half-hidden suburban side yards
                       </p>
                     </Link>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link
+                        href="/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens"
+                        className="block group"
+                      >
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          CdA, Dalton Gardens &amp; Hayden RV-Shop Guide
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          On-site Sprinter fit test, video tours &amp; 40% lot cap
+                        </p>
+                      </Link>
+                    </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link
                         href="/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho"

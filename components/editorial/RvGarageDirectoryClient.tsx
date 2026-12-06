@@ -439,9 +439,12 @@ export default function RvGarageDirectoryClient({
           >
             Where to Hunt by Town ({filteredTowns.length})
           </h2>
-          <p className="font-dm-sans text-xs text-[#66605A]">
-            Door heights, local shop pockets &amp; municipal permit traps across North Idaho
-          </p>
+          <Link
+            href="/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho"
+            className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
+          >
+            Why Driveway Pinch Points &amp; Eave Overhangs Matter →
+          </Link>
         </div>
 
         {filteredTowns.length === 0 ? (

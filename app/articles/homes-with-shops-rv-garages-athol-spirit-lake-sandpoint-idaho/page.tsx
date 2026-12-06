@@ -870,8 +870,14 @@ export default function ShopsAndRvGaragesHwy95NorthPage() {
                 </div>
                 <div className="mt-4 pt-4 border-t border-[#E8DDD0] flex flex-wrap items-center justify-between gap-3">
                   <p className="font-dm-sans text-xs text-[#5C5650]">
-                    Filter Sandpoint &amp; Bonner heavy-snow RV barns side by side with Hayden, Post
-                    Falls, Rathdrum, and Dalton Gardens benchmarks:
+                    Comparing acreage aprons vs. suburban side yards? Read{' '}
+                    <Link
+                      href="/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho"
+                      className="font-semibold text-[#8B5416] underline underline-offset-2"
+                    >
+                      Side-Yard Pinch Points, Eave Overhangs &amp; Turning Math →
+                    </Link>{' '}
+                    or open the full directory:
                   </p>
                   <Link
                     href="/rv-garage-directory"

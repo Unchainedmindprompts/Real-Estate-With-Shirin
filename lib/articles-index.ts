@@ -11,6 +11,16 @@ export interface ArticleEntry {
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    "href": "/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho",
+    "title": "Why \u201cHas an RV Shop\u201d on the MLS Isn\u2019t Enough: Side-Yard Pinch Points, Eave Overhangs & Turning-Radius Traps in North Idaho",
+    "excerpt": "Field-photographed guide to the 4 driveway clearances 2D floorplans hide: 8\u20196\u201d boat/trailer width vs. house roof eaves (Idaho Code \u00a7 49-1010), 5-ft setback door offsets, 20-ft courtyard traps for 47-ft truck+boat rigs, and motorized trailer dolly workarounds.",
+    "category": "Buyer Guides",
+    "rawCategory": "RV Shops & Lot Geometry",
+    "readTime": "13 min read",
+    "date": "December 6, 2026",
+    "badge": "New \u2014 December 2026"
+  },
+  {
     "href": "/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint",
     "title": "Barndominiums & Shop-Homes (\u201cShouses\u201d) in North Idaho: Why Portals Return Zero Results, Snow Loads, Septic & Lending Rules",
     "excerpt": "On-site 24-ft Sprinter fit test inside an active $998K 5-acre Kootenai County barndominium (2,300+ sq ft heated 14\u00d714 RV shop), why MLS style filters return 0 results, Idaho Code \u00a7 39-4116 permit traps, snow loads, and 50%+ living ratio loans.",

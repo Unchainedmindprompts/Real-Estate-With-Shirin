@@ -1316,8 +1316,14 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                 </div>
                 <div className="mt-4 pt-4 border-t border-[#E8DDD0] flex flex-wrap items-center justify-between gap-3">
                   <p className="font-dm-sans text-xs text-[#5C5650]">
-                    Filter both tape-measured Wyoming Estates RV shops alongside all 6 North Idaho
-                    town shop cheat sheets in one interactive index:
+                    Also see our field survey on{' '}
+                    <Link
+                      href="/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho"
+                      className="font-semibold text-[#8B5416] underline underline-offset-2"
+                    >
+                      Side-Yard Pinch Points, Roof Eaves &amp; 20-Ft Courtyard Turning Traps →
+                    </Link>{' '}
+                    or filter all verified benchmarks:
                   </p>
                   <Link
                     href="/rv-garage-directory"
