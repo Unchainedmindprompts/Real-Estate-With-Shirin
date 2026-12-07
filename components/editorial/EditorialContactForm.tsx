@@ -13,7 +13,11 @@ const TIME_SLOTS = [
 
 export default function EditorialContactForm() {
   const [ready, setReady] = useState(false)
-  useEffect(() => setReady(true), [])
+  const mountedAtRef = useRef<number>(0)
+  useEffect(() => {
+    mountedAtRef.current = Date.now()
+    setReady(true)
+  }, [])
   const [mode, setMode] = useState<'message' | 'call'>('message')
   const [preferredTime, setPreferredTime] = useState(TIME_SLOTS[0])
   const [status, setStatus] = useState<'idle' | 'sending' | 'accepted'>('idle')
@@ -66,9 +70,13 @@ export default function EditorialContactForm() {
           ? `[15-Minute Relocation Call Request — Preferred Time: ${preferredTime}]\n\n${formData.message}`
           : formData.message
 
+      const elapsedMs = mountedAtRef.current > 0 ? Date.now() - mountedAtRef.current : 0
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Client-Elapsed-Ms': String(elapsedMs),
+        },
         body: JSON.stringify({ ...formData, message: compiledMessage, requestId: currentRequestId }),
         signal: AbortSignal.timeout(15_000),
       })

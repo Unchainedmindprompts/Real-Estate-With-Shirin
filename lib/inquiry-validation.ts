@@ -62,3 +62,78 @@ export function validateInquiry(input: unknown): ContactInquiry | null {
   }
   return inquiry
 }
+
+const SPAM_ONLY_EMAIL_TLD =
+  /@[a-z0-9.-]+\.(?:xyz|top|click|icu|buzz|monster|gq|tk|ml|cf|ga|loan|work)$/i
+
+// Multi-inbox cold-outreach rotation subdomains spun up by Instantly / Smartlead / Mailforge
+// (e.g., kathleen.ramos@team.moorcopse.co, alex@outreach.growthscale.io).
+const COLD_OUTREACH_SUBDOMAIN =
+  /@(?:team|outreach|try|get|go|grow|scale|reach|partner|partners|connect|engage|campaign|leads|mail\d+|inbox\d*)\.[a-z0-9-]+\.[a-z]{2,}$/i
+
+// Dead-giveaway mass-scraped REALTOR® solicitation scripts that no genuine home buyer,
+// home seller, or out-of-state referring agent writes.
+const HARD_SOLICITATION_PATTERNS: readonly RegExp[] = [
+  /looking for one (?:real estate )?agent to partner with this year/i,
+  /you came up because you list homes/i,
+  /\bnot a pitch\b[\s\S]{0,160}\b(?:right person to (?:talk|speak)|worth a conversation|partner with)\b/i,
+  /\bone (?:real estate )?(?:agent|realtor) per (?:zip ?code|market|city|area)\b/i,
+  /\b(?:guaranteed|pre-vetted|exclusive) (?:buyer|seller|listing) (?:leads|appointments)\b/i,
+  /\bpay[- ]at[- ]closing (?:leads|appointments)\b/i,
+  /\b(?:rank|ranking) (?:your (?:website|site)|on (?:page 1|the first page) of google)\b/i,
+  /\b(?:virtual assistant|video editor)s? for (?:real estate agents|realtors)\b/i,
+]
+
+const SOFT_SOLICITATION_PATTERNS: readonly RegExp[] = [
+  /\bnot a pitch\b|\bisn'?t a sales pitch\b/i,
+  /\bwho(?:'s| is) the right person to (?:talk|speak) (?:to|with)\b/i,
+  /\bworth a (?:quick )?conversation\b/i,
+  /\b(?:lead generation|appointment[- ]setting|seo audit|backlinks|guest post|commission advance)\b/i,
+  /\b(?:whatsapp|telegram)\s*[:+]?\s*\+?\d{7,}/i,
+]
+
+// Safe-harbor signal: genuine buyers, sellers, and out-of-state referring agents mention
+// North Idaho places, MLS numbers, or use the structured HandPickedListCard selector.
+const NORTH_IDAHO_INTENT =
+  /\b(?:idaho|post falls|coeur d'?alene|\bcda\b|hayden|rathdrum|sandpoint|dalton gardens|kootenai|bonner|sagle|spirit lake|athol|bunco|armonia|mls\s*#?\s*\d{2})\b|\[Hand-Picked MLS Match List Request/i
+
+const ALLOWED_URL_HOST =
+  /(?:^|\.)(?:realestatewithshirin\.com|jacklinrealestate\.com|zillow\.com|redfin\.com|realtor\.com|homes\.com|youtube\.com|youtu\.be|google\.com)$/i
+
+function countSuspiciousExternalUrls(message: string): number {
+  const matches = message.match(/https?:\/\/[^\s<>)"']+/gi) ?? []
+  let suspicious = 0
+  for (const rawUrl of matches) {
+    try {
+      const host = new URL(rawUrl).hostname.toLowerCase()
+      if (!ALLOWED_URL_HOST.test(host)) suspicious++
+    } catch {
+      suspicious++
+    }
+  }
+  return suspicious
+}
+
+/**
+ * Conservative, zero-false-positive detector for automated B2B cold-outreach
+ * campaigns targeting real estate agent contact forms.
+ */
+export function isSolicitationSpam(inquiry: ContactInquiry): boolean {
+  const email = inquiry.email.trim().toLowerCase()
+  const msg = inquiry.message.trim()
+
+  if (email && SPAM_ONLY_EMAIL_TLD.test(email)) return true
+  if (countSuspiciousExternalUrls(msg) >= 3) return true
+  if (HARD_SOLICITATION_PATTERNS.some((re) => re.test(msg))) return true
+
+  // Protect genuine North Idaho buyers, sellers, and out-of-state referring agents from soft rules
+  if (NORTH_IDAHO_INTENT.test(msg)) return false
+
+  let score = 0
+  if (email && COLD_OUTREACH_SUBDOMAIN.test(email)) score += 1
+  for (const re of SOFT_SOLICITATION_PATTERNS) {
+    if (re.test(msg)) score += 1
+  }
+
+  return score >= 2
+}

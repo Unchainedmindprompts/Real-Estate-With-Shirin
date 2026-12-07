@@ -41,7 +41,11 @@ export default function HandPickedListCard({
   const config = HAND_PICKED_CONFIGS[variant]
 
   const [ready, setReady] = useState(false)
-  useEffect(() => setReady(true), [])
+  const mountedAtRef = useRef<number>(0)
+  useEffect(() => {
+    mountedAtRef.current = Date.now()
+    setReady(true)
+  }, [])
 
   const [selectedChips, setSelectedChips] = useState<string[]>([config.chips[0]])
   const [budget, setBudget] = useState<string>(config.defaultBudget)
@@ -118,9 +122,13 @@ export default function HandPickedListCard({
         requestId: currentRequestId,
       })
 
+      const elapsedMs = mountedAtRef.current > 0 ? Date.now() - mountedAtRef.current : 0
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Client-Elapsed-Ms': String(elapsedMs),
+        },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(15_000),
       })

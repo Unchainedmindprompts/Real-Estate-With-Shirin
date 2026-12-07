@@ -200,3 +200,113 @@ test('best-effort rate limiting rejects sixth request with Retry-After', async (
   assert(Number(response.headers.get('retry-after')) > 0)
   assert.equal(h.calls.length, 5)
 })
+
+test('silently shadow-drops B2B REALTOR cold-outreach spam and blocks cross-site/instant-bot posts without calling Resend', async () => {
+  const spamCases = [
+    {
+      ...good(),
+      name: 'Kathleen Ramos',
+      email: 'kathleen.ramos@team.moorcopse.co',
+      phone: '(607) 463-9525',
+      helpType: 'Buying',
+      message:
+        "Hi,\n\nMy family office is looking for one real estate agent to partner with this year, and you came up because you list homes.\n\nNot a pitch, just seeing if it's worth a conversation. Who's the right person to talk to about it?\n\nTalk soon,\nKathleen — Parrish Capital\n(607) 463-9525",
+    },
+    {
+      ...good(),
+      name: 'Growth Agency',
+      email: 'alex@outreach.closerscale.co',
+      helpType: 'Selling',
+      message: "Who's the right person to talk to about lead generation for your team?",
+    },
+    {
+      ...good(),
+      name: 'SEO Blaster',
+      email: 'seo@rankboost.com',
+      helpType: 'Just Exploring',
+      message: 'We can rank your website on page 1 of Google and send exclusive buyer leads.',
+    },
+    {
+      ...good(),
+      name: 'Burner TLD',
+      email: 'promo@cheapleads.xyz',
+      helpType: 'Buying',
+      message: 'Call me back today.',
+    },
+    {
+      ...good(),
+      name: 'Link Spammer',
+      email: 'links@promo.net',
+      helpType: 'Buying',
+      message: 'Check https://spam1.invalid/a https://spam2.invalid/b https://spam3.invalid/c',
+    },
+  ]
+
+  for (const spam of spamCases) {
+    const h = handler()
+    const res = await h.run(request(spam))
+    assert.equal(res.status, 202)
+    assert.deepEqual(await res.json(), { ok: true, status: 'accepted', reference: spam.requestId })
+    assert.equal(h.calls.length, 0, `expected Resend NOT to be called for spam from ${spam.email}`)
+  }
+
+  // Cross-site Sec-Fetch-Site rejected with 403
+  const csrfHandler = handler()
+  const csrfRes = await csrfHandler.run(request(good(), { 'sec-fetch-site': 'cross-site' }))
+  assert.equal(csrfRes.status, 403)
+  assert.equal(csrfHandler.calls.length, 0)
+
+  // Sub-1.2s robotic paste-and-submit gets polite 400 retry, then succeeds once human elapsed >= 1.2s
+  const speedHandler = handler()
+  const tooFast = await speedHandler.run(request(good(), { 'x-client-elapsed-ms': '250' }))
+  assert.equal(tooFast.status, 400)
+  assert.equal(speedHandler.calls.length, 0)
+
+  const humanSpeed = await speedHandler.run(
+    request(good(), { 'x-client-elapsed-ms': '2400', 'sec-fetch-site': 'same-origin' }),
+  )
+  assert.equal(humanSpeed.status, 202)
+  assert.equal(speedHandler.calls.length, 1)
+})
+
+test('never false-positives genuine family-office buyers, out-of-state agent referrals, or multi-Zillow-link buyers', async () => {
+  const realBuyersAndReferrals = [
+    {
+      ...good(),
+      name: 'David & Claire Mercer',
+      email: 'david@mercerfamilyoffice.co',
+      phone: '(949) 555-0142',
+      helpType: 'Buying',
+      message:
+        "Hi Shirin, our family office is relocating from Newport Beach and looking to buy a $2.2M home with a heated RV shop in Hayden or Coeur d'Alene this summer. Worth a quick conversation Friday?",
+      requestId: '11111111-1234-4123-8123-123456789abc',
+    },
+    {
+      ...good(),
+      name: 'Sarah Jenkins, REALTOR',
+      email: 'sarah.jenkins@bhhsaz.com',
+      phone: '(480) 555-0188',
+      helpType: 'Relocating',
+      message:
+        'Hi Shirin! I am a BHHS agent in Scottsdale looking for a Post Falls agent to partner with on a 25% referral — wonderful retiring couple ($950K cash budget) flying into Coeur d’Alene next month.',
+      requestId: '22222222-1234-4123-8123-123456789abc',
+    },
+    {
+      ...good(),
+      name: 'Tom & Julie',
+      email: 'tom@gmail.com',
+      phone: '(206) 555-0192',
+      helpType: 'Buying',
+      message:
+        'We want to tour these three listings: https://www.zillow.com/homedetails/1 https://www.redfin.com/ID/Hayden/2 https://shirinabplanalp.jacklinrealestate.com/property/263-269005',
+      requestId: '33333333-1234-4123-8123-123456789abc',
+    },
+  ]
+
+  for (const legit of realBuyersAndReferrals) {
+    const h = handler()
+    const res = await h.run(request(legit, { 'x-client-elapsed-ms': '6500', 'sec-fetch-site': 'same-origin' }))
+    assert.equal(res.status, 202)
+    assert.equal(h.calls.length, 1, `legitimate buyer/referral ${legit.name} must always reach Resend`)
+  }
+})

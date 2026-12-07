@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto'
 import { EMAIL } from './business.ts'
-import { EMAIL_PATTERN, validateInquiry } from './inquiry-validation.ts'
+import { EMAIL_PATTERN, isSolicitationSpam, validateInquiry } from './inquiry-validation.ts'
+
+const MIN_HUMAN_ELAPSED_MS = 1_200
 
 const MAX_BODY_BYTES = 24_000
 const WINDOW_MS = 10 * 60 * 1000
@@ -78,8 +80,19 @@ function rateLimit(request: Request, contactIdentity: string): number {
 
 export async function handleContact(request: Request): Promise<Response> {
   if (!isAllowedOrigin(request)) return reply(403, 'Please send your inquiry from the contact page on this website.')
+  const secFetchSite = request.headers.get('sec-fetch-site')?.trim().toLowerCase()
+  if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'same-site' && secFetchSite !== 'none') {
+    return reply(403, 'Please send your inquiry from the contact page on this website.')
+  }
   if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
     return reply(415, 'Please use the contact form to send your inquiry.')
+  }
+  const elapsedHeader = request.headers.get('x-client-elapsed-ms')
+  if (elapsedHeader !== null) {
+    const elapsedMs = Number(elapsedHeader)
+    if (!Number.isFinite(elapsedMs) || elapsedMs < MIN_HUMAN_ELAPSED_MS) {
+      return reply(400, 'Please take a moment to review your details and press Send again.')
+    }
   }
 
   let input: unknown
@@ -100,6 +113,15 @@ export async function handleContact(request: Request): Promise<Response> {
   const contactKey = inquiry.email || inquiry.phone.replace(/\D/g, '')
   const retryAfter = rateLimit(request, contactKey)
   if (retryAfter) return reply(429, 'Please wait before trying again, or contact Shirin directly by email or phone.', retryAfter)
+
+  // Silent shadow-drop for automated B2B cold-outreach & burner-domain spam:
+  // skip Resend delivery while returning standard 202 Accepted so bots do not retry or adapt.
+  if (isSolicitationSpam(inquiry)) {
+    return Response.json({ ok: true, status: 'accepted', reference: inquiry.requestId }, {
+      status: 202,
+      headers: { 'Cache-Control': 'no-store' },
+    })
+  }
 
   try {
     const response = await fetch('https://api.resend.com/emails', {
