@@ -6,13 +6,19 @@ import { BASE_URL, AGENT_ID, BUSINESS_ID, placeStub, jsonLdGraph, serializeJsonL
 import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
 import PostFallsNewConstructionClient from '@/components/editorial/PostFallsNewConstructionClient'
-import { POST_FALLS_COMMUNITIES, POST_FALLS_SAMPLE_HOMES } from '@/lib/post-falls-new-construction'
+import {
+  POST_FALLS_COMMUNITIES,
+  POST_FALLS_SAMPLE_HOMES,
+  POST_FALLS_FLOORPLAN_TIERS,
+  GREENSTONE_POST_FALLS_COMMUNITIES,
+} from '@/lib/post-falls-new-construction'
 
 const PAGE_PATH = '/areas/post-falls-idaho/new-construction'
 const PAGE_URL = `${BASE_URL}${PAGE_PATH}`
-const PAGE_TITLE = 'New Construction Homes for Sale in Post Falls, Idaho (2026 Communities, Prices & Move-In Specs)'
+const PAGE_TITLE =
+  'Post Falls New Construction Homes (2026): Sub-$400K to 5-Bed Floor Plans, 10 Communities & Prices'
 const PAGE_DESCRIPTION =
-  'Browse new construction homes for sale in Post Falls, Idaho. Compare verified 2026 move-in-ready specs, all 10 communities, 7 builders, Trutina 55+, RV-garage builds, and model-home representation rules with Shirin Abplanalp, REALTOR®.'
+  'Compare new construction homes for sale in Post Falls, Idaho ($375,556 twin homes to 3-, 4- & 5-bedroom floor plans): all 10 communities, Greenstone, Hayden, Lennar, Architerra, Trutina 55+ & RV bays.'
 
 export const metadata = heroMetadata(PAGE_PATH, PAGE_TITLE, PAGE_DESCRIPTION, postFallsPrairieCard)
 
@@ -44,6 +50,14 @@ const FAQS = [
   {
     q: 'Do I still need a home inspection and radon test on brand-new construction in Post Falls?',
     a: 'Unequivocally yes. Municipal building inspectors check minimum code compliance in brief milestone visits — they do not test every outlet, crawl every truss bay for insulation gaps, check roof flashing detail by detail, or test indoor air. Independent pre-drywall and pre-closing inspections routinely catch grading, plumbing, HVAC balancing, or electrical punch-list items while the builder is still on the hook. In addition, Kootenai County sits in EPA Radon Zone 1 (where roughly 2 in 5 tested Idaho homes measure at or above 4.0 pCi/L), so testing radon before your 11-month builder warranty walkthrough or closing is essential.',
+  },
+  {
+    q: 'Can you still find new construction in Post Falls under $400,000, or 3-, 4-, and 5-bedroom floor plans?',
+    a: 'Yes across every bedroom tier (checked November 23–24, 2026): sub-$400K new construction starts at $375,556 to $376,220 for Viking’s 2-bedroom single-level Riverview Twin Homes in Wildflower Meadows (with Architerra’s upcoming The Post townhomes also slated for the high $300Ks and Greenstone’s North Place cottages starting at $404,000). Three-bedroom new builds run from $414,990 at Crown Reserve (Hayden Homes) and $439,950 (Lennar Willow) to $445K–$527K single-level plans in Trutina 55+ and $559,999+ RV-bay park-enclave plans by Monogram. Four-bedroom floor plans span roughly $465,000 to $568,617 across Crown Reserve, Montrose (Greenstone Clearwater up to 2,338 sq ft), North Place East (Viking 2,681 sq ft spec), and Foxtail. Five-bedroom (and up to 7-bedroom) floor plans are actively built by Hayden Homes at Crown Reserve (up to 3,195 sq ft) and Architerra Homes at Foxtail (3,000+ sq ft) and The Parkllyn (up to 3,870 sq ft, $650,000–$1,002,880).',
+  },
+  {
+    q: 'Where does Greenstone Homes build in Post Falls (North Place vs. Trutina 55+ vs. Montrose)?',
+    a: 'Greenstone Homes actively builds in three distinct Post Falls neighborhoods checked November 23, 2026: (1) North Place (all-ages master plan south of Prairie Avenue, offering 998–1,664 sq ft rear-alley cottages from $404,000–$504,000 and the 1,586 sq ft front-entry Springfield Rancher at $517,000), (2) Trutina at North Place (age-qualified 55+ resort enclave right next door offering eight single-level cottage and rancher plans from $415,000–$527,000, roughly $10K–$11K above the equivalent all-ages base plan in exchange for dedicated 55+ programming and planned Future Lodge amenities), and (3) Montrose (established central Post Falls community with 60 acres of parks and 5+ miles of trails, offering seven front-entry Clearwater 3- and 4-bedroom plans from $497,000–$558,000, 1,586–2,338 sq ft).',
   },
 ]
 
@@ -252,6 +266,9 @@ export default function PostFallsNewConstructionPage() {
               </a>
               <a className="ed-link-light" href="#move-in-specs">
                 See Verified Move-In Specs <span aria-hidden="true">↓</span>
+              </a>
+              <a className="ed-link-light" href="#floor-plans-by-bedroom">
+                3-, 4- &amp; 5-Bed Floor Plans <span aria-hidden="true">↓</span>
               </a>
               <a className="ed-link-light" href="#communities">
                 Compare All 10 Communities <span aria-hidden="true">↓</span>
@@ -479,6 +496,161 @@ export default function PostFallsNewConstructionPage() {
               sourcePath="/areas/post-falls-idaho/new-construction"
               defaultArea="Post Falls & Rathdrum"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* Server-Rendered Floor Plans by Bedroom Count + Greenstone Homes Post Falls Lineup */}
+      <section
+        id="floor-plans-by-bedroom"
+        aria-labelledby="pf-nc-bedrooms-title"
+        style={{ padding: '82px 0 76px', background: '#FFFFFF', borderBottom: '1px solid var(--hairline)' }}
+      >
+        <div className="ed-container">
+          <div className="ed-section-header" style={{ marginBottom: '34px' }}>
+            <div style={{ maxWidth: '780px' }}>
+              <p className="ed-eyebrow">Post Falls Floor Plans by Bedroom Count &amp; Budget</p>
+              <h2
+                id="pf-nc-bedrooms-title"
+                style={{ fontSize: 'clamp(30px, 3.3vw, 44px)', lineHeight: 1.1, marginTop: '12px', color: 'var(--pine)' }}
+              >
+                Sub-$400K, 3-bedroom, 4-bedroom &amp;{' '}
+                <em>5-bedroom+ floor plans.</em>
+              </h2>
+              <p style={{ marginTop: '14px', fontSize: '15px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
+                Searching specifically for new construction in Post Falls under $400K, a single-level 3-bedroom rancher, or a 4- to 5-bedroom family layout? Here is where every verified bedroom count is actively built across Post Falls right now — so you don’t tour subdivisions whose largest plan tops out too small.
+              </p>
+            </div>
+            <Link className="ed-btn-outline-pine" href="/contact">
+              Request Floor-Plan PDFs &amp; Lot Maps <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))',
+              gap: '22px',
+            }}
+          >
+            {POST_FALLS_FLOORPLAN_TIERS.map((tier) => (
+              <article
+                key={tier.id}
+                id={tier.id}
+                style={{
+                  border: '1px solid var(--hairline)',
+                  background: 'var(--alabaster)',
+                  padding: '26px 28px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', flexWrap: 'wrap' }}>
+                    <p className="ed-card-kicker">{tier.badge}</p>
+                    <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--forest)' }}>{tier.priceRange}</span>
+                  </div>
+                  <h3 style={{ fontFamily: 'var(--serif)', fontSize: '23px', lineHeight: 1.2, color: 'var(--pine)', marginTop: '8px' }}>
+                    {tier.tierTitle}
+                  </h3>
+                  <p style={{ marginTop: '6px', fontSize: '12.5px', fontWeight: 600, letterSpacing: '0.04em', color: 'var(--bronze)' }}>
+                    {tier.sqftBand}
+                  </p>
+                  <p style={{ marginTop: '12px', fontSize: '14px', lineHeight: 1.68, color: 'var(--ink)' }}>
+                    {tier.communitiesAndPlans}
+                  </p>
+                  <p style={{ marginTop: '10px', fontSize: '13px', lineHeight: 1.55, color: 'var(--ink-muted)' }}>
+                    <strong>Best fit:</strong> {tier.bestFor}
+                  </p>
+                </div>
+                <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid var(--hairline)' }}>
+                  <Link className="ed-link-underlined" href={tier.guideHref}>
+                    {tier.guideLabel} <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Greenstone Homes Post Falls Side-by-Side Comparison */}
+          <div
+            id="greenstone-homes-post-falls"
+            style={{
+              marginTop: '44px',
+              border: '1px solid var(--hairline)',
+              background: 'var(--alabaster-warm)',
+              padding: '30px 28px',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '20px', flexWrap: 'wrap', marginBottom: '20px' }}>
+              <div style={{ maxWidth: '720px' }}>
+                <p className="ed-eyebrow">Builder Spotlight · Greenstone Homes Post Falls</p>
+                <h3 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(24px, 2.6vw, 32px)', lineHeight: 1.15, color: 'var(--pine)', marginTop: '8px' }}>
+                  Comparing Greenstone Homes in Post Falls:{' '}
+                  <em>North Place vs. Trutina 55+ vs. Montrose</em>
+                </h3>
+                <p style={{ marginTop: '8px', fontSize: '14.5px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
+                  Greenstone builds the same core single-level floor plans in three different Post Falls settings — with a $10,000 to $30,000 base-price spread depending on whether you want dedicated 55+ resort amenities, an all-ages prairie cottage, or Montrose’s 60 acres of mature parks.
+                </p>
+              </div>
+              <Link className="ed-link-underlined" href="/articles/55-plus-single-level-new-construction-post-falls-idaho">
+                See All 8 Greenstone Plan Prices <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+
+            <div style={{ overflowX: 'auto', border: '1px solid var(--hairline)', background: '#FFFFFF' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '14px' }}>
+                <thead>
+                  <tr style={{ background: 'var(--forest-deep)', color: '#FAF7F1' }}>
+                    <th scope="col" style={{ padding: '13px 16px', fontWeight: 600, fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#FAF7F1' }}>
+                      Greenstone Community
+                    </th>
+                    <th scope="col" style={{ padding: '13px 16px', fontWeight: 600, fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#FAF7F1' }}>
+                      Age Rule
+                    </th>
+                    <th scope="col" style={{ padding: '13px 16px', fontWeight: 600, fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#FAF7F1' }}>
+                      Nov 2026 Base Band
+                    </th>
+                    <th scope="col" style={{ padding: '13px 16px', fontWeight: 600, fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#FAF7F1' }}>
+                      Published Floor Plans
+                    </th>
+                    <th scope="col" style={{ padding: '13px 16px', fontWeight: 600, fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#FAF7F1' }}>
+                      HOA &amp; Setting Difference
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {GREENSTONE_POST_FALLS_COMMUNITIES.map((row, idx) => (
+                    <tr
+                      key={row.community}
+                      style={{
+                        borderTop: '1px solid var(--hairline)',
+                        background: idx % 2 === 0 ? '#FFFFFF' : '#FAF7F1',
+                      }}
+                    >
+                      <td style={{ padding: '14px 16px', verticalAlign: 'top', fontWeight: 600 }}>
+                        <a href={row.anchor} style={{ color: 'var(--pine)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                          {row.community}
+                        </a>
+                      </td>
+                      <td style={{ padding: '14px 16px', verticalAlign: 'top', color: 'var(--pine)', whiteSpace: 'nowrap' }}>
+                        {row.ageRule}
+                      </td>
+                      <td style={{ padding: '14px 16px', verticalAlign: 'top', fontWeight: 600, color: 'var(--forest)', whiteSpace: 'nowrap' }}>
+                        {row.priceBand}
+                      </td>
+                      <td style={{ padding: '14px 16px', verticalAlign: 'top', color: 'var(--ink)', lineHeight: 1.55 }}>
+                        {row.planHighlights}
+                      </td>
+                      <td style={{ padding: '14px 16px', verticalAlign: 'top', color: 'var(--ink-muted)', lineHeight: 1.55 }}>
+                        {row.hoaAndLifestyle}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>

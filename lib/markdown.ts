@@ -26,7 +26,12 @@ import {
 import { ARTICLES_INDEX } from './articles-index.ts'
 import { ARTICLE_MARKDOWN_DATA } from './articles-markdown-data.ts'
 import { IDX_NEW_CONSTRUCTION_POST_FALLS, IDX_SEARCH_BY_AREA } from './idx-search.ts'
-import { POST_FALLS_COMMUNITIES, POST_FALLS_SAMPLE_HOMES } from './post-falls-new-construction.ts'
+import {
+  POST_FALLS_COMMUNITIES,
+  POST_FALLS_SAMPLE_HOMES,
+  POST_FALLS_FLOORPLAN_TIERS,
+  GREENSTONE_POST_FALLS_COMMUNITIES,
+} from './post-falls-new-construction.ts'
 import {
   RV_DIRECTORY_FAQS,
   RV_DIRECTORY_SOURCES,
@@ -110,11 +115,11 @@ function frontmatter(meta: Record<string, string>, body: string): string {
 function renderPostFallsNewConstructionMarkdown(): string {
   const canonicalUrl = `${BASE_URL}/areas/post-falls-idaho/new-construction`
   const lines: string[] = [
-    '# New Construction Homes for Sale in Post Falls, Idaho (2026 Communities, Prices & Move-In Specs)',
+    '# Post Falls New Construction Homes (2026): Sub-$400K to 5-Bed Floor Plans, 10 Communities & Prices',
     '',
     `By [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & SRES® · ${BROKERAGE_NAME} · ${LICENSE_LABEL}`,
     '',
-    'Post Falls is Kootenai County’s primary residential building corridor — with 37 Active and Coming Soon new construction homes for sale across 10 verified subdivisions and 7 builders, spanning zero-lot-line twin homes from $375,556 and Trutina 55+ cottages from $415,000 to master-planned family subdivisions, Monogram & Millsap RV-garage builds, and custom Spokane River estates ($2.5M+). Every community, builder, and move-in-ready benchmark home below is verified as of November 2026.',
+    'Post Falls is Kootenai County’s primary residential building corridor — with 37 Active and Coming Soon new construction homes for sale across 10 verified subdivisions and 7 builders, spanning zero-lot-line twin homes from $375,556 and Trutina 55+ cottages from $415,000 to 3-, 4-, and 5-bedroom+ master-planned family subdivisions, Monogram & Millsap RV-garage builds, and custom Spokane River estates ($2.5M+). Every community, builder, and move-in-ready benchmark home below is verified as of November 2026.',
     '',
     `- **Live Post Falls New Construction MLS Search (2025+ Builds):** ${IDX_NEW_CONSTRUCTION_POST_FALLS}`,
     '',
@@ -129,6 +134,22 @@ function renderPostFallsNewConstructionMarkdown(): string {
     ...POST_FALLS_SAMPLE_HOMES.map(
       (h) =>
         `| **${h.addressOrPlan}** | ${h.community} | ${h.builder} | ${h.verifiedPrice} | ${h.specs} | ${h.standoutDetail} |`,
+    ),
+    '',
+    '## Post Falls New Construction Floor Plans by Bedroom Count (Sub-$400K · 3-Bed · 4-Bed · 5+ Bed)',
+    '',
+    '| Bedroom Tier | Verified Price Band | Sq Ft & Bath Band | Active Communities & Published Plans |',
+    '| --- | --- | --- | --- |',
+    ...POST_FALLS_FLOORPLAN_TIERS.map(
+      (t) => `| **${t.badge}** | ${t.priceRange} | ${t.sqftBand} | ${t.communitiesAndPlans} |`,
+    ),
+    '',
+    '## Greenstone Homes Post Falls Lineup: North Place vs. Trutina 55+ vs. Montrose',
+    '',
+    '| Greenstone Community | Age Rule | Nov 2026 Base Band | Published Floor Plans | HOA & Setting Difference |',
+    '| --- | --- | --- | --- | --- |',
+    ...GREENSTONE_POST_FALLS_COMMUNITIES.map(
+      (g) => `| **${g.community}** | ${g.ageRule} | ${g.priceBand} | ${g.planHighlights} | ${g.hoaAndLifestyle} |`,
     ),
     '',
     '## All 10 Verified Post Falls New Construction Communities (November 2026)',
@@ -171,9 +192,10 @@ function renderPostFallsNewConstructionMarkdown(): string {
 
   return frontmatter(
     {
-      title: 'New Construction Homes for Sale in Post Falls, Idaho (2026 Communities, Prices & Move-In Specs)',
+      title:
+        'Post Falls New Construction Homes (2026): Sub-$400K to 5-Bed Floor Plans, 10 Communities & Prices',
       description:
-        'Explore new construction homes for sale in Post Falls, Idaho: 8 verified move-in-ready spec benchmarks ($375,556–$659,000), all 10 active communities, 7 builders, 55+ Trutina cottages, RV-garage builds, and model-home representation rules.',
+        'Compare new construction homes for sale in Post Falls, Idaho ($375,556 twin homes to 3-, 4- & 5-bedroom floor plans): all 10 communities, Greenstone, Hayden, Lennar, Architerra, Trutina 55+ & RV bays.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -646,7 +668,7 @@ Post Falls sits along the Spokane River on the western edge of Coeur d'Alene in 
 ## Why Buyers Choose Post Falls
 
 - **Local Insight:** ${AGENT_NAME} lives in Post Falls and helps buyers compare established river-corridor neighborhoods (Riverside Harbor, Tullamore, Montrose) against active prairie communities.
-- **New Construction Hub:** Post Falls carries Kootenai County’s widest selection of brand-new single-family homes, twin homes, 55+ single-level cottages (Trutina at River’s Edge), and RV-garage builds — see the full [Post Falls New Construction Guide](${BASE_URL}/areas/post-falls-idaho/new-construction).
+- **New Construction Hub:** Post Falls carries Kootenai County’s widest selection of brand-new single-family homes, twin homes, 55+ single-level cottages (Trutina at North Place), and RV-garage builds — see the full [Post Falls New Construction Guide](${BASE_URL}/areas/post-falls-idaho/new-construction).
 - **Winter & Commute Profile:** Roughly ~40 inches of average valley snowfall, Post Falls School District #273, Q'emiln Park trail/river access, and community parks.
 
 Related guides:
@@ -680,19 +702,25 @@ Related guides:
   },
 
   '/areas/hayden-idaho': {
-    title: `Hayden, Idaho Real Estate & Hayden Lake Guide | ${BRAND_NAME}`,
-    description: `Hayden, Idaho real estate guide covering Hayden Lake, Avondale golf corridor, Honeysuckle Beach, acreage pockets, and Kootenai County buyer/seller representation.`,
-    body: `# Hayden, Idaho Real Estate Guide
+    title: `Hayden, Idaho Real Estate (2026): Home Prices ($553K Median), New Builds, RV-Shop Tours & Lake Guide | ${BRAND_NAME}`,
+    description:
+      'Explore Hayden, Idaho homes for sale ($553,000 median, 2.1 mo supply): Honeysuckle Glade $579K new builds, on-site 1080p Wyoming Estates RV-shop video tours, Avondale golf & Hayden Lake waterfront.',
+    body: `# Hayden, Idaho Real Estate Guide (2026 Prices, New Construction, RV-Shop Tours & Hayden Lake)
 
-Immediately north of Coeur d'Alene along US-95 and the shores of Hayden Lake, Hayden attracts buyers looking for wider lots, mature pines, golf-cart pockets around Avondale and Hayden Lake Country Club, and quick access to Coeur d'Alene amenities without downtown tourist congestion.
+Immediately north of Coeur d'Alene along US-95 and the shores of Hayden Lake (~$553,000 median sale price, ~2.1 months of supply), Hayden attracts buyers looking for wider lots, mature pines, golf-cart pockets around Avondale and Hayden Lake Country Club, and quick 10–15 minute access to Coeur d'Alene amenities without downtown tourist congestion.
+
+## On-Site Hayden Field Tours: Tape-Measured 1080p 60fps RV-Shop Homes
+
+- **[11059 N. Armonia Way · Wyoming Estates, Hayden, ID ($1,460,000 · MLS #26-9005)](https://www.youtube.com/watch?v=2ye-tc9Ty-M):** 3,549 sq ft · 4 bd / 3 ba on 0.27 ac with a detached mini-split heated & cooled RV shop tape-measured on site at **35’ 0" × 21’ 0" × 14’ 3" ceiling** behind a 12-ft high-lift door (24’ 2" Sprinter 170 EXT parked indoors with 10’ 10" length spare). [Full Directory Specs](${BASE_URL}/rv-garage-directory#11059-armonia-way-wyoming-estates) · [Transcript](${BASE_URL}/videos#11059-armonia-way-hayden-35ft-rv-shop-tour). *Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-9005).*
+- **[11033 N. Armonia Way · Wyoming Estates, Hayden, ID ($1,440,000 · MLS #26-11002)](https://www.youtube.com/watch?v=FQptYFsoqtY):** 3,397 sq ft · 3 bd + office / 3.5 ba on 0.27 ac with a matching detached heated & cooled RV shop tape-measured at **26’ 5" clear interior depth × 14’ 3" ceiling** behind a 12-ft high-lift door (24’ 2" Sprinter 170 EXT verified inside). [Full Directory Specs](${BASE_URL}/rv-garage-directory#11033-armonia-way-wyoming-estates) · [Transcript](${BASE_URL}/videos#11033-armonia-way-hayden-rv-garage-tour). *Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-11002).*
 
 ## What Sets Hayden Apart
 
-- **Hayden Lake & Honeysuckle Corridor:** Wooded lakeside properties, public boat launch and beach at Honeysuckle Beach, custom hillside homes, and turnkey sub-$600K Northwest Craftsman infill — see our [Honeysuckle Glade Hayden Independent Buyer's Guide ($579K)](${BASE_URL}/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide).
-- **Larger Suburban & Semi-Rural Lots:** Established neighborhoods and newer custom/semi-custom pockets west of US-95 with room for 3-car garages, detached shops, and privacy — see [Homes with Shops & RV Garages in Coeur d'Alene, Dalton Gardens & Hayden](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens).
+- **Hayden Lake & Honeysuckle New Construction Corridor:** Wooded lakeside properties, public boat launch and beach at Honeysuckle Beach, custom hillside homes, and turnkey sub-$600K Northwest Craftsman infill — see our [Honeysuckle Glade Hayden Independent Buyer's Guide ($579K + $10K Phase 1 Incentive)](${BASE_URL}/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide).
+- **Larger Suburban, RV-Shop & ADU Lots:** Established neighborhoods and newer custom/semi-custom pockets west and north of US-95 with room for 3-car garages, detached heated shops, and guest suites — see the [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory), [Homes with Shops & RV Garages in Coeur d'Alene, Dalton Gardens & Hayden](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens), and [Homes with ADUs, Guest Houses & In-Law Suites in Coeur d'Alene, Post Falls & Hayden](${BASE_URL}/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden).
 - **Schools & Access:** Served by Coeur d'Alene School District #271 and Lakeland Joint School District #272 depending on parcel boundary — always verify exact parcel assignment before offering.
 
-Next steps: [Compare all 5 North Idaho cities](${BASE_URL}/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint) or [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
+Next steps: [Read 2026 Hayden Home Cost Breakdown](${BASE_URL}/articles/how-much-do-homes-cost-hayden-idaho) · [Compare all 5 North Idaho cities](${BASE_URL}/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint) · [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
   },
 
   '/areas/rathdrum-idaho': {

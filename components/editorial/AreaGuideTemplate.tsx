@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import FaqAccordion, { type FaqItem } from '@/components/editorial/FaqAccordion'
@@ -26,6 +27,7 @@ export interface AreaGuideConfig {
   hoodHeadingEm: string
   hoodIntro: string
   neighborhoods: { name: string; tag: string; img: string; alt: string; desc: string }[]
+  afterNeighborhoodsSlot?: ReactNode
   spotlightEyebrow: string
   spotlightHeadingLead: string
   spotlightHeadingEm: string
@@ -36,6 +38,7 @@ export interface AreaGuideConfig {
   costGuideHref?: string
   costGuideLabel?: string
   budgetBands: BudgetBand[]
+  afterBudgetSlot?: ReactNode
   faqHeadingLead: string
   faqHeadingEm: string
   faqIntro: string
@@ -175,6 +178,8 @@ export default function AreaGuideTemplate({ config }: { config: AreaGuideConfig 
         </div>
       </section>
 
+      {config.afterNeighborhoodsSlot}
+
       {/* Deep Forest Green 3-Pillar Local Spotlight */}
       <section className="ed-forest-band" aria-labelledby="area-spotlight-title">
         <div className="ed-container">
@@ -210,6 +215,8 @@ export default function AreaGuideTemplate({ config }: { config: AreaGuideConfig 
         bands={config.budgetBands}
         idxUrl={config.idxUrl}
       />
+
+      {config.afterBudgetSlot}
 
       {/* Quiet Hairline FAQ Accordions */}
       <section style={{ padding: '96px 0', background: 'var(--alabaster)' }} id="faq" aria-labelledby="area-faq-title">

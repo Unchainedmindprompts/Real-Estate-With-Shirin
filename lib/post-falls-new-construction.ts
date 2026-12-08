@@ -308,3 +308,108 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
     categories: ['townhomes-twins', 'single-family'],
   },
 ]
+
+export interface PostFallsFloorplanTier {
+  id: string
+  badge: string
+  tierTitle: string
+  priceRange: string
+  sqftBand: string
+  communitiesAndPlans: string
+  bestFor: string
+  guideHref: string
+  guideLabel: string
+}
+
+export const POST_FALLS_FLOORPLAN_TIERS: PostFallsFloorplanTier[] = [
+  {
+    id: 'under-400k-2bed',
+    badge: 'Under $400K & 2-Bedroom Plans',
+    tierTitle: 'Sub-$400K Twin Homes, Single-Level Cottages & Townhomes',
+    priceRange: '$375,556 – $455,000',
+    sqftBand: '998 – 1,458 sq ft · 2 bd / 2–2.5 ba',
+    communitiesAndPlans:
+      'Wildflower Meadows Riverview Twin by Viking ($375,556–$376,220 · 1,161 sq ft single-level); Greenstone Hamilton (998 sq ft · $404K North Place / $415K Trutina 55+), Victoria (1,248 sq ft · $419K–$430K) & Seaside (1,366 sq ft · $444K–$455K) cottages; Millworx 2-bed live-work townhomes (from $405K–$420K); Architerra’s upcoming The Post 2-car garage townhomes (high $300Ks start).',
+    bestFor: 'First-time buyers under $400K, rightsizing 55+ downsizers, and low-maintenance lock-and-leave owners.',
+    guideHref: '/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes',
+    guideLabel: 'Sub-$425K Twins, Cottages & Townhomes Guide',
+  },
+  {
+    id: '3-bedroom-floor-plans',
+    badge: '3-Bedroom Floor Plans',
+    tierTitle: '3-Bedroom Single-Level Ranchers, 55+ Cottages & 2-Story Cottages',
+    priceRange: '$414,990 – $659,000',
+    sqftBand: '1,194 – 1,950+ sq ft · 3 bd / 2–2.5 ba',
+    communitiesAndPlans:
+      'Crown Reserve: Hayden Homes 1- & 2-story plans (from $414,990), Lennar Willow 2-story ($439,950 · 1,526 sq ft), and Monogram Homes Stratford (1,512 sq ft · optional 32-ft RV bay) & Lexington (1,761 sq ft · ~$629,999) single-level park-enclave plans ($559,999+); Greenstone Trutina 55+ & North Place Oak Harbor/Sonoma (1,194 sq ft · $434K–$445K), Astoria (1,366 sq ft · $444K–$455K), Monterey (1,664 sq ft · $459K–$470K) & Springfield front-entry rancher (1,586 sq ft · $497K Montrose / $517K North Place / $527K Trutina); Viking Cambridge 1416 in Montrose ($450,641); Millsap Landing RV-bay spec ($659,000).',
+    bestFor: 'Core Post Falls single-level buyers, 3-car or RV-bay shoppers, and relocating couples wanting a dedicated office + guest room.',
+    guideHref: '/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans',
+    guideLabel: 'Compare 3-Bed Plans at Crown Reserve',
+  },
+  {
+    id: '4-bedroom-floor-plans',
+    badge: '4-Bedroom Floor Plans',
+    tierTitle: '4-Bedroom Family Ranchers & Two-Story Traditional Homes',
+    priceRange: '$465,000 – $625,000+',
+    sqftBand: '1,850 – 2,681 sq ft · 4 bd / 2–3 ba',
+    communitiesAndPlans:
+      'Crown Reserve Lennar 4-bedroom cottage 2-stories (up to 2,196 sq ft · $465K–$492,950) & Hayden Homes 4-bedroom layouts; Montrose Greenstone Clearwater series plans stretching up to 2,338 sq ft ($497,000–$558,000 across 60 acres of parks & trails); North Place East Viking Towne Series finished 4-bed spec ($568,617 · 2,681 sq ft); Foxtail & The Parkllyn by Architerra Homes ($468,900–$611,600); Millworx Vista End townhomes with bonus studio/ADU flex.',
+    bestFor: 'Growing households needing 4 true bedrooms, remote-work dual offices, and Post Falls District #273 school proximity.',
+    guideHref: '/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades',
+    guideLabel: 'Audit Finished Cost vs. Base Price',
+  },
+  {
+    id: '5-bedroom-plus-floor-plans',
+    badge: '5-Bedroom+ & Multi-Gen Plans',
+    tierTitle: '5- to 7-Bedroom Executive, Bonus-Suite & Multi-Generational Builds',
+    priceRange: '$525,000 – $1,002,880',
+    sqftBand: '2,600 – 3,870 sq ft · 5–7 bd / 3–4 ba',
+    communitiesAndPlans:
+      'Crown Reserve Hayden Homes top-end 2-story plans (5 bedrooms + bonus loft up to 3,195 sq ft with 2- or 3-car garage options); Foxtail Architerra Homes 5-bedroom greenbelt plans (3,000+ sq ft · up to $611,600 on active move-in specs); The Parkllyn Architerra Homes executive floor plans off Hwy 41 offering 5 to 7 bedrooms and up to 3,870 sq ft ($650,000–$1,002,880).',
+    bestFor: 'Large or multi-generational households needing a main-floor guest suite plus 4+ upstairs bedrooms without custom-build wait times.',
+    guideHref: '/rv-garage-directory',
+    guideLabel: 'Need an RV Bay Too? Check Measured Directory',
+  },
+]
+
+export interface GreenstonePostFallsRow {
+  community: string
+  anchor: string
+  ageRule: string
+  priceBand: string
+  planHighlights: string
+  hoaAndLifestyle: string
+}
+
+export const GREENSTONE_POST_FALLS_COMMUNITIES: GreenstonePostFallsRow[] = [
+  {
+    community: 'North Place (All-Ages)',
+    anchor: '#north-place',
+    ageRule: 'All-Ages Master Plan',
+    priceBand: '$404,000 – $517,000',
+    planHighlights:
+      '7 rear-alley Cottage plans (Hamilton 998 sq ft at $404K up to Monterey 1,664 sq ft at $459K–$504K) + Springfield front-entry 3-bed rancher (1,586 sq ft at $517K).',
+    hoaAndLifestyle:
+      'Same single-level Greenstone floor plans as Trutina for ~$10K–$11K lower base price, open to buyers of all ages south of Prairie Ave.',
+  },
+  {
+    community: 'Trutina at North Place (55+)',
+    anchor: '#trutina-north-place',
+    ageRule: 'Age-Qualified 55+ Resort',
+    priceBand: '$415,000 – $527,000',
+    planHighlights:
+      '8 published single-level ownership plans: Hamilton ($415K, 2 bd), Victoria ($430K, 2 bd), Oak Harbor & Sonoma ($445K, 3 bd), Astoria & Seaside ($455K), Monterey ($470K, 3 bd) & Springfield Rancher ($527K, 3 bd).',
+    hoaAndLifestyle:
+      'Dedicated 55+ programming, planned Future Lodge social hub, walking paths near Prairie Falls Golf Club, and Cottage lawn/partial-snow HOA care ($5K presale / $10K QMI cottage promo checked Nov 23, 2026).',
+  },
+  {
+    community: 'Montrose (Clearwater Series)',
+    anchor: '#montrose',
+    ageRule: 'All-Ages Established Parks',
+    priceBand: '$497,000 – $558,000',
+    planHighlights:
+      '7 front-entry Clearwater rancher & larger 3- to 4-bedroom floor plans (1,586–2,338 sq ft), starting with the Springfield Rancher at $497,000.',
+    hoaAndLifestyle:
+      'Mature neighborhood with 60 acres of finished parks and 5+ miles of paved trails connecting toward the Centennial Trail & Spokane River.',
+  },
+]
