@@ -153,6 +153,8 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'Checked Nov 23, 2026: Greenstone lists a Cottage Home Promo ($5,000 on presale or $10,000 on completed quick move-in cottages toward closing costs or buydown) plus CMG Home Loans closing-cost or design-studio options.',
     guideHref: '/articles/55-plus-single-level-new-construction-post-falls-idaho',
     guideLabel: 'Read All 8 Trutina Plans & 55+ Guide',
+    secondaryGuideHref: '/55-plus-single-level-directory',
+    secondaryGuideLabel: 'Open 55+ & Zero-Step Directory',
     categories: ['55-single-level'],
   },
   {
@@ -170,8 +172,10 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'Spanning south of Prairie Avenue between Idaho Road and Greensferry Road, North Place blends Greenstone’s alley-loaded cottages ($404K–$504K) and ranchers ($517K Springfield plan) with Viking’s Towne Series in North Place East (2,681 sq ft finished spec at $568,617) and Hayden’s upcoming 1,408–2,968 sq ft phase.',
     incentiveNote:
       'Checked Nov 23, 2026: Greenstone Cottage & CMG promos published; Hayden’s North Place interest list is open with pricing TBD.',
-    guideHref: '/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes',
-    guideLabel: 'Compare Sub-$425K Cottages & Twins',
+    guideHref: '/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide',
+    guideLabel: 'Greenstone 3-Community Comparison',
+    secondaryGuideHref: '/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes',
+    secondaryGuideLabel: 'Compare Sub-$425K Cottages & Twins',
     categories: ['single-family', '55-single-level'],
   },
   {
@@ -227,8 +231,10 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'Unlike brand-new raw-dirt subdivisions where every tree is a sapling, Montrose is an established Post Falls master plan with mature neighborhood parks, walking trails, and finished streetscapes — while still releasing brand-new Greenstone Clearwater plans and Viking Towne Series specs.',
     incentiveNote:
       'Checked Nov 23, 2026: Greenstone CMG closing-cost or design-studio promo applies on eligible homes; ask for current per-lot incentives on Viking specs.',
-    guideHref: '/articles/55-plus-single-level-new-construction-post-falls-idaho',
-    guideLabel: 'Compare Single-Level Rancher Plans',
+    guideHref: '/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide',
+    guideLabel: 'Read Greenstone & Montrose Guide',
+    secondaryGuideHref: '/55-plus-single-level-directory',
+    secondaryGuideLabel: '55+ & Single-Level Directory',
     categories: ['single-family'],
   },
   {

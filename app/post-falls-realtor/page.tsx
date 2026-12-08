@@ -115,6 +115,10 @@ const GOAL_MATRIX = [
         href: '/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans',
       },
       {
+        label: 'Greenstone Homes Post Falls: Montrose vs. North Place vs. Trutina',
+        href: '/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide',
+      },
+      {
         label: 'What Builders Exclude From Base Price',
         href: '/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades',
       },
@@ -126,6 +130,10 @@ const GOAL_MATRIX = [
     whatShirinHandles:
       'Custom Coeur d’Alene MLS remarks searches (catching listings Zillow and portal checkboxes miss), verifying 12-ft vs. 14-ft door heights, bay depth, Monogram & Millsap Landing RV-bay specs, HOA CC&R RV rules, and septic drainfield footprints.',
     links: [
+      {
+        label: 'North Idaho Verified RV Garage & Shop Directory',
+        href: '/rv-garage-directory',
+      },
       {
         label: 'Homes With Shops & RV Garages in Post Falls & Rathdrum',
         href: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
@@ -150,6 +158,10 @@ const GOAL_MATRIX = [
     whatShirinHandles:
       'Dedicated SRES® guidance comparing age-restricted Trutina 55+ club amenities, lawn care, and snow removal ($415K–$527K) against non-age-restricted single-level ranchers in Montrose, Foxtail, The Parkllyn, and Crown Reserve, plus Kootenai Health / Spokane medical access.',
     links: [
+      {
+        label: 'Verified 55+, Zero-Step & Single-Level Directory',
+        href: '/55-plus-single-level-directory',
+      },
       {
         label: '55+ & Single-Level New Construction in Post Falls',
         href: '/articles/55-plus-single-level-new-construction-post-falls-idaho',

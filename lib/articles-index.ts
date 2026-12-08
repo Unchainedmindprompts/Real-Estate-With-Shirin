@@ -11,6 +11,16 @@ export interface ArticleEntry {
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    "href": "/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide",
+    "title": "Greenstone Homes in Post Falls, Idaho: Comparing Montrose, North Place & Trutina 55+ Floor Plans Side by Side",
+    "excerpt": "Independent buyer\u2019s guide to all 3 Greenstone Homes Post Falls communities ($404K\u2013$558K): why the same 1,586 sq ft Springfield Rancher varies by $30,000 across Montrose, North Place & Trutina 55+, alley-cottage vs. front-entry snow rules, CMG promos, and Visit #1 registration.",
+    "category": "Buyer Guides",
+    "rawCategory": "Post Falls New Construction \u00b7 SRES\u00ae",
+    "readTime": "12 min read",
+    "date": "December 8, 2026",
+    "badge": "New \u2014 December 2026"
+  },
+  {
     "href": "/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho",
     "title": "Why \u201cHas an RV Shop\u201d on the MLS Isn\u2019t Enough: Side-Yard Pinch Points, Eave Overhangs & Turning-Radius Traps in North Idaho",
     "excerpt": "Field-photographed guide to the 4 driveway clearances 2D floorplans hide: 8\u20196\u201d boat/trailer width vs. house roof eaves (Idaho Code \u00a7 49-1010), 5-ft setback door offsets, 20-ft courtyard traps for 47-ft truck+boat rigs, and motorized trailer dolly workarounds.",

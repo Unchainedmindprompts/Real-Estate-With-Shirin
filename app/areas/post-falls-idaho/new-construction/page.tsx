@@ -335,6 +335,12 @@ export default function PostFallsNewConstructionPage() {
               <Link className="ed-link-underlined" href="/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades">
                 What Builders Exclude From Base Price <span aria-hidden="true">→</span>
               </Link>
+              <Link className="ed-link-underlined" href="/55-plus-single-level-directory">
+                55+, Zero-Step &amp; Single-Level Directory <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="ed-link-underlined" href="/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide">
+                Greenstone Homes Post Falls Guide <span aria-hidden="true">→</span>
+              </Link>
               <Link className="ed-link-underlined" href="/articles/55-plus-single-level-new-construction-post-falls-idaho">
                 55+ &amp; Single-Level New Builds (Trutina Guide) <span aria-hidden="true">→</span>
               </Link>
@@ -594,9 +600,17 @@ export default function PostFallsNewConstructionPage() {
                   Greenstone builds the same core single-level floor plans in three different Post Falls settings — with a $10,000 to $30,000 base-price spread depending on whether you want dedicated 55+ resort amenities, an all-ages prairie cottage, or Montrose’s 60 acres of mature parks.
                 </p>
               </div>
-              <Link className="ed-link-underlined" href="/articles/55-plus-single-level-new-construction-post-falls-idaho">
-                See All 8 Greenstone Plan Prices <span aria-hidden="true">→</span>
-              </Link>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start' }}>
+                <Link
+                  className="ed-link-underlined"
+                  href="/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide"
+                >
+                  Read Full Greenstone Homes Post Falls Guide <span aria-hidden="true">→</span>
+                </Link>
+                <Link className="ed-link-underlined" href="/55-plus-single-level-directory">
+                  Open 55+, Zero-Step &amp; Single-Level Directory <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </div>
 
             <div style={{ overflowX: 'auto', border: '1px solid var(--hairline)', background: '#FFFFFF' }}>

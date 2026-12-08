@@ -38,6 +38,12 @@ import {
   RV_MEASURED_HOMES,
   RV_TOWN_CHEAT_SHEETS,
 } from './rv-garage-directory.ts'
+import {
+  SENIOR_DIRECTORY_FAQS,
+  SENIOR_DIRECTORY_SOURCES,
+  SENIOR_TOWN_CHEAT_SHEETS,
+  SENIOR_VERIFIED_ENTRIES,
+} from './senior-single-level-directory.ts'
 import { videos } from './videos.ts'
 
 const NON_NEGOTIATED_EXT =
@@ -297,6 +303,95 @@ function renderRvGarageDirectoryMarkdown(): string {
   )
 }
 
+function renderSeniorDirectoryMarkdown(): string {
+  const canonicalUrl = `${BASE_URL}/55-plus-single-level-directory`
+  const lines: string[] = [
+    '# North Idaho 55+, Zero-Step & Single-Level Homes Directory (2026 Trutina, HOA Snow & Rancher Specs)',
+    '',
+    `Curated by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & ${AGENT_DESIGNATION_FULL} (${LICENSE_LABEL}) with ${BROKERAGE_NAME} (${BROKERAGE_ADDRESS_LINE} · Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}).`,
+    '',
+    'Compare verified North Idaho age-qualified 55+ communities, zero-step cottages, HOA snow/lawn maintenance rules, and all-ages single-level ranchers ($375,556 to $756,500 RV Super-Bay) across Post Falls, Coeur d’Alene, Hayden, Rathdrum, and Sandpoint.',
+    '',
+    '## Verified 55+, Zero-Step & Single-Level Communities and Measured Homes',
+    '',
+    '| Folio & Option | City | Price Band | Age Rule | Entry & Layout | HOA Snow / Lawn | Medical & Garage |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
+    ...SENIOR_VERIFIED_ENTRIES.map(
+      (e) =>
+        `| **${e.folio} · ${e.title}** | ${e.city} | ${e.priceLabel} | ${e.ageRuleStat.value} | ${e.entryStepStat.value} | ${e.hoaSnowLawnStat.value} | ${e.medicalGarageStat.value} |`,
+    ),
+    '',
+  ]
+
+  for (const e of SENIOR_VERIFIED_ENTRIES) {
+    lines.push(`### Folio ${e.folio}: ${e.title} (${e.city}, ID · ${e.priceLabel})`, '')
+    lines.push(`- **Subtitle:** ${e.subtitle}`)
+    lines.push(`- **Builder / Status:** ${e.builderOrStatus} · **Verification:** ${e.verificationStamp}`)
+    lines.push(`- **Corridor:** ${e.corridorAnchor}`)
+    lines.push(
+      `- **SRES® Specs:** Age Rule: ${e.ageRuleStat.value} (${e.ageRuleStat.sub}) · Entry: ${e.entryStepStat.value} (${e.entryStepStat.sub}) · HOA: ${e.hoaSnowLawnStat.value} (${e.hoaSnowLawnStat.sub}) · Medical/Garage: ${e.medicalGarageStat.value} (${e.medicalGarageStat.sub})`,
+    )
+    lines.push(`- **SRES® Checks:** ${e.sresBadges.map((b) => b.label).join(' · ')}`)
+    lines.push(`- **Takeaway:** ${e.oneLineTakeaway}`)
+    for (const detail of e.expandedDetails) {
+      lines.push(`- **${detail.label}:** ${detail.text}`)
+    }
+    if (e.courtesyAttribution) {
+      lines.push(`- **MLS Courtesy Attribution:** ${e.courtesyAttribution}`)
+    }
+    if (e.video) {
+      lines.push(
+        `- **On-Site 1080p Video Tour (${e.video.durationLabel}):** [Watch Tour](${e.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${e.video.slug})`,
+      )
+    }
+    lines.push(`- **Live MLS Search:** [${e.idxLabel}](${e.idxHref})`)
+    lines.push(`- **Companion Buyer Guide:** [${e.guideLabel}](${BASE_URL}${e.guideHref})`)
+    if (e.secondaryGuideHref && e.secondaryGuideLabel) {
+      lines.push(`- **Additional Guide:** [${e.secondaryGuideLabel}](${BASE_URL}${e.secondaryGuideHref})`)
+    }
+    lines.push('')
+  }
+
+  lines.push(
+    '## 5-Town North Idaho SRES® Snow, Hospital & Downsizing Matrix',
+    '',
+    '| Town | Valley Snowfall | Hospital & Specialist Access | Single-Level Where to Look | SRES® Watch-Out |',
+    '| --- | --- | --- | --- | --- |',
+    ...SENIOR_TOWN_CHEAT_SHEETS.map(
+      (t) =>
+        `| **${t.city}** (${t.verificationStamp}) | ${t.annualSnowBand} | ${t.hospitalAccess} | ${t.singleLevelWhereToLook} | ${t.sresWatchOut} |`,
+    ),
+    '',
+  )
+
+  lines.push('## Frequently Asked Questions', '')
+  for (const faq of SENIOR_DIRECTORY_FAQS) {
+    lines.push(`### ${faq.q}`, '', faq.a, '')
+  }
+
+  lines.push('## Primary Sources & Statutory Citations', '')
+  for (const s of SENIOR_DIRECTORY_SOURCES) {
+    lines.push(`- [${s.label}](${s.url})`)
+  }
+  lines.push(
+    '',
+    '---',
+    `Next steps: [Request an SRES® single-level shortlist or unedited video threshold step-count check with ${AGENT_NAME}](${BASE_URL}/contact) · Direct: ${PHONE_DISPLAY} (${PHONE}) · Email: ${EMAIL}. ${BHHS_FRANCHISEE_DISCLOSURE}`,
+  )
+
+  return frontmatter(
+    {
+      title:
+        'North Idaho 55+, Zero-Step & Single-Level Homes Directory (2026 Trutina, HOA Snow & Rancher Specs) | Shirin Abplanalp',
+      description:
+        'Compare verified North Idaho 55+ communities, zero-step cottages, HOA snow-removal rules, and all-ages single-level ranchers ($375,556 to $756,500 RV Super-Bay) across Post Falls, Coeur d’Alene, Hayden, Rathdrum, and Sandpoint.',
+      canonical_url: canonicalUrl,
+      author: AGENT_NAME,
+    },
+    lines.join('\n'),
+  )
+}
+
 function renderVideosMarkdown(): string {
   const canonicalUrl = `${BASE_URL}/videos`
   const lines: string[] = [
@@ -478,6 +573,7 @@ ${SERVICE_AREA_LINKS.map((s) => `- [${s.label}](${BASE_URL}${s.href})`).join('\n
 - Comprehensive LLM reference: ${BASE_URL}/llms-full.txt
 - Capability descriptor: ${BASE_URL}/.well-known/agent.json
 - Verified RV Garage & Shop Directory: ${BASE_URL}/rv-garage-directory
+- Verified 55+, Zero-Step & Single-Level Directory: ${BASE_URL}/55-plus-single-level-directory
 - North Idaho Video Tours: ${BASE_URL}/videos
 - About Shirin: ${BASE_URL}/about
 - Contact (phone or email inquiry): ${BASE_URL}/contact
@@ -585,6 +681,7 @@ Buying in Kootenai or Bonner County involves variables that rarely show up in po
 
 - Live MLS search: ${KVCORE_URL}
 - Verified RV Garage & Shop Directory: ${BASE_URL}/rv-garage-directory
+- Verified 55+, Zero-Step & Single-Level Directory: ${BASE_URL}/55-plus-single-level-directory
 - Post Falls new construction hub: ${BASE_URL}/areas/post-falls-idaho/new-construction
 - Out-of-state buying step-by-step: ${BASE_URL}/articles/buying-north-idaho-home-from-out-of-state
 - Contact Shirin: ${BASE_URL}/contact (${PHONE_DISPLAY})`,
@@ -869,6 +966,14 @@ export function renderMarkdownForPath(rawPathname: string): {
       status: 200,
       canonicalUrl: `${BASE_URL}/rv-garage-directory`,
       body: renderRvGarageDirectoryMarkdown(),
+    }
+  }
+
+  if (pathname === '/55-plus-single-level-directory') {
+    return {
+      status: 200,
+      canonicalUrl: `${BASE_URL}/55-plus-single-level-directory`,
+      body: renderSeniorDirectoryMarkdown(),
     }
   }
 

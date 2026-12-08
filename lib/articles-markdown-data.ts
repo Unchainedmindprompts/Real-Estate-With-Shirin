@@ -17,6 +17,81 @@ export interface ArticleMarkdownRecord {
 }
 
 export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
+  "greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide": {
+    "slug": "greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide",
+    "title": "Greenstone Homes in Post Falls, Idaho: Comparing Montrose, North Place & Trutina 55+ Floor Plans Side by Side",
+    "excerpt": "Independent buyer’s guide to all 3 Greenstone Homes Post Falls communities ($404K–$558K): why the same 1,586 sq ft Springfield Rancher varies by $30,000 across Montrose, North Place & Trutina 55+, alley-cottage vs. front-entry snow rules, CMG promos, and Visit #1 registration.",
+    "category": "Post Falls New Construction · SRES®",
+    "date": "December 8, 2026",
+    "publishedIso": "2026-12-08T13:30:00-08:00",
+    "modifiedIso": "2026-12-08T13:30:00-08:00",
+    "headings": [
+      "1. All Three Greenstone Post Falls Communities Side by Side",
+      "2. Every Published Greenstone Post Falls Floor Plan & The $30,000 Springfield Spread",
+      "3. Cottage Collection vs. Clearwater Series: 4 Physical Tradeoffs to Walk in Person",
+      "4. Auditing Finished Cost, CMG Lender Promos & Multi-Builder Subdivisions"
+    ],
+    "paragraphs": [
+      "Longtime regional builder Greenstone Homes anchors three of Post Falls’ most-walked neighborhoods — North Place ($404,000–$517,000) , Trutina at North Place 55+ ($415,000–$527,000) , and Montrose ($497,000–$558,000) . Yet national portals scramble those listings together without explaining why the exact same 1,586 sq ft Springfield Rancher carries a $30,000 base-price spread inside Post Falls (and $40,000 compared to Coeur d’Alene Place), how rear-alley cottages handle January snow windrows, or what happens if you walk into a Greenstone model unrepresented on Visit #1.",
+      "If you are comparing new construction homes for sale in Post Falls, Idaho , Greenstone Homes occupies a distinct lane between entry-level national tract production and custom infill. Rather than dropping isolated cul-de-sacs onto raw prairie gravel, Greenstone designs cohesive master-planned streetscapes — pairing front-porch pedestrian greenbelts, neighborhood parks, and paved trail networks across Post Falls and Coeur d’Alene.",
+      "Because I live right here in Post Falls and represent buyers across every local builder (see how independent representation works on our Post Falls, Idaho REALTOR® hub and filter every single-level pocket in our North Idaho 55+, Zero-Step & Single-Level Directory ), here is the independent, buyer-side breakdown of all three Greenstone Post Falls communities verified against Greenstone’s published schedules and the Coeur d’Alene MLS.",
+      "Before looking at individual floor plans, match the neighborhood structure to how you actually live. Two of Greenstone’s Post Falls communities — North Place and Trutina at North Place (55+) — sit side by side south of Prairie Avenue between Idaho Road and Greensferry Road near Prairie Falls Golf Club. The third, Montrose , sits slightly farther south and central off Satsop Avenue and Poleline Avenue, where 60 acres of neighborhood parks and more than 5 miles of paved trails are already mature and green.",
+      "Here is the pricing detail that immediately pays off for analytical buyers: Greenstone builds the exact same 1,586-square-foot, 3-bedroom, 2-bath front-entry Springfield Rancher in four different Kootenai County neighborhoods — at four completely different base starting prices:",
+      "Source: Greenstone Homes official Trutina 55+, North Place, Montrose, and Cottage Collection pages, checked November 23, 2026. Published base prices exclude lot premiums and Design Studio selections. Confirm active lot releases and exact spec sheets in writing prior to offer."
+    ],
+    "faqs": [
+      {
+        "q": "Which communities does Greenstone Homes build in Post Falls, Idaho in 2026?",
+        "a": "Checked November 23, 2026 on Greenstone’s official schedules, Greenstone Homes actively builds in three Post Falls neighborhoods: (1) North Place ($404,000–$517,000, an all-ages master plan south of Prairie Avenue between Idaho Road and Greensferry Road offering rear-alley cottages and front-entry ranchers), (2) Trutina at North Place ($415,000–$527,000, an age-qualified 55+ resort enclave inside North Place near Prairie Falls Golf Club), and (3) Montrose ($497,000–$558,000, an established central Post Falls community off Satsop and Poleline with 60 acres of parks, 5+ miles of paved trails, and seven Clearwater Series rancher and family floor plans from 1,586 to 2,338 sq ft)."
+      },
+      {
+        "q": "Why does the exact same Greenstone Springfield Rancher cost $497K in Montrose, $517K in North Place, and $527K in Trutina 55+?",
+        "a": "Greenstone builds its 1,586 sq ft, 3-bedroom, 2-bath front-entry Springfield Rancher across multiple Kootenai County neighborhoods, and the base-price spread reflects neighborhood land, HOA services, and amenity infrastructure rather than a different house frame. Checked November 23, 2026, the Springfield starts at $497,000 in Montrose (standard all-ages park/trail HOA), $517,000 in all-ages North Place, and $527,000 inside Trutina 55+ (which funds age-restricted 55+ resort programming and the planned Future Lodge social hub) — compared with roughly $537,000 for the same plan east in Coeur d’Alene Place (checked August 19, 2026)."
+      },
+      {
+        "q": "What is the difference between Greenstone’s Cottage Collection and Clearwater Series in Post Falls?",
+        "a": "Greenstone’s Cottage Collection (998 to 1,664 sq ft, $404,000–$504,000 all-ages base / $415,000–$470,000 Trutina 55+) uses rear alley-entry 1-car or 2-car garages so front porches face landscaped pedestrian greenbelts, with HOA lawn care, partial snow removal, and optional zero-step entries. Greenstone’s Clearwater Series in Montrose (1,586 to 2,338 sq ft, $497,000–$558,000 across seven 3- and 4-bedroom plans) features traditional street-facing 2-car garages, private fenced-yard potential, and larger single-level and family footprints without alley-HOA maintenance fees."
+      },
+      {
+        "q": "What incentives and lender promotions does Greenstone Homes offer in Post Falls?",
+        "a": "Checked November 23, 2026, Greenstone publishes a Cottage Home Promo offering $5,000 on pre-sale cottages or $10,000 on completed quick-move-in Cottage Collection homes toward closing costs or interest-rate buydowns, alongside preferred-lender closing-cost or Design Studio incentives through CMG Home Loans on eligible North Place, Trutina 55+, and Montrose homes. Always compare the full CMG Loan Estimate (APR, origination fees, and permanent vs. temporary rate structure) side by side against an independent North Idaho lender before locking."
+      },
+      {
+        "q": "Can Greenstone Homes build a 3-car or tall RV garage in Post Falls?",
+        "a": "Greenstone’s published Cottage Collection plans in North Place and Trutina 55+ are engineered around 1-car (Hamilton, Victoria) or 2-car rear-alley garages, and Montrose prioritizes cohesive front streetscapes with 2-car front-entry garages rather than 14-foot RV doors or detached shops. If indoor Sprinter, wakeboat, or fifth-wheel storage is on your must-have list, compare Monogram Homes’ park enclave at Crown Reserve ($559,999+ with optional 32-ft RV bay), Millsap Landing ($659,000 RV-bay spec), or our tape-measured North Idaho RV Garage & Shop Directory before committing to a Greenstone lot."
+      },
+      {
+        "q": "Do I need to register my buyer’s agent before visiting a Greenstone model home in Post Falls?",
+        "a": "Yes. Like nearly every regional production builder in Kootenai County, Greenstone’s on-site community sales representatives represent Greenstone Homes — not the buyer — and enforce a Visit #1 buyer’s-agent registration policy. Also note that Montrose and North Place East include phases built by Viking Construction, which operates completely separate model-home registration from Greenstone. Contact Shirin before walking into either builder’s model home or registering online so your independent representation, finished-cost audit, and pre-drywall/radon inspection advocacy are protected."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Greenstone Homes, Trutina at North Place (55+) community & published floor-plan schedule, Post Falls (checked November 23, 2026): eight single-level Cottage and Rancher ownership plans spanning $415,000 (Hamilton, 998 sq ft, 2 bd / 2 ba) to $527,000 (Springfield Rancher, 1,586 sq ft, 3 bd / 2 ba), plus planned Future Lodge and Cottage Home Promo ($5,000 presale / $10,000 quick-move-in)",
+        "url": "https://greenstonehomes.com/community/trutina-at-north-place"
+      },
+      {
+        "label": "Greenstone Homes, North Place & Montrose Post Falls community schedules (checked November 23, 2026): all-ages North Place Cottage Collection base schedule $404,000–$504,000 (998–1,664 sq ft, zero-step entry options, HOA lawn care & partial snow removal) and Springfield Rancher $517,000; Montrose Clearwater Series $497,000–$558,000 across seven 1,586–2,338 sq ft plans set inside 60 acres of parks and 5+ miles of trails",
+        "url": "https://greenstonehomes.com/community/north-place"
+      },
+      {
+        "label": "Greenstone Homes, Coeur d’Alene Place comparison schedule (checked August 19, 2026): sub-$500,000 cottage plans and ~$537,000 starting base on the 1,586 sq ft Springfield Rancher in Coeur d’Alene vs. $517,000 at North Place and $497,000 at Montrose in Post Falls",
+        "url": "https://greenstonehomes.com/community/coeur-dalene-place"
+      },
+      {
+        "label": "U.S. Department of Housing and Urban Development (HUD) — Fair Housing Act & Housing for Older Persons Act (HOPA, 42 U.S.C. § 3607): federal 80% age-55+ occupancy qualification governing age-restricted communities such as Trutina at North Place",
+        "url": "https://www.hud.gov/program_offices/fair_housing_equal_opp/fair_housing_act_housing_older_persons"
+      },
+      {
+        "label": "Idaho Department of Health and Welfare (DHW) — Idaho Radon Program (checked November 11, 2026): Kootenai County sits in EPA Radon Zone 1; new-construction radon-resistant features cost $300–$500 vs. $1,500–$3,500 post-closing mitigation",
+        "url": "https://healthandwelfare.idaho.gov/health-wellness/environmental-health/radon"
+      },
+      {
+        "label": "Idaho Legislature — Idaho Code § 54-2085 (Real Estate Brokerage Representation & Agency Disclosure): statutory agency disclosure duties when representing buyers in new-construction builder transactions",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/"
+      }
+    ]
+  },
   "rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho": {
     "slug": "rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho",
     "title": "Why “Has an RV Shop” on the MLS Isn’t Enough: Side-Yard Pinch Points, Eave Overhangs & Turning-Radius Traps in North Idaho",
@@ -795,7 +870,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "paragraphs": [
       "Most retirees and downsizers searching for a brand-new single-level home in Kootenai County end up focusing on Post Falls for three practical reasons: flat prairie streets averaging ~40 inches of snow, 5-to-15-minute access to Northwest Specialty Hospital and Kootenai Health, and the widest single-level builder lineup in North Idaho. Here is how dedicated 55+ living at Trutina at North Place ($415,000–$527,000) compares plan-for-plan against six non-age-restricted single-level communities ($375,556–$558,000+) right across town.",
       "When buyers 55 and better call me about downsizing or relocating to North Idaho, nine out of ten ask the same opening question: “Does North Idaho have actual 55+ active-adult communities like Arizona, California, or Western Washington — or should we buy a regular single-level rancher in an all-ages neighborhood?”",
-      "In Post Falls, you no longer have to guess because both options sit minutes apart on the same flat Rathdrum Prairie — and in one case, the exact same builder builds the exact same floor plans on both sides of the 55+ boundary line. This guide extends our Post Falls New Construction Communities & Builders Hub with every single-level number verified directly on the builders’ sites and the Coeur d’Alene MLS on November 23, 2026 , alongside SRES® downsizing representation on our Post Falls, Idaho REALTOR® hub .",
+      "In Post Falls, you no longer have to guess because both options sit minutes apart on the same flat Rathdrum Prairie — and in one case, the exact same builder builds the exact same floor plans on both sides of the 55+ boundary line. This guide extends our Post Falls New Construction Communities & Builders Hub with every single-level number verified directly on the builders’ sites and the Coeur d’Alene MLS on November 23, 2026 , alongside our interactive North Idaho Verified 55+, Zero-Step & Single-Level Directory , our Greenstone Homes Post Falls (Montrose vs. North Place vs. Trutina) guide , and SRES® downsizing representation on our Post Falls, Idaho REALTOR® hub .",
       "Built by Greenstone Homes south of Prairie Avenue between Idaho Road and Greensferry Road (near Prairie Falls Golf Club), Trutina 55+ at North Place is Post Falls’ flagship age-restricted neighborhood. Unlike massive 5,000-home Sun Belt retirement cities, Trutina is scaled as an intimate enclave inside the broader North Place master plan — surrounded by Haystack Park, Penrose Park, paved prairie walking paths, a planned Future Lodge social hub, and both ownership and elevator-served apartment rental options.",
       "On Greenstone’s Trutina page checked November 23, 2026, eight ownership floor plans are published — seven Cottage Collection homes with rear alley-entry garages (which keep garage doors off the front streetscape and create front-porch walkways) plus one Springfield Rancher with a traditional 2-car front-entry garage:",
       "Source: Greenstone Homes official Trutina 55+, North Place, Montrose, and Cottage Collection pages, checked November 23, 2026. Published base prices exclude lot premiums and Design Studio selections. Greenstone’s Cottage Home Promo offers $5,000 on Pre-Sale or $10,000 on completed Quick Move-In Cottage Collection homes toward closing costs or rate buydown (confirm current eligibility in writing before signing)."

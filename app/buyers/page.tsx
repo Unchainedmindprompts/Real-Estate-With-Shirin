@@ -129,6 +129,12 @@ export default function BuyersPage() {
               <Link className="ed-link-underlined" href="/post-falls-realtor">
                 Post Falls REALTOR® Hub <span aria-hidden="true">→</span>
               </Link>
+              <Link className="ed-link-underlined" href="/rv-garage-directory">
+                Verified RV Garage &amp; Shop Directory <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="ed-link-underlined" href="/55-plus-single-level-directory">
+                55+, Zero-Step &amp; Single-Level Directory <span aria-hidden="true">→</span>
+              </Link>
               <Link className="ed-link-underlined" href="/areas/post-falls-idaho/new-construction">
                 Post Falls New Construction Guide <span aria-hidden="true">→</span>
               </Link>

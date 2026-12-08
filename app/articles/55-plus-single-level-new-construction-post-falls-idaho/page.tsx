@@ -361,7 +361,18 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline font-medium">
                   Post Falls New Construction Communities &amp; Builders Hub
                 </Link>{' '}
-                with every single-level number verified directly on the builders’ sites and the Coeur d’Alene MLS on <strong>November 23, 2026</strong>, alongside SRES® downsizing representation on our{' '}
+                with every single-level number verified directly on the builders’ sites and the Coeur d’Alene MLS on <strong>November 23, 2026</strong>, alongside our interactive{' '}
+                <Link href="/55-plus-single-level-directory" className="text-[#8B5416] hover:underline font-medium">
+                  North Idaho Verified 55+, Zero-Step &amp; Single-Level Directory
+                </Link>
+                , our{' '}
+                <Link
+                  href="/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  Greenstone Homes Post Falls (Montrose vs. North Place vs. Trutina) guide
+                </Link>
+                , and SRES® downsizing representation on our{' '}
                 <Link href="/post-falls-realtor" className="text-[#8B5416] hover:underline font-medium">
                   Post Falls, Idaho REALTOR® hub
                 </Link>
@@ -679,14 +690,37 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                     Related Post Falls &amp; SRES® Guides
                   </p>
                   <div className="space-y-4">
-                    <Link href="/areas/post-falls-idaho/new-construction" className="block group">
+                    <Link href="/55-plus-single-level-directory" className="block group">
                       <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
-                        Post Falls New Construction Hub (All 10 Communities)
+                        Verified 55+, Zero-Step &amp; Single-Level Directory
                       </p>
                       <p className="font-dm-sans text-xs text-[#66605A] mt-1">
-                        Full builder matrix, townhomes, RV bays &amp; live MLS filter
+                        Interactive filter for HOPA 55+, HOA snow care, ranchers &amp; RV Super-Bays
                       </p>
                     </Link>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link
+                        href="/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide"
+                        className="block group"
+                      >
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Greenstone Homes Post Falls: Montrose vs. North Place vs. Trutina
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          Why the same 1,586 sq ft Springfield Rancher varies by $30,000
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/areas/post-falls-idaho/new-construction" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Post Falls New Construction Hub (All 10 Communities)
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          Full builder matrix, townhomes, RV bays &amp; live MLS filter
+                        </p>
+                      </Link>
+                    </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/north-idaho-healthcare-kootenai-spokane" className="block group">
                         <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">

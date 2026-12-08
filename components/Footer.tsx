@@ -95,6 +95,7 @@ export default function Footer() {
                 {[
                   { label: 'Post Falls REALTOR®', href: '/post-falls-realtor' },
                   { label: 'Verified RV Garage & Shop Directory', href: '/rv-garage-directory' },
+                  { label: 'Verified 55+ & Single-Level Directory', href: '/55-plus-single-level-directory' },
                   { label: 'Buyers', href: '/buyers' },
                   { label: 'Post Falls New Construction Homes', href: '/areas/post-falls-idaho/new-construction' },
                   { label: 'Sellers', href: '/sellers' },
