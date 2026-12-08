@@ -1,7 +1,9 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import VideoPlayer from '@/components/VideoPlayer'
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
+import { getVideoBySlug } from '@/lib/videos'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import {
   IDX_SHOP_LOT_CANDIDATES_POST_FALLS,
@@ -10,6 +12,7 @@ import {
 
 const articleUrl = 'https://www.realestatewithshirin.com/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho'
 const ogImageUrl = 'https://www.realestatewithshirin.com/images/shirin-mercedes-sportsmobile-3500.jpg'
+const woolridgeVideo = getVideoBySlug('11530-woolridge-way-rathdrum-44ft-rv-super-bay-tour')!
 
 const sources = [
   {
@@ -73,7 +76,7 @@ export const metadata: Metadata = {
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-23T00:00:00-08:00',
-    modifiedTime: '2026-12-07T16:30:00-08:00',
+    modifiedTime: '2026-12-07T19:40:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [ogImageUrl],
   },
@@ -178,6 +181,25 @@ const shopPockets = [
   },
 ]
 
+const woolridgeVideoSchema = {
+  '@type': 'VideoObject',
+  '@id': `${articleUrl}#video-11530-woolridge-atlas-trossicks`,
+  name: woolridgeVideo.title,
+  description: woolridgeVideo.description,
+  thumbnailUrl: `https://www.realestatewithshirin.com${woolridgeVideo.thumbnail}`,
+  uploadDate: woolridgeVideo.publishedAt,
+  duration: woolridgeVideo.duration,
+  contentUrl: woolridgeVideo.contentUrl,
+  embedUrl: woolridgeVideo.embedUrl,
+  url: `${articleUrl}#atlas-trossicks-fit-test`,
+  transcript: woolridgeVideo.transcript,
+  isPartOf: { '@id': `${articleUrl}#article` },
+  creator: AGENT_AUTHOR_STUB,
+  author: AGENT_AUTHOR_STUB,
+  publisher: BRAND_PUBLISHER_STUB,
+  inLanguage: 'en-US',
+}
+
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -195,10 +217,11 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-11-23T00:00:00-08:00',
-  dateModified: '2026-12-07T16:30:00-08:00',
+  dateModified: '2026-12-07T19:40:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
+  video: [{ '@id': `${articleUrl}#video-11530-woolridge-atlas-trossicks` }],
   keywords: [
     'homes with shops Post Falls Idaho',
     'homes with RV garage Post Falls ID',
@@ -288,7 +311,7 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(jsonLdGraph([articleSchema, faqSchema, breadcrumbSchema])),
+          __html: serializeJsonLd(jsonLdGraph([articleSchema, woolridgeVideoSchema, faqSchema, breadcrumbSchema])),
         }}
       />
 
@@ -560,7 +583,10 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
               </div>
 
               {/* Verified On-Site Tape-Measure Callout: 11530 N. Woolridge Way (Atlas @ Trossicks) */}
-              <div className="my-8 p-6 rounded-sm border-2 border-[#C4842A]/55 bg-[#FAF7F1] shadow-sm">
+              <div
+                id="atlas-trossicks-fit-test"
+                className="scroll-mt-28 my-8 p-6 rounded-sm border-2 border-[#C4842A]/55 bg-[#FAF7F1] shadow-sm"
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <span className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.13em] text-[#8B5416]">
                     Rathdrum Field Audit · Measured on Site Dec 7, 2026
@@ -582,6 +608,35 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                   <strong className="text-[#1C1A17]">20’ 0” × 22’ 7” 2-car side</strong> (34’ 11” combined interior
                   span) fits a 19’ 4” Crew Cab pickup with 3’ 3” of bumper room.
                 </p>
+                <div className="my-4">
+                  <VideoPlayer
+                    embedUrl={woolridgeVideo.embedUrl}
+                    thumbnail={woolridgeVideo.thumbnail}
+                    title={woolridgeVideo.title}
+                  />
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs font-dm-sans text-[#4A443E]">
+                    <span className="font-semibold text-[#1C1A17]">
+                      54s · 1080p 60fps Full Interior + 44’ 2” RV Super-Bay Tour
+                    </span>
+                    <div className="flex flex-wrap items-center gap-4 font-semibold text-[#8B5416]">
+                      <a
+                        href={woolridgeVideo.contentUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline"
+                      >
+                        Watch on YouTube ↗
+                      </a>
+                      <Link
+                        href={`/videos#${woolridgeVideo.slug}`}
+                        className="hover:underline"
+                      >
+                        Full Transcript →
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E5DCCB]">
                   <p className="font-dm-sans text-xs text-[#66605A]">
                     Built by Atlas Building Group · Listing courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell

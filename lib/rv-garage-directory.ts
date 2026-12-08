@@ -534,7 +534,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',
     idxLabel: 'View Live MLS Listing ($756.5K)',
-    guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
+    guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho#atlas-trossicks-fit-test',
     guideLabel: 'Rathdrum & Post Falls RV-Bay Guide',
   },
 ] as const

@@ -33,14 +33,13 @@ export const videos: Video[] = [
       '11530 N. Woolridge Way (Rathdrum, ID) — Tape-Measured 44’ 2" Pull-Through RV Super-Bay Home Tour',
     description:
       'Take a 54-second 1080p 60fps full interior architectural tour and on-site tape-measure RV garage audit of 11530 N. Woolridge Way in Rathdrum’s Atlas @ Trossicks (MLS #26-5259 · Active at $756,500 · 2,100 sq ft single-level “Olympia A” · 3 bed / 2 bath on 0.23 acres), showcasing the glass entry foyer, floor-to-ceiling charcoal slate linear fireplace with floating LED hearth, waterfall quartz kitchen with Bosch double wall ovens, Bosch 5-burner gas cooktop, fluted black hood, secondary prep sink & walk-in pantry, primary spa bath with slate walk-in shower, and the partition-free 34 ft 11 in open-span garage combining a 44 ft 2 in × 14 ft 11 in pull-through RV Super-Bay (13 ft 11 in front door + rear roll-up door, 16 ft 2 in ceiling) with a 20 ft 0 in × 22 ft 7 in 2-car bay. Built by Atlas Building Group; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty.',
-    contentUrl:
-      'https://www.realestatewithshirin.com/videos/11530-woolridge-atlas-trossicks-rv-superbay-tour.mp4',
-    embedUrl: '/videos/11530-woolridge-atlas-trossicks-rv-superbay-tour.mp4',
+    contentUrl: 'https://www.youtube.com/watch?v=qqOHC1IJao4',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/qqOHC1IJao4?rel=0',
     thumbnail:
       '/images/atlas-trossicks-fit-test/11530-woolridge-atlas-trossicks-mountain-modern-exterior.webp',
-    publishedAt: '2026-12-07T18:19:00-08:00',
+    publishedAt: '2026-12-07T19:26:00-08:00',
     duration: 'PT54S',
-    guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
+    guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho#atlas-trossicks-fit-test',
     guideLabel: 'Read Full Post Falls & Rathdrum RV-Bay Guide',
     listingHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',

@@ -122,7 +122,7 @@ test('/rv-garage-directory and /rv-garage-directory.md return 200 Markdown mirro
     assert.match(res.body, /11033 N\. Armonia Way/)
     assert.match(res.body, /25817 N\. Dickens Rd/)
     assert.match(res.body, /11530 N\. Woolridge Way/)
-    assert.match(res.body, /11530-woolridge-atlas-trossicks-rv-superbay-tour\.mp4/)
+    assert.match(res.body, /qqOHC1IJao4/)
     assert.match(res.body, /Dual-Bay Tape-Measure & Vehicle Fit Matrix/)
     assert.match(res.body, /Hayden Anderl & Leslie Clark/)
     assert.match(res.body, /Coldwell Banker Schneidmiller Realty/)

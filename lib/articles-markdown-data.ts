@@ -701,7 +701,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "North Idaho Buyer Guides",
     "date": "December 7, 2026",
     "publishedIso": "2026-11-23T00:00:00-08:00",
-    "modifiedIso": "2026-12-07T16:30:00-08:00",
+    "modifiedIso": "2026-12-07T19:40:00-08:00",
     "headings": [
       "1. Why Public Home Search Portals Show “No Matching Results” for Shops & RV Bays",
       "2. The Sprinter & Fifth-Wheel Dimensional Reality Check",
