@@ -28,6 +28,34 @@ export type Video = {
 
 export const videos: Video[] = [
   {
+    slug: '11530-woolridge-way-rathdrum-44ft-rv-super-bay-tour',
+    title:
+      '11530 N. Woolridge Way (Rathdrum, ID) — Tape-Measured 44’ 2" Pull-Through RV Super-Bay Home Tour',
+    description:
+      'Take a 29-second 1080p 60fps architectural tour and on-site tape-measure audit of 11530 N. Woolridge Way in Rathdrum’s Atlas @ Trossicks (MLS #26-5259 · Active at $756,500 · 2,100 sq ft single-level “Olympia A” · 3 bed / 2 bath on 0.23 acres), featuring a partition-free 34 ft 11 in open-span garage combining a 44 ft 2 in × 14 ft 11 in pull-through RV Super-Bay (13 ft 11 in front door + rear roll-up door, 16 ft 2 in ceiling) with a 20 ft 0 in × 22 ft 7 in 2-car bay and dual side-mount jackshaft openers — giving a 24 ft 2 in Sprinter 170 EXT 20 ft 0 in of length to spare alongside a 19 ft 4 in Crew Cab truck. Built by Atlas Building Group; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty.',
+    contentUrl:
+      'https://www.realestatewithshirin.com/videos/11530-woolridge-atlas-trossicks-rv-superbay-tour.mp4',
+    embedUrl: '/videos/11530-woolridge-atlas-trossicks-rv-superbay-tour.mp4',
+    thumbnail:
+      '/images/atlas-trossicks-fit-test/11530-woolridge-atlas-trossicks-mountain-modern-exterior.webp',
+    publishedAt: '2026-12-07T16:10:00-08:00',
+    duration: 'PT29S',
+    guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
+    guideLabel: 'Read Full Post Falls & Rathdrum RV-Bay Guide',
+    listingHref:
+      'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',
+    listingLabel: 'View 11530 N. Woolridge Way on MLS ($756,500)',
+    courtesyNote:
+      'Built by Atlas Building Group · Listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty (MLS #26-5259).',
+    transcript: [
+      '[00:00–00:04] Exterior architectural reveal of 11530 N. Woolridge Way in Atlas @ Trossicks, Rathdrum, Idaho (MLS #26-5259 · Active $756,500) — 2,100 sq ft single-level Mountain-Modern “Olympia A” with 3 bedrooms and 2 baths on a flat 0.23-acre Rathdrum Prairie lot.',
+      '[00:04–00:08] Wide straight-shot concrete driveway approach aligned directly into both the tape-measured 13 ft 11 in (167") clear RV Super-Bay overhead door and the adjacent 2-car garage door — zero tight side-yard S-curve or roof-eave pinch point.',
+      '[00:08–00:12] Inside the partition-free 34 ft 11 in (419") combined open-span garage: the 20 ft 0 in wide × 22 ft 7 in deep × 9 ft 4 in ceiling 2-car bay features a LiftMaster/Chamberlain side-mount jackshaft opener and parks a 19 ft 4 in Chevy Silverado RST Crew Cab with 3 ft 3 in of bumper depth to spare.',
+      '[00:12–00:20] On-site tape-measured RV Super-Bay interior & vehicle fit-check math: 44 ft 2 in (530") clear door-to-door pull-through length × 14 ft 11 in (179") clear width × 16 ft 2 in (194") ceiling with high-lift tracks and a rear roll-up pull-through door — accommodating a 24 ft 2 in high-roof Sprinter 170 EXT (8 ft 10 in roof) with 20 ft 0 in of length, 8 ft 3 in of width, and 5 ft 1 in of door height to spare.',
+      '[00:20–00:29] Single-level “Olympia A” interior showcase featuring the vaulted great room with floor-to-ceiling charcoal tile fireplace and LED-backlit floating hearth, flowing into the European-industrial chef’s kitchen with waterfall quartz island, textured charcoal cabinetry, 5-burner gas cooktop, built-in double wall ovens, and walk-in pantry.',
+    ].join('\n\n'),
+  },
+  {
     slug: '25817-dickens-rd-north-idaho-barndominium-rv-shop-tour',
     title: 'North Idaho Barndominium + 2,300 Sq Ft Heated RV Shop Fit-Test (24-Ft Sprinter Inside!) | N. Idaho',
     description:

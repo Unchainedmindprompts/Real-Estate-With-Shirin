@@ -79,6 +79,7 @@ export const metadata: Metadata = {
 const video11059 = getVideoBySlug('11059-armonia-way-hayden-35ft-rv-shop-tour')!
 const video11033 = getVideoBySlug('11033-armonia-way-hayden-rv-garage-tour')!
 const video25817 = getVideoBySlug('25817-dickens-rd-north-idaho-barndominium-rv-shop-tour')!
+const video11530 = getVideoBySlug('11530-woolridge-way-rathdrum-44ft-rv-super-bay-tour')!
 
 const collectionPageSchema = {
   '@type': 'CollectionPage',
@@ -102,6 +103,7 @@ const collectionPageSchema = {
     { '@id': `${PAGE_URL}#video-11059-armonia` },
     { '@id': `${PAGE_URL}#video-11033-armonia` },
     { '@id': `${PAGE_URL}#video-25817-dickens` },
+    { '@id': `${PAGE_URL}#video-11530-woolridge` },
   ],
   primaryImageOfPage: {
     '@type': 'ImageObject',
@@ -295,6 +297,26 @@ const directoryVideoNodes = [
     embedUrl: video25817.embedUrl,
     url: `${PAGE_URL}#25817-dickens-rd-bunco-ranch`,
     transcript: video25817.transcript,
+    isPartOf: { '@id': `${PAGE_URL}#webpage` },
+    creator: AGENT_AUTHOR_STUB,
+    author: AGENT_AUTHOR_STUB,
+    publisher: BRAND_PUBLISHER_STUB,
+    inLanguage: 'en-US',
+  },
+  {
+    '@type': 'VideoObject',
+    '@id': `${PAGE_URL}#video-11530-woolridge`,
+    name: video11530.title,
+    description: video11530.description,
+    thumbnailUrl: `${BASE_URL}${video11530.thumbnail}`,
+    uploadDate: video11530.publishedAt,
+    duration: video11530.duration,
+    contentUrl: video11530.contentUrl,
+    embedUrl: video11530.embedUrl.startsWith('http')
+      ? video11530.embedUrl
+      : `${BASE_URL}${video11530.embedUrl}`,
+    url: `${PAGE_URL}#11530-woolridge-way-atlas-trossicks`,
+    transcript: video11530.transcript,
     isPartOf: { '@id': `${PAGE_URL}#webpage` },
     creator: AGENT_AUTHOR_STUB,
     author: AGENT_AUTHOR_STUB,

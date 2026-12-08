@@ -143,6 +143,7 @@ export const RIG_FILTER_OPTIONS: readonly { key: RigFilterKey; label: string }[]
 const video11059 = getVideoBySlug('11059-armonia-way-hayden-35ft-rv-shop-tour')!
 const video11033 = getVideoBySlug('11033-armonia-way-hayden-rv-garage-tour')!
 const video25817 = getVideoBySlug('25817-dickens-rd-north-idaho-barndominium-rv-shop-tour')!
+const video11530 = getVideoBySlug('11530-woolridge-way-rathdrum-44ft-rv-super-bay-tour')!
 
 export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
   {
@@ -522,6 +523,14 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
         height: 1600,
       },
     ],
+    video: {
+      slug: video11530.slug,
+      embedUrl: video11530.embedUrl,
+      watchUrl: video11530.contentUrl,
+      thumbnail: video11530.thumbnail,
+      title: video11530.title,
+      durationLabel: '29s · 1080p 60fps Tour',
+    },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',
     idxLabel: 'View Live MLS Listing ($756.5K)',

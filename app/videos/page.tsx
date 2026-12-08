@@ -65,7 +65,7 @@ const videoSchemas = videos.map((v) => ({
   uploadDate: v.publishedAt,
   duration: v.duration,
   contentUrl: v.contentUrl,
-  embedUrl: v.embedUrl,
+  embedUrl: v.embedUrl.startsWith('http') ? v.embedUrl : `${BASE_URL}${v.embedUrl}`,
   url: `${PAGE_URL}#${v.slug}`,
   transcript: v.transcript,
   isPartOf: { '@id': `${PAGE_URL}#collection` },
@@ -114,9 +114,9 @@ export default function VideosPage() {
             }}
           >
             Real-world architectural tours, tape-measured RV shop &amp; 5-acre barndominium fit tests,
-            and neighborhood walkthroughs across Hayden, Post Falls, Kootenai County, and Coeur
-            d&apos;Alene &mdash; filmed for local and out-of-state buyers who want the real dimensions
-            before booking a flight.
+            and neighborhood walkthroughs across Hayden, Rathdrum, Post Falls, Kootenai County, and
+            Coeur d&apos;Alene &mdash; filmed for local and out-of-state buyers who want the real
+            dimensions before booking a flight.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
@@ -232,7 +232,9 @@ export default function VideosPage() {
                   rel="noopener noreferrer"
                   className="hover:underline"
                 >
-                  Watch on YouTube ↗
+                  {v.contentUrl.includes('youtube.com')
+                    ? 'Watch on YouTube ↗'
+                    : 'Watch 1080p Video ↗'}
                 </a>
                 <a
                   href={YOUTUBE_URL}

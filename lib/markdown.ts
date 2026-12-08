@@ -222,8 +222,11 @@ function renderRvGarageDirectoryMarkdown(): string {
     }
     lines.push(`- **MLS Courtesy Attribution:** ${h.courtesyAttribution}`)
     if (h.video) {
+      const watchLabel = h.video.watchUrl.includes('youtube.com')
+        ? 'Watch on YouTube'
+        : 'Watch 1080p Video'
       lines.push(
-        `- **On-Site Video Walkthrough (${h.video.durationLabel}):** [Watch on YouTube](${h.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${h.video.slug})`,
+        `- **On-Site Video Walkthrough (${h.video.durationLabel}):** [${watchLabel}](${h.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${h.video.slug})`,
       )
     }
     lines.push(`- **Live MLS Listing:** [${h.idxLabel}](${h.idxHref})`)

@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/:path((?!api/|api$|_next/|\\.well-known/|.*\\.(?:png|jpe?g|webp|avif|svg|gif|ico|xml|json|txt|css|js|mjs|woff2?|map)$).+)',
+        source: '/:path((?!api/|api$|_next/|\\.well-known/|.*\\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm|ico|xml|json|txt|css|js|mjs|woff2?|map)$).+)',
         headers: [
           { key: 'Vary', value: HTML_VARY },
           { key: 'Link', value: DISCOVERY_LINK },

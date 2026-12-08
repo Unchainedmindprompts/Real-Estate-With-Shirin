@@ -10,10 +10,12 @@ type Props = {
 }
 
 // Facade player: shows a thumbnail with play button until clicked.
-// The iframe (and the player JS that comes with it) only loads on click.
+// On click, renders a native HTML5 <video> for self-hosted .mp4 files
+// or a privacy-enhanced iframe for YouTube embeds.
 // Aspect ratio is locked to 16:9 — no layout shift.
 export default function VideoPlayer({ embedUrl, thumbnail, title }: Props) {
   const [playing, setPlaying] = useState(false)
+  const isNativeVideo = /\.mp4(?:$|\?)/i.test(embedUrl)
 
   return (
     <div
@@ -21,13 +23,26 @@ export default function VideoPlayer({ embedUrl, thumbnail, title }: Props) {
       style={{ aspectRatio: '16 / 9' }}
     >
       {playing ? (
-        <iframe
-          src={`${embedUrl}${embedUrl.includes('?') ? '&' : '?'}autoplay=1`}
-          title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-          className="absolute inset-0 w-full h-full border-0"
-        />
+        isNativeVideo ? (
+          <video
+            src={embedUrl}
+            title={title}
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
+            poster={thumbnail}
+            className="absolute inset-0 w-full h-full object-cover bg-[#1C1A17]"
+          />
+        ) : (
+          <iframe
+            src={`${embedUrl}${embedUrl.includes('?') ? '&' : '?'}autoplay=1`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="absolute inset-0 w-full h-full border-0"
+          />
+        )
       ) : (
         <button
           type="button"

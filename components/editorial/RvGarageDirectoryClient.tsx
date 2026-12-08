@@ -221,7 +221,9 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
                     rel="noopener noreferrer"
                     className="hover:underline"
                   >
-                    Watch on YouTube ↗
+                    {home.video.watchUrl.includes('youtube.com')
+                      ? 'Watch on YouTube ↗'
+                      : 'Watch 1080p Video ↗'}
                   </a>
                   <Link href={`/videos#${home.video.slug}`} className="hover:underline">
                     Transcript →
