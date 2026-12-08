@@ -7,6 +7,7 @@ export type HandPickedVariant =
   | 'new-construction'
   | 'senior-single-level'
   | 'barndominium'
+  | 'relocation-custom'
 
 export const HAND_PICKED_BUDGETS = [
   'Under $500K',
@@ -115,6 +116,22 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
     ],
     defaultBudget: '$700K–$1M',
     notePlaceholder: 'e.g. 2,000+ sq ft living + 40x60 shop, 2–5 flat acres near Rathdrum/Hayden, or timeline…',
+  },
+  'relocation-custom': {
+    label: 'Relocation, Snow-Zone & Custom Neighborhood Match',
+    eyebrow: 'SKIP GENERIC PORTAL GRIDS · PERSONAL MLS PULL',
+    headline: 'Want Shirin’s Hand-Picked List of North Idaho Homes Matching Your Priorities?',
+    subhead:
+      'Public portals can’t filter by snow belt, HOA plowing, non-HOA short-term rental eligibility, or real shop/RV clearance. Tap what matters below — Shirin will personally pull and email active Coeur d’Alene MLS matches.',
+    chips: [
+      'Low-Snow Prairie / HOA Plowed',
+      'True Single-Level / 55+ Cottage',
+      'Shop, RV Garage or 0.5–5+ Acres',
+      'No-HOA / STR & Airbnb Friendly',
+      'Fast Spokane Airport (GEG) / Lake Access',
+    ],
+    defaultBudget: '$500K–$700K',
+    notePlaceholder: 'e.g. Moving from WA/CA/AZ, max 40" snow, non-HOA, or summer timeline…',
   },
 }
 

@@ -20,13 +20,14 @@ const project = resolve(import.meta.dirname, '..')
 
 const EXACT_SEVEN_KEYS = ['name', 'email', 'phone', 'helpType', 'message', 'website', 'requestId']
 
-test('HandPickedListCard payload passes validateInquiry across all 5 variants with exact 7-key contract', () => {
+test('HandPickedListCard payload passes validateInquiry across all 6 variants with exact 7-key contract', () => {
   const variants = [
     'rv-shop',
     'adu-multigen',
     'new-construction',
     'senior-single-level',
     'barndominium',
+    'relocation-custom',
   ]
 
   for (const variant of variants) {

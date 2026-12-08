@@ -1,22 +1,24 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
-  title: 'North Idaho Micro-Climates: Rathdrum Prairie vs. Sandpoint Snowfall | Shirin Abplanalp',
+  title: 'North Idaho Micro-Climates: Rathdrum Prairie (40" Snow) vs. Sandpoint (80"–90")',
   description:
-    "A working Realtor's honest breakdown of how snowfall, ground cover days, and winter road maintenance differ between the Rathdrum Prairie and Sandpoint — and what equipment you actually need at each.",
+    'Post Falls & Rathdrum average 40–41 inches of snow; Sandpoint averages 80–90 inches at lake level (300" at Schweitzer). How ground cover, roof snow loads, and plowing differ for home buyers.',
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow',
   },
   openGraph: {
-    title: 'North Idaho Micro-Climates: Rathdrum Prairie vs. Sandpoint Snowfall Realities',
+    title: 'North Idaho Micro-Climates: Rathdrum Prairie (40" Snow) vs. Sandpoint (80"–90")',
     description:
-      "40 inches or 90 inches — it depends entirely on which side of the lake you land on. A working Realtor's honest breakdown of North Idaho winters.",
+      "40 inches on the Rathdrum Prairie or 80–90 inches in Sandpoint — a local REALTOR's honest breakdown of North Idaho winters, plowing, and snow-load rules.",
     url: 'https://www.realestatewithshirin.com/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow',
     type: 'article',
     publishedTime: '2026-05-17T00:00:00-07:00',
+    modifiedTime: '2026-12-08T12:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: ['https://www.realestatewithshirin.com/images/north-idaho-winter-homes.webp'],
   },
@@ -39,7 +41,7 @@ const articleSchema = {
   publisher: BRAND_PUBLISHER_STUB,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   datePublished: '2026-05-17T00:00:00-07:00',
-  dateModified: '2026-07-07T00:00:00-07:00',
+  dateModified: '2026-12-08T12:00:00-08:00',
   mainEntityOfPage: 'https://www.realestatewithshirin.com/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow',
   url: 'https://www.realestatewithshirin.com/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow',
   keywords: [
@@ -395,9 +397,40 @@ export default function MicroClimatesArticlePage() {
                 <a href="https://www.cdaid.org/files/Engineering/2023-24_Snow_Plan.pdf" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">snow plan</a>{' '}
                 says crews initiate plowing operations once accumulation reaches 4 to 5 inches on city streets — which gives you a sense of the scale we plan for. Most prairie storms come in under that threshold.
               </p>
-              <p className="mb-10">
-                For longer rural driveways (a quarter mile or more), or properties on private roads off Highway 41 or out toward Twin Lakes, a compact tractor with a front blade or rear blower starts to make sense. But for the typical 0.2- to 0.5-acre lot inside city limits? No plow. No tractor. Just tires that respect the season.
+              <p className="mb-8">
+                For longer rural driveways (a quarter mile or more), or properties on private roads off Highway 41 or out toward Twin Lakes, a compact tractor with a front blade or rear blower starts to make sense. But for the typical 0.2- to 0.5-acre lot inside{' '}
+                <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline font-semibold">
+                  Post Falls new construction
+                </Link>
+                ,{' '}
+                <Link href="/areas/hayden-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Hayden
+                </Link>
+                , or{' '}
+                <Link href="/areas/rathdrum-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Rathdrum
+                </Link>{' '}
+                city limits? No plow. No tractor. Just tires that respect the season — or an HOA snow-maintained cottage at{' '}
+                <Link href="/articles/55-plus-single-level-new-construction-post-falls-idaho" className="text-[#8B5416] hover:underline">
+                  Trutina 55+
+                </Link>{' '}
+                / a heated shop bay from our{' '}
+                <Link href="/rv-garage-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  Verified North Idaho RV Garage &amp; Shop Directory
+                </Link>
+                .
               </p>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow"
+                  defaultArea="Post Falls & Rathdrum"
+                  eyebrowOverride="PRAIRIE VS. SANDPOINT SNOW BELT · PERSONAL MLS PULL"
+                  headlineOverride="Want Shirin’s Hand-Picked List of Homes in Your Preferred North Idaho Micro-Climate?"
+                  subheadOverride="Whether you want mild 40-inch Prairie winters on city streets, HOA snow-plowed single-level living, or a heavy-snow Sandpoint mountain retreat with a gable-entry shop, tap your priorities below."
+                />
+              </div>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Sandpoint and the Bonner County Snow Belt: A Real Winter

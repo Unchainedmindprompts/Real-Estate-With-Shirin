@@ -1,22 +1,24 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
-  title: "Snowiest Cities in North Idaho: All 10 Towns Ranked",
+  title: 'Snowiest Cities in North Idaho (2026 Ranked): Post Falls (40") vs. Sandpoint (70") to Priest Lake (120")',
   description:
-    "Post Falls averages 40 inches a year. Priest Lake gets 120. A town-by-town snowfall ranking of 10 North Idaho communities, and what each snow zone means.",
+    'Annual snowfall ranked across 10 North Idaho towns using NOAA & SNOTEL data: Post Falls (40"), Rathdrum (41"), Coeur d’Alene & Hayden (~45–55"), Sandpoint (70.3"), Wallace (82"), and Priest Lake (120").',
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/snowiest-cities-north-idaho-ranking',
   },
   openGraph: {
-    title: 'Snowiest Cities in North Idaho: A Data-Backed Ranking',
+    title: 'Snowiest Cities in North Idaho Ranked: Post Falls (40") vs. Sandpoint (70") to Priest Lake (120")',
     description:
-      'Post Falls gets 40 inches. Priest Lake gets 120. A town-by-town snowfall ranking with real estate implications for buyers.',
+      'Post Falls gets 40 inches. Sandpoint gets 70.3 inches. Priest Lake gets 120. A NOAA data-backed snowfall ranking of 10 North Idaho towns and what each winter zone means for buyers.',
     url: 'https://www.realestatewithshirin.com/articles/snowiest-cities-north-idaho-ranking',
     type: 'article',
     publishedTime: '2026-05-27T00:00:00-07:00',
+    modifiedTime: '2026-12-08T12:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: ['https://www.realestatewithshirin.com/images/north-idaho-snowfall-ranking.webp'],
   },
@@ -39,7 +41,7 @@ const articleSchema = {
   publisher: BRAND_PUBLISHER_STUB,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   datePublished: '2026-05-27T00:00:00-07:00',
-  dateModified: '2026-07-07T00:00:00-07:00',
+  dateModified: '2026-12-08T12:00:00-08:00',
   mainEntityOfPage: 'https://www.realestatewithshirin.com/articles/snowiest-cities-north-idaho-ranking',
   url: 'https://www.realestatewithshirin.com/articles/snowiest-cities-north-idaho-ranking',
   keywords: [
@@ -452,9 +454,44 @@ export default function SnowestCitiesArticlePage() {
               <p className="mb-6">
                 In a typical winter, zone 1 towns see snow that stays on the ground for <strong className="text-[#1C1A17]">30 to 60 days total</strong> — but usually in two or three separate stretches rather than one unbroken blanket. December brings the first sticking snow, January and February alternate between accumulation and partial thaw, and by mid-March most lawns are visible again. Out-of-state buyers who move here from California or Arizona often describe their first winter as manageable — and they&apos;re not wrong.
               </p>
-              <p className="mb-10">
-                For residential lots inside city limits, <strong className="text-[#1C1A17]">a single-stage snowblower handles most storms</strong>. The City of Coeur d&apos;Alene doesn&apos;t initiate plowing until 4 to 5 inches accumulate — which tells you something about the typical event size. The one exception is rural acreage with a driveway longer than a quarter mile, or properties on private roads off Highway 41 or toward Twin Lakes, where a compact tractor starts to earn its keep.
+              <p className="mb-8">
+                For residential lots inside city limits in{' '}
+                <Link href="/areas/post-falls-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Post Falls
+                </Link>
+                ,{' '}
+                <Link href="/areas/rathdrum-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Rathdrum
+                </Link>
+                ,{' '}
+                <Link href="/areas/hayden-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Hayden
+                </Link>
+                , or{' '}
+                <Link href="/areas/coeur-dalene-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Coeur d&apos;Alene
+                </Link>
+                , <strong className="text-[#1C1A17]">a single-stage snowblower handles most storms</strong> — and buyers who want zero shoveling at all often target{' '}
+                <Link href="/articles/55-plus-single-level-new-construction-post-falls-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Trutina 55+ &amp; snow-maintenance cottage neighborhoods in Post Falls
+                </Link>{' '}
+                or store winter gear, Sprinters, and boats indoors in a heated bay from our{' '}
+                <Link href="/rv-garage-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  Verified North Idaho RV Garage &amp; Shop Directory
+                </Link>
+                . The City of Coeur d&apos;Alene doesn&apos;t initiate plowing until 4 to 5 inches accumulate — which tells you something about the typical event size. The one exception is rural acreage with a driveway longer than a quarter mile, or properties on private roads off Highway 41 or toward Twin Lakes, where a compact tractor starts to earn its keep.
               </p>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/snowiest-cities-north-idaho-ranking"
+                  defaultArea="Post Falls & Rathdrum"
+                  eyebrowOverride="MATCH YOUR WINTER TOLERANCE TO THE RIGHT NEIGHBORHOOD"
+                  headlineOverride="Want Shirin’s Hand-Picked List of Low-Snow Prairie, HOA-Plowed, or Heated-Shop Homes?"
+                  subheadOverride="Portals don’t show whether a driveway faces north into February ice, sits on an unplowed private easement, or includes HOA snow removal. Tap what matters below — Shirin will personally pull active Coeur d’Alene MLS matches in the right snow zone."
+                />
+              </div>
 
               {/* Zone 2 */}
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

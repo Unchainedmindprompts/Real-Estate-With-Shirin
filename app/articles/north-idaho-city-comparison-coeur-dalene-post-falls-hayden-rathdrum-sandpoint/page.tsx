@@ -1,23 +1,25 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
-  title: "North Idaho City Comparison: All 5 Towns, Honest Data",
+  title: "Coeur d'Alene vs Post Falls vs Hayden vs Rathdrum vs Sandpoint (2026 Data Comparison)",
   description:
-    "Coeur d'Alene, Post Falls, Hayden, Rathdrum, and Sandpoint compared on prices, schools, commutes, snow, and taxes, with a side-by-side data table.",
+    "All 5 North Idaho cities compared side by side: home values ($531K Post Falls to $645K Hayden), days on market, Spokane commutes, snowfall (40\" vs 90\"), schools, and property taxes.",
   alternates: {
     canonical:
       'https://www.realestatewithshirin.com/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint',
   },
   openGraph: {
-    title: "Coeur d'Alene vs Post Falls vs Hayden vs Rathdrum vs Sandpoint: The Honest Comparison",
+    title: "Coeur d'Alene vs Post Falls vs Hayden vs Rathdrum vs Sandpoint: 2026 Comparison",
     description:
-      'Home prices, schools, commutes, snow, taxes, and the things people only tell you after closing. A working Realtor’s honest comparison of five North Idaho cities.',
+      'Home prices ($531K–$645K), schools, commutes, snow, taxes, and what people only tell you after closing across all five North Idaho cities.',
     url: 'https://www.realestatewithshirin.com/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint',
     type: 'article',
     publishedTime: '2026-05-23T00:00:00-07:00',
+    modifiedTime: '2026-12-08T12:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: ['https://www.realestatewithshirin.com/images/north-idaho-city-comparison.png'],
   },
@@ -40,7 +42,7 @@ const articleSchema = {
   publisher: BRAND_PUBLISHER_STUB,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   datePublished: '2026-05-23T00:00:00-07:00',
-  dateModified: '2026-10-01T00:00:00-07:00',
+  dateModified: '2026-12-08T12:00:00-08:00',
   mainEntityOfPage: 'https://www.realestatewithshirin.com/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint',
   url: 'https://www.realestatewithshirin.com/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint',
   keywords: [
@@ -399,7 +401,22 @@ export default function CityComparisonArticlePage() {
                 <p><strong className="text-[#1C1A17]">The thing nobody tells you:</strong> Post Falls schools are genuinely good, and most people don&apos;t know it. Post Falls School District 273 has been quietly outperforming for years on graduation rates and college matriculation, and the elementary schools (especially Mullan Trail and West Ridge) have strong reputations. If you have school-aged kids and you&apos;ve been talked into thinking you have to live in Coeur d&apos;Alene proper to get good schools, this is worth a closer look. (More in my{' '}
                 <a href="/articles/north-idaho-school-districts-open-enrollment-charters" className={linkClass}>North Idaho school districts article</a>.)</p>
               </div>
-              <p className="mb-10 text-[15px] text-[#66605A] italic">Deeper read on the city, its neighborhoods, and current pricing:{' '}<a href="/areas/post-falls-idaho" className={linkClass}>the Post Falls living guide</a>.</p>
+              <p className="mb-8 text-[15px] text-[#66605A] italic">
+                Deeper read on the city, its neighborhoods, and current pricing:{' '}
+                <a href="/areas/post-falls-idaho" className={linkClass}>the Post Falls living guide</a>,{' '}
+                <Link href="/areas/post-falls-idaho/new-construction" className={linkClass}>all 10 Post Falls new-construction subdivisions</Link>, and{' '}
+                <Link href="/articles/55-plus-single-level-new-construction-post-falls-idaho" className={linkClass}>Trutina 55+ vs. single-level ranchers</Link>.
+              </p>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint"
+                  eyebrowOverride="COMPARE ACTIVE HOMES SIDE BY SIDE · PERSONAL MLS PULL"
+                  headlineOverride="Torn Between Two North Idaho Towns? Get Shirin’s Side-by-Side MLS Comparison"
+                  subheadOverride="Seeing what $600K or $850K actually buys today in Post Falls vs. Hayden vs. Coeur d’Alene settles the town debate fast. Tap your priorities below and Shirin will email real active matches across your top two towns."
+                />
+              </div>
 
               {/* Hayden */}
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
@@ -430,7 +447,12 @@ export default function CityComparisonArticlePage() {
               <div className="my-6 p-5 rounded-sm border-l-2 border-[#C4842A] bg-[#F5EFE6] mb-6">
                 <p><strong className="text-[#1C1A17]">The thing nobody tells you:</strong> there&apos;s a meaningful difference between <em>Hayden</em> and <em>Hayden Lake</em> (the much smaller unincorporated community of 680 people on the lake&apos;s east shore). When buyers say &ldquo;I want Hayden Lake,&rdquo; they often mean &ldquo;I want a house with a view of Hayden Lake.&rdquo; Those are different properties at different price points. Be specific with your agent about which one you actually mean.</p>
               </div>
-              <p className="mb-10 text-[15px] text-[#66605A] italic">Neighborhood-level read on the city:{' '}<a href="/areas/hayden-idaho" className={linkClass}>the Hayden living guide</a>.</p>
+              <p className="mb-10 text-[15px] text-[#66605A] italic">
+                Neighborhood-level read on the city:{' '}
+                <a href="/areas/hayden-idaho" className={linkClass}>the Hayden living guide</a>,{' '}
+                <Link href="/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide" className={linkClass}>Honeysuckle Glade ($579K new builds)</Link>, and our{' '}
+                <Link href="/rv-garage-directory" className={linkClass}>tape-measured Hayden &amp; Rathdrum RV-Shop Directory</Link>.
+              </p>
 
               {/* Rathdrum */}
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

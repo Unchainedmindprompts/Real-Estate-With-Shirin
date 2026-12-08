@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/short-term-rental-rules-north-idaho-cities'
 const sources = [
@@ -13,20 +14,22 @@ const sources = [
   { label: 'Rent Responsibly: Spring 2026 state short-term rental bills (Idaho House Bill 583 signed by Governor Brad Little on March 16, 2026, effective July 1, 2026; secondary source for the signing date only, the bill text above is the authority for the substance; checked October 26, 2026)', url: 'https://www.rentresponsibly.org/spring-2026-state-short-term-rental-bills/' },
 ]
 export const metadata: Metadata = {
-title: "Short-Term Rental Rules in North Idaho Cities: What Changed July 1, 2026",
-description:
-    "Since July 1, 2026, no North Idaho city or county can require a permit, license, fee, or registration to run a short-term rental (Idaho HB 583, Idaho Code 67-6539). What still applies: the five-item safety list, general noise and parking rules, HOA covenants, and 6% plus 2% lodging taxes.",
-alternates: {
-canonical: articleUrl,
+  title: 'North Idaho Airbnb & Short-Term Rental Rules (2026 HB 583): Permits Gone, 8% Tax & HOA Bans',
+  description:
+    'Idaho HB 583 (Code 67-6539, effective July 1, 2026) ended city STR permits & Sandpoint’s 35-unit cap in Coeur d’Alene, Post Falls, Hayden & Sandpoint. What still blocks hosts: HOA CC&Rs, 5 safety rules, and 8% tax.',
+  alternates: {
+    canonical: articleUrl,
   },
-openGraph: {
-title: "Short-Term Rental Rules in North Idaho Cities (2026)",
-description: "Do you need a permit for an Airbnb in Coeur d'Alene, Post Falls, Hayden, or Sandpoint? Since July 1, 2026, the answer at city hall is no. The state law, the safety list that remains, and the taxes that did not go away, from a local REALTOR.",
-url: articleUrl,
-type: 'article',
-publishedTime: '2026-10-26T00:00:00-07:00',
-authors: ['Shirin Abplanalp'],
-    images: ['https://www.realestatewithshirin.com/images/shirin-headshot-professional.png'],
+  openGraph: {
+    title: 'North Idaho Airbnb & Short-Term Rental Rules (2026 HB 583): Permits Gone, 8% Tax & HOA Bans',
+    description:
+      "Do you need an Airbnb permit in Coeur d'Alene, Post Falls, Hayden, or Sandpoint? Since July 1, 2026, city permits and caps are barred by HB 583 — here are the 5 safety items, 8% lodging tax, and HOA traps that remain.",
+    url: articleUrl,
+    type: 'article',
+    publishedTime: '2026-10-26T00:00:00-07:00',
+    modifiedTime: '2026-12-08T12:00:00-08:00',
+    authors: ['Shirin Abplanalp'],
+    images: ['https://www.realestatewithshirin.com/images/share/riverfront-63908f347f.jpg'],
   },
 }
 const faqs = [
@@ -59,18 +62,19 @@ const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   '@id': `${articleUrl}#article`,
-  headline: "Short-Term Rental Rules in North Idaho Cities: What Changed July 1, 2026",
-  description: "Do you need a permit for an Airbnb in Coeur d'Alene, Post Falls, Hayden, or Sandpoint? Since July 1, 2026, the answer at city hall is no. The state law, the safety list that remains, and the taxes that did not go away, from a local REALTOR.",
+  headline: 'North Idaho Airbnb & Short-Term Rental Rules (2026 HB 583): Permits Gone, 8% Tax & HOA Bans',
+  description:
+    "Do you need a permit for an Airbnb in Coeur d'Alene, Post Falls, Hayden, or Sandpoint? Since July 1, 2026, city hall permits are barred under HB 583 — here are the safety items, 8% tax rules, and HOA restrictions that remain.",
   image: {
     '@type': 'ImageObject',
-    url: 'https://www.realestatewithshirin.com/images/shirin-headshot-professional.png',
-    width: 1122,
-    height: 1402,
+    url: 'https://www.realestatewithshirin.com/images/share/riverfront-63908f347f.jpg',
+    width: 1200,
+    height: 630,
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-10-26T00:00:00-07:00',
-  dateModified: '2026-10-26T00:00:00-07:00',
+  dateModified: '2026-12-08T12:00:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -329,8 +333,33 @@ width={40} height={40} sizes="40px" />
                 For a buyer, the change cuts both ways. The old barrier in Sandpoint, a capped permit pool, and the old paperwork calendar in Coeur d&apos;Alene no longer decide whether a home can earn rental income. More homes can legally be offered, which also means more competition for the same guests, and a purchase priced on optimistic rental income should be tested against that wider supply.
 </p>
 <p className="mb-8">
-                The diligence that matters now is private and financial, not municipal: HOA documents, insurance, tax registration for direct bookings, and whether the numbers still work at the price you are paying. Our Sandpoint, lakefront, and market guides linked in the sidebar give you the price context for that math, city by city.
+                The diligence that matters now is private and financial, not municipal: HOA documents, insurance, tax registration for direct bookings, and whether the numbers still work at the price you are paying. Explore our{' '}
+                <Link href="/areas/coeur-dalene-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Coeur d&apos;Alene
+                </Link>
+                ,{' '}
+                <Link href="/areas/sandpoint-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Sandpoint
+                </Link>
+                ,{' '}
+                <Link href="/areas/hayden-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Hayden
+                </Link>
+                , and{' '}
+                <Link href="/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden" className="text-[#8B5416] hover:underline font-semibold">
+                  North Idaho ADU &amp; Guest-House Guide
+                </Link>{' '}
+                (where we break down which cities still restrict short-term rentals inside newly permitted SB 1354 ADUs via owner-occupancy covenants).
 </p>
+<div className="my-10">
+  <HandPickedListCard
+    variant="relocation-custom"
+    sourcePath="/articles/short-term-rental-rules-north-idaho-cities"
+    eyebrowOverride="CC&R-SCREENED · NON-HOA & GUEST-HOUSE MLS PULL"
+    headlineOverride="Want Shirin’s Hand-Picked List of Non-HOA & STR-Eligible North Idaho Homes?"
+    subheadOverride="HB 583 ended city STR permits, which means private HOA CC&Rs are now the #1 trap that kills rental plans after closing. Tap your criteria below — Shirin will personally pull active non-HOA homes, lake retreats, and detached-casita properties."
+  />
+</div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Sources and Scope
 </h2>

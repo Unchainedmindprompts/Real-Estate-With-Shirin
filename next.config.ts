@@ -70,7 +70,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/articles/trutina-at-north-place-senior-community-post-falls-buyer-guide',
-        destination: '/articles/how-much-do-homes-cost-post-falls-idaho',
+        destination: '/articles/55-plus-single-level-new-construction-post-falls-idaho',
         permanent: true,
       },
       {

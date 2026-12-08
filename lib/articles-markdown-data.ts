@@ -779,12 +779,12 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
   },
   "55-plus-single-level-new-construction-post-falls-idaho": {
     "slug": "55-plus-single-level-new-construction-post-falls-idaho",
-    "title": "55+ & Single-Level New Construction in Post Falls, Idaho: Trutina vs. All-Ages Ranchers",
-    "excerpt": "Every published Trutina 55+ floor plan ($415,000–$527,000) compared against six all-ages single-level new-build pockets in Post Falls ($375,556+), plus zero-step, snow-removal, and medical access checks.",
+    "title": "Trutina Post Falls & 55+ Single-Level New Homes ($415K–$527K vs. All-Ages Ranchers)",
+    "excerpt": "Every published Trutina at North Place 55+ floor plan ($415,000–$527,000) compared against six all-ages single-level new-build pockets in Post Falls ($375,556+), plus zero-step, snow-removal, and medical access checks.",
     "category": "55+ & Downsizing · SRES®",
-    "date": "November 23, 2026",
+    "date": "December 8, 2026",
     "publishedIso": "2026-11-23T00:00:00-08:00",
-    "modifiedIso": "2026-11-23T00:00:00-08:00",
+    "modifiedIso": "2026-12-08T12:00:00-08:00",
     "headings": [
       "1. Inside Trutina at North Place: Post Falls’ Dedicated 55+ Community",
       "2. The $10,000–$11,000 Question: What Age-Restricted 55+ Actually Trades Off",
@@ -1245,7 +1245,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "Relocation Guide",
     "date": "May 27, 2026",
     "publishedIso": "2026-05-27T00:00:00-07:00",
-    "modifiedIso": "2026-10-01T00:00:00-07:00",
+    "modifiedIso": "2026-12-08T12:00:00-08:00",
     "headings": [
       "First: North Idaho is not the cheapest part of Idaho",
       "What's actually \"cheap\" in North Idaho",
@@ -1294,7 +1294,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "North Idaho Buyer Guides",
     "date": "May 23, 2026",
     "publishedIso": "2026-05-23T00:00:00-07:00",
-    "modifiedIso": "2026-10-01T00:00:00-07:00",
+    "modifiedIso": "2026-12-08T12:00:00-08:00",
     "headings": [
       "The comparison at a glance",
       "Coeur d'Alene — the postcard city",
@@ -1356,7 +1356,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "North Idaho Buyer Guides",
     "date": "May 22, 2026",
     "publishedIso": "2026-05-22T00:00:00-07:00",
-    "modifiedIso": "2026-07-07T00:00:00-07:00",
+    "modifiedIso": "2026-12-08T12:00:00-08:00",
     "headings": [
       "What changed on August 17, 2024",
       "The data — what's actually happening to buyer representation",
@@ -1487,7 +1487,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "North Idaho Buyer Guides",
     "date": "May 27, 2026",
     "publishedIso": "2026-05-27T00:00:00-07:00",
-    "modifiedIso": "2026-07-07T00:00:00-07:00",
+    "modifiedIso": "2026-12-08T12:00:00-08:00",
     "headings": [
       "The Full Ranking: Lightest to Heaviest",
       "Zone 1: The Rathdrum Prairie Floor (Ranks 1–3)",
@@ -1736,7 +1736,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "North Idaho Buyer Guides",
     "date": "May 17, 2026",
     "publishedIso": "2026-05-17T00:00:00-07:00",
-    "modifiedIso": "2026-07-07T00:00:00-07:00",
+    "modifiedIso": "2026-12-08T12:00:00-08:00",
     "headings": [
       "The Two North Idahos: Why Rathdrum and Sandpoint Aren't the Same Winter",
       "Rathdrum Prairie: The Quiet Winter Most Buyers Don't Expect",
@@ -1823,7 +1823,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "North Idaho Buyer Guides",
     "date": "May 20, 2026",
     "publishedIso": "2026-05-20T00:00:00-07:00",
-    "modifiedIso": "2026-07-07T00:00:00-07:00",
+    "modifiedIso": "2026-12-08T12:00:00-08:00",
     "headings": [
       "How Idaho property tax actually works",
       "The 2025 ranking — five counties, official rates",
@@ -2230,7 +2230,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "Buyer Resources",
     "date": "October 15, 2026",
     "publishedIso": "2026-10-15T00:00:00-07:00",
-    "modifiedIso": "2026-10-15T00:00:00-07:00",
+    "modifiedIso": "2026-12-08T12:00:00-08:00",
     "headings": [
       "The Coeur d'Alene Price Landscape at a Glance",
       "What Does $400,000–$500,000 Get You in Coeur d'Alene?",
@@ -4036,7 +4036,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "Buyer Resources",
     "date": "October 26, 2026",
     "publishedIso": "2026-10-26T00:00:00-07:00",
-    "modifiedIso": "2026-10-26T00:00:00-07:00",
+    "modifiedIso": "2026-12-08T12:00:00-08:00",
     "headings": [
       "The State Law Is Now the Whole Permit Story",
       "The Five Safety Items a City May Still Require",
@@ -4524,7 +4524,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "Relocation Guide",
     "date": "October 19, 2026",
     "publishedIso": "2026-10-19T00:00:00-07:00",
-    "modifiedIso": "2026-10-19T00:00:00-07:00",
+    "modifiedIso": "2026-12-08T12:00:00-08:00",
     "headings": [
       "1. Post Falls: The Value and Commuter Choice",
       "2. Coeur d'Alene: The Lake and Downtown Choice",

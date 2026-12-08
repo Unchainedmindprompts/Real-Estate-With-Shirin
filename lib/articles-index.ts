@@ -112,13 +112,13 @@ export const ARTICLES_INDEX: ArticleEntry[] = [
   },
   {
     "href": "/articles/55-plus-single-level-new-construction-post-falls-idaho",
-    "title": "55+ & Single-Level New Construction in Post Falls, Idaho: Trutina vs. All-Ages Ranchers",
-    "excerpt": "Every published Trutina 55+ floor plan ($415,000\u2013$527,000) compared against six all-ages single-level new-build pockets in Post Falls ($375,556+), plus zero-step, snow-removal, and medical access checks.",
+    "title": "Trutina Post Falls & 55+ Single-Level New Homes ($415K\u2013$527K vs. All-Ages Ranchers)",
+    "excerpt": "Every published Trutina at North Place 55+ floor plan ($415,000\u2013$527,000) compared against six all-ages single-level new-build pockets in Post Falls ($375,556+), plus zero-step, snow-removal, and medical access checks.",
     "category": "Senior Living",
     "rawCategory": "55+ & Downsizing \u00b7 SRES\u00ae",
     "readTime": "12 min read",
-    "date": "November 23, 2026",
-    "badge": "New \u2014 November 2026"
+    "date": "December 8, 2026",
+    "badge": "Updated \u2014 December 2026"
   },
   {
     "href": "/articles/moving-from-washington-to-north-idaho",

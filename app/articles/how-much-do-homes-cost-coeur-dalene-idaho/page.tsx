@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 const sources = [
@@ -27,38 +28,41 @@ const sources = [
 ]
 
 export const metadata: Metadata = {
-title: "Coeur d'Alene Home Prices 2026: What Buyers Actually Pay",
-description:
-    "The median Coeur d'Alene home sold for $575,000. What that buys, what $500K vs $850K gets you, and how it compares to Post Falls, from a local REALTOR.",
-alternates: {
-canonical: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-coeur-dalene-idaho',
+  title: "Coeur d'Alene Home Prices (2026): $575K Median + What $450K, $650K & $1M Actually Buy",
+  description:
+    "Median Coeur d'Alene sale price: $575,000 (ZHVI $604,956). See what under-$500K, $650K, and $1.2M+ actually buy by neighborhood, CdA vs. Post Falls (-14%), and Idaho's 5.3% tax math.",
+  alternates: {
+    canonical: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-coeur-dalene-idaho',
   },
-openGraph: {
-title: "Coeur d'Alene, Idaho Home Prices in 2026 (What Buyers Pay)",
-description: "What does a home actually cost in Coeur d'Alene right now? A local REALTOR breaks down 2026 prices by neighborhood and budget, from the under-$500K pockets to the lakefront.",
-url: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-coeur-dalene-idaho',
-type: 'article',
-publishedTime: '2026-10-15T00:00:00-07:00',
-authors: ['Shirin Abplanalp'],
-    images: ['https://www.realestatewithshirin.com/images/shirin-headshot-professional.png'],
+  openGraph: {
+    title: "Coeur d'Alene Home Prices (2026): $575K Median + What $450K, $650K & $1M Actually Buy",
+    description:
+      "Median Coeur d'Alene sale price: $575,000. A local REALTOR breaks down 2026 prices by neighborhood and budget — under-$500K pockets, $650K family neighborhoods, Post Falls savings, and lakefront.",
+    url: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-coeur-dalene-idaho',
+    type: 'article',
+    publishedTime: '2026-10-15T00:00:00-07:00',
+    modifiedTime: '2026-12-08T12:00:00-08:00',
+    authors: ['Shirin Abplanalp'],
+    images: ['https://www.realestatewithshirin.com/images/share/lake-house-1604c7e6df.jpg'],
   },
 }
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   '@id': 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-coeur-dalene-idaho#article',
-  headline: "What Homes Actually Cost in Coeur d'Alene, Idaho (2026)",
-  description: "What does a home actually cost in Coeur d'Alene right now? A local REALTOR breaks down 2026 prices by neighborhood and budget, from the under-$500K pockets to the lakefront.",
+  headline: "Coeur d'Alene Home Prices (2026): $575K Median + What $450K, $650K & $1M Actually Buy",
+  description:
+    "Median Coeur d'Alene sale price: $575,000 (ZHVI $604,956). A local REALTOR breaks down 2026 prices by neighborhood and budget, from under-$500K pockets to Lake Coeur d'Alene waterfront.",
   image: {
     '@type': 'ImageObject',
-    url: 'https://www.realestatewithshirin.com/images/shirin-headshot-professional.png',
-    width: 1122,
-    height: 1402,
+    url: 'https://www.realestatewithshirin.com/images/share/lake-house-1604c7e6df.jpg',
+    width: 1200,
+    height: 630,
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-10-15T00:00:00-07:00',
-  dateModified: '2026-10-15T00:00:00-07:00',
+  dateModified: '2026-12-08T12:00:00-08:00',
   mainEntityOfPage: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-coeur-dalene-idaho',
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-coeur-dalene-idaho',
@@ -375,7 +379,31 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                 How Coeur d&apos;Alene Compares to Where You&apos;re Coming From
 </h2>
 <p className="mb-6">
-                Start with the neighbor. Post Falls, about 10 minutes west, has a median sale price of $521,138 and a typical home value of $530,937 — roughly 14% below Coeur d&apos;Alene. The two cities share a county, an effective property tax rate, and an outdoor lifestyle. What the Coeur d&apos;Alene premium buys is specific: the lake, the downtown, and the address.
+                Start with the neighbor.{' '}
+                <Link href="/areas/post-falls-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Post Falls
+                </Link>
+                , about 10 minutes west, has a median sale price of $521,138 and a typical home value of $530,937 — roughly 14% below{' '}
+                <Link href="/areas/coeur-dalene-idaho" className="text-[#8B5416] hover:underline font-semibold">
+                  Coeur d&apos;Alene
+                </Link>
+                {' '}(with{' '}
+                <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">
+                  brand-new Post Falls construction starting from $375,556+
+                </Link>
+                , and just north in{' '}
+                <Link href="/areas/hayden-idaho" className="text-[#8B5416] hover:underline">
+                  Hayden
+                </Link>{' '}
+                at a ~$553,000 median). The cities share a county, an effective property tax rate, and an outdoor lifestyle. What the Coeur d&apos;Alene premium buys is specific: the lake, the downtown, and the address — whereas buyers who need a detached shop, RV bay, or in-law casita should also compare our{' '}
+                <Link href="/rv-garage-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  Verified North Idaho RV Garage &amp; Shop Directory
+                </Link>{' '}
+                and{' '}
+                <Link href="/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden" className="text-[#8B5416] hover:underline">
+                  ADU &amp; In-Law Suite Buyer&apos;s Guide
+                </Link>
+                .
 </p>
 <p className="mb-6">
                 Against the metros buyers relocate from, the gap widens. The median sale price in Los Angeles County is $975,000, in Orange County approximately $1,200,000, and statewide across California $830,370. Seattle runs approximately $850,000. Coeur d&apos;Alene&apos;s $575,000 median buys a single-family home with a yard here; in those markets, it buys a condo or a small starter home, if it buys in at all.
@@ -489,6 +517,17 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
                     ))}
 </ul>
 </div>
+</div>
+{/* Inline Conversion Card */}
+<div className="my-10">
+  <HandPickedListCard
+    variant="relocation-custom"
+    sourcePath="/articles/how-much-do-homes-cost-coeur-dalene-idaho"
+    defaultArea="Coeur d'Alene In-Town"
+    eyebrowOverride="WHAT DOES YOUR BUDGET ACTUALLY BUY TODAY? · PERSONAL MLS PULL"
+    headlineOverride="Want Shirin’s Hand-Picked List of Active Coeur d’Alene, Hayden & Post Falls Homes in Your Price Band?"
+    subheadOverride="Portal medians hide huge street-by-street differences in HOA restrictions, RV/shop parking, and winter sun. Tap your must-haves and target budget — Shirin will personally pull and email the best active Coeur d’Alene MLS matches."
+  />
 </div>
 {/* H2: FAQ */}
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

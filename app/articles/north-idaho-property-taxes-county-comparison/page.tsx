@@ -1,22 +1,24 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
-  title: "North Idaho Property Taxes: All 5 Counties Compared",
+  title: 'North Idaho Property Taxes (2026): All 5 Counties (0.398%–0.673% + $125K Exemption)',
   description:
-    "Official Idaho State Tax Commission rates for Kootenai, Bonner, Boundary, Shoshone, and Benewah counties, plus the $125,000 homeowner's exemption.",
+    'Bonner County: 0.398%. Kootenai County: 0.452%. Shoshone: 0.673%. Official Idaho State Tax Commission rates, estimated annual tax on a $600K home, and the $125,000 homeowner exemption.',
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison',
   },
   openGraph: {
-    title: 'Property Taxes in North Idaho: Kootenai vs Bonner vs Boundary vs Shoshone vs Benewah (2025)',
+    title: 'North Idaho Property Taxes (2026): Kootenai (0.452%) vs Bonner (0.398%) & $125K Exemption',
     description:
-      'Bonner County: 0.398%. Kootenai: 0.452%. Shoshone: 0.673%. Official 2025 rates from the Idaho State Tax Commission, plus every exemption program buyers should know.',
+      'Bonner County: 0.398%. Kootenai: 0.452%. Shoshone: 0.673%. Official Idaho State Tax Commission rates, $600K home tax bills, and every exemption program buyers should know.',
     url: 'https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison',
     type: 'article',
     publishedTime: '2026-05-20T00:00:00-07:00',
+    modifiedTime: '2026-12-08T12:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: ['https://www.realestatewithshirin.com/images/north-idaho-property-taxes.webp'],
   },
@@ -39,7 +41,7 @@ const articleSchema = {
   publisher: BRAND_PUBLISHER_STUB,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   datePublished: '2026-05-20T00:00:00-07:00',
-  dateModified: '2026-07-07T00:00:00-07:00',
+  dateModified: '2026-12-08T12:00:00-08:00',
   mainEntityOfPage: 'https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison',
   url: 'https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison',
   keywords: [
@@ -498,9 +500,43 @@ export default function PropertyTaxesArticlePage() {
                 </div>
               </div>
 
-              <p className="mb-10">
-                Three observations worth noting: Bonner County&apos;s low overall rate, combined with the homeowner&apos;s exemption, produces some of the most tax-efficient lake-adjacent ownership in the Mountain West. Kootenai&apos;s broad tax base keeps the most populous county well below the statewide average — unusual for any county above 150,000 residents. And Shoshone and Benewah&apos;s higher rates aren&apos;t dysfunction — they&apos;re a structural reality of smaller populations funding fixed-cost public services.
+              <p className="mb-8">
+                Three observations worth noting:{' '}
+                <Link href="/areas/bonner-county" className="text-[#8B5416] hover:underline font-semibold">
+                  Bonner County&apos;s
+                </Link>{' '}
+                low overall rate, combined with the homeowner&apos;s exemption, produces some of the most tax-efficient lake-adjacent ownership in the Mountain West.{' '}
+                <Link href="/areas/kootenai-county" className="text-[#8B5416] hover:underline font-semibold">
+                  Kootenai County&apos;s
+                </Link>{' '}
+                broad tax base keeps the most populous county (including{' '}
+                <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">
+                  Post Falls new construction
+                </Link>
+                ,{' '}
+                <Link href="/areas/coeur-dalene-idaho" className="text-[#8B5416] hover:underline">
+                  Coeur d&apos;Alene
+                </Link>
+                ,{' '}
+                <Link href="/areas/hayden-idaho" className="text-[#8B5416] hover:underline">
+                  Hayden
+                </Link>
+                , and{' '}
+                <Link href="/rv-garage-directory" className="text-[#8B5416] hover:underline">
+                  Rathdrum RV-shop homes
+                </Link>
+                ) well below the statewide average — unusual for any county above 150,000 residents. And Shoshone and Benewah&apos;s higher rates aren&apos;t dysfunction — they&apos;re a structural reality of smaller populations funding fixed-cost public services.
               </p>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/north-idaho-property-taxes-county-comparison"
+                  eyebrowOverride="COMPARE TOTAL MONTHLY CARRYING COST · PERSONAL MLS PULL"
+                  headlineOverride="Want Shirin’s Hand-Picked List of Tax-Efficient Kootenai & Bonner County Homes?"
+                  subheadOverride="Two homes five minutes apart can sit in different fire, school, or HOA districts and carry very different annual bills. Tap your priorities and budget — Shirin will personally pull active Coeur d’Alene MLS matches with real tax & HOA figures."
+                />
+              </div>
 
               {/* County-by-county */}
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-14 mb-5 font-semibold">

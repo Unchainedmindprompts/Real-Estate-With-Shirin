@@ -6,7 +6,7 @@ import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serial
 import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
 
 const articleUrl = 'https://www.realestatewithshirin.com/articles/55-plus-single-level-new-construction-post-falls-idaho'
-const ogImageUrl = 'https://www.realestatewithshirin.com/images/shirin-portrait-2026.png'
+const ogImageUrl = 'https://www.realestatewithshirin.com/images/share/post-falls-prairie.jpg'
 
 const sources = [
   {
@@ -52,20 +52,20 @@ const sources = [
 ]
 
 export const metadata: Metadata = {
-  title: '55+ & Single-Level New Construction in Post Falls, Idaho: Trutina vs. All-Ages Ranchers (2026 SRES® Guide)',
+  title: 'Trutina Post Falls & 55+ Single-Level New Homes ($415K–$527K vs. All-Ages Ranchers)',
   description:
-    'Comparing Trutina 55+ at North Place ($415,000–$527,000) against all-ages single-level new builds in North Place, Montrose, Crown Reserve, Foxtail, The Parkllyn, and Wildflower Meadows ($375,556+). A practical SRES® downsizing guide.',
+    'Every published Trutina at North Place 55+ floor plan in Post Falls ($415,000–$527,000) compared against 6 all-ages single-level rancher neighborhoods ($375,556+), zero-step entry fine print, and HOA snow removal.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
-    title: '55+ & Single-Level New Construction in Post Falls, Idaho: Trutina vs. All-Ages Ranchers',
+    title: 'Trutina Post Falls & 55+ Single-Level New Construction ($415K–$527K vs. All-Ages Ranchers)',
     description:
-      'Checked November 23, 2026: every published Trutina 55+ floor plan ($415K–$527K), how all-ages single-level ranchers next door compare by $10K–$11K per plan, zero-step and snow-removal fine print, and Post Falls medical access.',
+      'Every published Trutina 55+ at North Place floor plan ($415K–$527K), how all-ages single-level ranchers next door compare by $10K–$11K per plan, zero-step and snow-removal fine print, and Post Falls medical access.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-23T00:00:00-08:00',
-    modifiedTime: '2026-11-23T00:00:00-08:00',
+    modifiedTime: '2026-12-08T12:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [ogImageUrl],
   },
@@ -146,19 +146,19 @@ const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   '@id': `${articleUrl}#article`,
-  headline: '55+ & Single-Level New Construction in Post Falls, Idaho: Trutina vs. All-Ages Ranchers (2026 SRES® Guide)',
+  headline: 'Trutina Post Falls & 55+ Single-Level New Construction ($415K–$527K vs. All-Ages Ranchers)',
   description:
-    'Checked November 23, 2026: every published Trutina 55+ floor plan ($415,000–$527,000) compared side by side with all-ages single-level new builds in North Place, Montrose, Crown Reserve, Foxtail, The Parkllyn, and Wildflower Meadows ($375,556+).',
+    'Every published Trutina at North Place 55+ floor plan in Post Falls ($415,000–$527,000) compared side by side with all-ages single-level new builds in North Place, Montrose, Crown Reserve, Foxtail, The Parkllyn, and Wildflower Meadows ($375,556+).',
   image: {
     '@type': 'ImageObject',
     url: ogImageUrl,
-    width: 1448,
-    height: 1086,
+    width: 1200,
+    height: 630,
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-11-23T00:00:00-08:00',
-  dateModified: '2026-11-23T00:00:00-08:00',
+  dateModified: '2026-12-08T12:00:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,

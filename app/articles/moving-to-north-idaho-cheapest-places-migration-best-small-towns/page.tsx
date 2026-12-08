@@ -1,24 +1,25 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
-  title: "The Honest Answer About Moving to North Idaho | Shirin Abplanalp",
+  title: 'Moving to North Idaho (2026): Most Affordable Towns, Real Home Prices & Honest Tradeoffs',
   description:
-    "What's cheap, what's not, and why people keep coming. A data-backed local REALTOR's guide to the cheapest places to live in North Idaho, the 2025 migration numbers, and the best small towns — with the honest parts most relocation sites skip.",
+    'Honest 2026 relocation guide to North Idaho: where $400K–$550K actually buys a home (Post Falls $531K, Rathdrum $578K, Spirit Lake & Priest River), Census migration data, and best small towns.',
   alternates: {
     canonical:
       'https://www.realestatewithshirin.com/articles/moving-to-north-idaho-cheapest-places-migration-best-small-towns',
   },
   openGraph: {
-    title: "The Honest Answer About Moving to North Idaho: What's Cheap, What's Not, and Why People Keep Coming",
+    title: 'Moving to North Idaho (2026): Most Affordable Towns, Real Home Prices & Honest Tradeoffs',
     description:
-      'Where to find affordable homes, why North Idaho isn’t on cheapest-in-Idaho lists, the 2025 Census migration data, and the best small towns ranked by lifestyle — from an active local REALTOR.',
+      'Where to find affordable homes in North Idaho, why 93% of growth comes from in-migration, and the best small towns ranked by lifestyle — from an active local REALTOR®.',
     url: 'https://www.realestatewithshirin.com/articles/moving-to-north-idaho-cheapest-places-migration-best-small-towns',
     type: 'article',
     publishedTime: '2026-05-27T00:00:00-07:00',
-    modifiedTime: '2026-10-01',
+    modifiedTime: '2026-12-08T12:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: ['https://www.realestatewithshirin.com/images/moving-to-north-idaho-honest-guide.png'],
   },
@@ -42,7 +43,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-05-27T00:00:00-07:00',
-  dateModified: '2026-10-01T00:00:00-07:00',
+  dateModified: '2026-12-08T12:00:00-08:00',
   mainEntityOfPage: 'https://www.realestatewithshirin.com/articles/moving-to-north-idaho-cheapest-places-migration-best-small-towns',
   url: 'https://www.realestatewithshirin.com/articles/moving-to-north-idaho-cheapest-places-migration-best-small-towns',
   articleSection: 'North Idaho Buyer Guides',
@@ -348,7 +349,15 @@ export default function MovingToNorthIdahoArticlePage() {
               <h3 className="font-cormorant text-2xl text-[#1C1A17] mt-10 mb-2 font-semibold">Post Falls — the value play in Kootenai County</h3>
               <p className="text-sm text-[#66605A] mb-3">ZHVI $530,937 · +1.5% YoY · 10 days to pending</p>
               <p className="mb-6">
-                Post Falls is hands-down the most affordable major city in Kootenai County and the smartest entry point for most first-time North Idaho buyers I work with. You&apos;re still close to everything — minutes to I-90, 30 minutes to Spokane International Airport, 15 minutes to downtown Coeur d&apos;Alene — but the lake-adjacent premium isn&apos;t there yet. It&apos;s also growing fast, with new construction everywhere and the brand-new{' '}
+                Post Falls is hands-down the most affordable major city in Kootenai County and the smartest entry point for most first-time North Idaho buyers I work with (including{' '}
+                <Link href="/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes" className={linkClass}>
+                  brand-new Post Falls homes starting under $425K
+                </Link>{' '}
+                and all 10 subdivisions on our{' '}
+                <Link href="/areas/post-falls-idaho/new-construction" className={linkClass}>
+                  Post Falls New Construction Hub
+                </Link>
+                ). You&apos;re still close to everything — minutes to I-90, 30 minutes to Spokane International Airport, 15 minutes to downtown Coeur d&apos;Alene — but the lake-adjacent premium isn&apos;t there yet. It&apos;s also growing fast, with new construction everywhere and the brand-new{' '}
                 <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className={linkClass}>Prairie Medical Campus being built right now</a> — the biggest infrastructure announcement Kootenai County has seen in a decade.
               </p>
 
@@ -415,10 +424,22 @@ export default function MovingToNorthIdahoArticlePage() {
                   <p>The lake-and-mountains lifestyle at materially lower prices than Sandpoint. You trade amenities for affordability — excellent value if you don&apos;t need a downtown to walk to.</p>
                 </div>
               </div>
-              <p className="mb-10">
-                If I had to pick one for the typical relocating buyer — mid-career, family or empty-nester, leaving California or Washington — I&apos;d say <strong className="text-[#1C1A17]">Post Falls</strong> for affordability and convenience, <strong className="text-[#1C1A17]">Sandpoint</strong> for lifestyle and authenticity, and <strong className="text-[#1C1A17]">Coeur d&apos;Alene</strong> if you can afford the full experience without compromise. My{' '}
+              <p className="mb-8">
+                If I had to pick one for the typical relocating buyer — mid-career, family or empty-nester, leaving California or Washington — I&apos;d say <strong className="text-[#1C1A17]">Post Falls</strong> for affordability and convenience, <strong className="text-[#1C1A17]">Sandpoint</strong> for lifestyle and authenticity, and <strong className="text-[#1C1A17]">Coeur d&apos;Alene</strong> or{' '}
+                <Link href="/areas/hayden-idaho" className={linkClass}>Hayden</Link> if you can afford the full lake-corridor experience (and if you&apos;re bringing a camper van, boat, or workshop, start with our{' '}
+                <Link href="/rv-garage-directory" className={linkClass}>Verified North Idaho RV Garage &amp; Shop Directory</Link>). My{' '}
                 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className={linkClass}>full town-by-town comparison</a> has the apples-to-apples breakdown.
               </p>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/moving-to-north-idaho-cheapest-places-migration-best-small-towns"
+                  eyebrowOverride="RELOCATING TO NORTH IDAHO · HONEST MLS SHORTLIST"
+                  headlineOverride="Want Shirin’s Hand-Picked List of Active North Idaho Homes in Your Real Budget?"
+                  subheadOverride="Instead of scrolling 400 unfiltered portal listings, tap your budget, preferred town corridor, and must-haves below — Shirin will personally pull active Coeur d’Alene MLS matches and flag HOA, snow, or septic catches up front."
+                />
+              </div>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">The cost of living reality (beyond home prices)</h2>
               <ul className="list-disc pl-6 mb-6 space-y-1">

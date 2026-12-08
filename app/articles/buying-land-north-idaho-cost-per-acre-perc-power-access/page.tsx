@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/buying-land-north-idaho-cost-per-acre-perc-power-access'
 const sources = [
@@ -23,20 +24,22 @@ const sources = [
   { label: 'Bonner County Assessor, Agricultural Exemption, Idaho Code 63-604 (checked November 4, 2026): the same more than five acres and five acres or less tests, with annual income proof for small parcels due April 15', url: 'https://www.bonnercountyid.gov/Agriculturaldivision' },
 ]
 export const metadata: Metadata = {
-title: "Buying Land in North Idaho: Cost Per Acre, Perc, Power & Access",
-description:
-    "Land lists at a $57,500 median price per acre in Kootenai County and $37,063 in Bonner County (Land.com, October 2026). The perc, well, power, easement, and zoning checks to finish before you close.",
-alternates: {
-canonical: articleUrl,
+  title: 'Buying Land in North Idaho (2026): $/Acre ($37K–$57.5K), Well Depths, Septic & Access Traps',
+  description:
+    'North Idaho land medians: $57,500/acre in Kootenai County vs. $37,063/acre in Bonner County. Before closing, run these Panhandle Health septic, IDWR well-depth, power-extension, and 60-ft easement checks.',
+  alternates: {
+    canonical: articleUrl,
   },
-openGraph: {
-title: "Buying Land in North Idaho (2026 Guide)",
-description: "Kootenai County and Bonner County land compared on cost per acre, plus the site evaluation, well, power extension, legal access, and buildability checks that decide what a parcel is really worth.",
-url: articleUrl,
-type: 'article',
-publishedTime: '2026-10-23T00:00:00-07:00',
-authors: ['Shirin Abplanalp'],
-    images: ['https://www.realestatewithshirin.com/images/shirin-headshot-professional.png'],
+  openGraph: {
+    title: 'Buying Land in North Idaho (2026): $/Acre ($37K–$57.5K), Well Depths, Septic & Access Traps',
+    description:
+      'Kootenai County ($57,500/ac) vs. Bonner County ($37,063/ac) land compared, plus Panhandle Health 8-ft septic test holes, well logs, Kootenai Electric proposals, and recorded legal access checks.',
+    url: articleUrl,
+    type: 'article',
+    publishedTime: '2026-10-23T00:00:00-07:00',
+    modifiedTime: '2026-12-08T12:00:00-08:00',
+    authors: ['Shirin Abplanalp'],
+    images: ['https://www.realestatewithshirin.com/images/north-idaho-prairie-acreage.webp'],
   },
 }
 const faqs = [
@@ -85,13 +88,14 @@ const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   '@id': `${articleUrl}#article`,
-  headline: "Buying Land in North Idaho: Cost Per Acre, Perc, Power, and Access",
-  description: "Land in Kootenai County and Bonner County compared on cost per acre, with the site evaluation, well, power extension, legal access, and zoning checks to complete before closing.",
+  headline: 'Buying Land in North Idaho (2026): $/Acre ($37K–$57.5K), Well Depths, Septic & Access Traps',
+  description:
+    'Land in Kootenai County ($57,500/ac) and Bonner County ($37,063/ac) compared on cost per acre, with Panhandle Health septic evaluation, IDWR well logs, power extension, and legal access checks.',
   image: {
     '@type': 'ImageObject',
-    url: 'https://www.realestatewithshirin.com/images/shirin-headshot-professional.png',
-    width: 1122,
-    height: 1402,
+    url: 'https://www.realestatewithshirin.com/images/north-idaho-prairie-acreage.webp',
+    width: 1874,
+    height: 839,
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
@@ -467,8 +471,21 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
 </div>
 </div>
 <p className="mb-10">
-                None of these checks argues against buying land. North Idaho land is often bought exactly for the space and freedom the in-town market cannot offer. The checks simply move the real costs, power, septic, well, access, and permits, from after closing, where they are surprises, to before closing, where they are part of the price negotiation.
+                None of these checks argues against buying land. North Idaho land is often bought exactly for the space and freedom the in-town market cannot offer — or you may decide an existing turn-key shop-home on 0.5 to 5 acres from our{' '}
+                <Link href="/rv-garage-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  Verified North Idaho RV Garage &amp; Shop Directory
+                </Link>{' '}
+                saves 12 months of well, septic, and transformer permitting. The checks simply move the real costs — power, septic, well, access, and permits — from after closing, where they are surprises, to before closing, where they are part of the price negotiation.
 </p>
+<div className="my-10">
+  <HandPickedListCard
+    variant="barndominium"
+    sourcePath="/articles/buying-land-north-idaho-cost-per-acre-perc-power-access"
+    eyebrowOverride="BUILDABLE ACREAGE & TURNKEY SHOP-HOMES · PERSONAL MLS PULL"
+    headlineOverride="Want Shirin’s Hand-Picked List of Vetted North Idaho 1–20 Acre Parcels (or Turnkey Shop-Homes)?"
+    subheadOverride="Public land feeds mix landlocked timber, un-perc’d steep slopes, and HOA-restricted lots together. Tap whether you want unrestricted raw acreage or an already-built barndominium/shop property and Shirin will email active vetted matches."
+  />
+</div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Sources and Scope
 </h2>

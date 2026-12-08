@@ -1,21 +1,24 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
-  title: "Buying a Home Without a Buyer's Agent in 2026: What North Idaho Buyers Need to Know | Shirin Abplanalp",
+  title: 'Buying a Home Without a Realtor in Idaho (2026): Model-Home Traps, NAR Rules & What Solo Buyers Lose',
   description:
-    "What the August 2024 NAR settlement actually changed, why more buyers are going unrepresented, the open house exemption explained, and what unrepresented North Idaho buyers risk losing in real dollars.",
+    'Why 12% of buyers go unrepresented after the NAR settlement, the builder model-home trap in Post Falls & Coeur d’Alene, how non-exclusive Idaho buyer agreements work, and how sellers still pay buyer-agent fees.',
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/buying-home-without-agent-nar-settlement-north-idaho',
   },
   openGraph: {
-    title: "Buying a Home Without a Buyer's Agent in 2026: What North Idaho Buyers Need to Know After the NAR Settlement",
+    title: 'Buying a Home Without a Realtor in Idaho (2026): Model-Home Traps, NAR Rules & What Solo Buyers Lose',
     description:
-      "What the NAR settlement changed, the open house exemption, what solo buyers risk losing, and how to structure a BRA that actually works for you.",
+      'What the NAR settlement actually changed, the open-house & builder model-home trap, what solo North Idaho buyers risk losing, and how to structure a zero-lock-in buyer agreement.',
     url: 'https://www.realestatewithshirin.com/articles/buying-home-without-agent-nar-settlement-north-idaho',
     type: 'article',
     publishedTime: '2026-05-22T00:00:00-07:00',
+    modifiedTime: '2026-12-08T12:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: ['https://www.realestatewithshirin.com/images/unrepresented-buyers-nar-settlement.webp'],
   },
@@ -38,7 +41,7 @@ const articleSchema = {
   publisher: BRAND_PUBLISHER_STUB,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   datePublished: '2026-05-22T00:00:00-07:00',
-  dateModified: '2026-07-07T00:00:00-07:00',
+  dateModified: '2026-12-08T12:00:00-08:00',
   mainEntityOfPage: 'https://www.realestatewithshirin.com/articles/buying-home-without-agent-nar-settlement-north-idaho',
   url: 'https://www.realestatewithshirin.com/articles/buying-home-without-agent-nar-settlement-north-idaho',
   keywords: [
@@ -458,10 +461,32 @@ export default function NARSettlementPage() {
                 </div>
               ))}
             </div>
-            <div className="p-5 rounded-sm mb-10" style={{ backgroundColor: '#F5EFE6', borderLeft: '3px solid #C4842A' }}>
+            <div className="p-5 rounded-sm mb-8" style={{ backgroundColor: '#F5EFE6', borderLeft: '3px solid #C4842A' }}>
               <p style={{ color: '#3A3530', margin: 0, fontSize: '15px' }}>
-                The buyers ghosting after the BRA conversation are mostly not running from representation — they are running from <em>the way representation is being offered to them</em>. Long exclusive terms, vague fee language, and high-pressure paperwork at the first showing are exactly what makes the BRA feel adversarial. None of those things are required.
+                The buyers ghosting after the BRA conversation are mostly not running from representation — they are running from <em>the way representation is being offered to them</em>. Long exclusive terms, vague fee language, and high-pressure paperwork at the first showing are exactly what makes the BRA feel adversarial. None of those things are required — especially when touring{' '}
+                <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline font-semibold">
+                  Post Falls new construction model homes
+                </Link>{' '}
+                or{' '}
+                <Link href="/rv-garage-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  North Idaho RV-garage &amp; shop properties
+                </Link>
+                , where registering an independent buyer&apos;s agent on{' '}
+                <Link href="/post-falls-realtor" className="text-[#8B5416] hover:underline">
+                  Visit #1
+                </Link>{' '}
+                protects your upgrade credits and tape-measure contingencies without locking you into a predatory contract.
               </p>
+            </div>
+
+            <div className="my-10">
+              <HandPickedListCard
+                variant="new-construction"
+                sourcePath="/articles/buying-home-without-agent-nar-settlement-north-idaho"
+                eyebrowOverride="ZERO-LOCK-IN REPRESENTATION · VISIT #1 BUILDER PROTECTION"
+                headlineOverride="Want Active MLS & Builder-Credit Matches With Zero Long-Term Lock-In?"
+                subheadOverride="Shirin offers single-day or property-specific tour agreements and negotiates seller-paid representation & builder rate-buydown credits up front. Tap what you’re shopping for and she’ll email an honest list first — zero paperwork required to read your matches."
+              />
             </div>
 
             {/* Three paths */}

@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 const sources = [
@@ -27,38 +28,41 @@ const sources = [
 ]
 
 export const metadata: Metadata = {
-title: "Best Places to Live in North Idaho (2026 Guide)",
-description:
-    "The best places to live in North Idaho, ranked on published data: Post Falls, Coeur d'Alene, Rathdrum, Hayden, and Sandpoint compared on typical home values, growth, snow, and pace, plus the small towns.",
-alternates: {
-canonical: 'https://www.realestatewithshirin.com/articles/best-places-to-live-in-north-idaho-2026-guide',
+  title: 'Best Places to Live in North Idaho (2026): 5 Cities & Small Towns Ranked by Price & Lifestyle',
+  description:
+    "Best places to live in Northern Idaho compared on real 2026 numbers: Post Falls ($531K), Rathdrum ($578K), Coeur d'Alene ($605K), Sandpoint ($635K), Hayden ($645K), plus Spirit Lake & Priest River.",
+  alternates: {
+    canonical: 'https://www.realestatewithshirin.com/articles/best-places-to-live-in-north-idaho-2026-guide',
   },
-openGraph: {
-title: "Best Places to Live in North Idaho (2026 Guide)",
-description: "There is no single best place in North Idaho, only the best fit for your budget and the life you want. A data-led ranking of the five main cities, plus the small towns, with every figure traced to the published city comparison.",
-url: 'https://www.realestatewithshirin.com/articles/best-places-to-live-in-north-idaho-2026-guide',
-type: 'article',
-publishedTime: '2026-10-19T00:00:00-07:00',
-authors: ['Shirin Abplanalp'],
-    images: ['https://www.realestatewithshirin.com/images/shirin-headshot-professional.png'],
+  openGraph: {
+    title: 'Best Places to Live in North Idaho (2026): 5 Cities & Small Towns Ranked',
+    description:
+      "Post Falls ($531K), Rathdrum ($578K), Coeur d'Alene ($605K), Sandpoint ($635K), and Hayden ($645K) compared on home values, growth, snow, and pace — plus North Idaho's best small towns.",
+    url: 'https://www.realestatewithshirin.com/articles/best-places-to-live-in-north-idaho-2026-guide',
+    type: 'article',
+    publishedTime: '2026-10-19T00:00:00-07:00',
+    modifiedTime: '2026-12-08T12:00:00-08:00',
+    authors: ['Shirin Abplanalp'],
+    images: ['https://www.realestatewithshirin.com/images/north-idaho-lake-hero.webp'],
   },
 }
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   '@id': 'https://www.realestatewithshirin.com/articles/best-places-to-live-in-north-idaho-2026-guide#article',
-  headline: "Best Places to Live in North Idaho",
-  description: "The best places to live in North Idaho, ranked on published data: Post Falls, Coeur d'Alene, Rathdrum, Hayden, and Sandpoint compared on typical home values, growth, snow, and pace, plus the small towns.",
+  headline: 'Best Places to Live in North Idaho (2026): 5 Cities & Small Towns Ranked',
+  description:
+    "The best places to live in North Idaho, ranked on published data: Post Falls, Coeur d'Alene, Rathdrum, Hayden, and Sandpoint compared on typical home values, growth, snow, and pace, plus the small towns.",
   image: {
     '@type': 'ImageObject',
-    url: 'https://www.realestatewithshirin.com/images/shirin-headshot-professional.png',
-    width: 1122,
-    height: 1402,
+    url: 'https://www.realestatewithshirin.com/images/north-idaho-lake-hero.webp',
+    width: 1672,
+    height: 941,
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-10-19T00:00:00-07:00',
-  dateModified: '2026-10-19T00:00:00-07:00',
+  dateModified: '2026-12-08T12:00:00-08:00',
   mainEntityOfPage: 'https://www.realestatewithshirin.com/articles/best-places-to-live-in-north-idaho-2026-guide',
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: 'https://www.realestatewithshirin.com/articles/best-places-to-live-in-north-idaho-2026-guide',
@@ -378,8 +382,17 @@ style={{ width: `${item.width}%`, backgroundColor: '#C4842A' }}
                 If price is the deciding factor, start with Post Falls and Rathdrum and read the per city cost guides linked in the sections above. If taxes are the concern, read the{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#8B5416] hover:underline">property taxes county comparison</a>{' '}alongside the{' '}<a href="https://tax.idaho.gov/taxes/property/homeowners/exemption/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">Idaho State Tax Commission homeowner exemption rules</a>: the rates across these cities are close, about 0.55% in Kootenai County and about 0.58% in Bonner County as published in the comparison, so the tax bill follows the home value more than the city name. If winter is the concern, read the{' '}<a href="/articles/snowiest-cities-north-idaho-ranking" className="text-[#8B5416] hover:underline">snowfall ranking</a>{' '}before you fall in love with a town.
 </p>
 <p className="mb-10">
-                If schools are the concern, read the{' '}<a href="/articles/north-idaho-school-districts-open-enrollment-charters" className="text-[#8B5416] hover:underline">school districts guide</a>. If a commute is the concern, read the{' '}<a href="/articles/north-idaho-to-spokane-commute-times" className="text-[#8B5416] hover:underline">commute times guide</a>{' '}and test the route at the hour you would actually drive it. If healthcare access matters, read the{' '}<a href="/articles/north-idaho-healthcare-kootenai-spokane" className="text-[#8B5416] hover:underline">healthcare guide</a>. Each of those guides is a spoke of this hub, and each goes deeper than a ranking can.
+                If schools are the concern, read the{' '}<a href="/articles/north-idaho-school-districts-open-enrollment-charters" className="text-[#8B5416] hover:underline">school districts guide</a>. If a commute is the concern, read the{' '}<a href="/articles/north-idaho-to-spokane-commute-times" className="text-[#8B5416] hover:underline">commute times guide</a>{' '}and test the route at the hour you would actually drive it. If healthcare access or step-free downsizing matters, read the{' '}<a href="/articles/north-idaho-healthcare-kootenai-spokane" className="text-[#8B5416] hover:underline">healthcare guide</a>{' '}and{' '}<Link href="/articles/55-plus-single-level-new-construction-post-falls-idaho" className="text-[#8B5416] hover:underline font-semibold">Trutina 55+ &amp; single-level new-build guide</Link>; if you need a shop, boat bay, or Sprinter garage, filter our{' '}<Link href="/rv-garage-directory" className="text-[#8B5416] hover:underline font-semibold">Verified North Idaho RV Garage &amp; Shop Directory</Link>. Each of those guides goes deeper than a ranking can.
 </p>
+<div className="my-10">
+  <HandPickedListCard
+    variant="relocation-custom"
+    sourcePath="/articles/best-places-to-live-in-north-idaho-2026-guide"
+    eyebrowOverride="SHORTLIST THE RIGHT NORTH IDAHO TOWN · PERSONAL MLS PULL"
+    headlineOverride="Want Shirin’s Hand-Picked List of Active Homes Matching Your Lifestyle & Budget?"
+    subheadOverride="Tap your top priorities — low-snow Prairie vs. mountain town, single-level living, non-HOA freedom, or a real shop/RV bay — and Shirin will personally pull and email active Coeur d’Alene MLS matches."
+  />
+</div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Frequently Asked Questions
 </h2>
