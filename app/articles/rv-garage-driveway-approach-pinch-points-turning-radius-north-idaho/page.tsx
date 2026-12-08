@@ -1287,7 +1287,7 @@ export default function RvShopApproachPinchPointsGuidePage() {
                         Verified RV Garage &amp; Shop Directory →
                       </p>
                       <p className="text-xs text-[#66605A] mt-0.5">
-                        Compare 3 field-tested homes &amp; 6 town shop cheat sheets
+                        Compare 4 field-tested homes &amp; 6 town shop cheat sheets
                       </p>
                     </Link>
                     <div className="border-t border-[#E8DDD0] pt-3.5">

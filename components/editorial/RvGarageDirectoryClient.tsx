@@ -10,6 +10,7 @@ import {
   type DirectoryCity,
   type RigBadgeStatus,
   type RigFilterKey,
+  type RvFitMatrix,
   type RvMeasuredHome,
   type RvTownCheatSheet,
 } from '@/lib/rv-garage-directory'
@@ -23,6 +24,75 @@ const RIG_BADGE_STYLES: Record<RigBadgeStatus, string> = {
   pass: 'bg-[#E7F4ED] border-[#2D6A4F]/45 text-[#123824]',
   warn: 'bg-[#FFF6E5] border-[#D99B26]/65 text-[#7A4B00]',
   no: 'bg-[#F2EFE9] border-[#D5CEC2] text-[#5C5650]',
+}
+
+const MATRIX_STATUS_ICON: Record<RigBadgeStatus, { symbol: string; pillClass: string }> = {
+  pass: {
+    symbol: '✓',
+    pillClass: 'bg-[#E7F4ED] border-[#2D6A4F]/45 text-[#123824]',
+  },
+  warn: {
+    symbol: '⚠',
+    pillClass: 'bg-[#FFF6E5] border-[#D99B26]/65 text-[#7A4B00]',
+  },
+  no: {
+    symbol: '✕',
+    pillClass: 'bg-[#F2EFE9] border-[#D5CEC2] text-[#5C5650]',
+  },
+}
+
+function FitMatrixPanel({ matrix }: { matrix: RvFitMatrix }) {
+  return (
+    <div className="flex flex-col h-full rounded-sm border border-[#D8CCB8] bg-white overflow-hidden shadow-[0_2px_10px_rgba(28,26,23,0.04)]">
+      <div className="px-4 py-3 bg-[#14231B] border-b border-[#14231B]">
+        <p
+          style={{ color: '#E2B872' }}
+          className="font-dm-sans text-[10px] font-semibold uppercase tracking-[0.14em]"
+        >
+          {matrix.stamp}
+        </p>
+        <h4
+          style={{ color: '#FAF7F1' }}
+          className="font-cormorant text-xl sm:text-[22px] font-semibold leading-snug mt-0.5"
+        >
+          {matrix.heading}
+        </h4>
+      </div>
+
+      <dl className="divide-y divide-[#ECE3D5] flex-1">
+        {matrix.rows.map((row) => {
+          const indicator = MATRIX_STATUS_ICON[row.status]
+          return (
+            <div key={row.label} className="px-4 py-2.5 flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className={`mt-0.5 inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm border font-dm-sans text-[11px] font-bold ${indicator.pillClass}`}
+              >
+                {indicator.symbol}
+              </span>
+              <div className="min-w-0 flex-1">
+                <dt className="font-dm-sans text-xs font-semibold text-[#1C1A17] leading-snug">
+                  {row.label}
+                </dt>
+                <dd className="font-dm-sans text-xs text-[#4A443E] leading-relaxed mt-0.5">
+                  {row.value}
+                </dd>
+              </div>
+            </div>
+          )
+        })}
+      </dl>
+
+      <div className="px-4 py-2.5 bg-[#FAF7F1] border-t border-[#E5DCCB]">
+        <p className="font-dm-sans text-xs text-[#2E2A26] leading-relaxed">
+          <strong className="text-[#8B5416] uppercase tracking-[0.08em] text-[11px] mr-1.5">
+            Field Verdict:
+          </strong>
+          {matrix.verdict}
+        </p>
+      </div>
+    </div>
+  )
 }
 
 function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
@@ -73,9 +143,13 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
         </div>
       </div>
 
-      {/* 2. Side-by-Side 4K Photo Switcher + Click-to-Play VideoPlayer */}
+      {/* 2. Side-by-Side 4K Photo Switcher + Click-to-Play VideoPlayer (or Fit Matrix) */}
       <div className="p-5 sm:p-7 bg-[#F3ECE1] border-b border-[#E3D9C8]">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div
+          className={`grid grid-cols-1 ${
+            home.video || home.fitMatrix ? 'lg:grid-cols-2' : ''
+          } gap-6`}
+        >
           {currentPhoto && (
             <div className="flex flex-col">
               <div className="relative w-full aspect-[16/10] rounded-sm overflow-hidden bg-[#1C1A17] border border-[#D8CCB8]">
@@ -131,29 +205,33 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
             </div>
           )}
 
-          <div className="flex flex-col">
-            <VideoPlayer
-              embedUrl={home.video.embedUrl}
-              thumbnail={home.video.thumbnail}
-              title={home.video.title}
-            />
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs font-dm-sans text-[#4A443E]">
-              <span className="font-semibold text-[#1C1A17]">{home.video.durationLabel}</span>
-              <div className="flex flex-wrap items-center gap-3 font-semibold text-[#8B5416]">
-                <a
-                  href={home.video.watchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:underline"
-                >
-                  Watch on YouTube ↗
-                </a>
-                <Link href={`/videos#${home.video.slug}`} className="hover:underline">
-                  Transcript →
-                </Link>
+          {home.video ? (
+            <div className="flex flex-col">
+              <VideoPlayer
+                embedUrl={home.video.embedUrl}
+                thumbnail={home.video.thumbnail}
+                title={home.video.title}
+              />
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs font-dm-sans text-[#4A443E]">
+                <span className="font-semibold text-[#1C1A17]">{home.video.durationLabel}</span>
+                <div className="flex flex-wrap items-center gap-3 font-semibold text-[#8B5416]">
+                  <a
+                    href={home.video.watchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline"
+                  >
+                    Watch on YouTube ↗
+                  </a>
+                  <Link href={`/videos#${home.video.slug}`} className="hover:underline">
+                    Transcript →
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
+          ) : home.fitMatrix ? (
+            <FitMatrixPanel matrix={home.fitMatrix} />
+          ) : null}
         </div>
       </div>
 
@@ -192,6 +270,9 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
             {home.oneLineTakeaway}
           </p>
         </div>
+
+        {/* Optional Fit Matrix above Details when both video and fitMatrix exist */}
+        {home.video && home.fitMatrix && <FitMatrixPanel matrix={home.fitMatrix} />}
 
         {/* 5. Collapsible Details Drawer */}
         <details className="group rounded-sm border border-[#E5DCCB] bg-white">
@@ -411,8 +492,8 @@ export default function RvGarageDirectoryClient({
         {filteredHomes.length === 0 ? (
           <div className="p-5 rounded-sm border border-[#D8CCB8] bg-[#FAF7F1] flex flex-wrap items-center justify-between gap-3">
             <p className="font-dm-sans text-sm text-[#3E3934]">
-              Today’s 3 field-tested homes are in Hayden and Northern Kootenai County — see the
-              matching town pockets below or{' '}
+              Today’s 4 field-tested homes are in Hayden, Rathdrum, and Northern Kootenai County —
+              see the matching town pockets below or{' '}
               <a
                 href="#rv-alert-signup"
                 className="font-semibold text-[#8B5416] underline underline-offset-4"

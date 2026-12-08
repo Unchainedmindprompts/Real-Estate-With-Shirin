@@ -1,5 +1,5 @@
 // Canonical V2 dataset for the North Idaho Verified RV Garage & Shop Directory
-// (`/rv-garage-directory`). Separates the 2 active on-site tape-measured homes
+// (`/rv-garage-directory`). Separates the 4 active on-site tape-measured homes
 // (`RV_MEASURED_HOMES`) from the 6 compact town cheat-sheets (`RV_TOWN_CHEAT_SHEETS`).
 
 import {
@@ -54,6 +54,19 @@ export interface RvDirectoryVideo {
   durationLabel: string
 }
 
+export interface RvFitMatrixRow {
+  label: string
+  value: string
+  status: RigBadgeStatus
+}
+
+export interface RvFitMatrix {
+  heading: string
+  stamp: string
+  rows: readonly RvFitMatrixRow[]
+  verdict: string
+}
+
 export interface RvMeasuredHome {
   id: string
   title: string
@@ -73,10 +86,11 @@ export interface RvMeasuredHome {
   fitsRigs: readonly Exclude<RigFilterKey, 'all'>[]
   rigBadges: readonly RigFitBadge[]
   oneLineTakeaway: string
+  fitMatrix?: RvFitMatrix
   expandedDetails: readonly { label: string; text: string }[]
   courtesyAttribution: string
   photos: readonly RvDirectoryPhoto[]
-  video: RvDirectoryVideo
+  video?: RvDirectoryVideo
   idxHref: string
   idxLabel: string
   guideHref: string
@@ -386,6 +400,134 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint#dickens-barndominium-fit-test',
     guideLabel: 'Barndominium Fit-Test Case Study',
   },
+  {
+    id: '11530-woolridge-way-atlas-trossicks',
+    title: '11530 N. Woolridge Way · Atlas @ Trossicks',
+    subtitle: 'Mountain-Modern “Olympia A” + Tape-Measured 44’ 2" Pull-Through RV Super-Bay',
+    city: 'Rathdrum',
+    placeKey: 'rathdrum',
+    streetAddress: '11530 N. Woolridge Way',
+    postalCode: '83858',
+    priceLabel: '$756,500',
+    mlsNumber: 'MLS #26-5259',
+    homeSummary: '2,100 sq ft · 3 bd / 2 ba · 0.23 ac + open-span 2-car & RV bays',
+    verificationStamp: 'Measured on Site: Dec 7, 2026',
+    clearDepthStat: { value: '44’ 2"', sub: '530" door-to-door pull-thru' },
+    clearWidthStat: { value: '14’ 11"', sub: '+ 20’0" open-span 2-car' },
+    doorHeightStat: { value: '13’ 11"', sub: '16’2" ceiling · side-mount' },
+    powerClimateStat: { value: 'Pull-Through', sub: 'Front 13’11" + rear roll-up' },
+    fitsRigs: ['sprinter', 'wakeboat', 'fifth-wheel'],
+    rigBadges: [
+      { status: 'pass', label: '✓ 24’2" Sprinter 170 EXT (+20’0" length · +5’1" door spare)' },
+      { status: 'pass', label: '✓ 19’4" Silverado RST in 22’7" 2-Car Bay (+3’3" depth spare)' },
+      { status: 'warn', label: '⚠ Sprinter + Truck Tandem = 43’6" (~8" spare — paper fit only)' },
+    ],
+    oneLineTakeaway:
+      '44’2" clear door-to-door RV Super-Bay swallows a 24’2" high-roof Sprinter with 20’0" of length to spare while the open-span 20’0" × 22’7" 2-car side parks a 19’4" Silverado RST (+3’3" spare).',
+    fitMatrix: {
+      heading: 'Dual-Bay Tape-Measure & Vehicle Fit Matrix',
+      stamp: '34’ 11" Combined Open-Span Width · Zero Dividing Wall',
+      rows: [
+        {
+          label: 'RV Super-Bay Clear Space',
+          value:
+            '44’ 2" L (530") × 14’ 11" W (179") × 16’ 2" H (194") · 13’ 11" (167") door + rear roll-up',
+          status: 'pass',
+        },
+        {
+          label: 'Attached 2-Car Garage Side',
+          value:
+            '22’ 7" D (271") × 20’ 0" W (240") × 9’ 4" H (112") · ~7’ 0" (~84" 4-panel visual match; confirm w/ tape)',
+          status: 'pass',
+        },
+        {
+          label: '24’ 2" Sprinter 170 EXT (8’ 10" H)',
+          value:
+            'RV Bay: +20’ 0" L, +8’ 3" W, +5’ 1" door spare · 2-Car Bay: FAILS (1’ 7" too long & too tall for door)',
+          status: 'pass',
+        },
+        {
+          label: '19’ 4" Chevy Silverado RST (6’ 3.5" H)',
+          value:
+            '2-Car Bay: PASS (+3’ 3" depth spare, ~8.5" under ~7’ door) · RV Bay: PASS (+24’ 10" spare)',
+          status: 'pass',
+        },
+        {
+          label: 'Sprinter + Silverado End-to-End',
+          value:
+            '43’ 6" (521.9") combined vs. 44’ 2" (530") = ~8" total spare (no walk-around room; split across bays instead)',
+          status: 'warn',
+        },
+      ],
+      verdict:
+        'Winning daily layout: Park the 24’ 2" Sprinter in the 44’ 2" RV Super-Bay (+20 ft workshop/gear zone behind it) and the 19’ 4" Crew Cab truck in the 22’ 7" 2-car side.',
+    },
+    expandedDetails: [
+      {
+        label: 'Lot & Approach Geometry',
+        text: '0.23-acre flat Rathdrum Prairie lot in Trossicks with a wide, straight-shot concrete driveway apron aligned directly into both the 13’11" RV door and 2-car door (zero rear-yard S-curve or eave pinch) plus a rear high-lift roll-up pull-through door.',
+      },
+      {
+        label: 'Open-Span Dual-Bay Architecture',
+        text: 'Combined 34’11" (419") interior width with no partition wall between the 20’0" × 22’7" 2-car bay and 14’11" × 44’2" RV Super-Bay; LiftMaster/Chamberlain side-mount jackshaft openers on BOTH front doors eliminate hanging center trolley rails.',
+      },
+      {
+        label: 'Measurement Note',
+        text: 'Tape-measured on site Dec 7, 2026 in inches and converted to feet/inches; 2-car door opening (~7’0" / 84" 4-section panel alignment vs. standard 8’0" / 96") is flagged for quick tape confirmation on visit #2.',
+      },
+    ],
+    courtesyAttribution:
+      'Built by Atlas Building Group · Listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty (MLS #26-5259).',
+    photos: [
+      {
+        src: '/images/atlas-trossicks-fit-test/11530-woolridge-atlas-trossicks-mountain-modern-exterior.webp',
+        alt: 'Mountain-modern Olympia A single-level home at 11530 N. Woolridge Way in Atlas at Trossicks, Rathdrum, Idaho featuring a tall attached RV Super-Bay and 2-car garage',
+        caption: 'Mountain-modern “Olympia A” exterior (2,100 sq ft · 0.23 ac) w/ attached 13’11" RV Super-Bay',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/atlas-trossicks-fit-test/11530-woolridge-13ft11in-rv-door-straight-driveway-approach.webp',
+        alt: 'Wide straight-shot concrete driveway apron leading directly into the 13 ft 11 in tall RV Super-Bay door and adjacent 2-car garage door at 11530 N. Woolridge Way in Rathdrum',
+        caption: 'Straight-shot concrete apron aligned directly into 13’11" RV door & 2-car bay (zero corner S-curve)',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/atlas-trossicks-fit-test/11530-woolridge-44ft2in-pull-through-rv-super-bay-interior.webp',
+        alt: 'Interior of the tape-measured 44 ft 2 in deep by 14 ft 11 in wide RV Super-Bay at 11530 N. Woolridge Way showing 16 ft 2 in ceiling, high-lift side-mount opener, and rear roll-up pull-through door',
+        caption: '44’2" (530") clear door-to-door depth × 14’11" width × 16’2" ceiling + rear roll-up pull-through',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/atlas-trossicks-fit-test/11530-woolridge-34ft11in-combined-2car-and-rv-garage-bays.webp',
+        alt: '34 ft 11 in combined open-span interior width across the 20 ft wide 2-car garage bay and 14 ft 11 in wide RV Super-Bay with zero dividing partition wall and side-mount jackshaft openers on both front doors',
+        caption: '34’11" (419") combined open-span width across 2-car & RV bays w/ dual side-mount jackshaft openers',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/atlas-trossicks-fit-test/11530-woolridge-waterfall-quartz-kitchen-double-ovens.webp',
+        alt: 'Chef kitchen inside 11530 N. Woolridge Way featuring a waterfall quartz island, custom wood cabinetry, built-in stainless double wall ovens, and pantry',
+        caption: 'Waterfall quartz island kitchen, custom wood cabinetry & built-in double wall ovens',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/atlas-trossicks-fit-test/11530-woolridge-charcoal-fireplace-floating-led-hearth.webp',
+        alt: 'Great room inside 11530 N. Woolridge Way with floor-to-ceiling charcoal accent fireplace, floating LED-backlit hearth, and vaulted windows',
+        caption: 'Vaulted great room w/ floor-to-ceiling charcoal fireplace & LED-backlit floating hearth',
+        width: 2400,
+        height: 1600,
+      },
+    ],
+    idxHref:
+      'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',
+    idxLabel: 'View Live MLS Listing ($756.5K)',
+    guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
+    guideLabel: 'Rathdrum & Post Falls RV-Bay Guide',
+  },
 ] as const
 
 export const RV_TOWN_CHEAT_SHEETS: readonly RvTownCheatSheet[] = [
@@ -437,11 +579,11 @@ export const RV_TOWN_CHEAT_SHEETS: readonly RvTownCheatSheet[] = [
     id: 'rathdrum-rv-shop-corridor',
     city: 'Rathdrum',
     placeKey: 'rathdrum',
-    verificationStamp: 'Verified Nov 2026',
+    verificationStamp: 'Verified Dec 7, 2026',
     fitsRigs: ['sprinter', 'wakeboat', 'fifth-wheel'],
-    typicalSetup: '14-ft super-bays (~16×46) & 0.5–5 ac detached prairie shops',
+    typicalSetup: '13’11"–14’ super-bays (tape-measured 44’2" × 14’11") & 0.5–5 ac prairie shops',
     whereToLook:
-      "Atlas @ Trossicks (14' doors), Thayer Farms shop lots (confirm 12' door upgrade) & Prairie acreage",
+      'Atlas @ Trossicks (11530 N. Woolridge Way measured 44’2" pull-thru), Thayer Farms shop lots (confirm 12’ door) & Prairie acreage',
     watchOutFor:
       '100% septic reserve blocks rear slabs + check courtyard turning apron depth for 47-ft hooked-up boat/trailer rigs',
     idxHref: IDX_SHOP_LOT_CANDIDATES_RATHDRUM,
@@ -510,6 +652,11 @@ export const RV_DIRECTORY_FAQS = [
 ] as const
 
 export const RV_DIRECTORY_SOURCES = [
+  {
+    label:
+      'On-Site Tape-Measure Dual-Bay Audit — 11530 N. Woolridge Way, Atlas @ Trossicks, Rathdrum, ID 83858 (MLS #26-5259, Active $756,500 · 2,100 sq ft “Olympia A” + open-span 44 ft 2 in × 14 ft 11 in pull-through RV Super-Bay w/ 13 ft 11 in front door & 20 ft 0 in × 22 ft 7 in 2-car bay; built by Atlas Building Group; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty; measured on site December 7, 2026)',
+    url: 'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',
+  },
   {
     label:
       'On-Site Physical 24 ft 2 in Sprinter 170 EXT Fit Test — 25817 N. Dickens Rd, Bunco Ranch, Northern Kootenai County, ID (MLS #26-10504, Active $998,000 · 2,422 sq ft living + 2,300+ sq ft pull-through heated RV shop on 5.08 acres; listing courtesy of Brad Jordan & Kaitlyn Jordan, Berkshire Hathaway HomeServices Jacklin Real Estate; verified December 5, 2026)',

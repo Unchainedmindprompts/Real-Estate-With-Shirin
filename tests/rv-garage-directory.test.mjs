@@ -12,8 +12,8 @@ import {
 } from '../lib/rv-garage-directory.ts'
 import { renderMarkdownForPath } from '../lib/markdown.ts'
 
-test('RV_MEASURED_HOMES (3 homes) and RV_TOWN_CHEAT_SHEETS (6 towns) enforce V2 structure and strict MLS/address/geo boundaries', () => {
-  assert.equal(RV_MEASURED_HOMES.length, 3)
+test('RV_MEASURED_HOMES (4 homes) and RV_TOWN_CHEAT_SHEETS (6 towns) enforce V2 structure and strict MLS/address/geo boundaries', () => {
+  assert.equal(RV_MEASURED_HOMES.length, 4)
   assert.equal(RV_TOWN_CHEAT_SHEETS.length, 6)
   assert.equal(RIG_FILTER_OPTIONS.length, 4)
   assert.equal(DIRECTORY_CITIES.length, 7)
@@ -29,9 +29,18 @@ test('RV_MEASURED_HOMES (3 homes) and RV_TOWN_CHEAT_SHEETS (6 towns) enforce V2 
     assert.equal(home.rigBadges.length, 3, `${home.id} must have 3 scannable rig fit badges`)
     assert.doesNotMatch(home.city, /athol/i, `${home.id} must never expose Athol as a directory city`)
     assert.ok(
+      Boolean(home.video || home.fitMatrix),
+      `${home.id} must provide either an on-site video or a tape-measure fitMatrix`,
+    )
+    const hasJacklinAttribution =
       home.courtesyAttribution.includes('Berkshire Hathaway HomeServices Jacklin Real Estate') &&
-        (home.courtesyAttribution.includes('Jennifer Mandel') ||
-          home.courtesyAttribution.includes('Brad Jordan & Kaitlyn Jordan')),
+      (home.courtesyAttribution.includes('Jennifer Mandel') ||
+        home.courtesyAttribution.includes('Brad Jordan & Kaitlyn Jordan'))
+    const hasColdwellAttribution =
+      home.courtesyAttribution.includes('Coldwell Banker Schneidmiller Realty') &&
+      home.courtesyAttribution.includes('Hayden Anderl & Leslie Clark')
+    assert.ok(
+      hasJacklinAttribution || hasColdwellAttribution,
       `${home.id} must carry mandatory MLS courtesy attribution`,
     )
     assert.ok(
@@ -102,7 +111,7 @@ test('RV directory and AI discovery files enforce zero Athol geo leaks, zero wee
   }
 })
 
-test('/rv-garage-directory and /rv-garage-directory.md return 200 Markdown mirrors with all 3 homes, 6 towns, and citations', () => {
+test('/rv-garage-directory and /rv-garage-directory.md return 200 Markdown mirrors with all 4 homes, 6 towns, and citations', () => {
   for (const pathVariant of ['/rv-garage-directory', '/rv-garage-directory.md']) {
     const res = renderMarkdownForPath(pathVariant)
     assert.equal(res.status, 200)
@@ -112,6 +121,10 @@ test('/rv-garage-directory and /rv-garage-directory.md return 200 Markdown mirro
     assert.match(res.body, /11059 N\. Armonia Way/)
     assert.match(res.body, /11033 N\. Armonia Way/)
     assert.match(res.body, /25817 N\. Dickens Rd/)
+    assert.match(res.body, /11530 N\. Woolridge Way/)
+    assert.match(res.body, /Dual-Bay Tape-Measure & Vehicle Fit Matrix/)
+    assert.match(res.body, /Hayden Anderl & Leslie Clark/)
+    assert.match(res.body, /Coldwell Banker Schneidmiller Realty/)
     assert.match(res.body, /Brad Jordan & Kaitlyn Jordan/)
     assert.match(res.body, /Jennifer Mandel/)
     assert.match(res.body, /gt3Q8gIIlDY/)

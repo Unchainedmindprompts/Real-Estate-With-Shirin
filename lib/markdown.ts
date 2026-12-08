@@ -213,10 +213,19 @@ function renderRvGarageDirectoryMarkdown(): string {
     for (const detail of h.expandedDetails) {
       lines.push(`- **${detail.label}:** ${detail.text}`)
     }
+    if (h.fitMatrix) {
+      lines.push(`- **${h.fitMatrix.heading} (${h.fitMatrix.stamp}):**`)
+      for (const row of h.fitMatrix.rows) {
+        lines.push(`  - **${row.label}:** ${row.value}`)
+      }
+      lines.push(`  - **Field Verdict:** ${h.fitMatrix.verdict}`)
+    }
     lines.push(`- **MLS Courtesy Attribution:** ${h.courtesyAttribution}`)
-    lines.push(
-      `- **On-Site Video Walkthrough (${h.video.durationLabel}):** [Watch on YouTube](${h.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${h.video.slug})`,
-    )
+    if (h.video) {
+      lines.push(
+        `- **On-Site Video Walkthrough (${h.video.durationLabel}):** [Watch on YouTube](${h.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${h.video.slug})`,
+      )
+    }
     lines.push(`- **Live MLS Listing:** [${h.idxLabel}](${h.idxHref})`)
     lines.push(`- **Companion Buyer Guide:** [${h.guideLabel}](${BASE_URL}${h.guideHref})`, '')
   }

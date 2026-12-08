@@ -697,11 +697,11 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
   "homes-with-shops-rv-garages-post-falls-rathdrum-idaho": {
     "slug": "homes-with-shops-rv-garages-post-falls-rathdrum-idaho",
     "title": "Homes with Shops & RV Garages in Post Falls and Rathdrum, Idaho: Door Heights, Builders & Why Zillow Misses Half of Them",
-    "excerpt": "Why public MLS and Zillow filters miss active RV-bay and shop listings, what a high-roof Sprinter 3500 or fifth-wheel actually requires (12–14 ft doors, bay depth, CC&Rs), and verified Post Falls and Rathdrum shop pockets.",
+    "excerpt": "Why public MLS and Zillow filters miss active RV-bay and shop listings, what a high-roof Sprinter 3500 or fifth-wheel actually requires (12–14 ft doors, bay depth, CC&Rs), and our Dec 2026 on-site tape-measure audit of a 44’2” pull-through RV Super-Bay in Rathdrum’s Atlas @ Trossicks.",
     "category": "North Idaho Buyer Guides",
-    "date": "November 23, 2026",
+    "date": "December 7, 2026",
     "publishedIso": "2026-11-23T00:00:00-08:00",
-    "modifiedIso": "2026-11-30T00:00:00-08:00",
+    "modifiedIso": "2026-12-07T16:30:00-08:00",
     "headings": [
       "1. Why Public Home Search Portals Show “No Matching Results” for Shops & RV Bays",
       "2. The Sprinter & Fifth-Wheel Dimensional Reality Check",
@@ -727,7 +727,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       },
       {
         "q": "Can you buy brand-new construction with a shop or RV garage in Post Falls or Rathdrum?",
-        "a": "Yes, in specific pockets — though most high-density HOA subdivisions disallow them. Verified November 2026 options include Monogram Homes at Crown Reserve in Post Falls (starting at $559,999+ across 19 park-enclave homesites, where single-level plans like the Stratford offer an optional 32-foot RV garage and the Lexington offers oversized 3-car/RV configurations), Millsap Landing in central Post Falls (where a 2026 3-bed home with an attached 2-car plus large RV garage on 0.20 acres listed at $659,000), Monogram Homes’ Thayer Farms North in Rathdrum (shop lots starting at $539,999+ offering 24 ft × 32 ft × 12 ft shops with a 90-amp subpanel), and Atlas Building Group in Rathdrum (Atlas @ Trossicks from $558,000 and specialized 16 ft × 46 ft attached RV bays with 14-ft doors)."
+        "a": "Yes, in specific pockets — though most high-density HOA subdivisions disallow them. Verified late-2026 options include Monogram Homes at Crown Reserve in Post Falls (starting at $559,999+ across 19 park-enclave homesites, where single-level plans like the Stratford offer an optional 32-foot RV garage and the Lexington offers oversized 3-car/RV configurations), Millsap Landing in central Post Falls (where a 2026 3-bed home with an attached 2-car plus large RV garage on 0.20 acres listed at $659,000), Monogram Homes’ Thayer Farms North in Rathdrum (shop lots starting at $539,999+ offering 24 ft × 32 ft × 12 ft shops with a 90-amp subpanel), and Atlas Building Group in Rathdrum (Atlas @ Trossicks from $558,000+, including active spec 11530 N. Woolridge Way at $756,500, MLS #26-5259 — where we tape-measured a 44 ft 2 in × 14 ft 11 in pull-through RV Super-Bay with a 13 ft 11 in front door and open-span 20 ft 0 in × 22 ft 7 in 2-car bay on December 7, 2026; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty)."
       },
       {
         "q": "Is Post Falls or Rathdrum better if I want a detached 30×40 or 40×60 shop?",
@@ -743,6 +743,10 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
       }
     ],
     "sources": [
+      {
+        "label": "On-Site Tape-Measure Dual-Bay Audit — 11530 N. Woolridge Way, Atlas @ Trossicks, Rathdrum, ID 83858 (MLS #26-5259, Active $756,500 · 2,100 sq ft “Olympia A” + open-span 44 ft 2 in × 14 ft 11 in pull-through RV Super-Bay w/ 13 ft 11 in front door & 20 ft 0 in × 22 ft 7 in 2-car bay; built by Atlas Building Group; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty; measured on site December 7, 2026)",
+        "url": "https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858"
+      },
       {
         "label": "Monogram Homes, Thayer Farms North community & builder site, Rathdrum (checked November 2026): plans start at $459,900 (Sheridan, 1,512 sq ft), with Thayer Farms North shop lots listed starting at $539,999 and published shop options featuring 24 ft × 32 ft × 12 ft structures with a 90-amp subpanel (sales office 13294 N International St, Rathdrum, ID 83858)",
         "url": "https://www.monogrambuilt.com/"

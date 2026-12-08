@@ -572,7 +572,9 @@ export default function RvGarageDirectoryPage() {
             Cliff Homes and listed courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices
             Jacklin Real Estate; active Bunco Ranch barndominium listing 25817 N. Dickens Rd (MLS
             #26-10504) is listed courtesy of Brad Jordan &amp; Kaitlyn Jordan, Berkshire Hathaway
-            HomeServices Jacklin Real Estate. All prices, statuses, municipal lot-coverage rules, and builder
+            HomeServices Jacklin Real Estate; active Rathdrum RV Super-Bay listing 11530 N.
+            Woolridge Way (MLS #26-5259) is built by Atlas Building Group and listed courtesy of
+            Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty. All prices, statuses, municipal lot-coverage rules, and builder
             specifications reflect point-in-time verification as dated on each card, are subject to
             change or prior sale without notice, and must be independently verified by the buyer
             during inspection and contract review. Browsing this directory or requesting a custom
