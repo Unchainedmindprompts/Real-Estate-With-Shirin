@@ -32,14 +32,14 @@ export const videos: Video[] = [
     title:
       '11530 N. Woolridge Way (Rathdrum, ID) — Tape-Measured 44’ 2" Pull-Through RV Super-Bay Home Tour',
     description:
-      'Take a 29-second 1080p 60fps architectural tour and on-site tape-measure audit of 11530 N. Woolridge Way in Rathdrum’s Atlas @ Trossicks (MLS #26-5259 · Active at $756,500 · 2,100 sq ft single-level “Olympia A” · 3 bed / 2 bath on 0.23 acres), featuring a partition-free 34 ft 11 in open-span garage combining a 44 ft 2 in × 14 ft 11 in pull-through RV Super-Bay (13 ft 11 in front door + rear roll-up door, 16 ft 2 in ceiling) with a 20 ft 0 in × 22 ft 7 in 2-car bay and dual side-mount jackshaft openers — giving a 24 ft 2 in Sprinter 170 EXT 20 ft 0 in of length to spare alongside a 19 ft 4 in Crew Cab truck. Built by Atlas Building Group; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty.',
+      'Take a 54-second 1080p 60fps full interior architectural tour and on-site tape-measure RV garage audit of 11530 N. Woolridge Way in Rathdrum’s Atlas @ Trossicks (MLS #26-5259 · Active at $756,500 · 2,100 sq ft single-level “Olympia A” · 3 bed / 2 bath on 0.23 acres), showcasing the glass entry foyer, floor-to-ceiling charcoal slate linear fireplace with floating LED hearth, waterfall quartz kitchen with Bosch double wall ovens, Bosch 5-burner gas cooktop, fluted black hood, secondary prep sink & walk-in pantry, primary spa bath with slate walk-in shower, and the partition-free 34 ft 11 in open-span garage combining a 44 ft 2 in × 14 ft 11 in pull-through RV Super-Bay (13 ft 11 in front door + rear roll-up door, 16 ft 2 in ceiling) with a 20 ft 0 in × 22 ft 7 in 2-car bay. Built by Atlas Building Group; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty.',
     contentUrl:
       'https://www.realestatewithshirin.com/videos/11530-woolridge-atlas-trossicks-rv-superbay-tour.mp4',
     embedUrl: '/videos/11530-woolridge-atlas-trossicks-rv-superbay-tour.mp4',
     thumbnail:
       '/images/atlas-trossicks-fit-test/11530-woolridge-atlas-trossicks-mountain-modern-exterior.webp',
-    publishedAt: '2026-12-07T16:10:00-08:00',
-    duration: 'PT29S',
+    publishedAt: '2026-12-07T18:19:00-08:00',
+    duration: 'PT54S',
     guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
     guideLabel: 'Read Full Post Falls & Rathdrum RV-Bay Guide',
     listingHref:
@@ -48,11 +48,11 @@ export const videos: Video[] = [
     courtesyNote:
       'Built by Atlas Building Group · Listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty (MLS #26-5259).',
     transcript: [
-      '[00:00–00:04] Exterior architectural reveal of 11530 N. Woolridge Way in Atlas @ Trossicks, Rathdrum, Idaho (MLS #26-5259 · Active $756,500) — 2,100 sq ft single-level Mountain-Modern “Olympia A” with 3 bedrooms and 2 baths on a flat 0.23-acre Rathdrum Prairie lot.',
-      '[00:04–00:08] Wide straight-shot concrete driveway approach aligned directly into both the tape-measured 13 ft 11 in (167") clear RV Super-Bay overhead door and the adjacent 2-car garage door — zero tight side-yard S-curve or roof-eave pinch point.',
-      '[00:08–00:12] Inside the partition-free 34 ft 11 in (419") combined open-span garage: the 20 ft 0 in wide × 22 ft 7 in deep × 9 ft 4 in ceiling 2-car bay features a LiftMaster/Chamberlain side-mount jackshaft opener and parks a 19 ft 4 in Chevy Silverado RST Crew Cab with 3 ft 3 in of bumper depth to spare.',
-      '[00:12–00:20] On-site tape-measured RV Super-Bay interior & vehicle fit-check math: 44 ft 2 in (530") clear door-to-door pull-through length × 14 ft 11 in (179") clear width × 16 ft 2 in (194") ceiling with high-lift tracks and a rear roll-up pull-through door — accommodating a 24 ft 2 in high-roof Sprinter 170 EXT (8 ft 10 in roof) with 20 ft 0 in of length, 8 ft 3 in of width, and 5 ft 1 in of door height to spare.',
-      '[00:20–00:29] Single-level “Olympia A” interior showcase featuring the vaulted great room with floor-to-ceiling charcoal tile fireplace and LED-backlit floating hearth, flowing into the European-industrial chef’s kitchen with waterfall quartz island, textured charcoal cabinetry, 5-burner gas cooktop, built-in double wall ovens, and walk-in pantry.',
+      '[00:00–00:08] Exterior architectural reveal & straight-shot concrete approach at 11530 N. Woolridge Way in Atlas @ Trossicks, Rathdrum, Idaho (MLS #26-5259 · Active $756,500 · 2,100 sq ft single-level “Olympia A” · 3 bed / 2 bath · 0.23 ac), showing the wide direct driveway apron aligned straight into the tape-measured 13 ft 11 in (167") clear RV Super-Bay door and adjacent 2-car garage door with zero tight side-yard S-curve or roof-eave pinch.',
+      '[00:08–00:19] Glass entry foyer sweeping into the vaulted great room featuring wide-plank LVP flooring, twin Rathdrum Prairie picture windows, and a floor-to-ceiling charcoal slate linear gas fireplace with a cantilevered floating hearth and recessed warm LED underglow.',
+      '[00:19–00:37] European-industrial chef’s kitchen, butler’s pantry & dining suite: textured charcoal cabinetry, waterfall quartz prep island with under-cabinet LEDs, upgraded Bosch stainless double wall ovens, Bosch 5-burner gas cooktop with continuous cast-iron grates, statement matte-black fluted hood, walk-in pantry with secondary prep sink, and dining credenza opening to the covered rear patio.',
+      '[00:37–00:41] Main-level primary suite spa bathroom showcasing a frameless glass floor-to-ceiling slate walk-in shower with built-in corner bench alongside a dual-sink quartz vanity with matte-black fixtures.',
+      '[00:41–00:54] On-site tape-measured dual-bay garage & vehicle fit-check math across the partition-free 34 ft 11 in (419") combined open-span width: the 20 ft 0 in × 22 ft 7 in × 9 ft 4 in ceiling 2-car side parks a 19 ft 4 in Chevy Silverado RST Crew Cab (+3 ft 3 in bumper spare), while the 44 ft 2 in (530") L × 14 ft 11 in (179") W × 16 ft 2 in (194") H RV Super-Bay (dual side-mount jackshaft openers + rear roll-up pull-through door) swallows a 24 ft 2 in high-roof Sprinter 170 EXT with 20 ft 0 in of length, 8 ft 3 in of width, and 5 ft 1 in of door height to spare.',
     ].join('\n\n'),
   },
   {

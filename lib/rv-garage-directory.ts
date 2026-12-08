@@ -529,7 +529,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       watchUrl: video11530.contentUrl,
       thumbnail: video11530.thumbnail,
       title: video11530.title,
-      durationLabel: '29s · 1080p 60fps Tour',
+      durationLabel: '54s · 1080p 60fps Full Tour',
     },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',
