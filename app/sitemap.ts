@@ -54,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: baseUrl, lastModified: gitLastModified('app/page.tsx'), changeFrequency: 'weekly', priority: 1.0 },
     { url: `${baseUrl}/post-falls-realtor`, lastModified: gitLastModified('app/post-falls-realtor/page.tsx'), changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${baseUrl}/new-construction-directory`, lastModified: gitLastModified('app/new-construction-directory/page.tsx'), changeFrequency: 'weekly', priority: 0.94 },
     { url: `${baseUrl}/rv-garage-directory`, lastModified: gitLastModified('app/rv-garage-directory/page.tsx'), changeFrequency: 'weekly', priority: 0.92 },
     { url: `${baseUrl}/55-plus-single-level-directory`, lastModified: gitLastModified('app/55-plus-single-level-directory/page.tsx'), changeFrequency: 'weekly', priority: 0.92 },
     { url: `${baseUrl}/about`, lastModified: gitLastModified('app/about/page.tsx'), changeFrequency: 'monthly', priority: 0.9 },

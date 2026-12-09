@@ -8,7 +8,7 @@ import s from './Home.module.css'
 
 const links = [
   ['Buy', '/buyers'],
-  ['New Construction', '/areas/post-falls-idaho/new-construction'],
+  ['New Construction', '/new-construction-directory'],
   ['RV Directory', '/rv-garage-directory'],
   ['Sell', '/sellers'],
   ['Communities', '/#communities'],

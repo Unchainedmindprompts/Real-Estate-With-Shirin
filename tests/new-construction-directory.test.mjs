@@ -1,0 +1,137 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {
+  NEW_BUILD_CITIES,
+  NEW_BUILD_FILTER_OPTIONS,
+  NEW_BUILD_TOWN_CHEAT_SHEETS,
+  NEW_CONSTRUCTION_ENTRIES,
+  NEW_CONSTRUCTION_FAQS,
+  NEW_CONSTRUCTION_SOURCES,
+  NORTH_IDAHO_BUILDER_MATRIX,
+} from '../lib/new-construction-directory.ts'
+import { AGENT_NODE, BUSINESS_BASE_NODE } from '../lib/schema-ids.ts'
+import { renderMarkdownForPath } from '../lib/markdown.ts'
+
+test('NEW_CONSTRUCTION_ENTRIES (8 options), NORTH_IDAHO_BUILDER_MATRIX (9 builders), and NEW_BUILD_TOWN_CHEAT_SHEETS (5 towns) enforce structure and MLS courtesy rules', () => {
+  assert.equal(NEW_CONSTRUCTION_ENTRIES.length, 8)
+  assert.equal(NORTH_IDAHO_BUILDER_MATRIX.length, 9)
+  assert.equal(NEW_BUILD_TOWN_CHEAT_SHEETS.length, 5)
+  assert.equal(NEW_BUILD_CITIES.length, 5)
+  assert.equal(NEW_BUILD_FILTER_OPTIONS.length, 5)
+  assert.equal(NEW_CONSTRUCTION_FAQS.length, 7)
+  assert.ok(NEW_CONSTRUCTION_SOURCES.length >= 10)
+
+  const seenIds = new Set()
+
+  for (const entry of NEW_CONSTRUCTION_ENTRIES) {
+    assert.equal(seenIds.has(entry.id), false, `duplicate entry id ${entry.id}`)
+    seenIds.add(entry.id)
+    assert.ok(['active', 'pending', 'sold'].includes(entry.listingStatus))
+    assert.equal(entry.postalCode.length, 5, `${entry.id} needs 5-digit postalCode`)
+    assert.equal(entry.auditBadges.length, 3, `${entry.id} must have 3 scannable audit badges`)
+    assert.ok(entry.idxHref.startsWith('https://'), `${entry.id} must have https idxHref`)
+    assert.ok(entry.guideHref.startsWith('/'), `${entry.id} must have internal guideHref`)
+    assert.doesNotMatch(entry.city, /athol/i, `${entry.id} must never expose Athol as a directory city`)
+
+    if (entry.mlsNumber) {
+      assert.ok(
+        entry.courtesyAttribution && entry.courtesyAttribution.length > 20,
+        `${entry.id} citing ${entry.mlsNumber} must carry mandatory Idaho Code § 54-2053 courtesy attribution`,
+      )
+    }
+
+    for (const photo of entry.photos ?? []) {
+      assert.equal(
+        fs.existsSync(`public${photo.src}`),
+        true,
+        `${entry.id} photo public${photo.src} must exist on disk`,
+      )
+    }
+  }
+
+  for (const builder of NORTH_IDAHO_BUILDER_MATRIX) {
+    assert.equal(seenIds.has(builder.id), false, `duplicate builder id ${builder.id}`)
+    seenIds.add(builder.id)
+    assert.ok(builder.guideHref.startsWith('/'))
+  }
+
+  for (const town of NEW_BUILD_TOWN_CHEAT_SHEETS) {
+    assert.equal(seenIds.has(town.id), false, `duplicate town id ${town.id}`)
+    seenIds.add(town.id)
+    assert.ok(town.idxHref.includes('yearbuilt=2025'), `${town.id} must use numeric yearbuilt=2025 MLS filter`)
+  }
+})
+
+test('NewConstructionHeroReel defines 5 continuous-motion 4.5s slides matching valid assets and anchors', () => {
+  const reelSrc = fs.readFileSync('components/editorial/NewConstructionHeroReel.tsx', 'utf8')
+  assert.match(reelSrc, /export const SLIDE_DURATION_MS = 4500/)
+  assert.match(reelSrc, /export const TRANSITION_DURATION_MS = 1250/)
+  assert.match(reelSrc, /duration:\s*SLIDE_DURATION_MS\s*\+\s*TRANSITION_DURATION_MS/)
+
+  const entryAnchors = new Set(NEW_CONSTRUCTION_ENTRIES.map((e) => `#${e.id}`))
+  const imageMatches = [...reelSrc.matchAll(/src:\s*'(\/images\/[^']+\.webp)'/g)]
+  const anchorMatches = [...reelSrc.matchAll(/targetAnchor:\s*'(#[a-z0-9-]+)'/g)]
+
+  assert.equal(imageMatches.length, 5)
+  assert.equal(anchorMatches.length, 5)
+
+  for (const [, imgPath] of imageMatches) {
+    assert.equal(fs.existsSync(`public${imgPath}`), true, `missing hero asset public${imgPath}`)
+  }
+  for (const [, anchor] of anchorMatches) {
+    assert.equal(entryAnchors.has(anchor), true, `unknown hero targetAnchor ${anchor}`)
+  }
+})
+
+test('New Construction Directory files & Facebook entity link enforce standing Kodecite guardrails', () => {
+  assert.ok(BUSINESS_BASE_NODE.sameAs.includes('https://www.facebook.com/ShirinBend'))
+  assert.ok(AGENT_NODE.sameAs.includes('https://www.facebook.com/ShirinBend'))
+  assert.ok(!BUSINESS_BASE_NODE.sameAs.includes('https://www.facebook.com/ShirinRealty'))
+
+  const targetFiles = [
+    'lib/new-construction-directory.ts',
+    'components/editorial/NewConstructionHeroReel.tsx',
+    'components/editorial/NewConstructionDirectoryClient.tsx',
+    'app/new-construction-directory/page.tsx',
+  ]
+
+  for (const file of targetFiles) {
+    const src = fs.readFileSync(file, 'utf8')
+    assert.doesNotMatch(src, /\bweekly\b/i, `${file} must not promise weekly updates`)
+    assert.doesNotMatch(src, /\bathol\b/i, `${file} must contain zero Athol geo leaks`)
+    assert.doesNotMatch(
+      src,
+      /\b(?:horse|horses|equestrian|livestock)\b/i,
+      `${file} must contain zero horse/equestrian/livestock positioning`,
+    )
+    assert.doesNotMatch(
+      src,
+      /third-party script weight/i,
+      `${file} must contain zero developer script-weight jargon`,
+    )
+    assert.doesNotMatch(
+      src,
+      /timberedridge\.com/i,
+      `${file} must not link to builder lead-capture domain timberedridge.com`,
+    )
+  }
+})
+
+test('/new-construction-directory and /new-construction-directory.md return rich 200 Markdown mirrors', () => {
+  for (const pathVariant of ['/new-construction-directory', '/new-construction-directory.md']) {
+    const res = renderMarkdownForPath(pathVariant)
+    assert.equal(res.status, 200)
+    assert.equal(
+      res.canonicalUrl,
+      'https://www.realestatewithshirin.com/new-construction-directory',
+    )
+    assert.doesNotMatch(res.body, /noindex/i)
+    assert.match(res.body, /11530 N\. Woolridge Way/)
+    assert.match(res.body, /Crown Reserve/)
+    assert.match(res.body, /Honeysuckle Glade/)
+    assert.match(res.body, /## Part 02 — 9 Active North Idaho Homebuilders Compared/)
+    assert.match(res.body, /## Part 03 — 5-Town New Construction Cheat-Sheets/)
+    assert.match(res.body, /## Primary Sources & Statutory Citations/)
+  }
+})

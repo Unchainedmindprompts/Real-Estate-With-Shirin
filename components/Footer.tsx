@@ -94,6 +94,7 @@ export default function Footer() {
               <ul className="space-y-2">
                 {[
                   { label: 'Post Falls REALTOR®', href: '/post-falls-realtor' },
+                  { label: 'Verified New Construction Directory', href: '/new-construction-directory' },
                   { label: 'Verified RV Garage & Shop Directory', href: '/rv-garage-directory' },
                   { label: 'Verified 55+ & Single-Level Directory', href: '/55-plus-single-level-directory' },
                   { label: 'Buyers', href: '/buyers' },

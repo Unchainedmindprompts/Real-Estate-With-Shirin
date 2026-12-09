@@ -59,6 +59,11 @@
       "description": "Buyer representation, parcel due diligence, and remote video walkthroughs across Kootenai and Bonner Counties"
     },
     {
+      "name": "North Idaho New Construction & Builder Representation",
+      "url": "https://www.realestatewithshirin.com/new-construction-directory",
+      "description": "Independent buyer representation across 9 North Idaho builders and active spec homes in Post Falls, Rathdrum, Hayden, Coeur d'Alene & Sandpoint (out-the-door sod/fence audits, Crew-Cab garage fit & Visit #1 protection)"
+    },
+    {
       "name": "Post Falls New Construction Representation",
       "url": "https://www.realestatewithshirin.com/areas/post-falls-idaho/new-construction",
       "description": "Independent buyer representation across all 10 Post Falls new construction communities and 7 builders (register prior to first model-home visit)"
@@ -80,6 +85,12 @@
       "title": "North Idaho buyer guides and market analysis",
       "url": "https://www.realestatewithshirin.com/articles",
       "topic": "61 primary-source North Idaho real estate, tax, climate, school, 55+, Greenstone Homes, ADU, RV-shop, driveway-approach, barndominium/shouse, and new construction guides"
+    },
+    {
+      "type": "collection",
+      "title": "North Idaho Verified New Construction & Builder Directory",
+      "url": "https://www.realestatewithshirin.com/new-construction-directory",
+      "topic": "Region-wide directory of audited 2026 North Idaho spec homes, multi-builder enclaves ($375.6K twins to $1.46M estates), 9-builder comparison matrix, rear-yard/fence inclusions, Crew-Cab garage depths, rate-buydown promos, and 5-town 2025+ MLS portals"
     },
     {
       "type": "collection",

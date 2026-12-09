@@ -44,6 +44,13 @@ import {
   SENIOR_TOWN_CHEAT_SHEETS,
   SENIOR_VERIFIED_ENTRIES,
 } from './senior-single-level-directory.ts'
+import {
+  NEW_BUILD_TOWN_CHEAT_SHEETS,
+  NEW_CONSTRUCTION_ENTRIES,
+  NEW_CONSTRUCTION_FAQS,
+  NEW_CONSTRUCTION_SOURCES,
+  NORTH_IDAHO_BUILDER_MATRIX,
+} from './new-construction-directory.ts'
 import { videos } from './videos.ts'
 
 const NON_NEGOTIATED_EXT =
@@ -296,6 +303,109 @@ function renderRvGarageDirectoryMarkdown(): string {
         'North Idaho Verified RV Garage & Shop Directory (2026 Door, Depth & Sprinter Fit Specs) | Shirin Abplanalp',
       description:
         'Real drywall-to-door tape measurements on active North Idaho RV-shop homes plus a 6-town buyer cheat sheet across Hayden, Dalton Gardens, Post Falls, Rathdrum, Coeur d’Alene, and Sandpoint.',
+      canonical_url: canonicalUrl,
+      author: AGENT_NAME,
+    },
+    lines.join('\n'),
+  )
+}
+
+function renderNewConstructionDirectoryMarkdown(): string {
+  const canonicalUrl = `${BASE_URL}/new-construction-directory`
+  const lines: string[] = [
+    '# North Idaho Verified New Construction & Builder Directory (2026 Specs, 9 Builders & True Finished Cost)',
+    '',
+    `Curated by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & ${AGENT_DESIGNATION_FULL} (${LICENSE_LABEL}) with ${BROKERAGE_NAME} (${BROKERAGE_ADDRESS_LINE} · Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}).`,
+    '',
+    'Compare audited 2026 new construction spec homes, multi-builder subdivisions, 9 active builders, rear-yard & fence inclusions, Crew-Cab pickup garage depths, and rate-buydown promotions across Post Falls, Rathdrum, Hayden, Coeur d’Alene, and Sandpoint ($375,556 twin homes to $1,460,000 turnkey estates).',
+    '',
+    '## Visit #1 Model-Home Registration Rule',
+    '',
+    `Model-home sales reps work under contract for the builder — not the buyer (Idaho Code § 54-2085). Contact ${AGENT_NAME} at ${PHONE_DISPLAY} (${EMAIL}) **prior to your first model-home visit or tablet registration** so your independent contract review, finished-cost audit, and garage tape measurements are protected.`,
+    '',
+    '## Part 01 — Audited 2026 New-Build Specs & Multi-Builder Enclaves',
+    '',
+    '| Folio & Option | Town | Price Band | Yard & Fence Scope | Garage & Truck Fit | Plan & Lot | Promo / Status |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
+    ...NEW_CONSTRUCTION_ENTRIES.map(
+      (e) =>
+        `| **${e.folio} · ${e.title}** | ${e.city} | ${e.priceLabel} | ${e.yardFenceStat.value} | ${e.garageTruckStat.value} | ${e.floorplanLotStat.value} | ${e.incentiveStat.value} (${e.listingStatus}) |`,
+    ),
+    '',
+  ]
+
+  for (const e of NEW_CONSTRUCTION_ENTRIES) {
+    lines.push(`### Folio ${e.folio}: ${e.title} (${e.city}, ID · ${e.priceLabel})`, '')
+    lines.push(`- **Subtitle:** ${e.subtitle}`)
+    lines.push(`- **Builder / Status:** ${e.builderLabel} (\`${e.listingStatus}\`) · **Verification:** ${e.verificationStamp}`)
+    lines.push(`- **Corridor:** ${e.corridorAnchor}`)
+    lines.push(
+      `- **Out-the-Door Scorecard:** Yard/Fence: ${e.yardFenceStat.value} (${e.yardFenceStat.sub}) · Garage/Truck: ${e.garageTruckStat.value} (${e.garageTruckStat.sub}) · Plan/Lot: ${e.floorplanLotStat.value} (${e.floorplanLotStat.sub}) · Promo/Spec: ${e.incentiveStat.value} (${e.incentiveStat.sub})`,
+    )
+    lines.push(`- **Audit Checks:** ${e.auditBadges.map((b) => b.label).join(' · ')}`)
+    lines.push(`- **Buyer Takeaway:** ${e.oneLineTakeaway}`)
+    for (const detail of e.expandedDetails) {
+      lines.push(`- **${detail.label}:** ${detail.text}`)
+    }
+    if (e.courtesyAttribution) {
+      lines.push(`- **MLS Courtesy Attribution:** ${e.courtesyAttribution}`)
+    }
+    if (e.video) {
+      lines.push(
+        `- **On-Site 1080p 60fps Video Tour (${e.video.durationLabel}):** [Watch Tour](${e.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${e.video.slug})`,
+      )
+    }
+    lines.push(`- **Live MLS Search:** [${e.idxLabel}](${e.idxHref})`)
+    lines.push(`- **Companion Buyer Guide:** [${e.guideLabel}](${BASE_URL}${e.guideHref})`)
+    if (e.secondaryGuideHref && e.secondaryGuideLabel) {
+      lines.push(`- **Additional Resource:** [${e.secondaryGuideLabel}](${BASE_URL}${e.secondaryGuideHref})`)
+    }
+    lines.push('')
+  }
+
+  lines.push(
+    '## Part 02 — 9 Active North Idaho Homebuilders Compared',
+    '',
+    '| Builder | Active North Idaho Pockets | Verified 2026 Price Band | Yard, Fence & Garage Audit | Published Promo Check |',
+    '| --- | --- | --- | --- | --- |',
+    ...NORTH_IDAHO_BUILDER_MATRIX.map(
+      (b) =>
+        `| **${b.builder}** | ${b.activeCitiesAndCommunities} | ${b.verifiedPriceBand} | ${b.yardFenceAndGarageAudit} | ${b.publishedIncentiveCheck} ([${b.guideLabel}](${BASE_URL}${b.guideHref})) |`,
+    ),
+    '',
+    '## Part 03 — 5-Town New Construction Cheat-Sheets & Live 2025+ MLS Portals',
+    '',
+    '| Town | 2026 Price Snapshot | Primary Builders & Pockets | Out-the-Door Watch-Out | Live 2025+ MLS Portal |',
+    '| --- | --- | --- | --- | --- |',
+    ...NEW_BUILD_TOWN_CHEAT_SHEETS.map(
+      (t) =>
+        `| **${t.city}** (${t.verificationStamp}) | ${t.active2025PlusSnapshot} | ${t.primaryBuildersAndPockets} | ${t.outTheDoorWatchOut} | [${t.idxLabel}](${t.idxHref}) |`,
+    ),
+    '',
+    '## Frequently Asked Questions',
+    '',
+  )
+
+  for (const faq of NEW_CONSTRUCTION_FAQS) {
+    lines.push(`### ${faq.q}`, '', faq.a, '')
+  }
+
+  lines.push('## Primary Sources & Statutory Citations', '')
+  for (const s of NEW_CONSTRUCTION_SOURCES) {
+    lines.push(`- [${s.label}](${s.url})`)
+  }
+  lines.push(
+    '',
+    '---',
+    `Next steps: [Request Shirin’s active spec-home & rate-buydown shortlist or Visit #1 builder registration](${BASE_URL}/contact) · Direct: ${PHONE_DISPLAY} (${PHONE}) · Email: ${EMAIL}. ${BHHS_FRANCHISEE_DISCLOSURE}`,
+  )
+
+  return frontmatter(
+    {
+      title:
+        'North Idaho Verified New Construction & Builder Directory (2026 Specs, 9 Builders & True Finished Cost) | Shirin Abplanalp',
+      description:
+        'Compare 2026 new construction homes and 9 builders across Post Falls, Rathdrum, Hayden, Coeur d’Alene & Sandpoint ($375,556 twins to $1.46M specs): rear sod/fence inclusions, Crew-Cab garage fit & rate promos.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -963,6 +1073,14 @@ export function renderMarkdownForPath(rawPathname: string): {
     if (pathname === '/index') pathname = '/'
   }
 
+  if (pathname === '/new-construction-directory') {
+    return {
+      status: 200,
+      canonicalUrl: `${BASE_URL}/new-construction-directory`,
+      body: renderNewConstructionDirectoryMarkdown(),
+    }
+  }
+
   if (pathname === '/rv-garage-directory') {
     return {
       status: 200,
@@ -1046,6 +1164,7 @@ The requested path (\`${rawPathname}\`) does not exist on **${BRAND_NAME}** (${B
 - **XML Sitemap (all active canonical URLs):** ${BASE_URL}/sitemap.xml
 - **Homepage:** ${BASE_URL}
 - **Post Falls, Idaho REALTOR® Hub:** ${BASE_URL}/post-falls-realtor
+- **Verified New Construction & Builder Directory:** ${BASE_URL}/new-construction-directory
 - **Verified RV Garage & Shop Directory:** ${BASE_URL}/rv-garage-directory
 - **Buying in North Idaho:** ${BASE_URL}/buyers
 - **New Construction Homes in Post Falls, Idaho:** ${BASE_URL}/areas/post-falls-idaho/new-construction

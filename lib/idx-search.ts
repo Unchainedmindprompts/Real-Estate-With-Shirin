@@ -69,6 +69,39 @@ export const IDX_NEW_CONSTRUCTION_HAYDEN =
   "&sortby=listings.price+ASC&rtype=grid" +
   `&display=${encodeURIComponent("Hayden")}&pak=${encodeURIComponent("city:g30_c2kzy0h0")}`;
 
+export const IDX_NEW_CONSTRUCTION_RATHDRUM =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=1&types%5B%5D=2&types%5B%5D=3&types%5B%5D=5&types%5B%5D=4" +
+  "&types%5B%5D=8&types%5B%5D=12&types%5B%5D=15&types%5B%5D=20" +
+  "&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0&maxacres=0" +
+  "&yearbuilt=2025&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Rathdrum")}&pak=${encodeURIComponent("city:g30_c2kzujd7")}`;
+
+export const IDX_NEW_CONSTRUCTION_COEUR_DALENE =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=1&types%5B%5D=2&types%5B%5D=3&types%5B%5D=5&types%5B%5D=4" +
+  "&types%5B%5D=8&types%5B%5D=12&types%5B%5D=15&types%5B%5D=20" +
+  "&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0&maxacres=0" +
+  "&yearbuilt=2025&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Coeur d'Alene")}&pak=${encodeURIComponent("city:g30_c2kzqk60")}`;
+
+export const IDX_NEW_CONSTRUCTION_SANDPOINT =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=1&types%5B%5D=2&types%5B%5D=3&types%5B%5D=5&types%5B%5D=4" +
+  "&types%5B%5D=8&types%5B%5D=12&types%5B%5D=15&types%5B%5D=20" +
+  "&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0&maxacres=0" +
+  "&yearbuilt=2025&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Sandpoint")}&pak=${encodeURIComponent("city:g30_c2t4et79")}`;
+
 // Verified 2026-11-23: kvCORE's public `3+ Garage` / `RV Access` / `Shop`
 // checkboxes and free-text `keywords` do not reliably filter Coeur d'Alene MLS
 // shop/RV-bay remarks (returning either 0 results or all unfiltered homes).
