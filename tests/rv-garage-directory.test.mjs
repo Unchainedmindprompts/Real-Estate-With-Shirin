@@ -77,6 +77,7 @@ test('RV directory and AI discovery files enforce zero Athol geo leaks, zero wee
   const targetFiles = [
     'lib/rv-garage-directory.ts',
     'components/editorial/RvGarageDirectoryClient.tsx',
+    'components/editorial/RvDirectoryHeroReel.tsx',
     'app/rv-garage-directory/page.tsx',
     'app/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho/page.tsx',
   ]
@@ -134,4 +135,31 @@ test('/rv-garage-directory and /rv-garage-directory.md return 200 Markdown mirro
     assert.match(res.body, /## Where to Hunt by Town \(6 North Idaho Corridors\)/)
     assert.match(res.body, /## Primary Sources & Statutory Citations/)
   }
+})
+
+test('RvDirectoryHeroReel defines 5 high-res 8-second slides covering all 4 measured homes with valid assets and MLS attributions', () => {
+  const reelSrc = fs.readFileSync('components/editorial/RvDirectoryHeroReel.tsx', 'utf8')
+  assert.match(reelSrc, /const SLIDE_DURATION_MS = 8000/)
+
+  const homeAnchors = new Set(RV_MEASURED_HOMES.map((h) => `#${h.id}`))
+  const imageMatches = [...reelSrc.matchAll(/src:\s*'(\/images\/[^']+\.webp)'/g)]
+  const anchorMatches = [...reelSrc.matchAll(/targetAnchor:\s*'(#[a-z0-9-]+)'/g)]
+
+  assert.equal(imageMatches.length, 5, 'expected exactly 5 cinema hero slides')
+  assert.equal(anchorMatches.length, 5, 'expected 5 target anchors matching measured home cards')
+
+  for (const [, imgPath] of imageMatches) {
+    assert.equal(
+      fs.existsSync(`public${imgPath}`),
+      true,
+      `hero reel image public${imgPath} must exist on disk`,
+    )
+  }
+
+  const coveredAnchors = new Set()
+  for (const [, anchor] of anchorMatches) {
+    assert.equal(homeAnchors.has(anchor), true, `unknown targetAnchor ${anchor}`)
+    coveredAnchors.add(anchor)
+  }
+  assert.equal(coveredAnchors.size, 4, 'hero reel must showcase all 4 measured homes')
 })

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
+import RvDirectoryHeroReel from '@/components/editorial/RvDirectoryHeroReel'
 import RvGarageDirectoryClient from '@/components/editorial/RvGarageDirectoryClient'
 import {
   AGENT_DESIGNATION_FULL,
@@ -446,28 +446,8 @@ export default function RvGarageDirectoryPage() {
               </div>
             </div>
 
-            {/* Right Column: Full Uncropped 3:2 Daylight Threshold Fit-Test Photo (Zero Fog) */}
-            <figure className="lg:col-span-6 m-0">
-              <div className="relative w-full aspect-[2880/1994] rounded-sm overflow-hidden border border-white/15 bg-[#0E1913] shadow-[0_18px_44px_rgba(0,0,0,0.38)]">
-                <Image
-                  src="/images/hayden-rv-fit-test/11033-armonia-charcoal-26ft-rv-shop-shirin.webp"
-                  alt="Shirin Abplanalp standing in daylight at the 12-foot high-lift doorway of an active Hayden, Idaho detached heated RV shop with a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked completely inside"
-                  fill
-                  unoptimized
-                  sizes="(max-width: 1024px) 100vw, 580px"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-              <figcaption
-                className="font-dm-sans text-[11px] leading-snug mt-2.5"
-                style={{ color: 'rgba(250, 247, 241, 0.72)' }}
-              >
-                On-site fit test: Shirin Abplanalp with a 24’ 2&quot; high-roof Sprinter 170 EXT
-                parked inside a Hayden heated RV shop (Built by West Cliff Homes · Listing courtesy
-                of Jennifer Mandel, BHHS Jacklin Real Estate).
-              </figcaption>
-            </figure>
+            {/* Right Column: 5-Scene 8-Second Auto-Gliding Cinema Showcase (Zero Fog) */}
+            <RvDirectoryHeroReel />
           </div>
         </div>
       </section>
