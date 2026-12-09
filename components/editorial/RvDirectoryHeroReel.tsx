@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -21,6 +21,7 @@ export interface RvHeroReelSlide {
 }
 
 export const SLIDE_DURATION_MS = 4500
+export const TRANSITION_DURATION_MS = 1250
 
 export const RV_HERO_REEL_SLIDES: readonly RvHeroReelSlide[] = [
   {
@@ -36,8 +37,8 @@ export const RV_HERO_REEL_SLIDES: readonly RvHeroReelSlide[] = [
     courtesy:
       'Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, BHHS Jacklin Real Estate.',
     objectPosition: '54% 48%',
-    fromTransform: 'translate3d(0%, 0.6%, 0) scale(1.0)',
-    toTransform: 'translate3d(0%, -1.4%, 0) scale(1.11)',
+    fromTransform: 'translate3d(1.5%, 0.6%, 0) scale(1.04)',
+    toTransform: 'translate3d(-1.5%, -0.8%, 0) scale(1.15)',
   },
   {
     id: 'reel-11530-superbay',
@@ -52,24 +53,24 @@ export const RV_HERO_REEL_SLIDES: readonly RvHeroReelSlide[] = [
     courtesy:
       'Built by Atlas Building Group · Listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty.',
     objectPosition: '50% 48%',
-    fromTransform: 'translate3d(2.6%, 0%, 0) scale(1.11)',
-    toTransform: 'translate3d(-2.0%, -1.0%, 0) scale(1.01)',
+    fromTransform: 'translate3d(1.6%, 0.5%, 0) scale(1.04)',
+    toTransform: 'translate3d(-1.6%, -0.8%, 0) scale(1.15)',
   },
   {
-    id: 'reel-25817-interior',
+    id: 'reel-25817-doors',
     num: '03',
-    src: '/images/dickens-barndo-fit-test/25817-dickens-sprinter-inside-2300sqft-heated-shop.webp',
-    alt: '24 ft 2 in high-roof Mercedes-Benz Sprinter 170 EXT parked diagonally inside the 2,300+ sq ft heated RV shop at 25817 N. Dickens Rd in Northern Kootenai County beneath high-lift door tracks and Modine gas heater',
-    specPill: '2,300+ Sq Ft Heated Shop · 5.08 Acres',
-    shortLabel: '5-Ac Barndo 2,300 Sq Ft',
-    homeTitle: '25817 N. Dickens Rd · Bunco Ranch',
+    src: '/images/dickens-barndo-fit-test/25817-dickens-shirin-14ft-rv-door-sprinter-fit-test.webp',
+    alt: 'Shirin Abplanalp at the 14 ft by 14 ft and 10 ft by 14 ft insulated overhead RV shop doors at 25817 N. Dickens Rd with a 24 ft 2 in Sprinter 170 EXT parked inside',
+    specPill: '14’ × 14’ + 10’ × 14’ Overhead Doors',
+    shortLabel: '14×14 + 10×14 Shop Doors',
+    homeTitle: '25817 N. Dickens Rd · Dual-Door Fit Test',
     priceAndMls: '$998,000 · MLS #26-10504',
     targetAnchor: '#25817-dickens-rd-bunco-ranch',
     courtesy:
       'Listing courtesy of Brad Jordan & Kaitlyn Jordan, BHHS Jacklin Real Estate.',
-    objectPosition: '55% 52%',
-    fromTransform: 'translate3d(1.4%, 0.5%, 0) scale(1.0)',
-    toTransform: 'translate3d(-2.2%, -1.2%, 0) scale(1.12)',
+    objectPosition: '52% 48%',
+    fromTransform: 'translate3d(1.4%, 0.6%, 0) scale(1.04)',
+    toTransform: 'translate3d(-1.4%, -0.8%, 0) scale(1.15)',
   },
   {
     id: 'reel-11059-curb',
@@ -84,24 +85,24 @@ export const RV_HERO_REEL_SLIDES: readonly RvHeroReelSlide[] = [
     courtesy:
       'Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, BHHS Jacklin Real Estate.',
     objectPosition: '54% 48%',
-    fromTransform: 'translate3d(-2.5%, 0%, 0) scale(1.03)',
-    toTransform: 'translate3d(2.2%, -1.2%, 0) scale(1.12)',
+    fromTransform: 'translate3d(1.6%, 0.5%, 0) scale(1.04)',
+    toTransform: 'translate3d(-1.6%, -0.8%, 0) scale(1.15)',
   },
   {
-    id: 'reel-25817-doors',
+    id: 'reel-25817-interior',
     num: '05',
-    src: '/images/dickens-barndo-fit-test/25817-dickens-shirin-14ft-rv-door-sprinter-fit-test.webp',
-    alt: 'Shirin Abplanalp at the 14 ft by 14 ft and 10 ft by 14 ft insulated overhead RV shop doors at 25817 N. Dickens Rd with a 24 ft 2 in Sprinter 170 EXT parked inside',
-    specPill: '14’ × 14’ + 10’ × 14’ Overhead Doors',
-    shortLabel: '14×14 + 10×14 Shop Doors',
-    homeTitle: '25817 N. Dickens Rd · Dual-Door Fit Test',
+    src: '/images/dickens-barndo-fit-test/25817-dickens-sprinter-inside-2300sqft-heated-shop.webp',
+    alt: '24 ft 2 in high-roof Mercedes-Benz Sprinter 170 EXT parked diagonally inside the 2,300+ sq ft heated RV shop at 25817 N. Dickens Rd in Northern Kootenai County beneath high-lift door tracks and Modine gas heater',
+    specPill: '2,300+ Sq Ft Heated Shop · 5.08 Acres',
+    shortLabel: '5-Ac Barndo 2,300 Sq Ft',
+    homeTitle: '25817 N. Dickens Rd · Bunco Ranch',
     priceAndMls: '$998,000 · MLS #26-10504',
     targetAnchor: '#25817-dickens-rd-bunco-ranch',
     courtesy:
       'Listing courtesy of Brad Jordan & Kaitlyn Jordan, BHHS Jacklin Real Estate.',
-    objectPosition: '52% 48%',
-    fromTransform: 'translate3d(0%, 1.4%, 0) scale(1.12)',
-    toTransform: 'translate3d(0%, -0.4%, 0) scale(1.0)',
+    objectPosition: '55% 52%',
+    fromTransform: 'translate3d(1.5%, 0.6%, 0) scale(1.04)',
+    toTransform: 'translate3d(-1.5%, -0.8%, 0) scale(1.15)',
   },
 ] as const
 
@@ -114,10 +115,10 @@ export default function RvDirectoryHeroReel() {
 
   const frameRefs = useRef<(HTMLDivElement | null)[]>([])
   const barRefs = useRef<(HTMLDivElement | null)[]>([])
-  const motionAnimRef = useRef<Animation | null>(null)
-  const progressAnimRef = useRef<Animation | null>(null)
-  const fadeAnimRef = useRef<Animation | null>(null)
   const layerRefs = useRef<(HTMLDivElement | null)[]>([])
+  const motionAnimsRef = useRef<(Animation | null)[]>([])
+  const fadeAnimsRef = useRef<(Animation | null)[]>([])
+  const progressAnimRef = useRef<Animation | null>(null)
 
   const total = RV_HERO_REEL_SLIDES.length
   const activeSlide = RV_HERO_REEL_SLIDES[activeIndex] ?? RV_HERO_REEL_SLIDES[0]
@@ -140,6 +141,17 @@ export default function RvDirectoryHeroReel() {
     return () => mq.removeEventListener('change', update)
   }, [])
 
+  // Clean up all running Web Animations only when unmounting the component
+  useEffect(() => {
+    const motionAnims = motionAnimsRef.current
+    const fadeAnims = fadeAnimsRef.current
+    return () => {
+      motionAnims.forEach((a) => a?.cancel())
+      fadeAnims.forEach((a) => a?.cancel())
+      progressAnimRef.current?.cancel()
+    }
+  }, [])
+
   const advanceTo = useCallback(
     (nextRaw: number) => {
       const normalized = ((nextRaw % total) + total) % total
@@ -152,40 +164,62 @@ export default function RvDirectoryHeroReel() {
     [total],
   )
 
-  // Drive the 4.5-second GPU Ken Burns glide, crisp 380ms opaque dissolve, and gold timeline bar
-  useEffect(() => {
-    motionAnimRef.current?.cancel()
+  // Matched-momentum continuous cinema relay:
+  // - Uses useLayoutEffect so incoming slide begins at opacity 0 before paint (zero 1-frame flash).
+  // - Outgoing prevIndex keeps gliding linearly through the entire 1,250ms overlap (never cancelled or snapped back!).
+  // - Incoming activeIndex glides along the exact same linear forward-dolly + leftward tracking vector while dissolving 0 -> 1.
+  useLayoutEffect(() => {
     progressAnimRef.current?.cancel()
-    fadeAnimRef.current?.cancel()
-    motionAnimRef.current = null
     progressAnimRef.current = null
-    fadeAnimRef.current = null
+
+    // Cancel stale background layers, while letting prevIndex finish its in-flight linear camera glide!
+    for (let i = 0; i < total; i += 1) {
+      if (i !== activeIndex && i !== prevIndex) {
+        motionAnimsRef.current[i]?.cancel()
+        motionAnimsRef.current[i] = null
+        fadeAnimsRef.current[i]?.cancel()
+        fadeAnimsRef.current[i] = null
+      }
+    }
+
+    // Ensure prevIndex stays pinned at opacity 1 underneath incoming activeIndex (zero dark bleed-through)
+    if (prevIndex !== null && prevIndex !== activeIndex) {
+      fadeAnimsRef.current[prevIndex]?.cancel()
+      fadeAnimsRef.current[prevIndex] = null
+    }
+
+    // Reset incoming slide's own prior animations before starting its fresh relay glide
+    motionAnimsRef.current[activeIndex]?.cancel()
+    fadeAnimsRef.current[activeIndex]?.cancel()
+    motionAnimsRef.current[activeIndex] = null
+    fadeAnimsRef.current[activeIndex] = null
 
     const slide = RV_HERO_REEL_SLIDES[activeIndex]
     const frameEl = frameRefs.current[activeIndex]
     const barEl = barRefs.current[activeIndex]
     const layerEl = layerRefs.current[activeIndex]
 
-    // Crisp top-over-opaque-prev dissolve (zero double-exposure ghosting!)
     if (layerEl?.animate && prevIndex !== null && !reducedMotion) {
-      fadeAnimRef.current = layerEl.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 380,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      const fade = layerEl.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: TRANSITION_DURATION_MS,
+        easing: 'cubic-bezier(0.45, 0, 0.25, 1)',
         fill: 'forwards',
       })
+      if (isPaused) fade.pause()
+      fadeAnimsRef.current[activeIndex] = fade
     }
 
     if (frameEl?.animate && !reducedMotion) {
       const kenBurns = frameEl.animate(
         [{ transform: slide.fromTransform }, { transform: slide.toTransform }],
         {
-          duration: SLIDE_DURATION_MS,
-          easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+          duration: SLIDE_DURATION_MS + TRANSITION_DURATION_MS,
+          easing: 'linear',
           fill: 'forwards',
         },
       )
       if (isPaused) kenBurns.pause()
-      motionAnimRef.current = kenBurns
+      motionAnimsRef.current[activeIndex] = kenBurns
     }
 
     if (barEl?.animate && !reducedMotion) {
@@ -206,23 +240,29 @@ export default function RvDirectoryHeroReel() {
       if (isPaused) progress.pause()
       progressAnimRef.current = progress
     }
-
-    return () => {
-      motionAnimRef.current?.cancel()
-      progressAnimRef.current?.cancel()
-      fadeAnimRef.current?.cancel()
-    }
   }, [activeIndex, reducedMotion, total]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Pause / resume active Web Animations cleanly in place
+  // Pause / resume all active Web Animations (including mid-dissolve outgoing glide) cleanly in place
   useEffect(() => {
     if (reducedMotion) return
     if (isPaused) {
-      motionAnimRef.current?.pause()
+      motionAnimsRef.current.forEach((a) => {
+        if (a && a.playState === 'running') a.pause()
+      })
+      fadeAnimsRef.current.forEach((a) => {
+        if (a && a.playState === 'running') a.pause()
+      })
       progressAnimRef.current?.pause()
     } else {
-      motionAnimRef.current?.play()
-      progressAnimRef.current?.play()
+      motionAnimsRef.current.forEach((a) => {
+        if (a && a.playState === 'paused') a.play()
+      })
+      fadeAnimsRef.current.forEach((a) => {
+        if (a && a.playState === 'paused') a.play()
+      })
+      if (progressAnimRef.current?.playState === 'paused') {
+        progressAnimRef.current.play()
+      }
     }
   }, [isPaused, reducedMotion])
 

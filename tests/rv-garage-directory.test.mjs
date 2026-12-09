@@ -137,9 +137,11 @@ test('/rv-garage-directory and /rv-garage-directory.md return 200 Markdown mirro
   }
 })
 
-test('RvDirectoryHeroReel defines 5 high-res 4.5-second slides covering all 4 measured homes with valid assets and MLS attributions', () => {
+test('RvDirectoryHeroReel defines 5 high-res 4.5-second continuous-motion slides covering all 4 measured homes with valid assets and MLS attributions', () => {
   const reelSrc = fs.readFileSync('components/editorial/RvDirectoryHeroReel.tsx', 'utf8')
   assert.match(reelSrc, /export const SLIDE_DURATION_MS = 4500/)
+  assert.match(reelSrc, /export const TRANSITION_DURATION_MS = 1250/)
+  assert.match(reelSrc, /duration:\s*SLIDE_DURATION_MS\s*\+\s*TRANSITION_DURATION_MS/)
 
   const homeAnchors = new Set(RV_MEASURED_HOMES.map((h) => `#${h.id}`))
   const imageMatches = [...reelSrc.matchAll(/src:\s*'(\/images\/[^']+\.webp)'/g)]
