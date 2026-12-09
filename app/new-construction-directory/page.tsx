@@ -15,7 +15,6 @@ import {
   EMAIL,
   LICENSE_LABEL,
   PHONE_DISPLAY,
-  PHONE_HREF,
 } from '@/lib/business'
 import {
   AGENT_AUTHOR_STUB,
@@ -339,39 +338,8 @@ export default function NewConstructionDirectoryPage() {
       {/* Full-Width 4.5s Continuous-Motion Cinema Hero */}
       <NewConstructionHeroReel />
 
-      {/* Visit #1 Builder Registration Protection Strip */}
-      <section
-        className="bg-[#FAF7F1] border-b border-[#E2D8C6] py-5"
-        aria-label="Visit number one model home registration protection"
-      >
-        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div className="space-y-1 max-w-3xl">
-            <p className="font-dm-sans text-[11px] font-bold uppercase tracking-[0.15em] text-[#8B5416]">
-              Important Before You Tour Any Model Home · Visit #1 Rule
-            </p>
-            <p className="font-dm-sans text-xs sm:text-sm text-[#2E2A26] leading-relaxed">
-              Model-home sales reps work under contract for the builder — and if you sign a builder’s
-              tablet unescorted on Visit #1, most North Idaho builders refuse to recognize your
-              buyer’s agent later. Text or call Shirin at{' '}
-              <a href={PHONE_HREF} className="font-semibold text-[#1C1A17] underline">
-                {PHONE_DISPLAY}
-              </a>{' '}
-              before your first stop so your independent contract review, sod/fence audit, and garage
-              tape check are protected.
-            </p>
-          </div>
-          <a
-            href="#new-build-alert-signup"
-            style={{ color: '#FAF7F1' }}
-            className="inline-flex items-center justify-center px-4 py-2.5 rounded-sm bg-[#14231B] hover:bg-[#1E3529] font-dm-sans text-xs font-semibold uppercase tracking-[0.1em] transition-colors shrink-0"
-          >
-            Register Visit #1 Protection →
-          </a>
-        </div>
-      </section>
-
       {/* Main Interactive Directory Deck (Filters + 8 Audited Cards + 9-Builder Matrix + 5 Towns) */}
-      <section className="bg-[#F0E9DC] py-10 md:py-12 border-b border-[#E2D8C6]">
+      <section className="bg-[#F4EFE6] py-12 md:py-16 border-b border-[#E5DCCB]">
         <div className="max-w-6xl mx-auto px-6">
           <NewConstructionDirectoryClient
             entries={NEW_CONSTRUCTION_ENTRIES}
@@ -391,9 +359,9 @@ export default function NewConstructionDirectoryPage() {
             variant="new-construction"
             sourcePath="/new-construction-directory"
             defaultArea="Post Falls & Rathdrum"
-            eyebrowOverride="FINISHED OUT-THE-DOOR AUDIT · VISIT #1 REGISTRATION & RATE-PROMO LIST"
-            headlineOverride="Want Shirin’s active spec-home & builder rate-buydown shortlist for your budget?"
-            subheadOverride="Tap your must-haves below (move-in-ready spec w/ rate buydown, single-level ranch, full rear sod & fence included, or Crew-Cab / RV garage depth) — Shirin will register your Visit #1 protection and send exact Coeur d’Alene MLS matches."
+            eyebrowOverride="CUSTOM NEW-BUILD & BUILDER INCENTIVE SHORTLIST"
+            headlineOverride="Want Shirin’s current spec-home & rate-buydown list for your budget?"
+            subheadOverride="Select what matters most below and Shirin will send matching Coeur d’Alene MLS new builds plus Visit #1 builder registration protection."
           />
 
           {/* Companion Deep-Dive Spoke Grid */}

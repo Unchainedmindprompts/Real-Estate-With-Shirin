@@ -29,9 +29,9 @@ export const NEW_BUILD_HERO_SLIDES: readonly NewBuildHeroSlide[] = [
     num: '01',
     src: '/images/atlas-trossicks-fit-test/11530-woolridge-waterfall-quartz-kitchen-double-ovens.webp',
     alt: 'Waterfall quartz kitchen island, custom wood cabinetry, and Bosch stainless double wall ovens inside 11530 N. Woolridge Way in Rathdrum, Idaho',
-    specPill: 'Bosch Double Ovens · 22’ 7" Crew-Cab Bay + 44’ 2" RV Bay',
-    shortLabel: 'Atlas Olympia A Kitchen',
-    homeTitle: '11530 N. Woolridge Way · Atlas @ Trossicks (Rathdrum)',
+    specPill: 'Rathdrum · Single-Level Spec',
+    shortLabel: 'Atlas Olympia A',
+    homeTitle: '11530 N. Woolridge Way · Rathdrum',
     priceAndMls: '$756,500 · MLS #26-5259',
     targetAnchor: '#atlas-trossicks-11530-woolridge-olympia-a',
     courtesy:
@@ -45,10 +45,10 @@ export const NEW_BUILD_HERO_SLIDES: readonly NewBuildHeroSlide[] = [
     num: '02',
     src: '/images/community-atlas/post-falls-idaho.webp',
     alt: 'Post Falls Prairie new construction corridor with model-home flags, autumn maples, and forested North Idaho mountains',
-    specPill: '10 Post Falls Enclaves · $375,556 Twins to $1M+ Specs',
-    shortLabel: 'Crown Reserve & Montrose',
+    specPill: 'Post Falls · 10 Active Communities',
+    shortLabel: 'Post Falls Enclaves',
     homeTitle: 'Crown Reserve, Montrose & North Place · Post Falls',
-    priceAndMls: '$375,556 – $1,002,880 · 37 Live 2025+ Builds',
+    priceAndMls: '$375,556 – $1,002,880',
     targetAnchor: '#crown-reserve-three-builder-enclave',
     courtesy:
       'Verified schedules across Hayden Homes, Lennar, Greenstone, Monogram, Viking, Architerra & Millworx.',
@@ -61,9 +61,9 @@ export const NEW_BUILD_HERO_SLIDES: readonly NewBuildHeroSlide[] = [
     num: '03',
     src: '/images/atlas-trossicks-fit-test/11530-woolridge-charcoal-fireplace-floating-led-hearth.webp',
     alt: 'Vaulted great room inside 11530 N. Woolridge Way featuring floor-to-ceiling charcoal linear fireplace and floating LED-backlit hearth',
-    specPill: '2,100 Sq Ft Single-Level · LED Hearth & Open-Span Bays',
-    shortLabel: 'Rathdrum Single-Level',
-    homeTitle: '11530 N. Woolridge Way · Single-Level “Olympia A”',
+    specPill: '2,100 Sq Ft · Single-Level',
+    shortLabel: 'Olympia A Great Room',
+    homeTitle: '11530 N. Woolridge Way · Atlas @ Trossicks',
     priceAndMls: '$756,500 · MLS #26-5259',
     targetAnchor: '#atlas-trossicks-11530-woolridge-olympia-a',
     courtesy:
@@ -77,9 +77,9 @@ export const NEW_BUILD_HERO_SLIDES: readonly NewBuildHeroSlide[] = [
     num: '04',
     src: '/images/field-guide/honeysuckle-glade-hayden-guide.webp',
     alt: 'Northwest Craftsman new-construction homes in Hayden’s Honeysuckle Glade infill corridor beneath tall Ponderosa pines',
-    specPill: 'Active $579K Hayden Specs · $10,000 Phase 1 Promo Check',
-    shortLabel: 'Hayden $579K Craftsman',
-    homeTitle: 'Honeysuckle Glade · Timbered Ridge Homes (Hayden)',
+    specPill: 'Hayden · Craftsman Infill',
+    shortLabel: 'Honeysuckle Glade',
+    homeTitle: 'Honeysuckle Glade · Hayden',
     priceAndMls: '$579,000 · MLS #26-5886 & #26-9250',
     targetAnchor: '#honeysuckle-glade-timbered-ridge-hayden',
     courtesy:
@@ -93,9 +93,9 @@ export const NEW_BUILD_HERO_SLIDES: readonly NewBuildHeroSlide[] = [
     num: '05',
     src: '/images/hayden-rv-fit-test/11059-armonia-way-hayden-sprinter-curb-appeal.webp',
     alt: '11059 N. Armonia Way white and cedar luxury new-construction home in Hayden’s Wyoming Estates with 3-car garage and gated side-yard drive to 35-ft heated shop',
-    specPill: '3,549 Sq Ft Turnkey Luxury · Full Yard, Fence & 35’ Shop',
-    shortLabel: 'Wyoming Estates $1.46M',
-    homeTitle: '11059 N. Armonia Way · Wyoming Estates (Hayden)',
+    specPill: 'Hayden · 3,549 Sq Ft Turnkey',
+    shortLabel: 'Wyoming Estates',
+    homeTitle: '11059 N. Armonia Way · Hayden',
     priceAndMls: '$1,460,000 · MLS #26-9005',
     targetAnchor: '#wyoming-estates-west-cliff-luxury-hayden',
     courtesy:
@@ -366,11 +366,11 @@ export default function NewConstructionHeroReel() {
           </div>
         </div>
 
-        <div className="relative z-30 w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-7 lg:py-14 pointer-events-none">
-          <div className="lg:max-w-[515px] xl:max-w-[555px] pointer-events-auto">
+        <div className="relative z-30 w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-8 lg:py-16 pointer-events-none">
+          <div className="lg:max-w-[470px] xl:max-w-[500px] pointer-events-auto">
             <nav
-              className="text-[11px] uppercase tracking-[0.16em] font-dm-sans flex flex-wrap items-center gap-2 mb-3"
-              style={{ color: 'rgba(250, 247, 241, 0.76)' }}
+              className="text-[11px] uppercase tracking-[0.16em] font-dm-sans flex flex-wrap items-center gap-2 mb-4"
+              style={{ color: 'rgba(250, 247, 241, 0.72)' }}
               aria-label="Breadcrumb"
             >
               <Link href="/" className="hover:text-[#E2B872] transition-colors">
@@ -381,38 +381,30 @@ export default function NewConstructionHeroReel() {
                 Buyers
               </Link>
               <span aria-hidden="true">·</span>
-              <span style={{ color: '#FAF7F1' }}>Verified New Construction Directory</span>
+              <span style={{ color: '#FAF7F1' }}>New Construction</span>
             </nav>
-
-            <p
-              className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.18em] mb-2.5"
-              style={{ color: '#E2B872' }}
-            >
-              Out-the-Door Sod &amp; Fence Audits · Crew-Cab Garage Checks · 9 Builders
-            </p>
 
             <h1
               id="nc-directory-hero-title"
-              className="font-cormorant text-4xl sm:text-5xl xl:text-[56px] leading-[1.03] font-medium mb-4"
+              className="font-cormorant text-4xl sm:text-5xl xl:text-[58px] leading-[1.04] font-medium mb-4"
               style={{
                 color: '#FAF7F1',
                 textShadow: '0 2px 24px rgba(10, 18, 14, 0.45)',
               }}
             >
-              North Idaho Verified{' '}
+              North Idaho{' '}
               <em style={{ fontStyle: 'italic', color: '#E2B872', paddingRight: '0.06em' }}>
-                New Construction &amp; Builder
+                New Construction
               </em>{' '}
               Directory
             </h1>
 
             <p
-              className="text-sm md:text-[15.5px] font-dm-sans max-w-lg leading-relaxed mb-6"
-              style={{ color: 'rgba(250, 247, 241, 0.9)' }}
+              className="text-sm md:text-[15.5px] font-dm-sans max-w-md leading-relaxed mb-7"
+              style={{ color: 'rgba(250, 247, 241, 0.88)' }}
             >
-              Compare active 2026 spec homes, 9 builders, rear-yard &amp; fence inclusions, Crew-Cab
-              garage depths, and rate-buydown promos across Post Falls, Rathdrum, Hayden, Coeur
-              d’Alene, and Sandpoint — from $375,556 twins to $1.46M turnkey estates.
+              Active 2026 spec homes, 9 local builders, and honest side-by-side pricing across Post
+              Falls, Rathdrum, Hayden, Coeur d’Alene, and Sandpoint.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">
@@ -421,7 +413,7 @@ export default function NewConstructionHeroReel() {
                 style={{ backgroundColor: '#E2B872', color: '#14231B' }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] hover:opacity-95 transition-opacity shadow-sm"
               >
-                Filter by Price &amp; Layout <span aria-hidden="true">↓</span>
+                Explore Communities <span aria-hidden="true">↓</span>
               </a>
               <a
                 href="#new-build-alert-signup"
@@ -432,7 +424,7 @@ export default function NewConstructionHeroReel() {
                 }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] hover:border-[#E2B872] transition-colors backdrop-blur-sm"
               >
-                Get Builder Spec &amp; Rate List <span aria-hidden="true">→</span>
+                Get Spec &amp; Rate List <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
@@ -469,7 +461,7 @@ export default function NewConstructionHeroReel() {
               style={{ color: '#E2B872' }}
               className="font-dm-sans text-xs font-semibold hover:underline shrink-0"
             >
-              Inspect Out-the-Door Audit ↓
+              View Details ↓
             </a>
           </div>
 
