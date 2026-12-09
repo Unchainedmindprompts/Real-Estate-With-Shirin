@@ -9,15 +9,18 @@
 //   publisher     → #business (Real Estate With Shirin)
 //   isPartOf      → /videos#collection (the CollectionPage itself)
 
+import { IDX_SEARCH_BY_AREA } from './idx-search.ts'
+
 export type Video = {
   slug: string                  // url anchor, e.g. "11059-armonia-way-hayden-35ft-rv-shop-tour"
   title: string
   description: string
-  contentUrl: string            // canonical YouTube watch URL
+  contentUrl: string            // canonical YouTube watch / shorts URL
   embedUrl: string              // privacy-enhanced iframe URL (youtube-nocookie.com)
   thumbnail: string             // path under /public
-  publishedAt: string           // ISO 8601 datetime with timezone offset (-08:00)
+  publishedAt: string           // ISO 8601 datetime with timezone offset (-08:00 / -07:00)
   duration: string              // ISO 8601 duration — PT<H>H<M>M<S>S
+  aspectRatio?: '16 / 9' | '9 / 16'
   transcript: string            // visible scene-by-scene transcript & dimension summary
   guideHref?: string
   guideLabel?: string
@@ -121,6 +124,30 @@ export const videos: Video[] = [
       '[00:00–00:05] Charcoal-and-stone contemporary front elevation of 11033 N. Armonia Way in Hayden’s Wyoming Estates (3,397 sq ft, 3 bedrooms + dedicated office, 3.5 baths on 0.27 acres), highlighting the wide driveway and double cedar side-yard RV gates.',
       '[00:05–00:12] Vaulted open-concept great room with statement fireplace and natural light, opening to an expansive quartz island and custom cabinetry kitchen with designer lighting and walk-in storage.',
       '[00:12–00:20] Paver walkway and gated side-yard pad leading to the matching charcoal detached heated and cooled RV garage/shop — verified on-site with Shirin Abplanalp and a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked inside: 12 ft 0 in high-lift overhead door (~10 ft wide opening, ~14+ ft interior width), 14 ft 3 in ceiling height, 26 ft 5 in (317") tape-measured clear interior depth (~27 inches combined front/rear buffer for the bare van), mini-split heat/AC, dedicated subpanel, and 50-amp NEMA 14-50R RV shore power.',
+    ].join('\n\n'),
+  },
+  {
+    slug: 'coeur-dalene-waterfront-floating-boardwalk-marina-tour',
+    title:
+      'Downtown Coeur d’Alene Waterfront, Seaplane Dock & Floating Boardwalk Marina Walk',
+    description:
+      'Take a 27-second shoreline walk along downtown Coeur d’Alene’s Lake Coeur d’Alene waterfront — from a lakeside louvered pergola patio overlooking Tubbs Hill onto the 3,300-foot Coeur d’Alene Resort Floating Boardwalk & 362-slip Boardwalk Marina, passing the lakefront seaplane dock and downtown park plaza steps from Sherman Avenue, Sanders Beach, and Fort Grounds.',
+    contentUrl: 'https://www.youtube.com/shorts/eKN3yRpXuYY',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/eKN3yRpXuYY?rel=0',
+    thumbnail: '/images/community-atlas/coeur-dalene-idaho.webp',
+    publishedAt: '2026-10-12T11:22:48-07:00',
+    duration: 'PT27S',
+    aspectRatio: '9 / 16',
+    guideHref:
+      '/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille',
+    guideLabel: 'Read North Idaho Lakefront & Dock Permit Guide',
+    listingHref: IDX_SEARCH_BY_AREA['coeur-dalene-idaho'],
+    listingLabel: 'Browse Coeur d’Alene Homes on MLS',
+    transcript: [
+      '[00:00–00:04] Waterfront patio lounge beneath a louvered pergola with string lights and flower planters looking out across calm Lake Coeur d’Alene water toward forested Tubbs Hill and shoreline hills.',
+      '[00:05–00:14] Walking onto the wooden Floating Boardwalk with white nautical rope railings overlooking Lake Coeur d’Alene, the lakefront seaplane dock with a moored floatplane, and pine-covered mountains.',
+      '[00:15–00:24] Shoreline pan across The Coeur d’Alene Resort marina grounds, waterfront park plaza lawn, manicured gardens, and neighboring downtown Coeur d’Alene towers (including Parkside Tower) steps from Sherman Avenue, Fort Grounds, and Sanders Beach.',
+      '[00:25–00:27] Close-up of The Boardwalk Marina bronze landmark plaque welcoming visitors to the 3,300-foot Floating Boardwalk and 362-slip Lake Coeur d’Alene marina.',
     ].join('\n\n'),
   },
 ]

@@ -192,7 +192,12 @@ export default function VideosPage() {
                 </p>
               </header>
 
-              <VideoPlayer embedUrl={v.embedUrl} thumbnail={v.thumbnail} title={v.title} />
+              <VideoPlayer
+                embedUrl={v.embedUrl}
+                thumbnail={v.thumbnail}
+                title={v.title}
+                aspectRatio={v.aspectRatio}
+              />
 
               {v.courtesyNote && (
                 <p

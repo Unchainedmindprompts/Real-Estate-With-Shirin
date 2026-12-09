@@ -4193,7 +4193,7 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
     "category": "Buyer Resources",
     "date": "October 22, 2026",
     "publishedIso": "2026-10-22T00:00:00-07:00",
-    "modifiedIso": "2026-11-13T00:00:00-08:00",
+    "modifiedIso": "2026-12-08T23:45:00-08:00",
     "headings": [
       "Why City Medians Do Not Price Waterfront",
       "Lake Coeur d'Alene: The Resort Shoreline",

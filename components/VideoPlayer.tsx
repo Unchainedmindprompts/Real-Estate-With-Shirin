@@ -7,20 +7,29 @@ type Props = {
   embedUrl: string
   thumbnail: string
   title: string
+  aspectRatio?: '16 / 9' | '9 / 16'
 }
 
 // Facade player: shows a thumbnail with play button until clicked.
 // On click, renders a native HTML5 <video> for self-hosted .mp4 files
 // or a privacy-enhanced iframe for YouTube embeds.
-// Aspect ratio is locked to 16:9 — no layout shift.
-export default function VideoPlayer({ embedUrl, thumbnail, title }: Props) {
+// Aspect ratio defaults to 16:9 (or 9:16 for vertical Shorts) — no layout shift.
+export default function VideoPlayer({
+  embedUrl,
+  thumbnail,
+  title,
+  aspectRatio = '16 / 9',
+}: Props) {
   const [playing, setPlaying] = useState(false)
   const isNativeVideo = /\.mp4(?:$|\?)/i.test(embedUrl)
+  const isVertical = aspectRatio === '9 / 16'
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-sm bg-[#1C1A17]"
-      style={{ aspectRatio: '16 / 9' }}
+      className={`relative w-full overflow-hidden rounded-sm bg-[#1C1A17] ${
+        isVertical ? 'max-w-[360px] mx-auto' : ''
+      }`}
+      style={{ aspectRatio }}
     >
       {playing ? (
         isNativeVideo ? (

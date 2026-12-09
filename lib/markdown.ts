@@ -789,8 +789,10 @@ Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootena
 - **Midtown & Garden District:** Tree-lined streets, early-to-mid-century homes, local cafes, and proximity to Kootenai Health (ACS Level II Trauma Center).
 - **Coeur d'Alene Place & Sunshine Meadows:** Sidewalk-lined master-planned neighborhoods with parks, trails, and Coeur d'Alene School District #271 schools.
 - **Riverstone, Bellerive & Waterfront:** Spokane River boardwalk condos/townhomes and Lake Coeur d'Alene dock/waterfront estates.
+- **On-Site Downtown Waterfront Video Walk (0:27):** [Downtown Coeur d'Alene Waterfront, Seaplane Dock & Floating Boardwalk Marina Walk](https://www.youtube.com/shorts/eKN3yRpXuYY) ([Transcript & Details](${BASE_URL}/videos#coeur-dalene-waterfront-floating-boardwalk-marina-tour)).
 
 Related guides:
+- [Buying Lakefront Property in North Idaho: Prices, Docks & Encroachment Permits](${BASE_URL}/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille)
 - [Homes with ADUs, Guest Houses & In-Law Suites in Coeur d'Alene, Post Falls & Hayden](${BASE_URL}/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden)
 - [Homes with Shops & RV Garages in Coeur d'Alene, Dalton Gardens & Hayden](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens)
 - [Coeur d'Alene vs. Post Falls vs. Hayden vs. Rathdrum vs. Sandpoint](${BASE_URL}/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint)

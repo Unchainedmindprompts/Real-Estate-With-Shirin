@@ -1,12 +1,25 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { heroMetadata, riverfrontCard } from '@/lib/hero-share'
-import { BASE_URL, AGENT_ID, BUSINESS_ID, WEBSITE_ID, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import {
+  BASE_URL,
+  AGENT_ID,
+  BUSINESS_ID,
+  WEBSITE_ID,
+  AGENT_AUTHOR_STUB,
+  BRAND_PUBLISHER_STUB,
+  placeStub,
+  jsonLdGraph,
+  serializeJsonLd,
+} from '@/lib/schema-ids'
 import { IDX_SEARCH_BY_AREA } from '@/lib/idx-search'
+import { getVideoBySlug } from '@/lib/videos'
+import VideoPlayer from '@/components/VideoPlayer'
 import CdaInteractiveClient from '@/components/editorial/CdaInteractiveClient'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
 
 const PAGE_URL = `${BASE_URL}/areas/coeur-dalene-idaho`
+const cdaWaterfrontVideo = getVideoBySlug('coeur-dalene-waterfront-floating-boardwalk-marina-tour')!
 
 export const metadata = heroMetadata(
   '/areas/coeur-dalene-idaho',
@@ -32,9 +45,29 @@ const jsonLdWebPage = {
   url: PAGE_URL,
   name: "Coeur d'Alene Real Estate: Prices, Neighborhoods & Lakefront",
   isPartOf: { '@id': WEBSITE_ID },
-  about: { '@id': BUSINESS_ID },
+  about: [{ '@id': BUSINESS_ID }, placeStub('coeurDalene')],
   mainEntity: { '@id': `${PAGE_URL}#service` },
+  hasPart: [{ '@id': `${PAGE_URL}#video-cda-waterfront-boardwalk` }],
   breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
+  inLanguage: 'en-US',
+}
+
+const jsonLdCdaWaterfrontVideo = {
+  '@type': 'VideoObject',
+  '@id': `${PAGE_URL}#video-cda-waterfront-boardwalk`,
+  name: cdaWaterfrontVideo.title,
+  description: cdaWaterfrontVideo.description,
+  thumbnailUrl: `${BASE_URL}${cdaWaterfrontVideo.thumbnail}`,
+  uploadDate: cdaWaterfrontVideo.publishedAt,
+  duration: cdaWaterfrontVideo.duration,
+  contentUrl: cdaWaterfrontVideo.contentUrl,
+  embedUrl: cdaWaterfrontVideo.embedUrl,
+  url: `${PAGE_URL}#cda-waterfront-video`,
+  transcript: cdaWaterfrontVideo.transcript,
+  isPartOf: { '@id': `${PAGE_URL}#webpage` },
+  creator: AGENT_AUTHOR_STUB,
+  author: AGENT_AUTHOR_STUB,
+  publisher: BRAND_PUBLISHER_STUB,
   inLanguage: 'en-US',
 }
 
@@ -144,7 +177,11 @@ export default function CoeurDaleneAreaPage() {
     <div className="ed-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([jsonLdWebPage, jsonLdService, jsonLdBreadcrumb, jsonLdFaq])) }}
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            jsonLdGraph([jsonLdWebPage, jsonLdService, jsonLdBreadcrumb, jsonLdFaq, jsonLdCdaWaterfrontVideo]),
+          ),
+        }}
       />
 
       {/* Full-Bleed Lake Coeur d'Alene Hero */}
@@ -284,6 +321,81 @@ export default function CoeurDaleneAreaPage() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* On-Site Coeur d'Alene Waterfront & Floating Boardwalk Video Walkthrough */}
+      <section
+        id="cda-waterfront-video"
+        aria-labelledby="cda-waterfront-video-title"
+        style={{
+          padding: '84px 0',
+          background: 'var(--alabaster)',
+          borderBottom: '1px solid var(--hairline)',
+        }}
+      >
+        <div className="ed-container">
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+              gap: '40px',
+              alignItems: 'center',
+            }}
+          >
+            <div>
+              <VideoPlayer
+                embedUrl={cdaWaterfrontVideo.embedUrl}
+                thumbnail={cdaWaterfrontVideo.thumbnail}
+                title={cdaWaterfrontVideo.title}
+                aspectRatio="9 / 16"
+              />
+            </div>
+
+            <div style={{ maxWidth: '620px' }}>
+              <p className="ed-eyebrow">On the Shoreline · @ThisIsNorthIdaho Video Walk</p>
+              <h2
+                id="cda-waterfront-video-title"
+                style={{
+                  fontSize: 'clamp(30px, 3.3vw, 44px)',
+                  lineHeight: 1.1,
+                  marginTop: '12px',
+                  color: 'var(--pine)',
+                }}
+              >
+                Downtown Coeur d’Alene waterfront &amp;{' '}
+                <em>the Floating Boardwalk Marina.</em>
+              </h2>
+              <p style={{ marginTop: '16px', fontSize: '15.5px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
+                Why do downtown Coeur d’Alene, Fort Grounds, and Sanders Beach command their own pricing tier independent of inland Kootenai County subdivisions? Step onto the 3,300-foot Floating Boardwalk and 362-slip Boardwalk Marina overlooking Tubbs Hill and the seaplane dock — all reachable on foot from Sherman Avenue and downtown condos.
+              </p>
+              <div
+                style={{
+                  marginTop: '24px',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '22px',
+                  alignItems: 'center',
+                }}
+              >
+                <Link
+                  className="ed-link-underlined"
+                  href="/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille"
+                >
+                  Lakefront Prices, Docks &amp; Encroachment Permits <span aria-hidden="true">→</span>
+                </Link>
+                <Link className="ed-link-underlined" href="/articles/how-much-do-homes-cost-coeur-dalene-idaho">
+                  2026 CdA Home Cost Breakdown <span aria-hidden="true">→</span>
+                </Link>
+                <Link
+                  className="ed-link-underlined"
+                  href={`/videos#${cdaWaterfrontVideo.slug}`}
+                >
+                  Watch &amp; Read Scene Transcript <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

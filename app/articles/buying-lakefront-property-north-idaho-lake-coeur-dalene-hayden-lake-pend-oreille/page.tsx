@@ -36,8 +36,16 @@ description: "Lake Coeur d'Alene, Hayden Lake, and Lake Pend Oreille compared on
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-22T00:00:00-07:00',
+modifiedTime: '2026-12-08T23:45:00-08:00',
 authors: ['Shirin Abplanalp'],
-    images: ['https://www.realestatewithshirin.com/images/shirin-headshot-professional.png'],
+    images: [
+      {
+        url: 'https://www.realestatewithshirin.com/images/share/riverfront-63908f347f.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'North Idaho lakefront homes and docks reflected in calm water beneath pine hills',
+      },
+    ],
   },
 }
 const faqs = [
@@ -90,14 +98,14 @@ const articleSchema = {
   description: "Lakefront property on Lake Coeur d'Alene, Hayden Lake, and Lake Pend Oreille compared on frontage pricing, dock and encroachment permits, water and septic, and seasonal lake levels, using only figures already published on this site plus primary Idaho sources.",
   image: {
     '@type': 'ImageObject',
-    url: 'https://www.realestatewithshirin.com/images/shirin-headshot-professional.png',
-    width: 1122,
-    height: 1402,
+    url: 'https://www.realestatewithshirin.com/images/share/riverfront-63908f347f.jpg',
+    width: 1200,
+    height: 630,
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-10-22T00:00:00-07:00',
-  dateModified: '2026-11-13T00:00:00-08:00',
+  dateModified: '2026-12-08T23:45:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -586,6 +594,12 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Idaho Real Estate</p>
 <p className="font-dm-sans text-xs text-[#66605A] mt-1">Neighborhoods and market overview</p>
 </a>
+</div>
+<div className="border-t border-[#E8DDD0] pt-4">
+<Link href="/videos#coeur-dalene-waterfront-floating-boardwalk-marina-tour" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Downtown CdA Waterfront &amp; Floating Boardwalk Video Walk</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">27-second shoreline walk across the 362-slip Boardwalk Marina &amp; seaplane dock</p>
+</Link>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/hayden-idaho" className="block group">
