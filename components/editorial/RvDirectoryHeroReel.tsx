@@ -29,7 +29,7 @@ export const RV_HERO_REEL_SLIDES: readonly RvHeroReelSlide[] = [
     num: '01',
     src: '/images/hayden-rv-fit-test/11033-armonia-charcoal-26ft-rv-shop-shirin.webp',
     alt: 'Shirin Abplanalp standing in daylight at the 12-foot high-lift doorway of 11033 N. Armonia Way in Hayden, Idaho with a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked completely inside',
-    specPill: '12’ 0" High-Lift Door · 26’ 5" Heated Bay',
+    specPill: 'Hayden · 26’ 5" Heated Bay',
     shortLabel: 'Hayden 26’5" Shop',
     homeTitle: '11033 N. Armonia Way · Hayden',
     priceAndMls: '$1,440,000 · MLS #26-11002',
@@ -45,7 +45,7 @@ export const RV_HERO_REEL_SLIDES: readonly RvHeroReelSlide[] = [
     num: '02',
     src: '/images/atlas-trossicks-fit-test/11530-woolridge-atlas-trossicks-mountain-modern-exterior.webp',
     alt: 'Mountain-modern Olympia A single-level home at 11530 N. Woolridge Way in Rathdrum, Idaho showcasing its 13 ft 11 in tall pull-through RV Super-Bay door and straight concrete driveway approach',
-    specPill: '44’ 2" Pull-Through · 13’ 11" RV Door',
+    specPill: 'Rathdrum · 44’ 2" Super-Bay',
     shortLabel: 'Rathdrum 44’2" Super-Bay',
     homeTitle: '11530 N. Woolridge Way · Rathdrum',
     priceAndMls: '$756,500 · MLS #26-5259',
@@ -61,7 +61,7 @@ export const RV_HERO_REEL_SLIDES: readonly RvHeroReelSlide[] = [
     num: '03',
     src: '/images/dickens-barndo-fit-test/25817-dickens-shirin-14ft-rv-door-sprinter-fit-test.webp',
     alt: 'Shirin Abplanalp at the 14 ft by 14 ft and 10 ft by 14 ft insulated overhead RV shop doors at 25817 N. Dickens Rd with a 24 ft 2 in Sprinter 170 EXT parked inside',
-    specPill: '14’ × 14’ + 10’ × 14’ Overhead Doors',
+    specPill: '14’ × 14’ + 10’ × 14’ Doors',
     shortLabel: '14×14 + 10×14 Shop Doors',
     homeTitle: '25817 N. Dickens Rd · Dual-Door Fit Test',
     priceAndMls: '$998,000 · MLS #26-10504',
@@ -77,7 +77,7 @@ export const RV_HERO_REEL_SLIDES: readonly RvHeroReelSlide[] = [
     num: '04',
     src: '/images/hayden-rv-fit-test/11059-armonia-way-hayden-sprinter-curb-appeal.webp',
     alt: '24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked at 11059 N. Armonia Way in Hayden, Idaho with the matching 35-foot-deep heated detached RV shop and side-yard RV gate behind it',
-    specPill: '35’ 0" × 21’ 0" Mini-Split Heated Shop',
+    specPill: 'Hayden · 35’ 0" Heated Shop',
     shortLabel: 'Hayden 35’0" Heated Shop',
     homeTitle: '11059 N. Armonia Way · Hayden',
     priceAndMls: '$1,460,000 · MLS #26-9005',
@@ -93,7 +93,7 @@ export const RV_HERO_REEL_SLIDES: readonly RvHeroReelSlide[] = [
     num: '05',
     src: '/images/dickens-barndo-fit-test/25817-dickens-sprinter-inside-2300sqft-heated-shop.webp',
     alt: '24 ft 2 in high-roof Mercedes-Benz Sprinter 170 EXT parked diagonally inside the 2,300+ sq ft heated RV shop at 25817 N. Dickens Rd in Northern Kootenai County beneath high-lift door tracks and Modine gas heater',
-    specPill: '2,300+ Sq Ft Heated Shop · 5.08 Acres',
+    specPill: '5.08 Acres · 2,300+ Sq Ft Shop',
     shortLabel: '5-Ac Barndo 2,300 Sq Ft',
     homeTitle: '25817 N. Dickens Rd · Bunco Ranch',
     priceAndMls: '$998,000 · MLS #26-10504',
@@ -385,11 +385,11 @@ export default function RvDirectoryHeroReel() {
         </div>
 
         {/* Left Editorial Headline Overlay Column */}
-        <div className="relative z-30 w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-7 lg:py-14 pointer-events-none">
-          <div className="lg:max-w-[500px] xl:max-w-[540px] pointer-events-auto">
+        <div className="relative z-30 w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-8 lg:py-16 pointer-events-none">
+          <div className="lg:max-w-[470px] xl:max-w-[500px] pointer-events-auto">
             <nav
-              className="text-[11px] uppercase tracking-[0.16em] font-dm-sans flex flex-wrap items-center gap-2 mb-3"
-              style={{ color: 'rgba(250, 247, 241, 0.76)' }}
+              className="text-[11px] uppercase tracking-[0.16em] font-dm-sans flex flex-wrap items-center gap-2 mb-4"
+              style={{ color: 'rgba(250, 247, 241, 0.72)' }}
               aria-label="Breadcrumb"
             >
               <Link href="/" className="hover:text-[#E2B872] transition-colors">
@@ -400,25 +400,18 @@ export default function RvDirectoryHeroReel() {
                 Buyers
               </Link>
               <span aria-hidden="true">·</span>
-              <span style={{ color: '#FAF7F1' }}>Verified RV Garage &amp; Shop Directory</span>
+              <span style={{ color: '#FAF7F1' }}>RV Garage &amp; Shop Directory</span>
             </nav>
-
-            <p
-              className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.18em] mb-2.5"
-              style={{ color: '#E2B872' }}
-            >
-              On-Site Tape-Measured Clearances · 24’ 2&quot; Sprinter Fit-Tested
-            </p>
 
             <h1
               id="rv-directory-hero-title"
-              className="font-cormorant text-4xl sm:text-5xl xl:text-[58px] leading-[1.03] font-medium mb-4"
+              className="font-cormorant text-4xl sm:text-5xl xl:text-[58px] leading-[1.04] font-medium mb-4"
               style={{
                 color: '#FAF7F1',
                 textShadow: '0 2px 24px rgba(10, 18, 14, 0.45)',
               }}
             >
-              North Idaho Verified{' '}
+              North Idaho{' '}
               <em style={{ fontStyle: 'italic', color: '#E2B872', paddingRight: '0.06em' }}>
                 RV Garage &amp; Shop
               </em>{' '}
@@ -426,12 +419,11 @@ export default function RvDirectoryHeroReel() {
             </h1>
 
             <p
-              className="text-sm md:text-[15.5px] font-dm-sans max-w-lg leading-relaxed mb-6"
-              style={{ color: 'rgba(250, 247, 241, 0.9)' }}
+              className="text-sm md:text-[15.5px] font-dm-sans max-w-md leading-relaxed mb-7"
+              style={{ color: 'rgba(250, 247, 241, 0.88)' }}
             >
-              Real drywall-to-door tape measurements, 12-ft vs. 14-ft clear door heights, and 1080p
-              60fps fit-test tours on active RV-shop homes — plus where to hunt across 6 North Idaho
-              towns.
+              Tape-measured door heights, real interior depths, and 1080p 60fps fit-test tours on
+              active North Idaho RV-shop homes.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">
@@ -451,7 +443,7 @@ export default function RvDirectoryHeroReel() {
                 }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] hover:border-[#E2B872] transition-colors backdrop-blur-sm"
               >
-                Get Custom RV-Bay Alerts <span aria-hidden="true">→</span>
+                Get RV-Bay Alerts <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
@@ -490,7 +482,7 @@ export default function RvDirectoryHeroReel() {
               style={{ color: '#E2B872' }}
               className="font-dm-sans text-xs font-semibold hover:underline shrink-0"
             >
-              Inspect Full Tape-Measure Specs &amp; Video ↓
+              View Details ↓
             </a>
           </div>
 

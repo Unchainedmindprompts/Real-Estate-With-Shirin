@@ -378,7 +378,7 @@ export default function RvGarageDirectoryPage() {
       {/* 1-Row Rig Picker + Measured Homes + 6-Town Grid */}
       <section
         id="directory-filter-deck"
-        className="scroll-mt-24 bg-[#F0E9DC] py-10 md:py-12 border-b border-[#E2D8C6]"
+        className="scroll-mt-24 bg-[#F4EFE6] py-12 md:py-16 border-b border-[#E5DCCB]"
       >
         <div className="max-w-6xl mx-auto px-6">
           <RvGarageDirectoryClient
@@ -394,9 +394,9 @@ export default function RvGarageDirectoryPage() {
           <HandPickedListCard
             variant="rv-shop"
             sourcePath="/rv-garage-directory"
-            eyebrowOverride="CUSTOM MLS REMARKS ALERT · ON-SITE TAPE-MEASURE VERIFICATION"
+            eyebrowOverride="CUSTOM RV-BAY & SHOP SHORTLIST"
             headlineOverride="Want newly listed RV-bay homes sent to you as soon as I measure them?"
-            subheadOverride="Public portals miss unmarked RV garages and quote exterior slab footprints instead of usable interior depth. Tap your rig specs below — Shirin will personally pull active Coeur d’Alene MLS remark matches, protect your Visit #1 builder registration, and verify real door and bay dimensions on video."
+            subheadOverride="Select your rig requirements below and Shirin will send matching Coeur d’Alene MLS homes and verify real door and bay dimensions on video."
           />
 
           {/* Connected Deep-Dive Series Strip */}
