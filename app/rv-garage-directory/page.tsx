@@ -372,85 +372,8 @@ export default function RvGarageDirectoryPage() {
         }}
       />
 
-      {/* Magazine Split Field-Test Hero (Zero Crop, Zero Fog Scrim) */}
-      <section
-        className="w-full bg-[#14231B] pt-[88px] border-b border-white/10"
-        aria-labelledby="rv-directory-hero-title"
-      >
-        <div className="max-w-6xl mx-auto px-6 py-8 md:py-11">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-            {/* Left Column: Breadcrumb, Headline, Intro & Quick Jump Actions */}
-            <div className="lg:col-span-6">
-              <nav
-                className="text-[11px] uppercase tracking-[0.16em] font-dm-sans flex flex-wrap items-center gap-2 mb-3.5"
-                style={{ color: 'rgba(250, 247, 241, 0.76)' }}
-                aria-label="Breadcrumb"
-              >
-                <Link href="/" className="hover:text-[#E2B872] transition-colors">
-                  Home
-                </Link>
-                <span aria-hidden="true">·</span>
-                <Link href="/buyers" className="hover:text-[#E2B872] transition-colors">
-                  Buyers
-                </Link>
-                <span aria-hidden="true">·</span>
-                <span style={{ color: '#FAF7F1' }}>Verified RV Garage &amp; Shop Directory</span>
-              </nav>
-
-              <p
-                className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.18em] mb-2.5"
-                style={{ color: '#E2B872' }}
-              >
-                On-Site Tape-Measured Clearances · 24’ 2&quot; Sprinter Fit-Tested
-              </p>
-
-              <h1
-                id="rv-directory-hero-title"
-                className="font-cormorant text-4xl sm:text-5xl lg:text-[54px] leading-[1.05] font-medium mb-4"
-                style={{ color: '#FAF7F1' }}
-              >
-                North Idaho Verified{' '}
-                <em style={{ fontStyle: 'italic', color: '#E2B872', paddingRight: '0.06em' }}>
-                  RV Garage &amp; Shop
-                </em>{' '}
-                Directory
-              </h1>
-
-              <p
-                className="text-sm md:text-base font-dm-sans max-w-xl leading-relaxed mb-6"
-                style={{ color: 'rgba(250, 247, 241, 0.88)' }}
-              >
-                Real drywall-to-door tape measurements, 12-ft vs. 14-ft clear door heights, and
-                1080p 60fps fit-test tours on active RV-shop homes — plus where to hunt across 6
-                North Idaho towns.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#directory-filter-deck"
-                  style={{ backgroundColor: '#E2B872', color: '#14231B' }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] hover:opacity-95 transition-opacity"
-                >
-                  Filter by Rig Size <span aria-hidden="true">↓</span>
-                </a>
-                <a
-                  href="#rv-alert-signup"
-                  style={{
-                    color: '#FAF7F1',
-                    borderColor: 'rgba(250, 247, 241, 0.32)',
-                  }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] hover:border-[#E2B872] transition-colors"
-                >
-                  Get Custom RV-Bay Alerts <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: 5-Scene 8-Second Auto-Gliding Cinema Showcase (Zero Fog) */}
-            <RvDirectoryHeroReel />
-          </div>
-        </div>
-      </section>
+      {/* Full-Bleed Widescreen 4.5s Cinema Showcase Hero (Zero Fog Over Shirin) */}
+      <RvDirectoryHeroReel />
 
       {/* 1-Row Rig Picker + Measured Homes + 6-Town Grid */}
       <section
