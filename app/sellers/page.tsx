@@ -112,7 +112,7 @@ export default function SellersPage() {
                 Before the sign <em>goes up.</em>
               </h1>
               <p className="ed-hero-lead">
-                Closed-sale pricing discipline, editorial 4K presentation, and out-of-state reach — built to command attention in week one and protect your net proceeds through closing.
+                Closed-sale pricing discipline, editorial 4K presentation, and local-to-national reach — built to command attention in week one and protect your net proceeds through closing.
               </p>
               <div className="ed-photo-hero-actions">
                 <a className="ed-btn-brass" href="#valuation">
@@ -235,7 +235,7 @@ export default function SellersPage() {
           <div className="ed-scroll-window-head">
             <p className="ed-eyebrow ed-eyebrow-light">First Impressions Online</p>
             <h2 id="sellers-window-title">
-              Win the buyer <em>before they book a flight.</em>
+              Win the buyer <em>before they book a showing.</em>
             </h2>
           </div>
 
@@ -258,7 +258,7 @@ export default function SellersPage() {
               <span className="ed-monumental-bar" aria-hidden="true" />
               <p className="ed-monumental-label">Architectural &amp; Twilight</p>
               <p className="ed-monumental-copy">
-                Crisp natural-light photography, shop/acreage dimensions, and remote video tours tailored for discerning buyers.
+                Crisp natural-light photography, shop and lot dimensions, and clear flow built to top every weekend showing shortlist.
               </p>
             </div>
 
@@ -267,9 +267,9 @@ export default function SellersPage() {
                 BHHS <span>Reach</span>
               </p>
               <span className="ed-monumental-bar" aria-hidden="true" />
-              <p className="ed-monumental-label">WA · CA · OR · AZ Relocation</p>
+              <p className="ed-monumental-label">Local · Spokane · National</p>
               <p className="ed-monumental-copy">
-                Backed by Berkshire Hathaway HomeServices Jacklin Real Estate’s regional Pacific Northwest and national network.
+                Reaching Kootenai &amp; Bonner County move-up buyers, Spokane commuters, and national Berkshire Hathaway HomeServices buyers together.
               </p>
             </div>
           </div>

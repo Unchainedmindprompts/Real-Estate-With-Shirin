@@ -803,16 +803,16 @@ Buying in Kootenai or Bonner County involves variables that rarely show up in po
 
   '/sellers': {
     title: `Selling Your Home in North Idaho | Seller Strategy | ${BRAND_NAME}`,
-    description: `Sell your North Idaho home with closed-sale pricing accuracy, 4K editorial presentation, out-of-state buyer reach, and steady negotiation with ${AGENT_NAME}.`,
+    description: `Sell your North Idaho home with closed-sale pricing accuracy, 4K editorial presentation, local-to-national buyer reach, and steady negotiation with ${AGENT_NAME}.`,
     body: `# Selling Your Home in North Idaho — Strategy Before the Sign Goes Up
 
-Overpriced listings sit in today's balanced North Idaho market, and stale days-on-market cost sellers far more than pricing accurately on day one. ${AGENT_NAME} pairs street-level comparative market analysis with ${BROKERAGE_NAME}’s regional and national reach.
+Overpriced listings sit in today's balanced North Idaho market, and stale days-on-market cost sellers far more than pricing accurately on day one. ${AGENT_NAME} pairs street-level comparative market analysis with ${BROKERAGE_NAME}’s local, Spokane-metro, and national reach.
 
 ## Four Pillars of Shirin’s Listing Process
 
 1. **Pricing From Closed Comps:** Honest valuation grounded in recent Kootenai and Bonner County closed sales, active neighborhood competition, and absorption rates — never inflated list-price promises.
 2. **High-ROI Preparation & 4K Media:** Room-by-room walkthrough separating projects that actually pay back from unnecessary expense, followed by 4K architectural, twilight, and aerial media.
-3. **Out-of-State Buyer Positioning:** Presenting your home clearly for qualified buyers relocating from Washington, California, Oregon, Arizona, and across the country, including remote video-tour readiness.
+3. **Local, Spokane & National Buyer Positioning:** Commanding the weekend showing shortlist for Kootenai and Bonner County move-up/downsizing buyers, Spokane commuters, and national relocation buyers alike.
 4. **Inspection & Closing Execution:** Protecting your net proceeds through offer comparison, buyer inspection requests, radon/septic negotiations, appraisal, and Idaho RE-21 contract deadlines.
 
 ## Request a Local Home Valuation

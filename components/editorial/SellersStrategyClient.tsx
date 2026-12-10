@@ -29,13 +29,13 @@ const STRATEGIES = {
   },
   reach: {
     num: '03 · Exposure',
-    label: 'Out-of-State Reach',
-    title: 'Reaching the out-of-state buyer pool.',
-    desc: 'A major share of North Idaho demand comes from Washington, California, Oregon, and Arizona. Your listing needs to command attention online before a buyer ever books a flight to Spokane.',
+    label: 'Local & National Reach',
+    title: 'Reaching local move-up buyers, Spokane commuters & national relocators.',
+    desc: 'Whether your strongest buyer already lives ten minutes away in Kootenai County, commutes across the state line from Spokane, or is relocating from out of state, your listing has to win their shortlist online before they ever book a showing.',
     points: [
-      'Backed by Berkshire Hathaway HomeServices Jacklin Real Estate’s regional & national network',
-      'Positioned for relocation buyers searching online across CdA, Post Falls, Hayden & Sandpoint',
-      'Remote video walkthrough readiness for serious out-of-state buyers',
+      'Targeted exposure to local Kootenai & Bonner County move-up, shop, and downsizing buyers',
+      'Cross-border Spokane metro reach plus national Berkshire Hathaway HomeServices syndication',
+      'Seamless private showing coordination paired with 4K video tours for out-of-area buyers',
     ],
   },
   closing: {

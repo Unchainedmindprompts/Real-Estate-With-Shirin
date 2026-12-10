@@ -113,7 +113,7 @@ export default function BuyersPage() {
                 Find your place <em>in North Idaho.</em>
               </h1>
               <p className="ed-hero-lead">
-                From your first Tuesday-morning lifestyle question to closing day — honest neighborhood reads, unedited video walkthroughs, and steady local advocacy.
+                From your first Tuesday-morning lifestyle question to closing day — honest neighborhood reads, private on-the-ground showings, and steady local advocacy.
               </p>
               <div className="ed-photo-hero-actions">
                 <Link className="ed-btn-brass" href="/contact">
@@ -150,13 +150,13 @@ export default function BuyersPage() {
                 <div className="ed-human-copy">
                   <p className="ed-eyebrow">Working Together</p>
                   <h2 id="process-title">
-                    Look past the listing photos <em>before you fly in.</em>
+                    Look past the listing photos <em>before you make a move.</em>
                   </h2>
                   <p>
                     Listing photos never tell you how steep a driveway feels in January, whether an HOA quietly bans a detached shop, or why two streets a mile apart sit in completely different snow and commute zones.
                   </p>
                   <p>
-                    Because my own family relocated to Post Falls, we start with how you actually live day to day — then verify every measurement, well log, builder addendum, and street sightline on the ground for you.
+                    Whether you already live ten minutes away in Kootenai County or you’re relocating here like my own family did, we start with how you actually live day to day — then verify every measurement, well log, builder addendum, and street sightline on the ground.
                   </p>
                   <div className="ed-human-sig-row">
                     <span className="ed-human-sig" aria-hidden="true">Shirin</span>
@@ -178,7 +178,7 @@ export default function BuyersPage() {
                   <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>01</span>
                   <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Lifestyle Conversation</h3>
                   <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
-                    Routine, snow comfort, airport distance, and budget mapped out before pulling a single MLS sheet.
+                    Routine, commute, shop or single-level needs, and budget mapped out before pulling a single MLS sheet.
                   </p>
                 </article>
                 <article className="ed-process-step">
@@ -190,9 +190,9 @@ export default function BuyersPage() {
                 </article>
                 <article className="ed-process-step">
                   <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>03</span>
-                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Unedited Video Tours</h3>
+                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>On-the-Ground &amp; Video Tours</h3>
                   <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
-                    Real-time FaceTime and 4K walkthroughs showing road noise, neighbor sightlines, and winter sun angles.
+                    Private local showings on your schedule — plus unedited FaceTime and 4K tours whenever you’re out of town.
                   </p>
                 </article>
                 <article className="ed-process-step">
@@ -244,12 +244,12 @@ export default function BuyersPage() {
 
             <div className="ed-monumental-stat">
               <p className="ed-monumental-value">
-                35<span>–45m</span>
+                1.4<span>–2.6m</span>
               </p>
               <span className="ed-monumental-bar" aria-hidden="true" />
-              <p className="ed-monumental-label">Spokane Airport (GEG) via I-90</p>
+              <p className="ed-monumental-label">Months of Local Supply</p>
               <p className="ed-monumental-copy">
-                Direct interstate access from Post Falls and Coeur d’Alene makes out-of-state visits and remote work travel effortless year-round.
+                Negotiating leverage shifts town by town — Post Falls moves tighter near ~1.4 months of supply while Coeur d’Alene offers ~2.6 months.
               </p>
             </div>
 
