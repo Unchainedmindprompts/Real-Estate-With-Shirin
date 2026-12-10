@@ -774,13 +774,114 @@
 .ed-compare-col.is-peer { border-top: 3px solid var(--copper); }
 .ed-compare-row { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline); font-size: 14px; }
 
-/* 4-Step Process, Fit Finder, Seller Strategy & Valuation */
-.ed-process-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin-top: 44px; }
-.ed-process-step { position: relative; padding: 38px 28px 40px; border-right: 1px solid var(--hairline); background: var(--alabaster); transition: background 0.25s; }
-.ed-process-step::before { content: ''; position: absolute; left: 0; top: 0; width: 0; height: 3px; background: var(--copper); transition: width 0.28s ease; }
-.ed-process-step:last-child { border-right: 0; }
-.ed-process-step:hover { background: var(--alabaster-card); }
-.ed-process-step:hover::before { width: 100%; }
+/* 4-Step High-Contrast Architectural Monolith Cards, Fit Finder, Seller Strategy & Valuation */
+.ed-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 48px;
+}
+.ed-process-step {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px 36px;
+  background: linear-gradient(155deg, #1E2528 0%, #14191B 100%);
+  color: #FAF7F2;
+  border: 1px solid rgba(250, 247, 242, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 247, 242, 0.14),
+    0 22px 44px -20px rgba(10, 14, 16, 0.42);
+  transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+}
+.ed-process-step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--copper) 0%, var(--bronze-light) 100%);
+  transition: width 0.36s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.ed-process-step::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 65% at 92% 8%, rgba(197, 162, 115, 0.16) 0%, transparent 62%),
+    linear-gradient(125deg, rgba(250, 247, 242, 0.05) 0%, transparent 46%);
+  opacity: 0.72;
+  transition: opacity 0.32s ease;
+}
+.ed-process-step:hover {
+  transform: translateY(-5px);
+  border-color: rgba(214, 179, 132, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 247, 242, 0.22),
+    0 30px 56px -20px rgba(10, 14, 16, 0.54);
+}
+.ed-process-step:hover::before {
+  width: 100%;
+}
+.ed-process-step:hover::after {
+  opacity: 1;
+}
+.ed-process-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.ed-process-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bronze-light);
+  padding-top: 6px;
+}
+.ed-process-num {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: rgba(214, 179, 132, 0.32);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.ed-process-step:hover .ed-process-num {
+  color: var(--bronze-light);
+  transform: translateX(-2px);
+}
+.ed-process-step h3 {
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  color: #FAF7F2;
+}
+.ed-process-rule {
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: rgba(214, 179, 132, 0.42);
+  margin: 14px 0;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.ed-process-step:hover .ed-process-rule {
+  width: 54px;
+  background: var(--copper);
+}
+.ed-process-step p {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: rgba(250, 247, 242, 0.8);
+}
 
 .ed-fit-layout { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 52px; align-items: start; }
 .ed-fit-chip {
@@ -864,7 +965,7 @@
 @media (max-width: 720px) {
   .ed-container { width: calc(100% - 32px); }
   .ed-articles-grid, .ed-stat-bar, .ed-budget-tabs, .ed-process-grid, .ed-strategy-tabs, .ed-form-grid, .ed-expand-rail { grid-template-columns: 1fr; }
-  .ed-process-step, .ed-stat-cell, .ed-budget-tab { border-right: 0; border-bottom: 1px solid var(--hairline); }
+  .ed-stat-cell, .ed-budget-tab { border-right: 0; border-bottom: 1px solid var(--hairline); }
   .ed-forest-hero { padding: 118px 0 60px; }
   .ed-photo-hero, .ed-photo-hero.is-curtain { min-height: 520px; padding: 124px 0 60px; }
   .ed-photo-hero-scrim {

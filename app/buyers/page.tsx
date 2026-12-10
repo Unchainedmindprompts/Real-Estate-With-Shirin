@@ -175,30 +175,46 @@ export default function BuyersPage() {
 
               <div className="ed-process-grid" style={{ marginTop: 'clamp(56px, 6vw, 84px)' }}>
                 <article className="ed-process-step">
-                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>01</span>
-                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Lifestyle Conversation</h3>
-                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                  <div className="ed-process-top">
+                    <span className="ed-process-kicker">Step One</span>
+                    <span className="ed-process-num" aria-hidden="true">01</span>
+                  </div>
+                  <h3>Lifestyle Conversation</h3>
+                  <span className="ed-process-rule" aria-hidden="true" />
+                  <p>
                     Routine, commute, shop or single-level needs, and budget mapped out before pulling a single MLS sheet.
                   </p>
                 </article>
                 <article className="ed-process-step">
-                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>02</span>
-                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Street-Level Shortlist</h3>
-                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                  <div className="ed-process-top">
+                    <span className="ed-process-kicker">Step Two</span>
+                    <span className="ed-process-num" aria-hidden="true">02</span>
+                  </div>
+                  <h3>Street-Level Shortlist</h3>
+                  <span className="ed-process-rule" aria-hidden="true" />
+                  <p>
                     Curated homes and builder pockets filtered for real garage clearances, CC&amp;Rs, and closed comps.
                   </p>
                 </article>
                 <article className="ed-process-step">
-                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>03</span>
-                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>On-the-Ground &amp; Video Tours</h3>
-                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                  <div className="ed-process-top">
+                    <span className="ed-process-kicker">Step Three</span>
+                    <span className="ed-process-num" aria-hidden="true">03</span>
+                  </div>
+                  <h3>On-the-Ground &amp; Video Tours</h3>
+                  <span className="ed-process-rule" aria-hidden="true" />
+                  <p>
                     Private local showings on your schedule — plus unedited FaceTime and 4K tours whenever you’re out of town.
                   </p>
                 </article>
                 <article className="ed-process-step">
-                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>04</span>
-                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Offer to Keys</h3>
-                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                  <div className="ed-process-top">
+                    <span className="ed-process-kicker">Step Four</span>
+                    <span className="ed-process-num" aria-hidden="true">04</span>
+                  </div>
+                  <h3>Offer to Keys</h3>
+                  <span className="ed-process-rule" aria-hidden="true" />
+                  <p>
                     Idaho RE-21 contract strategy, radon/well/septic inspections, and builder walk-through protection.
                   </p>
                 </article>

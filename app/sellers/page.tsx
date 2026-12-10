@@ -187,30 +187,46 @@ export default function SellersPage() {
 
               <div className="ed-process-grid" style={{ marginTop: 'clamp(56px, 6vw, 84px)' }}>
                 <article className="ed-process-step">
-                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>01</span>
-                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Honest Market Analysis</h3>
-                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                  <div className="ed-process-top">
+                    <span className="ed-process-kicker">Step One</span>
+                    <span className="ed-process-num" aria-hidden="true">01</span>
+                  </div>
+                  <h3>Honest Market Analysis</h3>
+                  <span className="ed-process-rule" aria-hidden="true" />
+                  <p>
                     Accurate pricing built from closed neighborhood comps and active competition — never an inflated promise.
                   </p>
                 </article>
                 <article className="ed-process-step">
-                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>02</span>
-                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>High-ROI Prep Plan</h3>
-                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                  <div className="ed-process-top">
+                    <span className="ed-process-kicker">Step Two</span>
+                    <span className="ed-process-num" aria-hidden="true">02</span>
+                  </div>
+                  <h3>High-ROI Prep Plan</h3>
+                  <span className="ed-process-rule" aria-hidden="true" />
+                  <p>
                     A prioritized room-by-room walkthrough focused strictly on updates that move buyer perception and price.
                   </p>
                 </article>
                 <article className="ed-process-step">
-                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>03</span>
-                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>4K Editorial Launch</h3>
-                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                  <div className="ed-process-top">
+                    <span className="ed-process-kicker">Step Three</span>
+                    <span className="ed-process-num" aria-hidden="true">03</span>
+                  </div>
+                  <h3>4K Editorial Launch</h3>
+                  <span className="ed-process-rule" aria-hidden="true" />
+                  <p>
                     Studio-graded photography, twilight/aerial media, and targeted exposure across local and relocating buyer pools.
                   </p>
                 </article>
                 <article className="ed-process-step">
-                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>04</span>
-                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Negotiation &amp; Close</h3>
-                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                  <div className="ed-process-top">
+                    <span className="ed-process-kicker">Step Four</span>
+                    <span className="ed-process-num" aria-hidden="true">04</span>
+                  </div>
+                  <h3>Negotiation &amp; Close</h3>
+                  <span className="ed-process-rule" aria-hidden="true" />
+                  <p>
                     Calm, fact-based protection of your net proceeds through inspections, appraisal, and Idaho RE-21 deadlines.
                   </p>
                 </article>
