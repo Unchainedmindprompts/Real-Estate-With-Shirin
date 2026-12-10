@@ -1109,3 +1109,478 @@
   .ed-nc-specs div { flex-direction: column; gap: 2px; }
   .ed-nc-specs dd { text-align: left; }
 }
+
+/* ============================================================================
+   Flagship Directory Showroom Primitives (RV Garage & New Construction)
+   ============================================================================ */
+
+/* Pinned Cinema Reel Curtain + Gliding Warm Limestone Sheet */
+.ed-reel-curtain-pair {
+  position: relative;
+  isolation: isolate;
+}
+.ed-reel-sheet {
+  position: relative;
+  z-index: 2;
+  background: var(--alabaster);
+  box-shadow: 0 -32px 76px rgba(8, 12, 14, 0.36);
+}
+@media (min-width: 1024px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+  .ed-reel-curtain-pair > .ed-reel-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .ed-reel-curtain-pair:has(:focus-visible) > .ed-reel-sticky {
+    position: relative;
+  }
+}
+
+/* Sculpted Charcoal-Slate & Brass Command Bar */
+.ed-command-bar {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, #1D2428 0%, #13181A 100%);
+  color: #FAF7F2;
+  padding: clamp(22px, 2.6vw, 32px);
+  border: 1px solid rgba(250, 247, 242, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 247, 242, 0.16),
+    0 26px 56px -22px rgba(10, 14, 16, 0.5);
+}
+.ed-command-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--copper) 0%, var(--bronze-light) 52%, rgba(214, 179, 132, 0.18) 100%);
+}
+.ed-command-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.ed-command-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bronze-light);
+}
+.ed-command-reset {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bronze-light);
+  border-bottom: 1px solid var(--copper);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ed-command-reset:hover {
+  color: #FAF7F2;
+  border-bottom-color: #FAF7F2;
+}
+.ed-cmd-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 10px;
+}
+.ed-cmd-tab {
+  position: relative;
+  text-align: left;
+  padding: 13px 16px;
+  background: rgba(250, 247, 242, 0.035);
+  border: 1px solid rgba(250, 247, 242, 0.13);
+  color: rgba(250, 247, 242, 0.86);
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+}
+.ed-cmd-tab:hover {
+  background: rgba(250, 247, 242, 0.07);
+  border-color: rgba(214, 179, 132, 0.45);
+}
+.ed-cmd-tab[data-active='true'] {
+  background: rgba(197, 162, 115, 0.14);
+  border-color: var(--bronze-light);
+  box-shadow: inset 0 3px 0 var(--copper);
+}
+.ed-cmd-tab-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #FAF7F2;
+}
+.ed-cmd-tab-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: rgba(250, 247, 242, 0.64);
+}
+.ed-cmd-tab[data-active='true'] .ed-cmd-tab-sub {
+  color: var(--bronze-light);
+}
+.ed-cmd-town-row {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(250, 247, 242, 0.11);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.ed-cmd-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ed-cmd-pill {
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid rgba(250, 247, 242, 0.18);
+  color: rgba(250, 247, 242, 0.82);
+  background: transparent;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.ed-cmd-pill:hover {
+  border-color: var(--bronze-light);
+  color: #FAF7F2;
+}
+.ed-cmd-pill[data-active='true'] {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: #13181A;
+}
+
+/* Architectural Showroom Property Card */
+.ed-showroom-card {
+  position: relative;
+  background: var(--alabaster-card);
+  border: 1px solid rgba(30, 36, 38, 0.15);
+  box-shadow: 0 24px 54px -26px rgba(12, 16, 18, 0.26);
+  overflow: hidden;
+}
+.ed-showroom-crown {
+  position: relative;
+  background: linear-gradient(145deg, #1C2327 0%, #13181A 100%);
+  color: #FAF7F2;
+  padding: clamp(24px, 2.8vw, 34px) clamp(24px, 3vw, 38px);
+  border-top: 3px solid var(--copper);
+}
+.ed-showroom-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.ed-showroom-kicker {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze-light);
+}
+.ed-showroom-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #FAF7F2;
+  background: rgba(250, 247, 242, 0.06);
+  border: 1px solid rgba(214, 179, 132, 0.34);
+}
+.ed-showroom-stamp.is-pending {
+  background: rgba(197, 162, 115, 0.18);
+  border-color: var(--brass);
+  color: var(--bronze-light);
+}
+.ed-showroom-stamp.is-sold {
+  background: rgba(250, 247, 242, 0.05);
+  border-color: rgba(250, 247, 242, 0.24);
+  color: rgba(250, 247, 242, 0.76);
+}
+.ed-showroom-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+}
+.ed-showroom-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 2.9vw, 40px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #FAF7F2;
+}
+.ed-showroom-subtitle {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(250, 247, 242, 0.78);
+  max-width: 64ch;
+}
+.ed-showroom-price-col {
+  text-align: right;
+  flex-shrink: 0;
+}
+.ed-showroom-price {
+  font-family: var(--serif);
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--bronze-light);
+}
+.ed-showroom-mls {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.68);
+}
+
+/* Live Rig Clearance Verdict Ribbon */
+.ed-clearance-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding: 12px clamp(24px, 3vw, 38px);
+  background: #1B2326;
+  border-top: 1px solid rgba(250, 247, 242, 0.09);
+  border-bottom: 1px solid rgba(30, 36, 38, 0.14);
+}
+.ed-clearance-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze-light);
+}
+.ed-clearance-verdict {
+  font-size: 13px;
+  font-weight: 500;
+  color: #FAF7F2;
+}
+
+/* Cinema Photo + Filmstrip + 60fps Video Stage */
+.ed-showroom-stage {
+  padding: clamp(22px, 2.6vw, 34px) clamp(24px, 3vw, 38px);
+  background: var(--alabaster);
+  border-bottom: 1px solid var(--hairline);
+}
+.ed-filmstrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ed-filmstrip-thumb {
+  position: relative;
+  width: 68px;
+  height: 46px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.68;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+}
+.ed-filmstrip-thumb:hover {
+  opacity: 0.95;
+}
+.ed-filmstrip-thumb[data-active='true'] {
+  opacity: 1;
+  border-color: var(--copper);
+  transform: translateY(-1px);
+}
+
+/* 4 Monumental Stat Cells */
+.ed-showroom-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--alabaster-card);
+  border-bottom: 1px solid var(--hairline);
+}
+.ed-showroom-stat-cell {
+  padding: 22px 24px;
+  border-right: 1px solid var(--hairline);
+}
+.ed-showroom-stat-cell:last-child {
+  border-right: 0;
+}
+.ed-showroom-stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.ed-showroom-stat-val {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.5vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  color: var(--pine);
+  margin-top: 6px;
+}
+.ed-showroom-stat-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Slide-Open Engineering / Spec Vault */
+.ed-spec-vault {
+  border: 1px solid var(--hairline);
+  background: var(--alabaster);
+}
+.ed-spec-vault summary {
+  padding: 15px 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pine);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background 0.2s, color 0.2s;
+}
+.ed-spec-vault summary::-webkit-details-marker {
+  display: none;
+}
+.ed-spec-vault summary:hover {
+  background: var(--alabaster-warm);
+}
+.ed-spec-vault[open] summary {
+  background: var(--forest-deep);
+  color: #FAF7F2;
+  border-bottom: 2px solid var(--copper);
+}
+
+/* 3x3 High-Contrast Builder Monolith Grid */
+.ed-builder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.ed-builder-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px 28px 32px;
+  background: linear-gradient(155deg, #1E2528 0%, #13181A 100%);
+  color: #FAF7F2;
+  border: 1px solid rgba(250, 247, 242, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 247, 242, 0.14),
+    0 22px 44px -20px rgba(10, 14, 16, 0.42);
+  transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.ed-builder-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--copper) 0%, var(--bronze-light) 100%);
+  transition: width 0.36s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.ed-builder-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(214, 179, 132, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 247, 242, 0.22),
+    0 30px 56px -20px rgba(10, 14, 16, 0.56);
+}
+.ed-builder-card:hover::before {
+  width: 100%;
+}
+
+/* Photo-Backed Destination Town Cards */
+.ed-town-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.ed-town-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--alabaster-card);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  box-shadow: 0 18px 40px -24px rgba(12, 16, 18, 0.24);
+  transition: transform 0.28s ease, border-color 0.28s ease;
+}
+.ed-town-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--copper);
+}
+.ed-town-photo {
+  position: relative;
+  aspect-ratio: 16 / 9.5;
+  overflow: hidden;
+  background: var(--forest-deep);
+}
+.ed-town-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+.ed-town-card:hover .ed-town-photo img {
+  transform: scale(1.05);
+}
+.ed-town-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 21, 24, 0.1) 0%, rgba(16, 21, 24, 0.22) 48%, rgba(16, 21, 24, 0.84) 100%);
+}
+.ed-town-photo-overlay {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (max-width: 1020px) {
+  .ed-builder-grid, .ed-town-grid { grid-template-columns: repeat(2, 1fr); }
+  .ed-showroom-stats { grid-template-columns: repeat(2, 1fr); }
+  .ed-showroom-stat-cell:nth-child(2) { border-right: 0; }
+  .ed-showroom-stat-cell:nth-child(1),
+  .ed-showroom-stat-cell:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+  .ed-showroom-price-col { text-align: left; }
+}
+@media (max-width: 720px) {
+  .ed-builder-grid, .ed-town-grid, .ed-showroom-stats { grid-template-columns: 1fr; }
+  .ed-showroom-stat-cell { border-right: 0; border-bottom: 1px solid var(--hairline); }
+  .ed-showroom-stat-cell:last-child { border-bottom: 0; }
+}

@@ -166,12 +166,13 @@ export default function HandPickedListCard({
   return (
     <aside
       aria-labelledby={`${uid}-heading`}
-      className="my-10 w-full min-w-0 box-border rounded-sm border-2 border-[#C4842A]/55 bg-[#FAF7F1] shadow-[0_12px_34px_rgba(20,35,27,0.08)] overflow-hidden"
+      style={{ borderTop: '3px solid #A45F4B' }}
+      className="my-10 w-full min-w-0 box-border border border-[#1E2426]/16 bg-[#FAF7F2] shadow-[0_24px_54px_-22px_rgba(12,16,18,0.28)] overflow-hidden"
     >
       {/* Advisor Header Strip */}
-      <div className="bg-[#14231B] px-5 sm:px-7 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3.5">
+      <div className="bg-[#151A1C] px-5 sm:px-7 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3.5">
         <div className="flex items-center gap-3.5 min-w-0">
-          <div className="relative w-14 h-14 rounded-full overflow-hidden shrink-0 border border-[#C4842A]/65 bg-[#1C1A17]">
+          <div className="relative w-14 h-14 overflow-hidden shrink-0 border border-[#C5A273]/55 bg-[#1E2426]">
             <Image
               src="/images/shirin-portrait-2026.png"
               alt="Shirin Abplanalp, licensed REALTOR and SRES at BHHS Jacklin Real Estate"
@@ -181,13 +182,25 @@ export default function HandPickedListCard({
             />
           </div>
           <div className="min-w-0">
-            <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E2B872] truncate">
+            <p
+              style={{ color: '#D6B384' }}
+              className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.18em] truncate"
+            >
               {eyebrowOverride ?? config.eyebrow}
             </p>
-            <p className="font-cormorant text-xl sm:text-[22px] text-[#FAF7F1] font-semibold leading-tight mt-0.5">
-              {AGENT_NAME} <span className="text-[#E2B872] font-normal">· REALTOR®, SRES®</span>
+            <p
+              style={{ color: '#FAF7F2' }}
+              className="font-cormorant text-xl sm:text-[23px] font-normal leading-tight mt-0.5"
+            >
+              {AGENT_NAME}{' '}
+              <span style={{ color: '#D6B384' }} className="font-normal">
+                · REALTOR®, SRES®
+              </span>
             </p>
-            <p className="font-dm-sans text-xs text-[#C4BDB4] truncate">
+            <p
+              style={{ color: 'rgba(250, 247, 242, 0.66)' }}
+              className="font-dm-sans text-xs truncate"
+            >
               {BROKERAGE_SHORT_NAME} · ID {LICENSE_SHORT_LABEL.replace(/^Idaho\s+/i, '')}
             </p>
           </div>
@@ -195,21 +208,22 @@ export default function HandPickedListCard({
 
         <a
           href={PHONE_HREF}
-          className="inline-flex items-center gap-1.5 font-dm-sans text-xs font-semibold text-[#FAF7F1] bg-white/10 hover:bg-white/15 border border-[#E2B872]/45 px-3.5 py-2 rounded-sm transition-colors shrink-0"
+          style={{ color: '#FAF7F2' }}
+          className="inline-flex items-center gap-1.5 font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] bg-white/8 hover:bg-white/14 border border-[#C5A273]/45 px-4 py-2.5 transition-colors shrink-0"
         >
           <span>Call / Text {PHONE_DISPLAY}</span>
         </a>
       </div>
 
       {/* Card Body */}
-      <div className="p-5 sm:p-7">
+      <div className="p-5 sm:p-8">
         <h3
           id={`${uid}-heading`}
-          className="font-cormorant text-2xl sm:text-[31px] text-[#1C1A17] font-semibold leading-[1.14] mb-2.5"
+          className="font-cormorant text-2xl sm:text-[34px] text-[#1E2426] font-normal tracking-[-0.025em] leading-[1.1] mb-2.5"
         >
           {headlineOverride ?? config.headline}
         </h3>
-        <p className="font-dm-sans text-sm sm:text-[15px] text-[#5C5650] leading-relaxed mb-6">
+        <p className="font-dm-sans text-sm sm:text-[15px] text-[#585A56] leading-relaxed mb-6">
           {subheadOverride ?? config.subhead}
         </p>
 
@@ -217,27 +231,34 @@ export default function HandPickedListCard({
           <div
             role="status"
             aria-live="polite"
-            className="p-6 bg-[#14231B] text-[#FAF7F1] rounded-sm border border-[#C4842A]/60"
+            style={{ borderTop: '3px solid #A45F4B' }}
+            className="p-6 bg-[#151A1C] text-[#FAF7F2] border border-[#C5A273]/45"
           >
-            <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#E2B872] mb-2">
+            <p
+              style={{ color: '#D6B384' }}
+              className="font-dm-sans text-xs font-semibold uppercase tracking-[0.16em] mb-2"
+            >
               Personal MLS Pull Queued · Confirmed
             </p>
-            <p className="font-cormorant text-2xl sm:text-3xl font-semibold text-[#FAF7F1] mb-2">
+            <p
+              style={{ color: '#FAF7F2' }}
+              className="font-cormorant text-2xl sm:text-3xl font-normal mb-2"
+            >
               Thank you, {firstName} — Shirin received your criteria.
             </p>
             <p className="font-dm-sans text-sm text-[#D6D0C7] leading-relaxed mb-4">
               Shirin is personally pulling the active Coeur d’Alene MLS sheets (including untagged
               remark matches and current builder addenda) for{' '}
-              <strong className="text-[#FAF7F1]">{corridor}</strong> in the{' '}
-              <strong className="text-[#FAF7F1]">{budget}</strong> range and will email them
-              directly to <strong className="text-[#FAF7F1]">{email.trim()}</strong> within 1
+              <strong className="text-[#FAF7F2]">{corridor}</strong> in the{' '}
+              <strong className="text-[#FAF7F2]">{budget}</strong> range and will email them
+              directly to <strong className="text-[#FAF7F2]">{email.trim()}</strong> within 1
               business day.
             </p>
-            <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs font-dm-sans text-[#9AA3AF]">
+            <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs font-dm-sans text-[#A6ABA9]">
               <span>Confirmation Ref: {reference}</span>
               <span>
                 Urgent showing question? Text{' '}
-                <a href={PHONE_HREF} className="text-[#E2B872] underline">
+                <a href={PHONE_HREF} style={{ color: '#D6B384' }} className="underline">
                   {PHONE_DISPLAY}
                 </a>
               </span>
@@ -298,13 +319,18 @@ export default function HandPickedListCard({
                       aria-pressed={active}
                       onClick={() => toggleChip(chip)}
                       disabled={!ready || status === 'sending'}
-                      className={`font-dm-sans text-xs sm:text-[13px] leading-snug px-3.5 py-2 rounded-sm border text-left transition-colors cursor-pointer ${
+                      style={active ? { color: '#FAF7F2' } : undefined}
+                      className={`font-dm-sans text-xs sm:text-[13px] leading-snug px-3.5 py-2 border text-left transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#14231B] border-[#14231B] text-[#FAF7F1] font-semibold'
-                          : 'bg-white border-[#D8CCB8] text-[#3E3934] hover:border-[#8B5416]'
+                          ? 'bg-[#151A1C] border-[#151A1C] text-[#FAF7F2] font-semibold shadow-[inset_0_2px_0_#A45F4B]'
+                          : 'bg-white border-[#D6CEC0] text-[#1E2426] hover:border-[#A45F4B]'
                       }`}
                     >
-                      <span aria-hidden="true" className="mr-1.5 text-[#C4842A]">
+                      <span
+                        aria-hidden="true"
+                        style={{ color: active ? '#D6B384' : '#A45F4B' }}
+                        className="mr-1.5 font-bold"
+                      >
                         {active ? '✓' : '+'}
                       </span>
                       {chip}
@@ -332,7 +358,7 @@ export default function HandPickedListCard({
                     resetSubmissionKey()
                   }}
                   disabled={!ready || status === 'sending'}
-                  className="w-full min-w-0 bg-white border border-[#D8CCB8] focus:border-[#14231B] focus:outline-none rounded-sm px-3.5 py-2.5 font-dm-sans text-sm text-[#1C1A17]"
+                  className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3.5 py-2.5 font-dm-sans text-sm text-[#1E2426]"
                 >
                   {HAND_PICKED_BUDGETS.map((b) => (
                     <option key={b} value={b}>
@@ -358,7 +384,7 @@ export default function HandPickedListCard({
                     resetSubmissionKey()
                   }}
                   disabled={!ready || status === 'sending'}
-                  className="w-full min-w-0 bg-white border border-[#D8CCB8] focus:border-[#14231B] focus:outline-none rounded-sm px-3.5 py-2.5 font-dm-sans text-sm text-[#1C1A17]"
+                  className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3.5 py-2.5 font-dm-sans text-sm text-[#1E2426]"
                 >
                   {HAND_PICKED_CORRIDORS.map((c) => (
                     <option key={c} value={c}>
@@ -397,7 +423,7 @@ export default function HandPickedListCard({
                       resetSubmissionKey()
                     }}
                     disabled={!ready || status === 'sending'}
-                    className="w-full min-w-0 bg-white border border-[#D8CCB8] focus:border-[#14231B] focus:outline-none rounded-sm px-3 py-2.5 font-dm-sans text-sm text-[#1C1A17] placeholder:text-[#9A9590]"
+                    className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3 py-2.5 font-dm-sans text-sm text-[#1E2426] placeholder:text-[#9A9590]"
                   />
                 </div>
 
@@ -422,7 +448,7 @@ export default function HandPickedListCard({
                       resetSubmissionKey()
                     }}
                     disabled={!ready || status === 'sending'}
-                    className="w-full min-w-0 bg-white border border-[#D8CCB8] focus:border-[#14231B] focus:outline-none rounded-sm px-3 py-2.5 font-dm-sans text-sm text-[#1C1A17] placeholder:text-[#9A9590]"
+                    className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3 py-2.5 font-dm-sans text-sm text-[#1E2426] placeholder:text-[#9A9590]"
                   />
                 </div>
 
@@ -446,7 +472,7 @@ export default function HandPickedListCard({
                       resetSubmissionKey()
                     }}
                     disabled={!ready || status === 'sending'}
-                    className="w-full min-w-0 bg-white border border-[#D8CCB8] focus:border-[#14231B] focus:outline-none rounded-sm px-3 py-2.5 font-dm-sans text-sm text-[#1C1A17] placeholder:text-[#9A9590]"
+                    className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3 py-2.5 font-dm-sans text-sm text-[#1E2426] placeholder:text-[#9A9590]"
                   />
                 </div>
               </div>
@@ -471,7 +497,7 @@ export default function HandPickedListCard({
                     resetSubmissionKey()
                   }}
                   disabled={!ready || status === 'sending'}
-                  className="w-full min-w-0 bg-white border border-[#D8CCB8] focus:border-[#14231B] focus:outline-none rounded-sm px-3 py-2.5 font-dm-sans text-sm text-[#1C1A17] placeholder:text-[#9A9590]"
+                  className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3 py-2.5 font-dm-sans text-sm text-[#1E2426] placeholder:text-[#9A9590]"
                 />
               </div>
             </div>
@@ -490,14 +516,15 @@ export default function HandPickedListCard({
               <button
                 type="submit"
                 disabled={!ready || status === 'sending'}
-                className="inline-flex items-center justify-center bg-[#14231B] hover:bg-[#1E3529] disabled:opacity-60 text-[#FAF7F1] font-dm-sans font-semibold text-xs sm:text-sm uppercase tracking-[0.13em] px-6 py-3.5 rounded-sm transition-colors shrink-0 cursor-pointer"
+                style={{ color: '#FAF7F2' }}
+                className="inline-flex items-center justify-center bg-[#151A1C] hover:bg-[#A45F4B] disabled:opacity-60 font-dm-sans font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] px-7 py-4 transition-colors shrink-0 cursor-pointer"
               >
                 {status === 'sending' ? 'Sending Request…' : 'Email Me the Matching Homes ↗'}
               </button>
-              <p className="font-dm-sans text-xs text-[#66605A] leading-relaxed">
+              <p className="font-dm-sans text-xs text-[#585A56] leading-relaxed">
                 Personally pulled by Shirin within 1 business day — zero robo-calls, zero automated
                 drip spam, and never shared. Prefer email directly?{' '}
-                <a href={`mailto:${EMAIL}`} className="text-[#8B5416] underline">
+                <a href={`mailto:${EMAIL}`} className="text-[#98523E] underline">
                   {EMAIL}
                 </a>
               </p>

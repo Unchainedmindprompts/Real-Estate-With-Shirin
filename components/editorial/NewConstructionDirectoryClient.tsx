@@ -20,6 +20,29 @@ interface NewConstructionDirectoryClientProps {
   townCheatSheets: readonly NewBuildTownCheatSheet[]
 }
 
+const TOWN_PHOTOS: Record<string, { src: string; alt: string }> = {
+  'Post Falls': {
+    src: '/images/community-atlas/post-falls-idaho.webp',
+    alt: 'Post Falls, Idaho new construction corridor and Spokane River backdrop',
+  },
+  Rathdrum: {
+    src: '/images/community-atlas/rathdrum-idaho.webp',
+    alt: 'Rathdrum Prairie open views and mountain backdrop in Kootenai County',
+  },
+  Hayden: {
+    src: '/images/community-atlas/hayden-idaho.webp',
+    alt: 'Hayden, Idaho timbered neighborhoods and custom new construction corridor',
+  },
+  "Coeur d'Alene": {
+    src: '/images/community-atlas/coeur-dalene-idaho.webp',
+    alt: "Lake Coeur d'Alene shoreline and surrounding North Idaho residential hills",
+  },
+  Sandpoint: {
+    src: '/images/community-atlas/sandpoint-idaho.webp',
+    alt: 'Lake Pend Oreille and Schweitzer mountain backdrop in Sandpoint, Idaho',
+  },
+}
+
 function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEntry }) {
   const [activePhotoIdx, setActivePhotoIdx] = useState(0)
   const photos = entry.photos ?? []
@@ -35,93 +58,99 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
   ] as const
 
   return (
-    <article
-      id={entry.id}
-      className="scroll-mt-28 rounded-sm border border-[#DFD6C7] bg-white shadow-[0_6px_24px_rgba(28,26,23,0.04)] overflow-hidden"
-    >
-      {/* 1. Calm Editorial Header */}
-      <div className="px-6 sm:px-8 py-6 border-b border-[#ECE4D6]">
-        <div className="flex flex-wrap items-center gap-2.5 mb-2">
-          <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#8B5416]">
+    <article id={entry.id} className="ed-showroom-card scroll-mt-28">
+      {/* 1. High-Contrast Architectural Slate & Copper Crown */}
+      <div className="ed-showroom-crown">
+        <div className="ed-showroom-kicker-row">
+          <p className="ed-showroom-kicker">
             {entry.city}, Idaho · {entry.builderLabel}
           </p>
-          {isPending && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-[#F5EFE6] border border-[#C4842A]/50 text-[#8B5416] font-dm-sans text-[11px] font-semibold uppercase tracking-[0.08em]">
-              Pending
-            </span>
-          )}
-          {isSold && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-[#F2EFE9] border border-[#D5CEC2] text-[#5C5650] font-dm-sans text-[11px] font-semibold uppercase tracking-[0.08em]">
-              Sold · Floor-Plan Benchmark
-            </span>
+          {isPending ? (
+            <span className="ed-showroom-stamp is-pending">Pending Contract</span>
+          ) : isSold ? (
+            <span className="ed-showroom-stamp is-sold">Sold · Floor-Plan Benchmark</span>
+          ) : (
+            <span className="ed-showroom-stamp">2026 Verified Spec</span>
           )}
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-3">
-          <div className="max-w-2xl">
-            <h3 className="font-cormorant text-2xl sm:text-[32px] text-[#1C1A17] font-semibold leading-[1.12]">
-              {entry.title}
-            </h3>
-            <p className="font-dm-sans text-sm text-[#5C5650] mt-1.5 leading-relaxed">
-              {entry.subtitle}
-            </p>
+        <div className="ed-showroom-title-row">
+          <div style={{ maxWidth: '720px' }}>
+            <h3 className="ed-showroom-title">{entry.title}</h3>
+            <p className="ed-showroom-subtitle">{entry.subtitle}</p>
           </div>
           {!isSold && (
-            <div className="sm:text-right shrink-0">
-              <p className="font-cormorant text-2xl sm:text-[32px] font-semibold text-[#1C1A17] leading-none">
-                {entry.priceLabel}
-              </p>
-              <p className="font-dm-sans text-[11px] text-[#66605A] mt-1">{entry.priceSub}</p>
+            <div className="ed-showroom-price-col">
+              <p className="ed-showroom-price">{entry.priceLabel}</p>
+              <p className="ed-showroom-mls">{entry.priceSub}</p>
             </div>
           )}
         </div>
       </div>
 
-      {/* 2. Optional Photo Gallery + 60fps Video Tour */}
+      {/* 2. Optional Widescreen Photo Filmstrip + 60fps Video Tour Stage */}
       {(currentPhoto || entry.video) && (
-        <div className="p-6 sm:p-8 bg-[#FAF7F1] border-b border-[#ECE4D6]">
+        <div className="ed-showroom-stage">
           <div
             className={`grid grid-cols-1 ${
               currentPhoto && entry.video ? 'lg:grid-cols-2' : ''
-            } gap-6`}
+            } gap-7`}
           >
             {currentPhoto && (
               <div className="flex flex-col">
-                <div className="relative w-full aspect-[16/10] rounded-sm overflow-hidden bg-[#1C1A17] border border-[#E2D8C8]">
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#151A1C] border border-[#1E2426]/15">
                   <Image
                     src={currentPhoto.src}
                     alt={currentPhoto.alt}
                     fill
                     unoptimized
-                    sizes="(max-width: 1024px) 100vw, 540px"
+                    sizes="(max-width: 1024px) 100vw, 560px"
                     className="object-cover"
                   />
+                  {photos.length > 1 && (
+                    <span
+                      style={{ backgroundColor: 'rgba(21, 26, 28, 0.84)', color: '#FAF7F2' }}
+                      className="absolute bottom-3 right-3 px-2.5 py-1 font-dm-sans text-[10px] font-semibold tracking-[0.16em] uppercase backdrop-blur-sm border border-white/15"
+                    >
+                      {String(activePhotoIdx + 1).padStart(2, '0')} /{' '}
+                      {String(photos.length).padStart(2, '0')}
+                    </span>
+                  )}
                 </div>
-                <p className="font-dm-sans text-xs text-[#5C5650] mt-2 leading-snug">
+
+                <p className="font-dm-sans text-xs text-[#585A56] mt-2.5 leading-snug">
                   {currentPhoto.caption}
                 </p>
+
                 {photos.length > 1 && (
                   <div
-                    className="flex flex-wrap gap-2 mt-2.5"
+                    className="ed-filmstrip"
                     role="group"
                     aria-label={`Photos for ${entry.title}`}
                   >
-                    {photos.map((p, idx) => (
-                      <button
-                        key={p.src}
-                        type="button"
-                        onClick={() => setActivePhotoIdx(idx)}
-                        aria-pressed={idx === activePhotoIdx}
-                        style={idx === activePhotoIdx ? { color: '#FAF7F1' } : undefined}
-                        className={`px-2.5 py-1 rounded-sm font-dm-sans text-[11px] font-semibold border transition-colors cursor-pointer ${
-                          idx === activePhotoIdx
-                            ? 'bg-[#14231B] border-[#14231B]'
-                            : 'bg-white border-[#DCD2C2] text-[#4A443E] hover:border-[#8B5416]'
-                        }`}
-                      >
-                        Photo {idx + 1}
-                      </button>
-                    ))}
+                    {photos.map((p, idx) => {
+                      const active = idx === activePhotoIdx
+                      return (
+                        <button
+                          key={p.src}
+                          type="button"
+                          onClick={() => setActivePhotoIdx(idx)}
+                          aria-pressed={active}
+                          data-active={active ? 'true' : 'false'}
+                          className="ed-filmstrip-thumb cursor-pointer"
+                          aria-label={`Show photo ${idx + 1}: ${p.caption}`}
+                        >
+                          <Image
+                            src={p.src}
+                            alt=""
+                            fill
+                            unoptimized
+                            sizes="68px"
+                            className="object-cover"
+                          />
+                        </button>
+                      )
+                    })}
                   </div>
                 )}
               </div>
@@ -134,13 +163,13 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
                   thumbnail={entry.video.thumbnail}
                   title={entry.video.title}
                 />
-                <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
-                  <span className="font-dm-sans text-xs font-medium text-[#4A443E]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mt-2.5">
+                  <span className="font-dm-sans text-xs font-medium text-[#585A56]">
                     {entry.video.durationLabel}
                   </span>
                   <Link
                     href={`/videos#${entry.video.slug}`}
-                    className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
+                    className="font-dm-sans text-xs font-semibold text-[#98523E] hover:underline"
                   >
                     Transcript →
                   </Link>
@@ -151,47 +180,48 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
         </div>
       )}
 
-      {/* 3. Clean 4-Stat Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-[#ECE4D6] bg-white border-b border-[#ECE4D6]">
+      {/* 3. Monumental 4-Stat Architectural Strip */}
+      <div className="ed-showroom-stats">
         {statTiles.map((tile) => (
-          <div key={tile.label} className="px-5 sm:px-6 py-4">
-            <p className="font-dm-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8B5416]">
-              {tile.label}
-            </p>
-            <p className="font-cormorant text-xl sm:text-2xl font-semibold text-[#1C1A17] leading-tight mt-0.5">
-              {tile.stat.value}
-            </p>
-            <p className="font-dm-sans text-[11px] text-[#66605A] mt-0.5">{tile.stat.sub}</p>
+          <div key={tile.label} className="ed-showroom-stat-cell">
+            <p className="ed-showroom-stat-label">{tile.label}</p>
+            <p className="ed-showroom-stat-val">{tile.stat.value}</p>
+            <p className="ed-showroom-stat-sub">{tile.stat.sub}</p>
           </div>
         ))}
       </div>
 
-      {/* 4. Concise Takeaway, Optional Expandable Notes & Actions */}
-      <div className="px-6 sm:px-8 py-6 space-y-5 bg-white">
-        <p className="font-dm-sans text-sm text-[#2E2A26] leading-relaxed">
+      {/* 4. Concise Takeaway, Slide-Open Inclusions Vault & Actions */}
+      <div className="px-6 sm:px-9 py-7 space-y-5 bg-[#FAF7F2]">
+        <p className="font-dm-sans text-[15px] text-[#1E2426] leading-relaxed">
           {entry.oneLineTakeaway}
         </p>
 
-        <details className="group rounded-sm border border-[#E5DCCB] bg-[#FAF7F1]">
-          <summary className="px-4 py-3 font-dm-sans text-xs font-semibold uppercase tracking-[0.11em] text-[#1C1A17] cursor-pointer select-none flex items-center justify-between">
-            <span>Floor Plans, Inclusions &amp; Notes</span>
-            <span className="text-[#8B5416] group-open:rotate-180 transition-transform">▾</span>
+        <details className="ed-spec-vault group">
+          <summary>
+            <span>Open Floor Plans, Inclusions &amp; Builder Notes</span>
+            <span aria-hidden="true" className="text-[#A45F4B] text-base leading-none">
+              +
+            </span>
           </summary>
-          <div className="px-4 pb-4 pt-3 border-t border-[#ECE3D5] space-y-3 bg-white">
-            <ul className="space-y-1.5">
+          <div className="p-5 sm:p-6 space-y-4 bg-[#FAF7F2]">
+            <ul className="space-y-2">
               {entry.auditBadges.map((b) => (
-                <li key={b.label} className="font-dm-sans text-xs sm:text-sm text-[#3A3530]">
+                <li
+                  key={b.label}
+                  className="font-dm-sans text-xs sm:text-sm font-medium text-[#1E2426]"
+                >
                   {b.label}
                 </li>
               ))}
             </ul>
-            <div className="pt-2 border-t border-[#F0E9DC] space-y-2.5">
+            <div className="pt-3 border-t border-[#1E2426]/12 space-y-2.5">
               {entry.expandedDetails.map((d) => (
                 <p
                   key={d.label}
-                  className="font-dm-sans text-xs sm:text-sm text-[#4A443E] leading-relaxed"
+                  className="font-dm-sans text-xs sm:text-sm text-[#585A56] leading-relaxed"
                 >
-                  <strong className="text-[#1C1A17]">{d.label}:</strong> {d.text}
+                  <strong className="text-[#1E2426]">{d.label}:</strong> {d.text}
                 </p>
               ))}
             </div>
@@ -199,45 +229,34 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
         </details>
 
         <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3.5">
             {isSold ? (
-              <a
-                href="#new-build-alert-signup"
-                style={{ color: '#FAF7F1' }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-sm bg-[#14231B] hover:bg-[#1E3529] font-dm-sans text-xs font-semibold tracking-wide transition-colors"
-              >
-                Ask Shirin for Next Release →
+              <a href="#new-build-alert-signup" className="ed-btn-pine">
+                Ask Shirin for Next Release <span aria-hidden="true">→</span>
               </a>
             ) : (
               <a
                 href={entry.idxHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: '#FAF7F1' }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-sm bg-[#14231B] hover:bg-[#1E3529] font-dm-sans text-xs font-semibold tracking-wide transition-colors"
+                className="ed-btn-pine"
               >
                 {entry.idxLabel} <span aria-hidden="true">↗</span>
               </a>
             )}
-            <Link
-              href={entry.guideHref}
-              className="inline-flex items-center gap-1 px-4 py-2.5 rounded-sm border border-[#D5CAB8] bg-[#FAF7F1] hover:border-[#8B5416] text-[#1C1A17] font-dm-sans text-xs font-semibold transition-colors"
-            >
-              {entry.guideLabel} →
+            <Link href={entry.guideHref} className="ed-btn-outline-pine">
+              {entry.guideLabel} <span aria-hidden="true">→</span>
             </Link>
             {entry.secondaryGuideHref && entry.secondaryGuideLabel && (
-              <Link
-                href={entry.secondaryGuideHref}
-                className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
-              >
-                {entry.secondaryGuideLabel} →
+              <Link href={entry.secondaryGuideHref} className="ed-link-underlined">
+                {entry.secondaryGuideLabel} <span aria-hidden="true">→</span>
               </Link>
             )}
           </div>
         </div>
 
         {entry.courtesyAttribution && !isSold && (
-          <p className="font-dm-sans text-[11px] text-[#66605A] leading-snug border-t border-[#F0E9DC] pt-3">
+          <p className="font-dm-sans text-[11px] text-[#585A56] leading-snug border-t border-[#1E2426]/12 pt-3">
             {entry.courtesyAttribution}
           </p>
         )}
@@ -254,6 +273,13 @@ export default function NewConstructionDirectoryClient({
   const [selectedTier, setSelectedTier] = useState<NewBuildFilterKey>('all')
   const [selectedCity, setSelectedCity] = useState<NewBuildCity | 'all'>('all')
 
+  const hasActiveFilter = selectedTier !== 'all' || selectedCity !== 'all'
+
+  const resetFilters = () => {
+    setSelectedTier('all')
+    setSelectedCity('all')
+  }
+
   const matchesFilters = (entry: NewConstructionDirectoryEntry) => {
     const tierOk = selectedTier === 'all' || entry.filters.includes(selectedTier)
     const cityOk = selectedCity === 'all' || entry.city === selectedCity
@@ -269,138 +295,105 @@ export default function NewConstructionDirectoryClient({
 
   return (
     <div className="space-y-20">
-      {/* Clean Filter Bar */}
-      <div
-        id="directory-filter-deck"
-        className="scroll-mt-24 rounded-sm border border-[#DFD6C7] bg-white p-5 sm:p-6 shadow-[0_4px_18px_rgba(28,26,23,0.03)] space-y-4"
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-          {NEW_BUILD_FILTER_OPTIONS.map((opt) => {
-            const active = selectedTier === opt.key
-            return (
+      {/* Sculpted Charcoal-Slate & Brass New-Build Command Bar */}
+      <div className="ed-container">
+        <div id="directory-filter-deck" className="ed-command-bar scroll-mt-24">
+          <div className="ed-command-head">
+            <span className="ed-command-kicker">
+              01 · Filter 2026 Quick-Move-In Specs &amp; Builder Communities by Price Tier or Town
+            </span>
+            {hasActiveFilter && (
               <button
-                key={opt.key}
                 type="button"
-                onClick={() => setSelectedTier(opt.key)}
-                aria-pressed={active}
-                style={active ? { color: '#FAF7F1' } : undefined}
-                className={`px-3.5 py-2.5 rounded-sm border text-left transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-[#14231B] border-[#14231B]'
-                    : 'bg-[#FAF7F1] border-[#E2D8C8] text-[#1C1A17] hover:border-[#8B5416]'
-                }`}
+                onClick={resetFilters}
+                className="ed-command-reset cursor-pointer"
               >
-                <span
-                  style={active ? { color: '#FAF7F1' } : undefined}
-                  className="block font-dm-sans text-xs font-semibold leading-snug"
-                >
-                  {opt.label}
-                </span>
-                <span
-                  style={active ? { color: '#E2B872' } : undefined}
-                  className={`block font-dm-sans text-[11px] mt-0.5 ${
-                    active ? '' : 'text-[#66605A]'
-                  }`}
-                >
-                  {opt.sub}
-                </span>
+                Reset Filters
               </button>
-            )
-          })}
-        </div>
+            )}
+          </div>
 
-        <div className="pt-3.5 border-t border-[#EFE7DA] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSelectedCity('all')}
-              aria-pressed={selectedCity === 'all'}
-              style={selectedCity === 'all' ? { color: '#FAF7F1' } : undefined}
-              className={`px-3 py-1.5 rounded-sm font-dm-sans text-xs font-semibold border transition-colors cursor-pointer ${
-                selectedCity === 'all'
-                  ? 'bg-[#1C1A17] border-[#1C1A17]'
-                  : 'bg-[#FAF7F1] border-[#E2D8C8] text-[#3A3530] hover:border-[#8B5416]'
-              }`}
-            >
-              All Towns
-            </button>
-            {NEW_BUILD_CITIES.map((city) => {
-              const active = selectedCity === city
+          <div className="ed-cmd-tabs">
+            {NEW_BUILD_FILTER_OPTIONS.map((opt) => {
+              const active = selectedTier === opt.key
               return (
                 <button
-                  key={city}
+                  key={opt.key}
                   type="button"
-                  onClick={() => setSelectedCity(city)}
+                  onClick={() => setSelectedTier(opt.key)}
                   aria-pressed={active}
-                  style={active ? { color: '#FAF7F1' } : undefined}
-                  className={`px-3 py-1.5 rounded-sm font-dm-sans text-xs font-semibold border transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#1C1A17] border-[#1C1A17]'
-                      : 'bg-[#FAF7F1] border-[#E2D8C8] text-[#3A3530] hover:border-[#8B5416]'
-                  }`}
+                  data-active={active ? 'true' : 'false'}
+                  className="ed-cmd-tab cursor-pointer"
                 >
-                  {city}
+                  <span className="ed-cmd-tab-label">{opt.label}</span>
+                  <span className="ed-cmd-tab-sub">{opt.sub}</span>
                 </button>
               )
             })}
           </div>
 
-          {(selectedTier !== 'all' || selectedCity !== 'all') && (
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedTier('all')
-                setSelectedCity('all')
-              }}
-              className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline cursor-pointer"
-            >
-              Reset Filters
-            </button>
-          )}
+          <div className="ed-cmd-town-row">
+            <div className="ed-cmd-pills" role="group" aria-label="Filter by North Idaho town">
+              <button
+                type="button"
+                onClick={() => setSelectedCity('all')}
+                aria-pressed={selectedCity === 'all'}
+                data-active={selectedCity === 'all' ? 'true' : 'false'}
+                className="ed-cmd-pill cursor-pointer"
+              >
+                All 5 Towns
+              </button>
+              {NEW_BUILD_CITIES.map((city) => {
+                const active = selectedCity === city
+                return (
+                  <button
+                    key={city}
+                    type="button"
+                    onClick={() => setSelectedCity(city)}
+                    aria-pressed={active}
+                    data-active={active ? 'true' : 'false'}
+                    className="ed-cmd-pill cursor-pointer"
+                  >
+                    {city}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Section 1: Featured Spec Homes & Communities */}
-      <section aria-labelledby="audited-new-builds-heading" className="space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+      <section aria-labelledby="audited-new-builds-heading" className="ed-container space-y-10">
+        <div className="ed-section-header" style={{ marginBottom: 0 }}>
           <div>
-            <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#8B5416]">
-              Active Specs &amp; Communities
-            </p>
-            <h2
-              id="audited-new-builds-heading"
-              className="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1C1A17] mt-1"
-            >
-              Verified New-Build Options ({activeEntries.length})
+            <p className="ed-eyebrow">Active Specs &amp; Communities</p>
+            <h2 id="audited-new-builds-heading">
+              Verified New-Build <em>Showroom</em> ({activeEntries.length})
             </h2>
           </div>
+          <p style={{ maxWidth: '44ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
+            Audited for real finished-price inclusions — rear sod, fencing, A/C, Crew-Cab garage depth, and current lender rate buydowns.
+          </p>
         </div>
 
         {activeEntries.length > 0 ? (
-          <div className="space-y-10">
+          <div className="space-y-12">
             {activeEntries.map((entry) => (
               <NewConstructionEntryCard key={entry.id} entry={entry} />
             ))}
           </div>
         ) : (
-          <div className="rounded-sm border border-[#DFD6C7] bg-white p-8 text-center space-y-3">
-            <p className="font-cormorant text-2xl font-semibold text-[#1C1A17]">
-              No featured card matches that exact Town + Tier filter yet.
+          <div className="border border-[#1E2426]/15 bg-[#FAF7F2] p-10 text-center space-y-4">
+            <p className="font-cormorant text-2xl sm:text-3xl text-[#1E2426]">
+              No featured showroom card matches that exact Town + Tier filter yet.
             </p>
-            <p className="font-dm-sans text-sm text-[#5C5650] max-w-lg mx-auto">
+            <p className="font-dm-sans text-sm text-[#585A56] max-w-lg mx-auto">
               Use the {selectedCity !== 'all' ? selectedCity : 'town'} live MLS feed below, or reset
               filters to browse all 8 featured options.
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedTier('all')
-                setSelectedCity('all')
-              }}
-              style={{ color: '#FAF7F1' }}
-              className="inline-flex items-center px-4 py-2 rounded-sm bg-[#14231B] font-dm-sans text-xs font-semibold cursor-pointer"
-            >
-              Show All Options
+            <button type="button" onClick={resetFilters} className="ed-btn-pine cursor-pointer">
+              Show All Featured Options
             </button>
           </div>
         )}
@@ -410,15 +403,18 @@ export default function NewConstructionDirectoryClient({
       {soldBenchmarks.length > 0 && (
         <section
           aria-labelledby="sold-benchmarks-heading"
-          className="space-y-8 pt-6 border-t border-[#DCD2C2]"
+          className="ed-container space-y-8 pt-8 border-t border-[#1E2426]/12"
         >
-          <h2
-            id="sold-benchmarks-heading"
-            className="font-cormorant text-2xl sm:text-3xl font-semibold text-[#1C1A17]"
-          >
-            Past Floor-Plan Benchmarks ({soldBenchmarks.length})
-          </h2>
-          <div className="space-y-8">
+          <div>
+            <p className="ed-eyebrow">Closed Floor-Plan Reference</p>
+            <h2
+              id="sold-benchmarks-heading"
+              className="font-cormorant text-3xl sm:text-4xl text-[#1E2426] mt-2"
+            >
+              Past Floor-Plan Benchmarks ({soldBenchmarks.length})
+            </h2>
+          </div>
+          <div className="space-y-10">
             {soldBenchmarks.map((entry) => (
               <NewConstructionEntryCard key={entry.id} entry={entry} />
             ))}
@@ -426,136 +422,225 @@ export default function NewConstructionDirectoryClient({
         </section>
       )}
 
-      {/* Section 2: Clean 4-Column Builder Comparison Table */}
-      <section aria-labelledby="builder-matrix-heading" className="space-y-5">
-        <div>
-          <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#8B5416]">
-            Builder Overview
-          </p>
-          <h2
-            id="builder-matrix-heading"
-            className="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1C1A17] mt-1"
-          >
-            9 North Idaho Builders at a Glance
-          </h2>
+      {/* Full-Bleed Viewport-Locked Panoramic Scroll Window — Page Scrolls Over Waterfall Quartz Great Room */}
+      <section className="ed-scroll-window" aria-labelledby="nc-window-title">
+        <div className="ed-scroll-window-photo" aria-hidden="true">
+          <Image
+            src="/images/atlas-trossicks-fit-test/11530-woolridge-waterfall-quartz-kitchen-double-ovens.webp"
+            alt=""
+            fill
+            sizes="100vw"
+          />
         </div>
+        <div className="ed-scroll-window-scrim" aria-hidden="true" />
+        <div className="ed-container">
+          <div className="ed-scroll-window-head">
+            <p className="ed-eyebrow ed-eyebrow-light">Finished Price vs. Base Price</p>
+            <h2 id="nc-window-title">
+              Know what’s included <em>before you sign a builder contract.</em>
+            </h2>
+          </div>
 
-        <div className="overflow-x-auto rounded-sm border border-[#DFD6C7] bg-white shadow-sm">
-          <table className="w-full text-left border-collapse min-w-[720px]">
-            <thead>
-              <tr className="bg-[#14231B] border-b border-[#14231B]">
-                <th
-                  style={{ color: '#FAF7F1' }}
-                  className="py-4 px-5 font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em]"
-                >
-                  Builder
-                </th>
-                <th
-                  style={{ color: '#FAF7F1' }}
-                  className="py-4 px-5 font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em]"
-                >
-                  Communities
-                </th>
-                <th
-                  style={{ color: '#E2B872' }}
-                  className="py-4 px-5 font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em]"
-                >
-                  2026 Price Band
-                </th>
-                <th
-                  style={{ color: '#FAF7F1' }}
-                  className="py-4 px-5 font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em]"
-                >
-                  Standout Details &amp; Guide
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#ECE4D6] font-dm-sans text-xs sm:text-[13px] text-[#2E2A26]">
-              {builderMatrix.map((row) => (
-                <tr key={row.id} className="hover:bg-[#FAF7F1] transition-colors align-top">
-                  <td className="py-4 px-5 font-semibold text-[#1C1A17] whitespace-nowrap">
-                    {row.builder}
-                  </td>
-                  <td className="py-4 px-5 leading-relaxed text-[#4A443E]">
-                    {row.activeCitiesAndCommunities}
-                  </td>
-                  <td className="py-4 px-5 font-semibold text-[#1C1A17] whitespace-nowrap">
-                    {row.verifiedPriceBand}
-                  </td>
-                  <td className="py-4 px-5 leading-relaxed text-[#4A443E]">
-                    <p className="mb-1.5">{row.yardFenceAndGarageAudit}</p>
-                    <Link
-                      href={row.guideHref}
-                      className="font-semibold text-[#8B5416] hover:underline inline-block"
-                    >
-                      {row.guideLabel} →
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="ed-monumental-grid">
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                $375<span>K+</span>
+              </p>
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">2026 Verified Entry Point</p>
+              <p className="ed-monumental-copy">
+                Spanning Post Falls twin homes and 55+ zero-step cottages up to $1.46M custom timber and RV-shop estates.
+              </p>
+            </div>
+
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                9 <span>Builders</span>
+              </p>
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">Sod · Fence · Garage Audits</p>
+              <p className="ed-monumental-copy">
+                Side-by-side truth on who includes rear landscaping, fencing, A/C, and 22-ft+ Crew-Cab garage bays.
+              </p>
+            </div>
+
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                $0 <span>Markup</span>
+              </p>
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">Visit #1 Buyer Protection</p>
+              <p className="ed-monumental-copy">
+                Registering with Shirin on your first model-home visit gives you independent contract &amp; inspection advocacy at zero added base-price cost.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Section 3: Calm 5-Town New-Build Cards (Zero Yellow Warning Boxes) */}
-      <section aria-labelledby="town-new-build-heading" className="space-y-5">
-        <div>
-          <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#8B5416]">
-            Browse by Town
+      {/* Section 2: 3x3 High-Contrast Charcoal-Slate & Copper Builder Monolith Grid (Replaces 9-Row Spreadsheet Table) */}
+      <section aria-labelledby="builder-matrix-heading" className="ed-container space-y-10">
+        <div className="ed-section-header" style={{ marginBottom: 0 }}>
+          <div>
+            <p className="ed-eyebrow">Builder-by-Builder Dossier</p>
+            <h2 id="builder-matrix-heading">
+              Nine North Idaho builders, <em>compared side by side.</em>
+            </h2>
+          </div>
+          <p style={{ maxWidth: '42ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
+            Published base prices never tell the whole story. Compare 2026 price bands, active subdivisions, and inclusion realities across every major local builder.
           </p>
-          <h2
-            id="town-new-build-heading"
-            className="font-cormorant text-3xl sm:text-4xl font-semibold text-[#1C1A17] mt-1"
-          >
-            Live New-Build MLS Feeds Across 5 Towns
-          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleTownSheets.map((town) => (
-            <article
-              key={town.id}
-              id={town.id}
-              className="rounded-sm border border-[#DFD6C7] bg-white p-6 flex flex-col justify-between shadow-sm"
-            >
-              <div className="space-y-3">
-                <div className="flex items-baseline justify-between gap-2 border-b border-[#EFE7DA] pb-3">
-                  <h3 className="font-cormorant text-2xl font-semibold text-[#1C1A17]">
-                    {town.city}, ID
-                  </h3>
-                  <span className="font-dm-sans text-[11px] font-medium text-[#66605A]">
-                    {town.verificationStamp}
+        <div className="ed-builder-grid">
+          {builderMatrix.map((row, idx) => (
+            <article key={row.id} className="ed-builder-card">
+              <div>
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <span
+                    style={{ color: '#D6B384' }}
+                    className="font-dm-sans text-[10px] font-semibold uppercase tracking-[0.22em] pt-1"
+                  >
+                    Builder {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span
+                    style={{ color: 'rgba(214, 179, 132, 0.3)' }}
+                    className="font-cormorant text-5xl leading-[0.82]"
+                    aria-hidden="true"
+                  >
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
 
-                <p className="font-dm-sans text-xs sm:text-[13px] text-[#2E2A26] leading-relaxed">
-                  {town.active2025PlusSnapshot}
+                <h3
+                  style={{ color: '#FAF7F2' }}
+                  className="font-cormorant text-[28px] leading-[1.08] tracking-[-0.025em]"
+                >
+                  {row.builder}
+                </h3>
+
+                <p
+                  style={{ color: '#D6B384' }}
+                  className="font-cormorant text-[22px] leading-snug mt-1.5"
+                >
+                  {row.verifiedPriceBand}
                 </p>
-                <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed">
-                  {town.primaryBuildersAndPockets}
+
+                <p
+                  style={{ color: 'rgba(250, 247, 242, 0.66)' }}
+                  className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em] mt-3 pb-3 border-b border-white/12"
+                >
+                  {row.activeCitiesAndCommunities}
+                </p>
+
+                <p
+                  style={{ color: 'rgba(250, 247, 242, 0.82)' }}
+                  className="font-dm-sans text-[13.5px] leading-relaxed mt-3.5"
+                >
+                  {row.yardFenceAndGarageAudit}
                 </p>
               </div>
 
-              <div className="pt-4 mt-5 border-t border-[#EFE7DA] flex flex-wrap items-center justify-between gap-2">
-                <a
-                  href={town.idxHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: '#FAF7F1' }}
-                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-sm bg-[#14231B] hover:bg-[#1E3529] font-dm-sans text-xs font-semibold transition-colors"
-                >
-                  {town.idxLabel} <span aria-hidden="true">↗</span>
-                </a>
+              <div className="mt-6 pt-4 border-t border-white/10">
                 <Link
-                  href={town.guideHref}
-                  className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
+                  href={row.guideHref}
+                  style={{ color: '#D6B384' }}
+                  className="inline-flex items-center gap-2 font-dm-sans text-[11px] font-semibold uppercase tracking-[0.16em] hover:text-[#FAF7F2] transition-colors"
                 >
-                  {town.guideLabel} →
+                  {row.guideLabel} <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* Section 3: 5 Photo-Backed Destination Town Cards */}
+      <section aria-labelledby="town-new-build-heading" className="ed-container space-y-8">
+        <div className="ed-section-header" style={{ marginBottom: 0 }}>
+          <div>
+            <p className="ed-eyebrow">Browse Live New Builds by Town</p>
+            <h2 id="town-new-build-heading">
+              Five North Idaho <em>new-build markets.</em>
+            </h2>
+          </div>
+          <Link href="/areas/post-falls-idaho/new-construction" className="ed-link-underlined">
+            Open Post Falls 10-Subdivision Hub <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        <div className="ed-town-grid">
+          {visibleTownSheets.map((town) => {
+            const photo = TOWN_PHOTOS[town.city] ?? TOWN_PHOTOS['Post Falls']
+            return (
+              <article key={town.id} id={town.id} className="ed-town-card scroll-mt-28">
+                <div className="ed-town-photo">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 720px) 100vw, (max-width: 1020px) 50vw, 33vw"
+                  />
+                  <div className="ed-town-photo-scrim" aria-hidden="true" />
+                  <div className="ed-town-photo-overlay">
+                    <div>
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          display: 'block',
+                          width: '36px',
+                          height: '3px',
+                          backgroundColor: '#A45F4B',
+                          marginBottom: '8px',
+                        }}
+                      />
+                      <h3
+                        style={{ color: '#FAF7F2' }}
+                        className="font-cormorant text-2xl sm:text-[28px] font-normal leading-none"
+                      >
+                        {town.city}, ID
+                      </h3>
+                    </div>
+                    <span
+                      style={{
+                        backgroundColor: 'rgba(21, 26, 28, 0.82)',
+                        color: '#D6B384',
+                      }}
+                      className="px-2.5 py-1 font-dm-sans text-[10px] font-semibold uppercase tracking-[0.14em] border border-white/15 backdrop-blur-sm"
+                    >
+                      {town.verificationStamp}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                  <div className="space-y-3">
+                    <p className="font-dm-sans text-[13.5px] text-[#1E2426] leading-relaxed">
+                      {town.active2025PlusSnapshot}
+                    </p>
+                    <p className="font-dm-sans text-xs text-[#585A56] leading-relaxed">
+                      {town.primaryBuildersAndPockets}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#1E2426]/12 flex flex-wrap items-center justify-between gap-3">
+                    <a
+                      href={town.idxHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ed-btn-pine"
+                      style={{ padding: '11px 18px', fontSize: '11px' }}
+                    >
+                      {town.idxLabel} <span aria-hidden="true">↗</span>
+                    </a>
+                    <Link href={town.guideHref} className="ed-link-underlined">
+                      {town.guideLabel} <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </section>
     </div>

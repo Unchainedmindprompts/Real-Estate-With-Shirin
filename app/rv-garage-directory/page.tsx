@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
@@ -375,181 +376,265 @@ export default function RvGarageDirectoryPage() {
         }}
       />
 
-      {/* Full-Bleed Widescreen 4.5s Cinema Showcase Hero (Zero Fog Over Shirin) */}
-      <RvDirectoryHeroReel />
+      {/* Pinned Cinema Curtain Pair: Hero Reel + Gliding Warm Limestone Showroom Sheet */}
+      <div className="ed-reel-curtain-pair">
+        <RvDirectoryHeroReel />
 
-      {/* 1-Row Rig Picker + Measured Homes + 6-Town Grid */}
-      <section
-        id="directory-filter-deck"
-        className="scroll-mt-24 bg-[#F4EFE6] py-12 md:py-16 border-b border-[#E5DCCB]"
-      >
-        <div className="max-w-6xl mx-auto px-6">
-          <RvGarageDirectoryClient
-            measuredHomes={RV_MEASURED_HOMES}
-            townCheatSheets={RV_TOWN_CHEAT_SHEETS}
-          />
-        </div>
-      </section>
+        <div className="ed-reel-sheet">
+          {/* Rig Configurator Command Bar + Showroom Cards + Scroll Window + 6 Photo Town Cards */}
+          <section
+            id="directory-filter-deck"
+            className="scroll-mt-24 py-14 md:py-20 border-b border-[#1E2426]/12"
+            style={{ background: 'var(--alabaster)' }}
+          >
+            <RvGarageDirectoryClient
+              measuredHomes={RV_MEASURED_HOMES}
+              townCheatSheets={RV_TOWN_CHEAT_SHEETS}
+            />
+          </section>
 
-      {/* Custom RV-Bay Alert Signup (#rv-alert-signup) */}
-      <section id="rv-alert-signup" className="scroll-mt-24 bg-[#F5EFE6] py-14 border-b border-[#E5DCCB]">
-        <div className="max-w-5xl mx-auto px-6">
-          <HandPickedListCard
-            variant="rv-shop"
-            sourcePath="/rv-garage-directory"
-            eyebrowOverride="CUSTOM RV-BAY & SHOP SHORTLIST"
-            headlineOverride="Want newly listed RV-bay homes sent to you as soon as I measure them?"
-            subheadOverride="Select your rig requirements below and Shirin will send matching Coeur d’Alene MLS homes and verify real door and bay dimensions on video."
-          />
+          {/* Custom RV-Bay Alert Signup (#rv-alert-signup) + High-Contrast Companion Monolith Cards */}
+          <section
+            id="rv-alert-signup"
+            className="scroll-mt-24 py-16 md:py-20 border-b border-[#1E2426]/12"
+            style={{ background: 'var(--alabaster-warm)' }}
+          >
+            <div className="ed-container">
+              <div className="max-w-5xl mx-auto">
+                <HandPickedListCard
+                  variant="rv-shop"
+                  sourcePath="/rv-garage-directory"
+                  eyebrowOverride="CUSTOM RV-BAY & SHOP SHORTLIST"
+                  headlineOverride="Want newly listed RV-bay homes sent to you as soon as I measure them?"
+                  subheadOverride="Select your rig requirements below and Shirin will send matching Coeur d’Alene MLS homes and verify real door and bay dimensions on video."
+                />
+              </div>
 
-          {/* Connected Deep-Dive Series Strip */}
-          <div className="mt-12">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-              <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#8B5416]">
-                Companion North Idaho Shop, RV-Garage &amp; Shouse Research Guides
-              </p>
-              <Link
-                href="/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho"
-                className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
-              >
-                New Field Survey: Side-Yard Pinch Points, Eave Overhangs &amp; Turning Math →
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              <Link
-                href="/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho"
-                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#C4842A]/60 hover:border-[#8B5416] transition-colors group"
-              >
-                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
-                  Field Survey · Must-Read
-                </p>
-                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
-                  Driveway Pinch Points, Eaves &amp; Turning Traps
-                </p>
-              </Link>
+              {/* Companion Shop & Shouse Research Series — High-Contrast Charcoal-Slate Monolith Cards */}
+              <div className="mt-16">
+                <div className="ed-section-header">
+                  <div>
+                    <p className="ed-eyebrow">Field Engineering &amp; Zoning Guides</p>
+                    <h2>
+                      Go deeper by <em>corridor &amp; build type.</em>
+                    </h2>
+                  </div>
+                  <Link href="/new-construction-directory" className="ed-link-underlined">
+                    Explore Verified New Construction Directory <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
 
-              <Link
-                href="/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho"
-                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#DCD2C2] hover:border-[#8B5416] transition-colors group"
-              >
-                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
-                  Corridor 1 · Prairie
-                </p>
-                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
-                  Post Falls &amp; Rathdrum RV Garages &amp; Shops
-                </p>
-              </Link>
-
-              <Link
-                href="/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens"
-                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#DCD2C2] hover:border-[#8B5416] transition-colors group"
-              >
-                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
-                  Corridor 2 · Central US-95
-                </p>
-                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
-                  CdA, Dalton Gardens &amp; Hayden Fit-Test Guide
-                </p>
-              </Link>
-
-              <Link
-                href="/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho"
-                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#DCD2C2] hover:border-[#8B5416] transition-colors group"
-              >
-                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
-                  Corridor 3 · Hwy 95 North
-                </p>
-                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
-                  Sandpoint &amp; Bonner BLP Heavy-Snow Shops
-                </p>
-              </Link>
-
-              <Link
-                href="/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint"
-                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#DCD2C2] hover:border-[#8B5416] transition-colors group"
-              >
-                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
-                  Post-Frame &amp; Acreage
-                </p>
-                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
-                  Barndominiums &amp; Shop-Homes (“Shouses”)
-                </p>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Visible FAQ Section (100% FAQPage DOM Parity via FaqAccordion) */}
-      <section className="py-16 bg-[#FAF7F1] border-b border-[#E5DCCB]">
-        <div className="ed-container">
-          <div className="max-w-3xl mb-8">
-            <p className="ed-eyebrow">Rig Clearance, Builder Rules &amp; Shop Permits</p>
-            <h2
-              style={{
-                fontFamily: 'var(--serif)',
-                fontSize: 'clamp(30px, 4vw, 44px)',
-                lineHeight: 1.1,
-                color: 'var(--ink)',
-                marginTop: '10px',
-              }}
-            >
-              Frequently Asked Questions
-            </h2>
-          </div>
-          <FaqAccordion items={[...RV_DIRECTORY_FAQS]} />
-        </div>
-      </section>
-
-      {/* Primary Sources, Statutory Citations & Compliance Notice */}
-      <section
-        className="py-12 bg-[#F5EFE6] border-b border-[#E5DCCB]"
-        aria-label="Primary sources and real estate disclosures"
-      >
-        <div className="max-w-5xl mx-auto px-6 space-y-6">
-          <div>
-            <h2 className="font-cormorant text-2xl sm:text-3xl text-[#1C1A17] font-semibold mb-4">
-              Primary Sources, Statutory Citations &amp; Verification Scope
-            </h2>
-            <div className="bg-[#FAF7F1] border border-[#DCD2C2] rounded-sm p-5">
-              <ul className="space-y-2.5">
-                {RV_DIRECTORY_SOURCES.map((source) => (
-                  <li key={source.url}>
-                    <a
-                      href={source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-dm-sans text-xs sm:text-sm text-[#8B5416] hover:underline leading-relaxed"
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                  {[
+                    {
+                      num: '01',
+                      tag: 'Field Survey',
+                      title: 'Driveway Pinch Points, Eaves & Turning Traps',
+                      href: '/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho',
+                    },
+                    {
+                      num: '02',
+                      tag: 'Prairie Corridor',
+                      title: 'Post Falls & Rathdrum RV Garages & Shops',
+                      href: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
+                    },
+                    {
+                      num: '03',
+                      tag: 'Central US-95',
+                      title: 'CdA, Dalton Gardens & Hayden Fit-Test Guide',
+                      href: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens',
+                    },
+                    {
+                      num: '04',
+                      tag: 'Hwy 95 North',
+                      title: 'Sandpoint & Bonner Heavy-Snow Shop Homes',
+                      href: '/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho',
+                    },
+                    {
+                      num: '05',
+                      tag: 'Post-Frame & Acreage',
+                      title: 'Barndominiums & Shop-Homes (“Shouses”)',
+                      href: '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint',
+                    },
+                  ].map((guide) => (
+                    <Link
+                      key={guide.href}
+                      href={guide.href}
+                      className="ed-builder-card group"
+                      style={{ padding: '24px 22px 26px' }}
                     >
-                      {source.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-4">
+                          <span
+                            style={{ color: '#D6B384' }}
+                            className="font-dm-sans text-[10px] font-semibold uppercase tracking-[0.2em]"
+                          >
+                            {guide.tag}
+                          </span>
+                          <span
+                            style={{ color: 'rgba(214, 179, 132, 0.34)' }}
+                            className="font-cormorant text-3xl leading-none"
+                          >
+                            {guide.num}
+                          </span>
+                        </div>
+                        <h3
+                          style={{ color: '#FAF7F2' }}
+                          className="font-cormorant text-[22px] leading-[1.16] group-hover:text-[#D6B384] transition-colors"
+                        >
+                          {guide.title}
+                        </h3>
+                      </div>
+                      <span
+                        style={{ color: '#D6B384' }}
+                        className="mt-5 inline-flex items-center gap-1.5 font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.16em]"
+                      >
+                        Read Guide <span aria-hidden="true">→</span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
+          </section>
 
-          <p className="font-dm-sans text-xs text-[#66605A] leading-relaxed">
-            <strong className="text-[#1C1A17]">MLS, Builder &amp; Brokerage Disclosures:</strong>{' '}
-            Curated by {AGENT_NAME} ({LICENSE_LABEL}, {AGENT_DESIGNATION_FULL}) with{' '}
-            {BROKERAGE_NAME}, {BROKERAGE_ADDRESS_LINE} (Brokerage Office: {BROKERAGE_PHONE_DISPLAY};
-            Direct: {PHONE_DISPLAY}; Email: {EMAIL}). Active tape-measured Hayden listings (11059 N.
-            Armonia Way, MLS #26-9005, and 11033 N. Armonia Way, MLS #26-11002) are built by West
-            Cliff Homes and listed courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices
-            Jacklin Real Estate; active Bunco Ranch barndominium listing 25817 N. Dickens Rd (MLS
-            #26-10504) is listed courtesy of Brad Jordan &amp; Kaitlyn Jordan, Berkshire Hathaway
-            HomeServices Jacklin Real Estate; active Rathdrum RV Super-Bay listing 11530 N.
-            Woolridge Way (MLS #26-5259) is built by Atlas Building Group and listed courtesy of
-            Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty. All prices, statuses, municipal lot-coverage rules, and builder
-            specifications reflect point-in-time verification as dated on each card, are subject to
-            change or prior sale without notice, and must be independently verified by the buyer
-            during inspection and contract review. Browsing this directory or requesting a custom
-            MLS list initiates a human conversation and does not establish an Idaho brokerage agency
-            relationship (Idaho Code § 54-2085) until a written representation agreement is signed.{' '}
-            {BHHS_FRANCHISEE_DISCLOSURE}
-          </p>
+          {/* Visible FAQ Section (100% FAQPage DOM Parity via FaqAccordion) */}
+          <section
+            style={{ padding: '96px 0', background: 'var(--alabaster)' }}
+            className="border-b border-[#1E2426]/12"
+          >
+            <div className="ed-container ed-faq-layout">
+              <div>
+                <p className="ed-eyebrow">Rig Clearance, Builder Rules &amp; Permits</p>
+                <h2
+                  style={{
+                    fontSize: 'clamp(34px, 3.5vw, 48px)',
+                    lineHeight: 1.06,
+                    letterSpacing: '-0.03em',
+                    color: 'var(--pine)',
+                    marginTop: '14px',
+                  }}
+                >
+                  RV &amp; shop questions,{' '}
+                  <em style={{ color: 'var(--bronze)' }}>answered honestly.</em>
+                </h2>
+                <p
+                  style={{
+                    margin: '18px 0 28px',
+                    fontSize: '15px',
+                    lineHeight: 1.75,
+                    color: 'var(--ink-muted)',
+                  }}
+                >
+                  Real numbers on 12-ft vs. 14-ft headers, city lot-coverage caps, HOA driveway
+                  clocks, and why portal checkboxes miss active shop homes.
+                </p>
+                <Link className="ed-btn-outline-pine" href="/contact">
+                  Ask Shirin to Measure a Bay <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+              <FaqAccordion items={[...RV_DIRECTORY_FAQS]} />
+            </div>
+          </section>
+
+          {/* Collapsed Primary Sources Vault & Compliance Notice */}
+          <section
+            style={{ padding: '48px 0 64px', background: 'var(--alabaster)' }}
+            aria-label="Primary sources and real estate disclosures"
+          >
+            <div className="ed-container space-y-6">
+              <details className="ed-nc-sources" style={{ marginTop: 0 }}>
+                <summary>
+                  Primary Sources, Municipal Codes &amp; Tape-Measure Verification Scope (
+                  {RV_DIRECTORY_SOURCES.length} Citations)
+                </summary>
+                <div className="ed-nc-sources-body">
+                  <ul>
+                    {RV_DIRECTORY_SOURCES.map((source) => (
+                      <li key={source.url}>
+                        <a href={source.url} target="_blank" rel="noopener noreferrer">
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+
+              <p className="font-dm-sans text-xs text-[#585A56] leading-relaxed">
+                <strong className="text-[#1E2426]">
+                  MLS, Builder &amp; Brokerage Disclosures:
+                </strong>{' '}
+                Curated by {AGENT_NAME} ({LICENSE_LABEL}, {AGENT_DESIGNATION_FULL}) with{' '}
+                {BROKERAGE_NAME}, {BROKERAGE_ADDRESS_LINE} (Brokerage Office:{' '}
+                {BROKERAGE_PHONE_DISPLAY}; Direct: {PHONE_DISPLAY}; Email: {EMAIL}). Active
+                tape-measured Hayden listings (11059 N. Armonia Way, MLS #26-9005, and 11033 N.
+                Armonia Way, MLS #26-11002) are built by West Cliff Homes and listed courtesy of
+                Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate; active Bunco
+                Ranch barndominium listing 25817 N. Dickens Rd (MLS #26-10504) is listed courtesy of
+                Brad Jordan &amp; Kaitlyn Jordan, Berkshire Hathaway HomeServices Jacklin Real
+                Estate; active Rathdrum RV Super-Bay listing 11530 N. Woolridge Way (MLS #26-5259)
+                is built by Atlas Building Group and listed courtesy of Hayden Anderl &amp; Leslie
+                Clark, Coldwell Banker Schneidmiller Realty. All prices, statuses, municipal
+                lot-coverage rules, and builder specifications reflect point-in-time verification as
+                dated on each card, are subject to change or prior sale without notice, and must be
+                independently verified by the buyer during inspection and contract review. Browsing
+                this directory or requesting a custom MLS list initiates a human conversation and
+                does not establish an Idaho brokerage agency relationship (Idaho Code § 54-2085)
+                until a written representation agreement is signed. {BHHS_FRANCHISEE_DISCLOSURE}
+              </p>
+            </div>
+          </section>
+
+          {/* Sunset Closing Band */}
+          <section className="ed-closing-band" aria-labelledby="rv-closing-title">
+            <Image
+              className="ed-closing-photo"
+              src="/images/field-guide/sunset-marina-clear-2048.webp"
+              alt="Calm sunset reflection over Lake Coeur d'Alene"
+              fill
+              sizes="100vw"
+            />
+            <div className="ed-closing-scrim" aria-hidden="true" />
+            <div className="ed-container">
+              <div className="ed-closing-inner">
+                <p className="ed-eyebrow ed-eyebrow-light">Buying or Selling a Shop Home</p>
+                <h2 id="rv-closing-title">
+                  Bring the tape measure — <em>or let me bring mine.</em>
+                </h2>
+                <p
+                  style={{
+                    marginTop: '18px',
+                    fontSize: '16px',
+                    lineHeight: 1.72,
+                    color: 'rgba(250,247,242,0.88)',
+                  }}
+                >
+                  Looking for a bay that actually clears your Sprinter, wakeboat, or coach — or
+                  getting ready to sell a custom North Idaho shop home that deserves this caliber of
+                  4K visual marketing? Let’s talk.
+                </p>
+                <div
+                  style={{
+                    marginTop: '32px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '32px',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <Link className="ed-btn-brass" href="/contact">
+                    Start the Conversation <span aria-hidden="true">↗</span>
+                  </Link>
+                  <span className="ed-signature" aria-hidden="true">
+                    Shirin
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </div>
   )
 }

@@ -257,12 +257,12 @@ export default function NewConstructionHeroReel() {
 
   return (
     <section
-      className="relative w-full bg-[#14231B] pt-[85px] border-b border-white/10 overflow-hidden"
+      className="ed-reel-sticky relative w-full bg-[#14191B] pt-[85px] border-b border-white/10 overflow-hidden"
       aria-labelledby="nc-directory-hero-title"
       aria-roledescription="carousel"
     >
-      <div className="relative w-full lg:min-h-[clamp(540px,66svh,700px)] flex flex-col lg:justify-center">
-        <div className="relative w-full aspect-[3/2] lg:aspect-auto lg:absolute lg:inset-y-0 lg:right-0 lg:w-[73%] xl:w-[71%] overflow-hidden bg-[#0E1913]">
+      <div className="relative w-full lg:min-h-[clamp(560px,68svh,720px)] flex flex-col lg:justify-center">
+        <div className="relative w-full aspect-[3/2] lg:aspect-auto lg:absolute lg:inset-y-0 lg:right-0 lg:w-[73%] xl:w-[71%] overflow-hidden bg-[#0D1113]">
           {NEW_BUILD_HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === activeIndex
             const isPrev = idx === prevIndex && idx !== activeIndex
@@ -309,17 +309,17 @@ export default function NewConstructionHeroReel() {
             className="hidden lg:block absolute inset-y-0 left-0 w-[38%] z-30 pointer-events-none"
             style={{
               background:
-                'linear-gradient(90deg, #14231B 0%, rgba(20, 35, 27, 0.92) 22%, rgba(20, 35, 27, 0.42) 58%, rgba(20, 35, 27, 0) 100%)',
+                'linear-gradient(90deg, #14191B 0%, rgba(20, 25, 27, 0.92) 22%, rgba(20, 25, 27, 0.42) 58%, rgba(20, 25, 27, 0) 100%)',
             }}
           />
 
           <div className="absolute top-3.5 right-4 sm:right-6 z-30 flex items-center gap-2">
             <span
-              style={{ backgroundColor: 'rgba(14, 25, 19, 0.88)', color: '#E2B872' }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-[#E2B872]/45 backdrop-blur-md font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em] shadow-md"
+              style={{ backgroundColor: 'rgba(15, 20, 22, 0.88)', color: '#D6B384' }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#C5A273]/45 backdrop-blur-md font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em] shadow-md"
             >
               <span
-                style={{ color: '#FAF7F1' }}
+                style={{ color: '#FAF7F2' }}
                 className="font-bold tracking-[0.08em] pr-1.5 border-r border-white/20"
               >
                 {activeSlide.num}/{String(total).padStart(2, '0')}
@@ -331,8 +331,8 @@ export default function NewConstructionHeroReel() {
               type="button"
               onClick={() => advanceTo(activeIndex - 1)}
               aria-label="Previous new construction highlight"
-              style={{ backgroundColor: 'rgba(14, 25, 19, 0.88)', color: '#FAF7F1' }}
-              className="w-8 h-8 rounded-sm border border-white/20 hover:border-[#E2B872] flex items-center justify-center font-dm-sans text-xs transition-colors cursor-pointer backdrop-blur-md"
+              style={{ backgroundColor: 'rgba(15, 20, 22, 0.88)', color: '#FAF7F2' }}
+              className="w-8 h-8 border border-white/20 hover:border-[#C5A273] flex items-center justify-center font-dm-sans text-xs transition-colors cursor-pointer backdrop-blur-md"
             >
               ←
             </button>
@@ -341,8 +341,8 @@ export default function NewConstructionHeroReel() {
               onClick={() => setIsPaused((p) => !p)}
               aria-label={isPaused ? 'Play new construction reel' : 'Pause new construction reel'}
               title={isPaused ? 'Play showcase' : 'Pause showcase'}
-              style={{ backgroundColor: 'rgba(14, 25, 19, 0.88)', color: '#E2B872' }}
-              className="w-8 h-8 rounded-sm border border-white/20 hover:border-[#E2B872] flex items-center justify-center transition-colors cursor-pointer backdrop-blur-md"
+              style={{ backgroundColor: 'rgba(15, 20, 22, 0.88)', color: '#D6B384' }}
+              className="w-8 h-8 border border-white/20 hover:border-[#C5A273] flex items-center justify-center transition-colors cursor-pointer backdrop-blur-md"
             >
               {isPaused ? (
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -358,8 +358,8 @@ export default function NewConstructionHeroReel() {
               type="button"
               onClick={() => advanceTo(activeIndex + 1)}
               aria-label="Next new construction highlight"
-              style={{ backgroundColor: 'rgba(14, 25, 19, 0.88)', color: '#FAF7F1' }}
-              className="w-8 h-8 rounded-sm border border-white/20 hover:border-[#E2B872] flex items-center justify-center font-dm-sans text-xs transition-colors cursor-pointer backdrop-blur-md"
+              style={{ backgroundColor: 'rgba(15, 20, 22, 0.88)', color: '#FAF7F2' }}
+              className="w-8 h-8 border border-white/20 hover:border-[#C5A273] flex items-center justify-center font-dm-sans text-xs transition-colors cursor-pointer backdrop-blur-md"
             >
               →
             </button>
@@ -370,30 +370,35 @@ export default function NewConstructionHeroReel() {
           <div className="lg:max-w-[470px] xl:max-w-[500px] pointer-events-auto">
             <nav
               className="text-[11px] uppercase tracking-[0.16em] font-dm-sans flex flex-wrap items-center gap-2 mb-4"
-              style={{ color: 'rgba(250, 247, 241, 0.72)' }}
+              style={{ color: 'rgba(250, 247, 242, 0.72)' }}
               aria-label="Breadcrumb"
             >
-              <Link href="/" className="hover:text-[#E2B872] transition-colors">
+              <Link href="/" className="hover:text-[#D6B384] transition-colors">
                 Home
               </Link>
               <span aria-hidden="true">·</span>
-              <Link href="/buyers" className="hover:text-[#E2B872] transition-colors">
+              <Link href="/buyers" className="hover:text-[#D6B384] transition-colors">
                 Buyers
               </Link>
               <span aria-hidden="true">·</span>
-              <span style={{ color: '#FAF7F1' }}>New Construction</span>
+              <span style={{ color: '#FAF7F2' }}>New Construction</span>
             </nav>
+
+            <span
+              aria-hidden="true"
+              style={{ display: 'block', width: '52px', height: '3px', backgroundColor: '#A45F4B', marginBottom: '18px' }}
+            />
 
             <h1
               id="nc-directory-hero-title"
-              className="font-cormorant text-4xl sm:text-5xl xl:text-[58px] leading-[1.04] font-medium mb-4"
+              className="font-cormorant text-4xl sm:text-5xl xl:text-[62px] leading-[1.0] tracking-[-0.035em] font-normal mb-4"
               style={{
-                color: '#FAF7F1',
-                textShadow: '0 2px 24px rgba(10, 18, 14, 0.45)',
+                color: '#FAF7F2',
+                textShadow: '0 2px 24px rgba(10, 14, 16, 0.5)',
               }}
             >
               North Idaho{' '}
-              <em style={{ fontStyle: 'italic', color: '#E2B872', paddingRight: '0.06em' }}>
+              <em style={{ fontStyle: 'italic', color: '#D6B384', paddingRight: '0.06em' }}>
                 New Construction
               </em>{' '}
               Directory
@@ -401,28 +406,28 @@ export default function NewConstructionHeroReel() {
 
             <p
               className="text-sm md:text-[15.5px] font-dm-sans max-w-md leading-relaxed mb-7"
-              style={{ color: 'rgba(250, 247, 241, 0.88)' }}
+              style={{ color: 'rgba(250, 247, 242, 0.88)' }}
             >
-              Active 2026 spec homes, 9 local builders, and honest side-by-side pricing across Post
+              Active 2026 spec homes, 9 local builders, and honest finished-price audits across Post
               Falls, Rathdrum, Hayden, Coeur d’Alene, and Sandpoint.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">
               <a
                 href="#directory-filter-deck"
-                style={{ backgroundColor: '#E2B872', color: '#14231B' }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] hover:opacity-95 transition-opacity shadow-sm"
+                style={{ backgroundColor: '#C5A273', color: '#13181A' }}
+                className="inline-flex items-center gap-2 px-5 py-3 font-dm-sans text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#D8B78A] transition-colors shadow-sm"
               >
-                Explore Communities <span aria-hidden="true">↓</span>
+                Explore 2026 Specs <span aria-hidden="true">↓</span>
               </a>
               <a
                 href="#new-build-alert-signup"
                 style={{
-                  backgroundColor: 'rgba(20, 35, 27, 0.72)',
-                  color: '#FAF7F1',
-                  borderColor: 'rgba(250, 247, 241, 0.36)',
+                  backgroundColor: 'rgba(20, 25, 27, 0.72)',
+                  color: '#FAF7F2',
+                  borderColor: 'rgba(250, 247, 242, 0.34)',
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] hover:border-[#E2B872] transition-colors backdrop-blur-sm"
+                className="inline-flex items-center gap-2 px-5 py-3 border font-dm-sans text-xs font-semibold uppercase tracking-[0.14em] hover:border-[#C5A273] transition-colors backdrop-blur-sm"
               >
                 Get Spec &amp; Rate List <span aria-hidden="true">→</span>
               </a>
@@ -431,25 +436,25 @@ export default function NewConstructionHeroReel() {
         </div>
       </div>
 
-      <div className="relative z-30 w-full bg-[#0E1913] border-t border-white/12">
+      <div className="relative z-30 w-full bg-[#0D1113] border-t border-white/12">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-3.5 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 min-w-0">
               <p
-                style={{ color: '#FAF7F1' }}
-                className="font-cormorant text-xl sm:text-2xl font-semibold leading-tight"
+                style={{ color: '#FAF7F2' }}
+                className="font-cormorant text-xl sm:text-2xl font-medium leading-tight"
                 aria-live="polite"
               >
                 {activeSlide.homeTitle}
               </p>
               <span
-                style={{ color: '#E2B872' }}
+                style={{ color: '#D6B384' }}
                 className="font-dm-sans text-xs font-semibold uppercase tracking-[0.1em]"
               >
                 {activeSlide.priceAndMls}
               </span>
               <span
-                style={{ color: 'rgba(250, 247, 241, 0.64)' }}
+                style={{ color: 'rgba(250, 247, 242, 0.62)' }}
                 className="font-dm-sans text-[11px] leading-snug"
               >
                 · {activeSlide.courtesy}
@@ -458,10 +463,10 @@ export default function NewConstructionHeroReel() {
 
             <a
               href={activeSlide.targetAnchor}
-              style={{ color: '#E2B872' }}
-              className="font-dm-sans text-xs font-semibold hover:underline shrink-0"
+              style={{ color: '#D6B384' }}
+              className="font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] hover:underline shrink-0"
             >
-              View Details ↓
+              Inspect Showroom Specs ↓
             </a>
           </div>
 
@@ -483,19 +488,19 @@ export default function NewConstructionHeroReel() {
                   onClick={() => advanceTo(idx)}
                   style={{
                     backgroundColor: isCurrent
-                      ? 'rgba(226, 184, 114, 0.14)'
+                      ? 'rgba(197, 162, 115, 0.14)'
                       : 'rgba(255, 255, 255, 0.03)',
-                    borderColor: isCurrent ? '#E2B872' : 'rgba(255, 255, 255, 0.12)',
+                    borderColor: isCurrent ? '#C5A273' : 'rgba(255, 255, 255, 0.12)',
                   }}
-                  className="px-3 py-2 rounded-sm border text-left transition-colors cursor-pointer hover:border-[#E2B872]/70"
+                  className="px-3 py-2 border text-left transition-colors cursor-pointer hover:border-[#C5A273]/70"
                 >
-                  <div className="h-[3px] w-full rounded-full bg-white/20 overflow-hidden mb-1.5">
+                  <div className="h-[3px] w-full bg-white/15 overflow-hidden mb-1.5">
                     <div
                       ref={(el) => {
                         barRefs.current[idx] = el
                       }}
                       style={{
-                        backgroundColor: '#E2B872',
+                        background: 'linear-gradient(90deg, #A45F4B 0%, #D6B384 100%)',
                         transformOrigin: 'left center',
                         transform: isPast
                           ? 'scaleX(1)'
@@ -508,13 +513,13 @@ export default function NewConstructionHeroReel() {
                   </div>
                   <div className="flex items-baseline gap-1.5">
                     <span
-                      style={{ color: '#E2B872' }}
+                      style={{ color: '#D6B384' }}
                       className="font-dm-sans text-[10px] font-bold tracking-[0.1em]"
                     >
                       {slide.num}
                     </span>
                     <span
-                      style={{ color: isCurrent ? '#FAF7F1' : 'rgba(250, 247, 241, 0.75)' }}
+                      style={{ color: isCurrent ? '#FAF7F2' : 'rgba(250, 247, 242, 0.74)' }}
                       className="font-dm-sans text-xs font-medium truncate"
                     >
                       {slide.shortLabel}

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
@@ -336,196 +337,272 @@ export default function NewConstructionDirectoryPage() {
         }}
       />
 
-      {/* Full-Width 4.5s Continuous-Motion Cinema Hero */}
-      <NewConstructionHeroReel />
+      {/* Pinned Cinema Curtain Pair: Hero Reel + Gliding Warm Limestone Showroom Sheet */}
+      <div className="ed-reel-curtain-pair">
+        <NewConstructionHeroReel />
 
-      {/* Main Interactive Directory Deck (Filters + 8 Audited Cards + 9-Builder Matrix + 5 Towns) */}
-      <section className="bg-[#F4EFE6] py-12 md:py-16 border-b border-[#E5DCCB]">
-        <div className="max-w-6xl mx-auto px-6">
-          <NewConstructionDirectoryClient
-            entries={NEW_CONSTRUCTION_ENTRIES}
-            builderMatrix={NORTH_IDAHO_BUILDER_MATRIX}
-            townCheatSheets={NEW_BUILD_TOWN_CHEAT_SHEETS}
-          />
-        </div>
-      </section>
+        <div className="ed-reel-sheet">
+          {/* Command Bar + 8 Audited Cards + Scroll Window + 9 Builder Monoliths + 5 Photo Town Cards */}
+          <section
+            className="py-14 md:py-20 border-b border-[#1E2426]/12"
+            style={{ background: 'var(--alabaster)' }}
+          >
+            <NewConstructionDirectoryClient
+              entries={NEW_CONSTRUCTION_ENTRIES}
+              builderMatrix={NORTH_IDAHO_BUILDER_MATRIX}
+              townCheatSheets={NEW_BUILD_TOWN_CHEAT_SHEETS}
+            />
+          </section>
 
-      {/* Conversion Engine + Companion Deep-Dive Guides (#new-build-alert-signup) */}
-      <section
-        id="new-build-alert-signup"
-        className="scroll-mt-24 bg-[#F5EFE6] py-14 border-b border-[#E5DCCB]"
-      >
-        <div className="max-w-5xl mx-auto px-6">
-          <HandPickedListCard
-            variant="new-construction"
-            sourcePath="/new-construction-directory"
-            defaultArea="Post Falls & Rathdrum"
-            eyebrowOverride="CUSTOM NEW-BUILD & BUILDER INCENTIVE SHORTLIST"
-            headlineOverride="Want Shirin’s current spec-home & rate-buydown list for your budget?"
-            subheadOverride="Select what matters most below and Shirin will send matching Coeur d’Alene MLS new builds plus Visit #1 builder registration protection."
-          />
+          {/* Conversion Engine + High-Contrast Companion Monolith Cards (#new-build-alert-signup) */}
+          <section
+            id="new-build-alert-signup"
+            className="scroll-mt-24 py-16 md:py-20 border-b border-[#1E2426]/12"
+            style={{ background: 'var(--alabaster-warm)' }}
+          >
+            <div className="ed-container">
+              <div className="max-w-5xl mx-auto">
+                <HandPickedListCard
+                  variant="new-construction"
+                  sourcePath="/new-construction-directory"
+                  defaultArea="Post Falls & Rathdrum"
+                  eyebrowOverride="CUSTOM NEW-BUILD & BUILDER INCENTIVE SHORTLIST"
+                  headlineOverride="Want Shirin’s current spec-home & rate-buydown list for your budget?"
+                  subheadOverride="Select what matters most below and Shirin will send matching Coeur d’Alene MLS new builds plus Visit #1 builder registration protection."
+                />
+              </div>
 
-          {/* Companion Deep-Dive Spoke Grid */}
-          <div className="mt-12">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-              <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#8B5416]">
-                Companion New-Construction, Builder &amp; Specialty Directories
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <Link
-                  href="/rv-garage-directory"
-                  className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
-                >
-                  Open Verified RV Garage Directory →
-                </Link>
-                <Link
-                  href="/55-plus-single-level-directory"
-                  className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
-                >
-                  Open 55+ &amp; Single-Level Directory →
-                </Link>
+              {/* Companion Deep-Dive Spoke Grid — High-Contrast Charcoal-Slate Monolith Cards */}
+              <div className="mt-16">
+                <div className="ed-section-header">
+                  <div>
+                    <p className="ed-eyebrow">Builder Inclusions, Floor Plans &amp; Specialty Directories</p>
+                    <h2>
+                      Go deeper before <em>model-home visit #1.</em>
+                    </h2>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-6">
+                    <Link href="/rv-garage-directory" className="ed-link-underlined">
+                      Verified RV Garage Directory <span aria-hidden="true">→</span>
+                    </Link>
+                    <Link href="/55-plus-single-level-directory" className="ed-link-underlined">
+                      55+ &amp; Single-Level Directory <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                  {[
+                    {
+                      num: '01',
+                      tag: '10 Subdivisions',
+                      title: 'Post Falls New Construction Hub',
+                      href: '/areas/post-falls-idaho/new-construction',
+                    },
+                    {
+                      num: '02',
+                      tag: 'Finished-Price Math',
+                      title: 'What Base Prices Leave Out (Sod, Fence & AC)',
+                      href: '/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades',
+                    },
+                    {
+                      num: '03',
+                      tag: '3 Builders Compared',
+                      title: 'Crown Reserve: Hayden vs. Lennar vs. Monogram',
+                      href: '/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans',
+                    },
+                    {
+                      num: '04',
+                      tag: '22 Floor Plans',
+                      title: 'Greenstone: Montrose, North Place & Trutina',
+                      href: '/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide',
+                    },
+                    {
+                      num: '05',
+                      tag: 'Hayden Infill',
+                      title: 'Honeysuckle Glade ($579K + $10K Promo)',
+                      href: '/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide',
+                    },
+                  ].map((guide) => (
+                    <Link
+                      key={guide.href}
+                      href={guide.href}
+                      className="ed-builder-card group"
+                      style={{ padding: '24px 22px 26px' }}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-4">
+                          <span
+                            style={{ color: '#D6B384' }}
+                            className="font-dm-sans text-[10px] font-semibold uppercase tracking-[0.2em]"
+                          >
+                            {guide.tag}
+                          </span>
+                          <span
+                            style={{ color: 'rgba(214, 179, 132, 0.34)' }}
+                            className="font-cormorant text-3xl leading-none"
+                          >
+                            {guide.num}
+                          </span>
+                        </div>
+                        <h3
+                          style={{ color: '#FAF7F2' }}
+                          className="font-cormorant text-[22px] leading-[1.16] group-hover:text-[#D6B384] transition-colors"
+                        >
+                          {guide.title}
+                        </h3>
+                      </div>
+                      <span
+                        style={{ color: '#D6B384' }}
+                        className="mt-5 inline-flex items-center gap-1.5 font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.16em]"
+                      >
+                        Read Guide <span aria-hidden="true">→</span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
+          </section>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              <Link
-                href="/areas/post-falls-idaho/new-construction"
-                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#C4842A]/60 hover:border-[#8B5416] transition-colors group"
-              >
-                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
-                  10 Subdivisions
+          {/* Visible FAQ Section (100% FAQPage DOM Parity via FaqAccordion) */}
+          <section
+            style={{ padding: '96px 0', background: 'var(--alabaster)' }}
+            className="border-b border-[#1E2426]/12"
+          >
+            <div className="ed-container ed-faq-layout">
+              <div>
+                <p className="ed-eyebrow">Base-Price Exclusions &amp; Visit #1 Rules</p>
+                <h2
+                  style={{
+                    fontSize: 'clamp(34px, 3.5vw, 48px)',
+                    lineHeight: 1.06,
+                    letterSpacing: '-0.03em',
+                    color: 'var(--pine)',
+                    marginTop: '14px',
+                  }}
+                >
+                  New-build questions,{' '}
+                  <em style={{ color: 'var(--bronze)' }}>answered clearly.</em>
+                </h2>
+                <p
+                  style={{
+                    margin: '18px 0 28px',
+                    fontSize: '15px',
+                    lineHeight: 1.75,
+                    color: 'var(--ink-muted)',
+                  }}
+                >
+                  Straight answers on rear-yard exclusions, builder lender buydowns, third-party
+                  inspections, and why registering on Visit #1 protects your representation.
                 </p>
-                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
-                  Post Falls New Construction Hub
-                </p>
-              </Link>
-
-              <Link
-                href="/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades"
-                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#DCD2C2] hover:border-[#8B5416] transition-colors group"
-              >
-                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
-                  Finished-Price Math
-                </p>
-                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
-                  What Base Prices Leave Out (Sod, Fence &amp; AC)
-                </p>
-              </Link>
-
-              <Link
-                href="/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans"
-                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#DCD2C2] hover:border-[#8B5416] transition-colors group"
-              >
-                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
-                  3 Builders Compared
-                </p>
-                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
-                  Crown Reserve: Hayden vs. Lennar vs. Monogram
-                </p>
-              </Link>
-
-              <Link
-                href="/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide"
-                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#DCD2C2] hover:border-[#8B5416] transition-colors group"
-              >
-                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
-                  22 Floor Plans
-                </p>
-                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
-                  Greenstone: Montrose, North Place &amp; Trutina
-                </p>
-              </Link>
-
-              <Link
-                href="/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide"
-                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#DCD2C2] hover:border-[#8B5416] transition-colors group"
-              >
-                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
-                  Hayden Infill
-                </p>
-                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
-                  Honeysuckle Glade ($579K + $10K Promo)
-                </p>
-              </Link>
+                <Link className="ed-btn-outline-pine" href="/contact">
+                  Register With Shirin Before Touring <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+              <FaqAccordion items={[...NEW_CONSTRUCTION_FAQS]} />
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* Visible FAQ Section (100% FAQPage DOM Parity via FaqAccordion) */}
-      <section className="py-16 bg-[#FAF7F1] border-b border-[#E5DCCB]">
-        <div className="ed-container">
-          <div className="max-w-3xl mb-8">
-            <p className="ed-eyebrow">
-              Base-Price Exclusions, Crew-Cab Garage Clearance &amp; Visit #1 Rules
-            </p>
-            <h2
-              style={{
-                fontFamily: 'var(--serif)',
-                fontSize: 'clamp(30px, 4vw, 44px)',
-                lineHeight: 1.1,
-                color: 'var(--ink)',
-                marginTop: '10px',
-              }}
-            >
-              Frequently Asked Questions
-            </h2>
-          </div>
-          <FaqAccordion items={[...NEW_CONSTRUCTION_FAQS]} />
-        </div>
-      </section>
+          {/* Collapsed Primary Sources Vault & Compliance Notice */}
+          <section
+            style={{ padding: '48px 0 64px', background: 'var(--alabaster)' }}
+            aria-label="Primary sources and real estate disclosures"
+          >
+            <div className="ed-container space-y-6">
+              <details className="ed-nc-sources" style={{ marginTop: 0 }}>
+                <summary>
+                  Primary Sources, Builder Schedules &amp; Statutory Citations (
+                  {NEW_CONSTRUCTION_SOURCES.length} Citations)
+                </summary>
+                <div className="ed-nc-sources-body">
+                  <ul>
+                    {NEW_CONSTRUCTION_SOURCES.map((source) => (
+                      <li key={source.label}>
+                        <a href={source.url} target="_blank" rel="noopener noreferrer">
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
 
-      {/* Primary Sources, Statutory Citations & Compliance Notice */}
-      <section
-        className="py-12 bg-[#F5EFE6] border-b border-[#E5DCCB]"
-        aria-label="Primary sources and real estate disclosures"
-      >
-        <div className="max-w-5xl mx-auto px-6 space-y-6">
-          <div>
-            <h2 className="font-cormorant text-2xl sm:text-3xl text-[#1C1A17] font-semibold mb-4">
-              Primary Sources, Builder Schedules &amp; Statutory Citations
-            </h2>
-            <div className="bg-[#FAF7F1] border border-[#DCD2C2] rounded-sm p-5">
-              <ul className="space-y-2.5">
-                {NEW_CONSTRUCTION_SOURCES.map((source) => (
-                  <li key={source.label}>
-                    <a
-                      href={source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-dm-sans text-xs sm:text-sm text-[#8B5416] hover:underline leading-relaxed"
-                    >
-                      {source.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <p className="font-dm-sans text-xs text-[#585A56] leading-relaxed">
+                <strong className="text-[#1E2426]">
+                  MLS Courtesy Attribution, Builder &amp; Brokerage Disclosures:
+                </strong>{' '}
+                Curated by {AGENT_NAME} ({LICENSE_LABEL}, {AGENT_DESIGNATION_FULL}) with{' '}
+                {BROKERAGE_NAME}, {BROKERAGE_ADDRESS_LINE} (Brokerage Office:{' '}
+                {BROKERAGE_PHONE_DISPLAY}; Direct: {PHONE_DISPLAY}; Email: {EMAIL}). Active MLS
+                listings cited for consumer education carry their full listing brokerage attribution
+                under Idaho Code § 54-2053: 11530 N. Woolridge Way (MLS #26-5259) built by Atlas
+                Building Group, courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker
+                Schneidmiller Realty; 8517 Avalanche Ln (MLS #26-5886) courtesy of Nicole Tripp,
+                Windermere/Coeur d’Alene Realty Inc.; 8429 Snowflake Ln (MLS #26-9250) courtesy of
+                Chad Salsbury, Windermere/Hayden, LLC; and 11059 &amp; 11033 N. Armonia Way (MLS
+                #26-9005 &amp; #26-11002) built by West Cliff Homes, courtesy of Jennifer Mandel,
+                Berkshire Hathaway HomeServices Jacklin Real Estate. Builder base prices,
+                quick-move-in availability, rate-buydown promotions, and standard feature schedules
+                reflect point-in-time verification as dated on each card, change without notice, and
+                must be confirmed in writing on builder contract addenda and recorded CC&amp;Rs
+                prior to signing. Browsing this directory or requesting a shortlist initiates a
+                human conversation and does not establish an Idaho brokerage agency relationship
+                (Idaho Code § 54-2085) until a written representation agreement is signed.{' '}
+                {BHHS_FRANCHISEE_DISCLOSURE}
+              </p>
             </div>
-          </div>
+          </section>
 
-          <p className="font-dm-sans text-xs text-[#66605A] leading-relaxed">
-            <strong className="text-[#1C1A17]">
-              MLS Courtesy Attribution, Builder &amp; Brokerage Disclosures:
-            </strong>{' '}
-            Curated by {AGENT_NAME} ({LICENSE_LABEL}, {AGENT_DESIGNATION_FULL}) with{' '}
-            {BROKERAGE_NAME}, {BROKERAGE_ADDRESS_LINE} (Brokerage Office: {BROKERAGE_PHONE_DISPLAY};
-            Direct: {PHONE_DISPLAY}; Email: {EMAIL}). Active MLS listings cited for consumer
-            education carry their full listing brokerage attribution under Idaho Code § 54-2053:
-            11530 N. Woolridge Way (MLS #26-5259) built by Atlas Building Group, courtesy of Hayden
-            Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty; 8517 Avalanche Ln (MLS
-            #26-5886) courtesy of Nicole Tripp, Windermere/Coeur d’Alene Realty Inc.; 8429 Snowflake
-            Ln (MLS #26-9250) courtesy of Chad Salsbury, Windermere/Hayden, LLC; and 11059 &amp;
-            11033 N. Armonia Way (MLS #26-9005 &amp; #26-11002) built by West Cliff Homes, courtesy
-            of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate. Builder base
-            prices, quick-move-in availability, rate-buydown promotions, and standard feature
-            schedules reflect point-in-time verification as dated on each card, change without
-            notice, and must be confirmed in writing on builder contract addenda and recorded CC&amp;Rs
-            prior to signing. Browsing this directory or requesting a shortlist initiates a human
-            conversation and does not establish an Idaho brokerage agency relationship (Idaho Code §
-            54-2085) until a written representation agreement is signed. {BHHS_FRANCHISEE_DISCLOSURE}
-          </p>
+          {/* Sunset Closing Band */}
+          <section className="ed-closing-band" aria-labelledby="nc-closing-title">
+            <Image
+              className="ed-closing-photo"
+              src="/images/field-guide/sunset-marina-clear-2048.webp"
+              alt="Calm sunset reflection over Lake Coeur d'Alene"
+              fill
+              sizes="100vw"
+            />
+            <div className="ed-closing-scrim" aria-hidden="true" />
+            <div className="ed-container">
+              <div className="ed-closing-inner">
+                <p className="ed-eyebrow ed-eyebrow-light">New Construction &amp; Builder Advocacy</p>
+                <h2 id="nc-closing-title">
+                  Touring a model home this weekend? <em>Call me first.</em>
+                </h2>
+                <p
+                  style={{
+                    marginTop: '18px',
+                    fontSize: '16px',
+                    lineHeight: 1.72,
+                    color: 'rgba(250,247,242,0.88)',
+                  }}
+                >
+                  Walking into a builder sales office unrepresented locks out your own buyer’s agent
+                  without saving a penny off the base price. Reach out first so we protect your lot
+                  selection, incentives, and third-party inspections from day one.
+                </p>
+                <div
+                  style={{
+                    marginTop: '32px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '32px',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <Link className="ed-btn-brass" href="/contact">
+                    Start the Conversation <span aria-hidden="true">↗</span>
+                  </Link>
+                  <span className="ed-signature" aria-hidden="true">
+                    Shirin
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </div>
   )
 }

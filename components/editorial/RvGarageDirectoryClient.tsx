@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import VideoPlayer from '@/components/VideoPlayer'
@@ -20,55 +20,142 @@ interface RvGarageDirectoryClientProps {
   townCheatSheets: readonly RvTownCheatSheet[]
 }
 
-const MATRIX_STATUS_ICON: Record<RigBadgeStatus, { symbol: string; pillClass: string }> = {
+const RIG_CONFIG_SUBS: Record<RigFilterKey, string> = {
+  all: 'All 4 Measured Bays + 6 Corridors',
+  sprinter: '24’2" Sprinter · ~9’8"–10’2" Rooftop A/C',
+  wakeboat: 'Tower Folded · 28’–32’+ Tongue-to-Prop',
+  'fifth-wheel': '13’6"–14’ Clear Header · 40’–45’+ Bay',
+}
+
+const TOWN_PHOTOS: Record<string, { src: string; alt: string }> = {
+  Hayden: {
+    src: '/images/community-atlas/hayden-idaho.webp',
+    alt: 'Hayden, Idaho residential pine corridor and custom shop-home neighborhood',
+  },
+  'Dalton Gardens': {
+    src: '/images/north-idaho-prairie-acreage.webp',
+    alt: 'Open one-acre parcels and detached shop acreage near Dalton Gardens, Idaho',
+  },
+  'Post Falls': {
+    src: '/images/community-atlas/post-falls-idaho.webp',
+    alt: 'Post Falls, Idaho Spokane River corridor and residential neighborhoods',
+  },
+  Rathdrum: {
+    src: '/images/community-atlas/rathdrum-idaho.webp',
+    alt: 'Rathdrum Prairie open views and mountain backdrop in Kootenai County',
+  },
+  "Coeur d'Alene": {
+    src: '/images/community-atlas/coeur-dalene-idaho.webp',
+    alt: "Lake Coeur d'Alene shoreline and surrounding North Idaho hills",
+  },
+  Sandpoint: {
+    src: '/images/community-atlas/sandpoint-idaho.webp',
+    alt: 'Lake Pend Oreille and Schweitzer mountain backdrop in Sandpoint, Idaho',
+  },
+}
+
+const MATRIX_STATUS_ICON: Record<RigBadgeStatus, { symbol: string; pillStyle: React.CSSProperties }> = {
   pass: {
     symbol: '✓',
-    pillClass: 'bg-[#E7F4ED] border-[#2D6A4F]/45 text-[#123824]',
+    pillStyle: {
+      backgroundColor: 'rgba(197, 162, 115, 0.18)',
+      borderColor: '#C5A273',
+      color: '#8C523E',
+    },
   },
   warn: {
     symbol: '⚠',
-    pillClass: 'bg-[#FFF6E5] border-[#D99B26]/65 text-[#7A4B00]',
+    pillStyle: {
+      backgroundColor: '#FFF6E5',
+      borderColor: '#D99B26',
+      color: '#7A4B00',
+    },
   },
   no: {
     symbol: '✕',
-    pillClass: 'bg-[#F2EFE9] border-[#D5CEC2] text-[#5C5650]',
+    pillStyle: {
+      backgroundColor: '#F2EFE9',
+      borderColor: '#D5CEC2',
+      color: '#5C5650',
+    },
   },
+}
+
+function getLiveRigVerdict(
+  home: RvMeasuredHome,
+  rigFilter: RigFilterKey,
+): { tag: string; verdict: string } {
+  if (rigFilter === 'sprinter') {
+    const match =
+      home.rigBadges.find((b) => /sprinter/i.test(b.label)) ?? home.rigBadges[0]
+    return {
+      tag: 'Live Sprinter Fit Check',
+      verdict: match.label,
+    }
+  }
+  if (rigFilter === 'wakeboat') {
+    const match =
+      home.rigBadges.find((b) => /boat|wake|tandem|depth|bay/i.test(b.label)) ??
+      home.rigBadges[1] ??
+      home.rigBadges[0]
+    return {
+      tag: 'Live Wakeboat & Trailer Check',
+      verdict: `${home.clearDepthStat.value} Clear Depth · ${home.doorHeightStat.value} Door — ${match.label}`,
+    }
+  }
+  if (rigFilter === 'fifth-wheel') {
+    const match =
+      home.rigBadges.find((b) => /class a|5th|44|40|coach|door/i.test(b.label)) ??
+      home.rigBadges[0]
+    return {
+      tag: 'Live 5th-Wheel / Class A Check',
+      verdict: `${home.clearDepthStat.value} Clear Depth × ${home.doorHeightStat.value} Door — ${match.label}`,
+    }
+  }
+  return {
+    tag: 'On-Site Tape-Measure Verdict',
+    verdict: home.rigBadges[0]?.label ?? home.oneLineTakeaway,
+  }
 }
 
 function FitMatrixPanel({ matrix }: { matrix: RvFitMatrix }) {
   return (
-    <div className="flex flex-col h-full rounded-sm border border-[#DFD6C7] bg-white overflow-hidden">
-      <div className="px-4 py-3 bg-[#14231B] border-b border-[#14231B]">
+    <div className="flex flex-col h-full border border-[#1E2426]/15 bg-[#FAF7F2] overflow-hidden">
+      <div
+        style={{ borderTop: '3px solid #A45F4B' }}
+        className="px-5 py-3.5 bg-[#151A1C]"
+      >
         <p
-          style={{ color: '#E2B872' }}
-          className="font-dm-sans text-[10px] font-semibold uppercase tracking-[0.14em]"
+          style={{ color: '#D6B384' }}
+          className="font-dm-sans text-[10px] font-semibold uppercase tracking-[0.18em]"
         >
           {matrix.stamp}
         </p>
         <h4
-          style={{ color: '#FAF7F1' }}
-          className="font-cormorant text-xl sm:text-[22px] font-semibold leading-snug mt-0.5"
+          style={{ color: '#FAF7F2' }}
+          className="font-cormorant text-xl sm:text-[23px] font-normal leading-snug mt-0.5"
         >
           {matrix.heading}
         </h4>
       </div>
 
-      <dl className="divide-y divide-[#ECE3D5] flex-1">
+      <dl className="divide-y divide-[#1E2426]/10 flex-1 bg-[#FAF7F2]">
         {matrix.rows.map((row) => {
           const indicator = MATRIX_STATUS_ICON[row.status]
           return (
-            <div key={row.label} className="px-4 py-2.5 flex items-start gap-2.5">
+            <div key={row.label} className="px-4 py-3 flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className={`mt-0.5 inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm border font-dm-sans text-[11px] font-bold ${indicator.pillClass}`}
+                style={indicator.pillStyle}
+                className="mt-0.5 inline-flex items-center justify-center w-5 h-5 shrink-0 border font-dm-sans text-[11px] font-bold"
               >
                 {indicator.symbol}
               </span>
               <div className="min-w-0 flex-1">
-                <dt className="font-dm-sans text-xs font-semibold text-[#1C1A17] leading-snug">
+                <dt className="font-dm-sans text-xs font-semibold text-[#1E2426] leading-snug">
                   {row.label}
                 </dt>
-                <dd className="font-dm-sans text-xs text-[#4A443E] leading-relaxed mt-0.5">
+                <dd className="font-dm-sans text-xs text-[#585A56] leading-relaxed mt-0.5">
                   {row.value}
                 </dd>
               </div>
@@ -77,16 +164,25 @@ function FitMatrixPanel({ matrix }: { matrix: RvFitMatrix }) {
         })}
       </dl>
 
-      <div className="px-4 py-2.5 bg-[#FAF7F1] border-t border-[#E5DCCB]">
-        <p className="font-dm-sans text-xs text-[#2E2A26] leading-relaxed">{matrix.verdict}</p>
+      <div className="px-4 py-3 bg-[#ECE5D8] border-t border-[#1E2426]/12">
+        <p className="font-dm-sans text-xs font-medium text-[#1E2426] leading-relaxed">
+          {matrix.verdict}
+        </p>
       </div>
     </div>
   )
 }
 
-function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
+function MeasuredHomeCard({
+  home,
+  rigFilter,
+}: {
+  home: RvMeasuredHome
+  rigFilter: RigFilterKey
+}) {
   const [activePhotoIdx, setActivePhotoIdx] = useState(0)
   const currentPhoto = home.photos[activePhotoIdx] ?? home.photos[0]
+  const liveVerdict = getLiveRigVerdict(home, rigFilter)
 
   const statTiles = [
     { label: 'Clear Depth', stat: home.clearDepthStat },
@@ -96,61 +192,68 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
   ] as const
 
   return (
-    <article
-      id={home.id}
-      className="scroll-mt-28 rounded-sm border border-[#DFD6C7] bg-white shadow-[0_6px_24px_rgba(28,26,23,0.04)] overflow-hidden"
-    >
-      {/* 1. Calm Editorial Header */}
-      <div className="px-6 sm:px-8 py-6 border-b border-[#ECE4D6]">
-        <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#8B5416] mb-2">
-          {home.city}, Idaho · {home.homeSummary}
-        </p>
+    <article id={home.id} className="ed-showroom-card scroll-mt-28">
+      {/* 1. High-Contrast Architectural Slate & Copper Crown */}
+      <div className="ed-showroom-crown">
+        <div className="ed-showroom-kicker-row">
+          <p className="ed-showroom-kicker">
+            {home.city}, Idaho · {home.homeSummary}
+          </p>
+          <span className="ed-showroom-stamp">{home.verificationStamp}</span>
+        </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-3">
-          <div className="max-w-2xl">
-            <h3 className="font-cormorant text-2xl sm:text-[32px] text-[#1C1A17] font-semibold leading-[1.12]">
-              {home.title}
-            </h3>
-            <p className="font-dm-sans text-sm text-[#5C5650] mt-1.5 leading-relaxed">
-              {home.subtitle}
-            </p>
+        <div className="ed-showroom-title-row">
+          <div style={{ maxWidth: '720px' }}>
+            <h3 className="ed-showroom-title">{home.title}</h3>
+            <p className="ed-showroom-subtitle">{home.subtitle}</p>
           </div>
-          <div className="sm:text-right shrink-0">
-            <p className="font-cormorant text-2xl sm:text-[32px] font-semibold text-[#1C1A17] leading-none">
-              {home.priceLabel}
-            </p>
-            <p className="font-dm-sans text-[11px] text-[#66605A] mt-1">
-              {home.mlsNumber} · Active
-            </p>
+          <div className="ed-showroom-price-col">
+            <p className="ed-showroom-price">{home.priceLabel}</p>
+            <p className="ed-showroom-mls">{home.mlsNumber} · Active</p>
           </div>
         </div>
       </div>
 
-      {/* 2. Side-by-Side Photo Switcher + Click-to-Play VideoPlayer */}
-      <div className="p-6 sm:p-8 bg-[#FAF7F1] border-b border-[#ECE4D6]">
+      {/* 2. Live Interactive Rig Clearance Verdict Ribbon */}
+      <div className="ed-clearance-ribbon" aria-live="polite">
+        <span className="ed-clearance-tag">{liveVerdict.tag}</span>
+        <span className="ed-clearance-verdict">{liveVerdict.verdict}</span>
+      </div>
+
+      {/* 3. Widescreen Photo Filmstrip + 1080p 60fps Fit-Test Tour Stage */}
+      <div className="ed-showroom-stage">
         <div
           className={`grid grid-cols-1 ${
             home.video || home.fitMatrix ? 'lg:grid-cols-2' : ''
-          } gap-6`}
+          } gap-7`}
         >
           {currentPhoto && (
             <div className="flex flex-col">
-              <div className="relative w-full aspect-[16/10] rounded-sm overflow-hidden bg-[#1C1A17] border border-[#E2D8C8]">
+              <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#151A1C] border border-[#1E2426]/15">
                 <Image
                   src={currentPhoto.src}
                   alt={currentPhoto.alt}
                   fill
                   unoptimized
-                  sizes="(max-width: 1024px) 100vw, 520px"
+                  sizes="(max-width: 1024px) 100vw, 560px"
                   className="object-cover"
                 />
+                <span
+                  style={{ backgroundColor: 'rgba(21, 26, 28, 0.84)', color: '#FAF7F2' }}
+                  className="absolute bottom-3 right-3 px-2.5 py-1 font-dm-sans text-[10px] font-semibold tracking-[0.16em] uppercase backdrop-blur-sm border border-white/15"
+                >
+                  {String(activePhotoIdx + 1).padStart(2, '0')} /{' '}
+                  {String(home.photos.length).padStart(2, '0')}
+                </span>
               </div>
-              <p className="font-dm-sans text-xs text-[#5C5650] mt-2 leading-snug">
+
+              <p className="font-dm-sans text-xs text-[#585A56] mt-2.5 leading-snug">
                 {currentPhoto.caption}
               </p>
+
               {home.photos.length > 1 && (
                 <div
-                  className="flex flex-wrap gap-2 mt-2.5"
+                  className="ed-filmstrip"
                   role="group"
                   aria-label={`Photo thumbnails for ${home.title}`}
                 >
@@ -162,11 +265,8 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
                         type="button"
                         onClick={() => setActivePhotoIdx(idx)}
                         aria-pressed={active}
-                        className={`relative w-14 h-10 rounded-sm overflow-hidden border-2 transition-all cursor-pointer ${
-                          active
-                            ? 'border-[#8B5416] ring-1 ring-[#8B5416]'
-                            : 'border-[#D8CCB8] opacity-75 hover:opacity-100'
-                        }`}
+                        data-active={active ? 'true' : 'false'}
+                        className="ed-filmstrip-thumb cursor-pointer"
                         aria-label={`Show photo ${idx + 1}: ${photo.caption}`}
                       >
                         <Image
@@ -174,7 +274,7 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
                           alt=""
                           fill
                           unoptimized
-                          sizes="56px"
+                          sizes="68px"
                           className="object-cover"
                         />
                       </button>
@@ -192,9 +292,9 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
                 thumbnail={home.video.thumbnail}
                 title={home.video.title}
               />
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs font-dm-sans text-[#4A443E]">
-                <span className="font-medium text-[#4A443E]">{home.video.durationLabel}</span>
-                <div className="flex flex-wrap items-center gap-3 font-semibold text-[#8B5416]">
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-dm-sans text-[#585A56]">
+                <span className="font-medium">{home.video.durationLabel}</span>
+                <div className="flex flex-wrap items-center gap-4 font-semibold text-[#98523E]">
                   <a
                     href={home.video.watchUrl}
                     target="_blank"
@@ -217,36 +317,37 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
         </div>
       </div>
 
-      {/* 3. Clean 4-Stat Divider Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-[#ECE4D6] bg-white border-b border-[#ECE4D6]">
+      {/* 4. Monumental 4-Stat Architectural Strip */}
+      <div className="ed-showroom-stats">
         {statTiles.map((tile) => (
-          <div key={tile.label} className="px-5 sm:px-6 py-4">
-            <p className="font-dm-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8B5416]">
-              {tile.label}
-            </p>
-            <p className="font-cormorant text-xl sm:text-2xl font-semibold text-[#1C1A17] leading-tight mt-0.5">
-              {tile.stat.value}
-            </p>
-            <p className="font-dm-sans text-[11px] text-[#66605A] mt-0.5">{tile.stat.sub}</p>
+          <div key={tile.label} className="ed-showroom-stat-cell">
+            <p className="ed-showroom-stat-label">{tile.label}</p>
+            <p className="ed-showroom-stat-val">{tile.stat.value}</p>
+            <p className="ed-showroom-stat-sub">{tile.stat.sub}</p>
           </div>
         ))}
       </div>
 
-      {/* 4. Concise Takeaway, Collapsible Fit & Lot Drawer, and Clean Actions */}
-      <div className="px-6 sm:px-8 py-6 space-y-5 bg-white">
-        <p className="font-dm-sans text-sm text-[#2E2A26] leading-relaxed">{home.oneLineTakeaway}</p>
+      {/* 5. Concise Takeaway, Slide-Open Engineering Vault & Actions */}
+      <div className="px-6 sm:px-9 py-7 space-y-5 bg-[#FAF7F2]">
+        <p className="font-dm-sans text-[15px] text-[#1E2426] leading-relaxed">
+          {home.oneLineTakeaway}
+        </p>
 
-        <details className="group rounded-sm border border-[#E5DCCB] bg-[#FAF7F1]">
-          <summary className="px-4 py-3 font-dm-sans text-xs font-semibold uppercase tracking-[0.11em] text-[#1C1A17] cursor-pointer select-none flex items-center justify-between">
-            <span>Vehicle Fit Checks, Lot &amp; Measurement Notes</span>
-            <span aria-hidden="true" className="text-[#8B5416] transition-transform group-open:rotate-180">
-              ▾
+        <details className="ed-spec-vault group">
+          <summary>
+            <span>Open Tape-Measure &amp; Vehicle Fit Vault</span>
+            <span aria-hidden="true" className="text-[#A45F4B] text-base leading-none">
+              +
             </span>
           </summary>
-          <div className="px-4 pb-4 pt-3 border-t border-[#ECE3D5] space-y-3 bg-white">
-            <ul className="space-y-1.5">
+          <div className="p-5 sm:p-6 space-y-4 bg-[#FAF7F2]">
+            <ul className="space-y-2">
               {home.rigBadges.map((badge) => (
-                <li key={badge.label} className="font-dm-sans text-xs sm:text-sm text-[#3A3530]">
+                <li
+                  key={badge.label}
+                  className="font-dm-sans text-xs sm:text-sm font-medium text-[#1E2426]"
+                >
                   {badge.label}
                 </li>
               ))}
@@ -258,38 +359,34 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
               </div>
             )}
 
-            <div className="pt-2 border-t border-[#F0E9DC] space-y-2.5">
+            <div className="pt-3 border-t border-[#1E2426]/12 space-y-2.5">
               {home.expandedDetails.map((item) => (
                 <p
                   key={item.label}
-                  className="font-dm-sans text-xs sm:text-sm text-[#4A443E] leading-relaxed"
+                  className="font-dm-sans text-xs sm:text-sm text-[#585A56] leading-relaxed"
                 >
-                  <strong className="text-[#1C1A17]">{item.label}:</strong> {item.text}
+                  <strong className="text-[#1E2426]">{item.label}:</strong> {item.text}
                 </p>
               ))}
             </div>
           </div>
         </details>
 
-        <div className="pt-1 flex flex-wrap items-center gap-3">
+        <div className="pt-1 flex flex-wrap items-center gap-3.5">
           <a
             href={home.idxHref}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: '#FAF7F1' }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-sm bg-[#14231B] hover:bg-[#1E3529] font-dm-sans text-xs font-semibold tracking-wide transition-colors"
+            className="ed-btn-pine"
           >
             View Live MLS Listing <span aria-hidden="true">↗</span>
           </a>
-          <Link
-            href={home.guideHref}
-            className="inline-flex items-center gap-1 px-4 py-2.5 rounded-sm border border-[#D5CAB8] bg-[#FAF7F1] hover:border-[#8B5416] text-[#1C1A17] font-dm-sans text-xs font-semibold transition-colors"
-          >
-            {home.guideLabel} →
+          <Link href={home.guideHref} className="ed-btn-outline-pine">
+            {home.guideLabel} <span aria-hidden="true">→</span>
           </Link>
         </div>
 
-        <p className="font-dm-sans text-[11px] text-[#66605A] leading-snug border-t border-[#F0E9DC] pt-3">
+        <p className="font-dm-sans text-[11px] text-[#585A56] leading-snug border-t border-[#1E2426]/12 pt-3">
           {home.courtesyAttribution}
         </p>
       </div>
@@ -298,58 +395,88 @@ function MeasuredHomeCard({ home }: { home: RvMeasuredHome }) {
 }
 
 function TownCheatSheetCard({ town }: { town: RvTownCheatSheet }) {
+  const photo = TOWN_PHOTOS[town.city] ?? TOWN_PHOTOS.Hayden
+
   return (
-    <article
-      id={town.id}
-      className="scroll-mt-28 rounded-sm border border-[#DFD6C7] bg-white p-6 flex flex-col justify-between shadow-sm"
-    >
-      <div className="space-y-3">
-        <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#EFE7DA]">
-          <h3 className="font-cormorant text-2xl text-[#1C1A17] font-semibold leading-tight">
-            {town.city}, ID
-          </h3>
-          <span className="font-dm-sans text-[11px] font-medium text-[#66605A] shrink-0">
+    <article id={town.id} className="ed-town-card scroll-mt-28">
+      <div className="ed-town-photo">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes="(max-width: 720px) 100vw, (max-width: 1020px) 50vw, 33vw"
+        />
+        <div className="ed-town-photo-scrim" aria-hidden="true" />
+        <div className="ed-town-photo-overlay">
+          <div>
+            <span
+              aria-hidden="true"
+              style={{
+                display: 'block',
+                width: '36px',
+                height: '3px',
+                backgroundColor: '#A45F4B',
+                marginBottom: '8px',
+              }}
+            />
+            <h3
+              style={{ color: '#FAF7F2' }}
+              className="font-cormorant text-2xl sm:text-[28px] font-normal leading-none"
+            >
+              {town.city}, ID
+            </h3>
+          </div>
+          <span
+            style={{
+              backgroundColor: 'rgba(21, 26, 28, 0.82)',
+              color: '#D6B384',
+            }}
+            className="px-2.5 py-1 font-dm-sans text-[10px] font-semibold uppercase tracking-[0.14em] border border-white/15 backdrop-blur-sm"
+          >
             {town.verificationStamp}
           </span>
         </div>
-
-        <p className="font-dm-sans text-xs sm:text-[13px] text-[#2E2A26] leading-relaxed">
-          {town.typicalSetup}
-        </p>
-        <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed">
-          {town.whereToLook}
-        </p>
       </div>
 
-      <div className="mt-5 pt-4 border-t border-[#EFE7DA] flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <a
-            href={town.idxHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: '#FAF7F1' }}
-            className="inline-flex items-center justify-center bg-[#14231B] hover:bg-[#1E3529] font-dm-sans text-xs font-semibold px-3.5 py-2 rounded-sm transition-colors"
-          >
-            {town.idxLabel} <span aria-hidden="true">↗</span>
-          </a>
-          {town.secondaryIdxHref && town.secondaryIdxLabel && (
-            <a
-              href={town.secondaryIdxHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-dm-sans text-[11px] font-semibold text-[#14231B] hover:underline"
-            >
-              {town.secondaryIdxLabel} ↗
-            </a>
-          )}
+      <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+        <div className="space-y-3">
+          <p className="font-dm-sans text-[13.5px] text-[#1E2426] leading-relaxed">
+            {town.typicalSetup}
+          </p>
+          <p className="font-dm-sans text-xs text-[#585A56] leading-relaxed">
+            {town.whereToLook}
+          </p>
         </div>
 
-        <Link
-          href={town.guideHref}
-          className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
-        >
-          {town.guideLabel} →
-        </Link>
+        <div className="pt-4 border-t border-[#1E2426]/12 space-y-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={town.idxHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ed-btn-pine"
+              style={{ padding: '11px 18px', fontSize: '11px' }}
+            >
+              {town.idxLabel} <span aria-hidden="true">↗</span>
+            </a>
+            {town.secondaryIdxHref && town.secondaryIdxLabel && (
+              <a
+                href={town.secondaryIdxHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#98523E] hover:underline"
+              >
+                {town.secondaryIdxLabel} ↗
+              </a>
+            )}
+          </div>
+
+          <div>
+            <Link href={town.guideHref} className="ed-link-underlined">
+              {town.guideLabel} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
       </div>
     </article>
   )
@@ -359,7 +486,6 @@ export default function RvGarageDirectoryClient({
   measuredHomes,
   townCheatSheets,
 }: RvGarageDirectoryClientProps) {
-  const citySelectId = useId()
   const [rigFilter, setRigFilter] = useState<RigFilterKey>('all')
   const [cityFilter, setCityFilter] = useState<'all' | DirectoryCity>('all')
 
@@ -385,146 +511,196 @@ export default function RvGarageDirectoryClient({
 
   return (
     <div className="space-y-20">
-      {/* Clean 1-Row Filter Bar */}
-      <div
-        aria-label="Filter RV garage homes and North Idaho towns by rig size"
-        className="rounded-sm border border-[#DFD6C7] bg-white p-5 sm:p-6 shadow-[0_4px_18px_rgba(28,26,23,0.03)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
-      >
-        <div className="flex flex-wrap items-center gap-2">
-          {RIG_FILTER_OPTIONS.map((option) => {
-            const active = rigFilter === option.key
-            return (
+      {/* Sculpted Charcoal-Slate & Brass Rig Configurator Command Bar */}
+      <div className="ed-container">
+        <div
+          aria-label="Filter RV garage homes and North Idaho towns by rig size"
+          className="ed-command-bar"
+        >
+          <div className="ed-command-head">
+            <span className="ed-command-kicker">
+              01 · Select Your Rig to Stamp Live Clearances Across Every Bay
+            </span>
+            {hasActiveFilter && (
               <button
-                key={option.key}
                 type="button"
-                aria-pressed={active}
-                onClick={() => setRigFilter(option.key)}
-                style={{ color: active ? '#FAF7F1' : '#2E2A26' }}
-                className={`px-3.5 py-2 rounded-sm font-dm-sans text-xs border transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-[#14231B] border-[#14231B] font-semibold'
-                    : 'bg-[#FAF7F1] border-[#E2D8C8] hover:border-[#8B5416]'
-                }`}
+                onClick={resetFilters}
+                className="ed-command-reset cursor-pointer"
               >
-                {option.label}
+                Reset Rig &amp; Town Filters
               </button>
-            )
-          })}
-        </div>
+            )}
+          </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <label
-            htmlFor={citySelectId}
-            className="font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#66605A]"
-          >
-            Town
-          </label>
-          <select
-            id={citySelectId}
-            value={cityFilter}
-            onChange={(e) => setCityFilter(e.target.value as 'all' | DirectoryCity)}
-            className="rounded-sm border border-[#E2D8C8] bg-[#FAF7F1] px-3 py-2 font-dm-sans text-xs font-semibold text-[#1C1A17] focus:outline-none focus:border-[#8B5416]"
-          >
-            <option value="all">All North Idaho</option>
-            {DIRECTORY_CITIES.map((city) => (
-              <option key={city} value={city}>
-                {city}
-              </option>
-            ))}
-          </select>
+          <div className="ed-cmd-tabs">
+            {RIG_FILTER_OPTIONS.map((option) => {
+              const active = rigFilter === option.key
+              return (
+                <button
+                  key={option.key}
+                  type="button"
+                  aria-pressed={active}
+                  data-active={active ? 'true' : 'false'}
+                  onClick={() => setRigFilter(option.key)}
+                  className="ed-cmd-tab cursor-pointer"
+                >
+                  <span className="ed-cmd-tab-label">{option.label}</span>
+                  <span className="ed-cmd-tab-sub">{RIG_CONFIG_SUBS[option.key]}</span>
+                </button>
+              )
+            })}
+          </div>
 
-          {hasActiveFilter && (
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline cursor-pointer"
-            >
-              Reset
-            </button>
-          )}
+          <div className="ed-cmd-town-row">
+            <div className="ed-cmd-pills" role="group" aria-label="Filter by North Idaho town">
+              <button
+                type="button"
+                aria-pressed={cityFilter === 'all'}
+                data-active={cityFilter === 'all' ? 'true' : 'false'}
+                onClick={() => setCityFilter('all')}
+                className="ed-cmd-pill cursor-pointer"
+              >
+                All North Idaho
+              </button>
+              {DIRECTORY_CITIES.map((city) => {
+                const active = cityFilter === city
+                return (
+                  <button
+                    key={city}
+                    type="button"
+                    aria-pressed={active}
+                    data-active={active ? 'true' : 'false'}
+                    onClick={() => setCityFilter(city)}
+                    className="ed-cmd-pill cursor-pointer"
+                  >
+                    {city}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Section A — Measured Homes */}
-      <section aria-labelledby="measured-homes-heading" className="space-y-8">
-        <div>
-          <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#8B5416]">
-            Tape-Measured &amp; Fit-Tested
+      {/* Section A — Active Tape-Measured Showroom Homes */}
+      <section aria-labelledby="measured-homes-heading" className="ed-container space-y-10">
+        <div className="ed-section-header" style={{ marginBottom: 0 }}>
+          <div>
+            <p className="ed-eyebrow">Tape-Measured &amp; Fit-Tested On Site</p>
+            <h2 id="measured-homes-heading">
+              Active RV-Shop <em>Showroom</em> ({filteredHomes.length})
+            </h2>
+          </div>
+          <p style={{ maxWidth: '44ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
+            Every bay below has been physically tape-measured drywall-to-door on site — never pulled from unverified MLS remarks.
           </p>
-          <h2
-            id="measured-homes-heading"
-            className="font-cormorant text-3xl sm:text-4xl text-[#1C1A17] font-semibold mt-1"
-          >
-            Active RV-Shop Homes ({filteredHomes.length})
-          </h2>
         </div>
 
         {filteredHomes.length === 0 ? (
-          <div className="p-8 rounded-sm border border-[#DFD6C7] bg-white text-center space-y-3">
-            <p className="font-dm-sans text-sm text-[#3E3934]">
-              Today’s 4 measured homes are in Hayden, Rathdrum, and Northern Kootenai County — see
-              the matching town feeds below or{' '}
+          <div className="p-10 border border-[#1E2426]/15 bg-[#FAF7F2] text-center space-y-4">
+            <p className="font-cormorant text-2xl sm:text-3xl text-[#1E2426]">
+              Today’s 4 measured homes sit in Hayden, Rathdrum, and Northern Kootenai County.
+            </p>
+            <p className="font-dm-sans text-sm text-[#585A56] max-w-lg mx-auto">
+              Browse the matching town MLS feeds below, reset your town filter, or{' '}
               <a
                 href="#rv-alert-signup"
-                className="font-semibold text-[#8B5416] underline underline-offset-4"
+                className="font-semibold text-[#98523E] underline underline-offset-4"
               >
-                send Shirin your rig dimensions ↓
+                send Shirin your exact rig dimensions ↓
               </a>
             </p>
+            <button type="button" onClick={resetFilters} className="ed-btn-pine cursor-pointer">
+              Show All 4 Measured Homes
+            </button>
           </div>
         ) : (
-          <div className="space-y-10">
+          <div className="space-y-12">
             {filteredHomes.map((home) => (
-              <MeasuredHomeCard key={home.id} home={home} />
+              <MeasuredHomeCard key={home.id} home={home} rigFilter={rigFilter} />
             ))}
           </div>
         )}
       </section>
 
-      {/* Section B — 6-Town Grid */}
-      <section aria-labelledby="town-cheat-sheets-heading" className="space-y-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+      {/* Full-Bleed Viewport-Locked Panoramic Scroll Window — Page Scrolls Smoothly Over 44'2" Super-Bay */}
+      <section className="ed-scroll-window" aria-labelledby="rv-window-title">
+        <div className="ed-scroll-window-photo" aria-hidden="true">
+          <Image
+            src="/images/atlas-trossicks-fit-test/11530-woolridge-34ft11in-combined-2car-and-rv-garage-bays.webp"
+            alt=""
+            fill
+            sizes="100vw"
+          />
+        </div>
+        <div className="ed-scroll-window-scrim" aria-hidden="true" />
+        <div className="ed-container">
+          <div className="ed-scroll-window-head">
+            <p className="ed-eyebrow ed-eyebrow-light">Beyond Broken Portal Checkboxes</p>
+            <h2 id="rv-window-title">
+              Real tape-measure proof <em>in 1080p 60fps.</em>
+            </h2>
+          </div>
+
+          <div className="ed-monumental-grid">
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                44<span>’ 2&quot;</span>
+              </p>
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">Longest Active Pull-Through Bay</p>
+              <p className="ed-monumental-copy">
+                Measured door-to-door on site in Rathdrum with a 34’ 11&quot; open-span dual-bay width and zero dividing wall.
+              </p>
+            </div>
+
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                13<span>’ 11&quot;</span>
+              </p>
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">Verified Clear Door Headers</p>
+              <p className="ed-monumental-copy">
+                Side-mount jackshaft openers and high-lift tracks verified on site so rooftop A/C units and wake towers clear cleanly.
+              </p>
+            </div>
+
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                60<span>fps</span>
+              </p>
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">Cinema Fit-Test Marketing</p>
+              <p className="ed-monumental-copy">
+                Studio-graded Nikon Z8 imagery and real Sprinter fit tests — the caliber of visual marketing Shirin brings to premier North Idaho shop listings.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section B — 6 Photo-Backed Destination Town Cards */}
+      <section aria-labelledby="town-cheat-sheets-heading" className="ed-container space-y-8">
+        <div className="ed-section-header" style={{ marginBottom: 0 }}>
           <div>
-            <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#8B5416]">
-              Browse by Town
-            </p>
-            <h2
-              id="town-cheat-sheets-heading"
-              className="font-cormorant text-3xl sm:text-4xl text-[#1C1A17] font-semibold mt-1"
-            >
-              Where to Shop Across 6 Towns
+            <p className="ed-eyebrow">Where to Hunt by Corridor</p>
+            <h2 id="town-cheat-sheets-heading">
+              Six North Idaho <em>shop corridors.</em>
             </h2>
           </div>
           <Link
             href="/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho"
-            className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
+            className="ed-link-underlined"
           >
-            Driveway Pinch Points &amp; Turning Math →
+            Field Survey: Driveway Pinch Points &amp; Turning Math <span aria-hidden="true">→</span>
           </Link>
         </div>
 
-        {filteredTowns.length === 0 ? (
-          <div className="p-6 rounded-sm border border-[#DFD6C7] bg-white flex flex-wrap items-center justify-between gap-3">
-            <p className="font-dm-sans text-sm text-[#3E3934]">
-              Standard in-town Post Falls subdivisions top out at 12-ft class RV doors — check
-              nearby Rathdrum, Hayden, or Dalton Gardens for 14-ft bays and detached shops.
-            </p>
-            <button
-              type="button"
-              onClick={resetFilters}
-              style={{ color: '#FAF7F1' }}
-              className="px-3.5 py-2 rounded-sm bg-[#14231B] font-dm-sans text-xs font-semibold cursor-pointer"
-            >
-              Show All 6 Towns
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredTowns.map((town) => (
-              <TownCheatSheetCard key={town.id} town={town} />
-            ))}
-          </div>
-        )}
+        <div className="ed-town-grid">
+          {filteredTowns.map((town) => (
+            <TownCheatSheetCard key={town.id} town={town} />
+          ))}
+        </div>
       </section>
     </div>
   )
