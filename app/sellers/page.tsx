@@ -1,6 +1,7 @@
 import { heroMetadata, lakeHouseCard } from '@/lib/hero-share'
 import Image from 'next/image'
 import Link from 'next/link'
+import { BROKERAGE_NAME, LICENSE_SHORT_LABEL } from '@/lib/business'
 import { BASE_URL, AGENT_ID, BUSINESS_ID, WEBSITE_ID, MARKET_AREA_SERVED, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import SellersStrategyClient from '@/components/editorial/SellersStrategyClient'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
@@ -92,78 +93,185 @@ export default function SellersPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([jsonLdWebPage, jsonLdService, jsonLdBreadcrumb, jsonLdFaq])) }}
       />
 
-      {/* Dedicated Dusk Lakehouse Hero */}
-      <section className="ed-photo-hero" aria-labelledby="sellers-title">
-        <Image className="ed-photo-hero-img" src="/images/field-guide/lake-house-editorial-4k.webp" alt="Editorial twilight architecture of a North Idaho home" fill sizes="100vw" preload />
-        <div className="ed-photo-hero-scrim" aria-hidden="true" />
-        <div className="ed-container" style={{ position: 'relative', maxWidth: '760px', marginLeft: 'max(24px, calc((100% - 1340px) / 2))' }}>
-          <p className="ed-eyebrow ed-eyebrow-light">Seller Representation</p>
-          <h1 id="sellers-title">
-            Before the sign <em>goes up.</em>
-          </h1>
-          <p className="ed-hero-lead" style={{ maxWidth: '600px' }}>
-            Strategic pricing, honest advice, and elevated presentation — built to attract serious local and out-of-state buyers from listing day to closing day.
-          </p>
-          <div className="ed-photo-hero-actions">
-            <a className="ed-btn-alabaster" href="#valuation">
-              Request a Local Valuation <span aria-hidden="true">↓</span>
-            </a>
-            <a className="ed-link-light" href="#strategy">
-              Explore the Strategy <span aria-hidden="true">↓</span>
-            </a>
+      {/* Curtain Pair: Pinned Architectural Hero + Gliding Warm Limestone Walkthrough Sheet */}
+      <div className="ed-curtain-pair">
+        <section className="ed-photo-hero is-curtain" aria-labelledby="sellers-title">
+          <Image
+            className="ed-photo-hero-img"
+            src="/images/field-guide/lake-house-editorial-4k.webp"
+            alt="Editorial twilight architecture of a North Idaho home"
+            fill
+            sizes="100vw"
+            preload
+          />
+          <div className="ed-photo-hero-scrim" aria-hidden="true" />
+          <div className="ed-container" style={{ position: 'relative' }}>
+            <div style={{ maxWidth: '680px' }}>
+              <p className="ed-eyebrow ed-eyebrow-light">Seller Representation</p>
+              <h1 id="sellers-title">
+                Before the sign <em>goes up.</em>
+              </h1>
+              <p className="ed-hero-lead">
+                Closed-sale pricing discipline, editorial 4K presentation, and out-of-state reach — built to command attention in week one and protect your net proceeds through closing.
+              </p>
+              <div className="ed-photo-hero-actions">
+                <a className="ed-btn-brass" href="#valuation">
+                  Request a Local Valuation <span aria-hidden="true">↓</span>
+                </a>
+                <a className="ed-link-light" href="#strategy">
+                  Explore the Strategy <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
           </div>
+        </section>
+
+        {/* Gliding Warm Limestone Curtain Sheet */}
+        <div className="ed-curtain-sheet">
+          <section style={{ padding: 'clamp(76px, 8.5vw, 128px) 0', background: 'var(--alabaster)' }} aria-labelledby="seller-process-title">
+            <div className="ed-container">
+              <div className="ed-human-split">
+                <div className="ed-human-media">
+                  <div className="ed-human-photo is-landscape">
+                    <Image
+                      src="/images/atlas-trossicks-fit-test/11530-woolridge-charcoal-fireplace-floating-led-hearth.webp"
+                      alt="Architectural charcoal tile fireplace with warm LED floating hearth lighting"
+                      fill
+                      sizes="(max-width: 1020px) 92vw, 44vw"
+                    />
+                  </div>
+                  <div className="ed-human-badge">
+                    <Image
+                      src="/images/shirin-portrait-2026.png"
+                      alt="Shirin Abplanalp"
+                      width={52}
+                      height={52}
+                    />
+                    <div>
+                      <p style={{ fontSize: '9.5px', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze-light)' }}>
+                        Listing Walkthrough
+                      </p>
+                      <p style={{ fontFamily: 'var(--serif)', fontSize: '20px', lineHeight: 1.15, color: '#FAF7F2' }}>
+                        Shirin Abplanalp
+                      </p>
+                    </div>
+                  </div>
+                  <div className="ed-human-caption">
+                    <strong>Editorial Presentation</strong>
+                    <span>{BROKERAGE_NAME} · {LICENSE_SHORT_LABEL}</span>
+                  </div>
+                </div>
+
+                <div className="ed-human-copy">
+                  <p className="ed-eyebrow">What I Provide</p>
+                  <h2 id="seller-process-title">
+                    Room-by-room clarity <em>before day one.</em>
+                  </h2>
+                  <p>
+                    An inflated list price designed to win your listing signature almost always costs you more once days-on-market pile up. And half the pre-listing projects homeowners stress over never pay back at closing.
+                  </p>
+                  <p>
+                    We start by walking through your home together — separating high-return light and curb-appeal updates from wasted expense, then pairing honest closed-sale pricing with magazine-grade 4K media.
+                  </p>
+                  <div className="ed-human-sig-row">
+                    <span className="ed-human-sig" aria-hidden="true">Shirin</span>
+                    <Link className="ed-link-underlined" href="/articles/selling-a-home-north-idaho-what-your-home-is-worth">
+                      2026 Home Value Guide <span aria-hidden="true">→</span>
+                    </Link>
+                    <Link className="ed-link-underlined" href="/post-falls-realtor">
+                      Post Falls Seller Hub <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="ed-process-grid" style={{ marginTop: 'clamp(56px, 6vw, 84px)' }}>
+                <article className="ed-process-step">
+                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>01</span>
+                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Honest Market Analysis</h3>
+                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                    Accurate pricing built from closed neighborhood comps and active competition — never an inflated promise.
+                  </p>
+                </article>
+                <article className="ed-process-step">
+                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>02</span>
+                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>High-ROI Prep Plan</h3>
+                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                    A prioritized room-by-room walkthrough focused strictly on updates that move buyer perception and price.
+                  </p>
+                </article>
+                <article className="ed-process-step">
+                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>03</span>
+                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>4K Editorial Launch</h3>
+                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                    Studio-graded photography, twilight/aerial media, and targeted exposure across local and relocating buyer pools.
+                  </p>
+                </article>
+                <article className="ed-process-step">
+                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>04</span>
+                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Negotiation &amp; Close</h3>
+                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                    Calm, fact-based protection of your net proceeds through inspections, appraisal, and Idaho RE-21 deadlines.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
 
-      {/* 4-Step Editorial Seller Process */}
-      <section style={{ padding: '96px 0', background: 'var(--alabaster)', borderBottom: '1px solid var(--hairline)' }} aria-labelledby="seller-process-title">
+      {/* Viewport-Locked Panoramic Scroll Window — Page Scrolls Smoothly Over North Idaho Waterfront */}
+      <section className="ed-scroll-window" aria-labelledby="sellers-window-title">
+        <div className="ed-scroll-window-photo" aria-hidden="true">
+          <Image
+            src="/images/field-guide/waterfront-homes.webp"
+            alt=""
+            fill
+            sizes="100vw"
+          />
+        </div>
+        <div className="ed-scroll-window-scrim" aria-hidden="true" />
         <div className="ed-container">
-          <div className="ed-section-header">
-            <div>
-              <p className="ed-eyebrow">What I Provide</p>
-              <h2 id="seller-process-title">
-                The seller <em>experience.</em>
-              </h2>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px', alignItems: 'center' }}>
-              <Link className="ed-link-underlined" href="/post-falls-realtor">
-                Post Falls Seller &amp; REALTOR® Hub <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="ed-link-underlined" href="/articles/selling-a-home-north-idaho-what-your-home-is-worth">
-                Read: What Your Home Is Worth in 2026 <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+          <div className="ed-scroll-window-head">
+            <p className="ed-eyebrow ed-eyebrow-light">First Impressions Online</p>
+            <h2 id="sellers-window-title">
+              Win the buyer <em>before they book a flight.</em>
+            </h2>
           </div>
 
-          <div className="ed-process-grid">
-            <article className="ed-process-step">
-              <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '46px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '22px' }}>01</span>
-              <h3 style={{ fontSize: '26px', lineHeight: 1.2, color: 'var(--pine)' }}>Honest Market Analysis</h3>
-              <p style={{ marginTop: '14px', fontSize: '14px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
-                Accurate pricing based on real comparable sales — not an inflated number designed to win your listing.
+          <div className="ed-monumental-grid">
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                97<span>–98%</span>
               </p>
-            </article>
-            <article className="ed-process-step">
-              <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '46px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '22px' }}>02</span>
-              <h3 style={{ fontSize: '26px', lineHeight: 1.2, color: 'var(--pine)' }}>Strategic Pricing</h3>
-              <p style={{ marginTop: '14px', fontSize: '14px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
-                The number that attracts serious buyers, creates urgency in week one, and maximizes your net return.
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">CdA List-to-Sale Ratio</p>
+              <p className="ed-monumental-copy">
+                Homes priced accurately against closed neighborhood sales command strong terms instead of chasing price cuts.
               </p>
-            </article>
-            <article className="ed-process-step">
-              <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '46px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '22px' }}>03</span>
-              <h3 style={{ fontSize: '26px', lineHeight: 1.2, color: 'var(--pine)' }}>Professional Marketing</h3>
-              <p style={{ marginTop: '14px', fontSize: '14px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
-                Editorial photography, thoughtful presentation, and targeted exposure to the right buyer pool.
+            </div>
+
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                4K <span>Media</span>
               </p>
-            </article>
-            <article className="ed-process-step">
-              <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '46px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '22px' }}>04</span>
-              <h3 style={{ fontSize: '26px', lineHeight: 1.2, color: 'var(--pine)' }}>Negotiation &amp; Close</h3>
-              <p style={{ marginTop: '14px', fontSize: '14px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
-                Calm, focused advocacy for your interests from the first offer to the moment keys change hands.
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">Architectural &amp; Twilight</p>
+              <p className="ed-monumental-copy">
+                Crisp natural-light photography, shop/acreage dimensions, and remote video tours tailored for discerning buyers.
               </p>
-            </article>
+            </div>
+
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                BHHS <span>Reach</span>
+              </p>
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">WA · CA · OR · AZ Relocation</p>
+              <p className="ed-monumental-copy">
+                Backed by Berkshire Hathaway HomeServices Jacklin Real Estate’s regional Pacific Northwest and national network.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -175,8 +283,8 @@ export default function SellersPage() {
         <div className="ed-container ed-faq-layout">
           <div>
             <p className="ed-eyebrow">Common Questions</p>
-            <h2 id="seller-faq-title" style={{ fontSize: 'clamp(34px, 3.4vw, 48px)', lineHeight: 1.1, marginTop: '14px', color: 'var(--pine)' }}>
-              Seller questions, <em>answered honestly.</em>
+            <h2 id="seller-faq-title" style={{ fontSize: 'clamp(34px, 3.4vw, 48px)', lineHeight: 1.08, letterSpacing: '-0.03em', marginTop: '14px', color: 'var(--pine)' }}>
+              Seller questions, <em style={{ color: 'var(--bronze)' }}>answered honestly.</em>
             </h2>
             <p style={{ margin: '18px 0 28px', fontSize: '15px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
               Real talk on timing, preparation, and what actually sells homes well in Kootenai and Bonner County.
@@ -199,11 +307,11 @@ export default function SellersPage() {
             <h2 id="sellers-closing-title">
               Let’s start with an <em>honest conversation.</em>
             </h2>
-            <p style={{ marginTop: '18px', fontSize: '16px', lineHeight: 1.72, color: 'rgba(247,244,238,0.84)' }}>
+            <p style={{ marginTop: '18px', fontSize: '16px', lineHeight: 1.72, color: 'rgba(250,247,242,0.88)' }}>
               No pressure and no inflated promises — just a clear read on your home’s value and what it takes to sell well in today’s North Idaho market.
             </p>
             <div style={{ marginTop: '32px', display: 'flex', alignItems: 'center', gap: '32px', flexWrap: 'wrap' }}>
-              <Link className="ed-btn-alabaster" href="/contact">
+              <Link className="ed-btn-brass" href="/contact">
                 Start the Conversation <span aria-hidden="true">↗</span>
               </Link>
               <span className="ed-signature" aria-hidden="true">Shirin</span>

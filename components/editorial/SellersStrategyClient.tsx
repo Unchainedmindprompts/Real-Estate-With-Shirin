@@ -22,9 +22,9 @@ const STRATEGIES = {
     title: 'Editorial presentation & high-ROI preparation.',
     desc: 'Not every pre-listing project pays you back. Before the photographer arrives, Shirin walks through room by room to separate high-impact updates from unnecessary expense.',
     points: [
-      'Prioritized prep checklist focused on light, flow, and curb appeal',
+      'Prioritized prep checklist focused on natural light, flow, and curb appeal',
       'Editorial 4K photography and twilight/aerial media tailored to North Idaho buyers',
-      'Honest guidance on deferred maintenance before inspections',
+      'Honest guidance on deferred maintenance before buyer inspections',
     ],
   },
   reach: {
@@ -46,7 +46,7 @@ const STRATEGIES = {
     points: [
       'Line-by-line offer review comparing price, terms, financing strength, and contingencies',
       'Calm, fact-based inspection negotiation to prevent unnecessary concessions',
-      'Clear weekly communication from contract acceptance to keys',
+      'Clear, proactive communication from contract acceptance to keys',
     ],
   },
 } as const
@@ -113,7 +113,7 @@ export default function SellersStrategyClient() {
 
   return (
     <>
-      <section style={{ padding: '96px 0', background: 'var(--alabaster-warm)', borderBottom: '1px solid var(--hairline)' }} id="strategy">
+      <section style={{ padding: 'clamp(76px, 8vw, 112px) 0', background: 'var(--alabaster-warm)', borderBottom: '1px solid var(--hairline)' }} id="strategy">
         <div className="ed-container">
           <div className="ed-section-header">
             <div>
@@ -122,6 +122,9 @@ export default function SellersStrategyClient() {
                 Strategy that <em>moves the needle.</em>
               </h2>
             </div>
+            <p style={{ maxWidth: '42ch', fontSize: '15px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+              Select each phase below to see how we price, prepare, market, and protect your equity through closing.
+            </p>
           </div>
 
           <div className="ed-strategy-tabs" role="tablist" aria-label="Seller strategy pillars">
@@ -137,10 +140,10 @@ export default function SellersStrategyClient() {
                   className={`ed-strategy-tab${isSelected ? ' is-active' : ''}`}
                   onClick={() => setActive(key)}
                 >
-                  <span style={{ fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: isSelected ? 'var(--bronze-light)' : 'var(--bronze)' }}>
+                  <span style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: isSelected ? 'var(--bronze-light)' : 'var(--bronze)' }}>
                     {item.num}
                   </span>
-                  <span style={{ fontFamily: 'var(--serif)', fontSize: '22px', lineHeight: 1.2 }}>{item.label}</span>
+                  <span style={{ fontFamily: 'var(--serif)', fontSize: '23px', lineHeight: 1.18 }}>{item.label}</span>
                 </button>
               )
             })}
@@ -148,13 +151,14 @@ export default function SellersStrategyClient() {
 
           <div className="ed-strategy-panel" aria-live="polite">
             <div>
-              <h3 style={{ fontSize: 'clamp(28px, 2.8vw, 40px)', lineHeight: 1.15, color: 'var(--pine)' }}>{s.title}</h3>
+              <span className="ed-accent-bar" style={{ marginBottom: '18px' }} aria-hidden="true" />
+              <h3 style={{ fontSize: 'clamp(30px, 3vw, 44px)', lineHeight: 1.08, letterSpacing: '-0.03em', color: 'var(--pine)' }}>{s.title}</h3>
               <p style={{ marginTop: '16px', fontSize: '16px', lineHeight: 1.78, color: 'var(--ink-muted)' }}>{s.desc}</p>
             </div>
-            <ul style={{ listStyle: 'none', padding: '0 0 0 28px', borderLeft: '1px solid var(--hairline)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <ul style={{ listStyle: 'none', padding: '0 0 0 28px', borderLeft: '1px solid var(--hairline)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {s.points.map((pt) => (
-                <li key={pt} style={{ position: 'relative', paddingLeft: '18px', fontSize: '14px', lineHeight: 1.65, color: 'var(--pine)' }}>
-                  <span style={{ position: 'absolute', left: 0, color: 'var(--bronze)' }}>—</span>
+                <li key={pt} style={{ position: 'relative', paddingLeft: '20px', fontSize: '14.5px', lineHeight: 1.65, color: 'var(--pine)' }}>
+                  <span style={{ position: 'absolute', left: 0, color: 'var(--copper)', fontWeight: 700 }}>—</span>
                   {pt}
                 </li>
               ))}
@@ -167,11 +171,11 @@ export default function SellersStrategyClient() {
         <div className="ed-container ed-market-grid" style={{ alignItems: 'center' }}>
           <div>
             <p className="ed-eyebrow ed-eyebrow-light">Honest Home Valuation</p>
-            <h2 id="valuation-title" style={{ fontSize: 'clamp(34px, 3.6vw, 52px)', lineHeight: 1.08, marginTop: '14px', color: '#FAF7F1' }}>
+            <h2 id="valuation-title" style={{ fontSize: 'clamp(36px, 4vw, 56px)', lineHeight: 1.04, letterSpacing: '-0.034em', marginTop: '14px', color: '#FAF7F2' }}>
               What is your home <em style={{ fontStyle: 'italic', color: 'var(--bronze-light)' }}>actually worth?</em>
             </h2>
-            <p style={{ marginTop: '18px', fontSize: '15px', lineHeight: 1.75, color: 'rgba(247,244,238,0.82)' }}>
-              Automated online estimates miss lot orientation, upgrades, and street-level comps in North Idaho. Share a few details and Shirin will prepare a real comparative market analysis grounded in recent closed sales.
+            <p style={{ marginTop: '18px', fontSize: '15.5px', lineHeight: 1.76, color: 'rgba(250,247,242,0.84)' }}>
+              Automated online algorithms miss shop bays, lake views, lot orientation, and custom finishes in North Idaho. Share a few details and Shirin will prepare a street-level comparative market analysis grounded in recent closed sales.
             </p>
           </div>
 
@@ -179,7 +183,13 @@ export default function SellersStrategyClient() {
             onSubmit={handleValuationSubmit}
             noValidate
             className="ed-form-grid"
-            style={{ background: 'var(--alabaster)', color: 'var(--pine)', padding: '38px 36px' }}
+            style={{
+              background: 'var(--alabaster-card)',
+              color: 'var(--pine)',
+              padding: '40px 38px',
+              borderTop: '3px solid var(--copper)',
+              boxShadow: '0 28px 64px rgba(8, 12, 14, 0.38)',
+            }}
           >
             <div className="ed-field is-full">
               <label htmlFor="ed-val-addr">Property Address or Neighborhood *</label>
@@ -212,12 +222,12 @@ export default function SellersStrategyClient() {
                 <option value="Just exploring my options">Just exploring my options</option>
               </select>
             </div>
-            <div className="ed-field is-full" style={{ marginTop: '6px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
+            <div className="ed-field is-full" style={{ marginTop: '8px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
               <button type="submit" className="ed-btn-pine" disabled={status === 'sending' || status === 'accepted'}>
                 {status === 'sending' ? 'Sending…' : status === 'accepted' ? 'Request Received' : 'Request Valuation ↗'}
               </button>
               {msg && (
-                <span aria-live="polite" style={{ fontSize: '13px', color: status === 'error' ? '#8c2d23' : 'var(--forest)' }}>
+                <span aria-live="polite" style={{ fontSize: '13px', fontWeight: 500, color: status === 'error' ? '#8c2d23' : 'var(--bronze)' }}>
                   {msg}
                 </span>
               )}

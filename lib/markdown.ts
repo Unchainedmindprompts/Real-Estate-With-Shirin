@@ -793,6 +793,7 @@ Buying in Kootenai or Bonner County involves variables that rarely show up in po
 ## Useful Buyer Starting Points
 
 - Live MLS search: ${KVCORE_URL}
+- Verified New Construction & Builder Directory: ${BASE_URL}/new-construction-directory
 - Verified RV Garage & Shop Directory: ${BASE_URL}/rv-garage-directory
 - Verified 55+, Zero-Step & Single-Level Directory: ${BASE_URL}/55-plus-single-level-directory
 - Post Falls new construction hub: ${BASE_URL}/areas/post-falls-idaho/new-construction

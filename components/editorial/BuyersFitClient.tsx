@@ -15,22 +15,22 @@ const RECS = {
     towns: 'Downtown CdA & Sandpoint',
     copy: 'Sherman Avenue and Midtown CdA offer the strongest walkability in Kootenai County, while Sandpoint delivers a beloved arts-and-ski town center if you welcome real winter snow.',
     median: '$580K – $620K',
-    guideHref: '/areas/coeur-dalene-idaho',
-    guideLabel: 'Explore the Coeur d’Alene Guide',
+    guideHref: '/areas/sandpoint-idaho',
+    guideLabel: 'Explore the Sandpoint Guide',
   },
   family: {
     towns: 'Post Falls & Hayden',
     copy: 'Post Falls gives you newer construction and the fastest I-90 commute to Spokane (~25 min), while Hayden pairs quieter streets with larger lots and strong Kootenai schools.',
     median: '$521K – $553K',
-    guideHref: '/articles',
-    guideLabel: 'Read the 5-City Comparison',
+    guideHref: '/areas/post-falls-idaho',
+    guideLabel: 'Explore the Post Falls Guide',
   },
   acreage: {
     towns: 'Rathdrum & Dalton Gardens',
     copy: 'Rathdrum Prairie and Dalton Gardens deliver room to breathe without losing Kootenai County convenience. Plan ahead for well depth, septic, and winter road maintenance checks.',
     median: '$520K – $750K+',
-    guideHref: '/articles',
-    guideLabel: 'Read the Prairie & Land Guides',
+    guideHref: '/areas/rathdrum-idaho',
+    guideLabel: 'Explore the Rathdrum Guide',
   },
 } as const
 
@@ -58,16 +58,16 @@ export default function BuyersFitClient() {
       <div className="ed-container ed-fit-layout">
         <div>
           <p className="ed-eyebrow ed-eyebrow-light">Interactive Orientation</p>
-          <h2 id="fit-title" style={{ fontSize: 'clamp(34px, 3.6vw, 52px)', lineHeight: 1.08, marginTop: '14px', color: '#FAF7F1' }}>
+          <h2 id="fit-title" style={{ fontSize: 'clamp(36px, 4vw, 56px)', lineHeight: 1.04, letterSpacing: '-0.034em', marginTop: '14px', color: '#FAF7F2' }}>
             Find your <em style={{ fontStyle: 'italic', color: 'var(--bronze-light)' }}>North Idaho fit.</em>
           </h2>
-          <p style={{ marginTop: '16px', fontSize: '15px', lineHeight: 1.72, color: 'rgba(247,244,238,0.8)', maxWidth: '520px' }}>
-            Not sure whether Coeur d’Alene, Post Falls, Hayden, Rathdrum, or Sandpoint matches how you want to live? Pick three preferences for an instant local starting point.
+          <p style={{ marginTop: '16px', fontSize: '15.5px', lineHeight: 1.74, color: 'rgba(250,247,242,0.82)', maxWidth: '520px' }}>
+            Not sure whether Coeur d’Alene, Post Falls, Hayden, Rathdrum, or Sandpoint matches how you want to live? Select three preferences for an instant starting point.
           </p>
 
           <div style={{ marginTop: '34px', display: 'flex', flexDirection: 'column', gap: '26px' }}>
             <div>
-              <span style={{ display: 'block', fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze-light)', marginBottom: '12px' }}>
+              <span style={{ display: 'block', fontSize: '10px', fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze-light)', marginBottom: '12px' }}>
                 1. What matters most day to day?
               </span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
@@ -90,7 +90,7 @@ export default function BuyersFitClient() {
             </div>
 
             <div>
-              <span style={{ display: 'block', fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze-light)', marginBottom: '12px' }}>
+              <span style={{ display: 'block', fontSize: '10px', fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze-light)', marginBottom: '12px' }}>
                 2. Target budget range
               </span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
@@ -112,7 +112,7 @@ export default function BuyersFitClient() {
             </div>
 
             <div>
-              <span style={{ display: 'block', fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze-light)', marginBottom: '12px' }}>
+              <span style={{ display: 'block', fontSize: '10px', fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze-light)', marginBottom: '12px' }}>
                 3. Move timeline
               </span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
@@ -136,25 +136,25 @@ export default function BuyersFitClient() {
         </div>
 
         <aside className="ed-fit-result" aria-live="polite">
-          <p style={{ fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze)' }}>
+          <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze)' }}>
             Your Suggested Starting Point
           </p>
-          <h3 style={{ fontSize: 'clamp(30px, 2.8vw, 40px)', lineHeight: 1.12, marginTop: '10px', color: 'var(--pine)' }}>
+          <h3 style={{ fontSize: 'clamp(32px, 3vw, 44px)', lineHeight: 1.08, letterSpacing: '-0.03em', marginTop: '10px', color: 'var(--pine)' }}>
             {rec.towns}
           </h3>
           <p style={{ marginTop: '16px', fontSize: '15px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>{rec.copy}</p>
-          <dl style={{ marginTop: '22px', padding: '18px 0', borderTop: '1px solid var(--hairline)', borderBottom: '1px solid var(--hairline)', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
+          <dl style={{ marginTop: '22px', padding: '18px 0', borderTop: '1px solid var(--hairline)', borderBottom: '1px solid var(--hairline)', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13.5px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '14px' }}>
               <dt style={{ color: 'var(--ink-muted)' }}>Typical Market Band</dt>
-              <dd style={{ fontWeight: 500, textAlign: 'right' }}>{rec.median}</dd>
+              <dd style={{ fontWeight: 600, color: 'var(--pine)', textAlign: 'right' }}>{rec.median}</dd>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '14px' }}>
               <dt style={{ color: 'var(--ink-muted)' }}>Budget Read</dt>
-              <dd style={{ fontWeight: 500, textAlign: 'right' }}>{BUDGET_NOTES[budget]}</dd>
+              <dd style={{ fontWeight: 500, color: 'var(--pine)', textAlign: 'right' }}>{BUDGET_NOTES[budget]}</dd>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '14px' }}>
               <dt style={{ color: 'var(--ink-muted)' }}>Next Step</dt>
-              <dd style={{ fontWeight: 500, textAlign: 'right' }}>{TIMELINE_NOTES[timeline]}</dd>
+              <dd style={{ fontWeight: 500, color: 'var(--pine)', textAlign: 'right' }}>{TIMELINE_NOTES[timeline]}</dd>
             </div>
           </dl>
           <div style={{ marginTop: '26px', display: 'flex', alignItems: 'center', gap: '22px', flexWrap: 'wrap' }}>

@@ -1,7 +1,9 @@
 import { heroMetadata, lakeHouseCard } from '@/lib/hero-share'
 import Image from 'next/image'
 import Link from 'next/link'
+import { BROKERAGE_NAME, LICENSE_SHORT_LABEL, PHONE_DISPLAY, PHONE_HREF } from '@/lib/business'
 import { BASE_URL, AGENT_ID, BUSINESS_ID, WEBSITE_ID, MARKET_AREA_SERVED, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import BuyersSpecialtyGallery from '@/components/editorial/BuyersSpecialtyGallery'
 import BuyersFitClient from '@/components/editorial/BuyersFitClient'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
 
@@ -92,96 +94,175 @@ export default function BuyersPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([jsonLdWebPage, jsonLdService, jsonLdBreadcrumb, jsonLdFaq])) }}
       />
 
-      {/* Distinct Residential North Idaho Hero */}
-      <section className="ed-photo-hero" aria-labelledby="buyers-title">
-        <Image className="ed-photo-hero-img" src="/images/field-guide/townhome-walk.webp" alt="Sunlit tree-lined residential neighborhood in North Idaho" fill sizes="100vw" preload />
-        <div className="ed-photo-hero-scrim" aria-hidden="true" />
-        <div className="ed-container" style={{ position: 'relative', maxWidth: '760px', marginLeft: 'max(24px, calc((100% - 1340px) / 2))' }}>
-          <p className="ed-eyebrow ed-eyebrow-light">Buyer Representation</p>
-          <h1 id="buyers-title">
-            Find your place <em>in North Idaho.</em>
-          </h1>
-          <p className="ed-hero-lead" style={{ maxWidth: '600px' }}>
-            From your first question to closing day — Shirin guides local and relocating buyers through the North Idaho market with deep neighborhood expertise and honest advice.
-          </p>
-          <div className="ed-photo-hero-actions">
-            <Link className="ed-btn-alabaster" href="/contact">
-              Start the Conversation <span aria-hidden="true">↗</span>
-            </Link>
-            <a className="ed-link-light" href="#fit-finder">
-              Find Your Town Fit <span aria-hidden="true">↓</span>
-            </a>
+      {/* Curtain Pair: Pinned Daylight Hero + Gliding Warm Limestone Welcome Sheet */}
+      <div className="ed-curtain-pair">
+        <section className="ed-photo-hero is-curtain" aria-labelledby="buyers-title">
+          <Image
+            className="ed-photo-hero-img"
+            src="/images/field-guide/townhome-walk.webp"
+            alt="Sunlit tree-lined residential neighborhood in North Idaho"
+            fill
+            sizes="100vw"
+            preload
+          />
+          <div className="ed-photo-hero-scrim" aria-hidden="true" />
+          <div className="ed-container" style={{ position: 'relative' }}>
+            <div style={{ maxWidth: '680px' }}>
+              <p className="ed-eyebrow ed-eyebrow-light">Buyer Representation</p>
+              <h1 id="buyers-title">
+                Find your place <em>in North Idaho.</em>
+              </h1>
+              <p className="ed-hero-lead">
+                From your first Tuesday-morning lifestyle question to closing day — honest neighborhood reads, unedited video walkthroughs, and steady local advocacy.
+              </p>
+              <div className="ed-photo-hero-actions">
+                <Link className="ed-btn-brass" href="/contact">
+                  Start the Conversation <span aria-hidden="true">↗</span>
+                </Link>
+                <a className="ed-link-light" href="#fit-finder">
+                  Find Your Town Fit <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
           </div>
+        </section>
+
+        {/* Gliding Warm Limestone Curtain Sheet */}
+        <div className="ed-curtain-sheet">
+          <section style={{ padding: 'clamp(76px, 8.5vw, 128px) 0', background: 'var(--alabaster)' }} aria-labelledby="process-title">
+            <div className="ed-container">
+              <div className="ed-human-split">
+                <div className="ed-human-media">
+                  <div className="ed-human-photo">
+                    <Image
+                      src="/images/shirin-portrait-2026.png"
+                      alt="Shirin Abplanalp, North Idaho REALTOR® and SRES®"
+                      fill
+                      sizes="(max-width: 1020px) 92vw, 40vw"
+                    />
+                  </div>
+                  <div className="ed-human-caption">
+                    <strong>Shirin Abplanalp</strong>
+                    <span>REALTOR® · SRES® · Post Falls &amp; CdA</span>
+                  </div>
+                </div>
+
+                <div className="ed-human-copy">
+                  <p className="ed-eyebrow">Working Together</p>
+                  <h2 id="process-title">
+                    Look past the listing photos <em>before you fly in.</em>
+                  </h2>
+                  <p>
+                    Listing photos never tell you how steep a driveway feels in January, whether an HOA quietly bans a detached shop, or why two streets a mile apart sit in completely different snow and commute zones.
+                  </p>
+                  <p>
+                    Because my own family relocated to Post Falls, we start with how you actually live day to day — then verify every measurement, well log, builder addendum, and street sightline on the ground for you.
+                  </p>
+                  <div className="ed-human-sig-row">
+                    <span className="ed-human-sig" aria-hidden="true">Shirin</span>
+                    <Link className="ed-link-underlined" href="/relocating-to-north-idaho">
+                      Out-of-State Relocation Guide <span aria-hidden="true">→</span>
+                    </Link>
+                    <a className="ed-link-underlined" href={PHONE_HREF}>
+                      {PHONE_DISPLAY}
+                    </a>
+                  </div>
+                  <p style={{ marginTop: '14px', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-muted)' }}>
+                    {BROKERAGE_NAME} · {LICENSE_SHORT_LABEL}
+                  </p>
+                </div>
+              </div>
+
+              <div className="ed-process-grid" style={{ marginTop: 'clamp(56px, 6vw, 84px)' }}>
+                <article className="ed-process-step">
+                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>01</span>
+                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Lifestyle Conversation</h3>
+                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                    Routine, snow comfort, airport distance, and budget mapped out before pulling a single MLS sheet.
+                  </p>
+                </article>
+                <article className="ed-process-step">
+                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>02</span>
+                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Street-Level Shortlist</h3>
+                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                    Curated homes and builder pockets filtered for real garage clearances, CC&amp;Rs, and closed comps.
+                  </p>
+                </article>
+                <article className="ed-process-step">
+                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>03</span>
+                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Unedited Video Tours</h3>
+                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                    Real-time FaceTime and 4K walkthroughs showing road noise, neighbor sightlines, and winter sun angles.
+                  </p>
+                </article>
+                <article className="ed-process-step">
+                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '44px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '18px' }}>04</span>
+                  <h3 style={{ fontSize: '26px', lineHeight: 1.18, color: 'var(--pine)' }}>Offer to Keys</h3>
+                  <p style={{ marginTop: '12px', fontSize: '14.5px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                    Idaho RE-21 contract strategy, radon/well/septic inspections, and builder walk-through protection.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* OGroup-Inspired 4-Panel Interactive Expanding Specialty Showcase */}
+          <BuyersSpecialtyGallery />
         </div>
-      </section>
+      </div>
 
-      {/* 4-Step Editorial Process on Alabaster */}
-      <section style={{ padding: '96px 0', background: 'var(--alabaster)', borderBottom: '1px solid var(--hairline)' }} aria-labelledby="process-title">
+      {/* Viewport-Locked Panoramic Scroll Window — Page Scrolls Smoothly Over Lake Coeur d'Alene */}
+      <section className="ed-scroll-window" aria-labelledby="buyers-window-title">
+        <div className="ed-scroll-window-photo" aria-hidden="true">
+          <Image
+            src="/images/field-guide/cda-marina-still-water.jpeg"
+            alt=""
+            fill
+            sizes="100vw"
+          />
+        </div>
+        <div className="ed-scroll-window-scrim" aria-hidden="true" />
         <div className="ed-container">
-          <div className="ed-section-header">
-            <div>
-              <p className="ed-eyebrow">The Process</p>
-              <h2 id="process-title">
-                What working together <em>looks like.</em>
-              </h2>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px', alignItems: 'center' }}>
-              <Link className="ed-link-underlined" href="/post-falls-realtor">
-                Post Falls REALTOR® Hub <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="ed-link-underlined" href="/rv-garage-directory">
-                Verified RV Garage &amp; Shop Directory <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="ed-link-underlined" href="/55-plus-single-level-directory">
-                55+, Zero-Step &amp; Single-Level Directory <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="ed-link-underlined" href="/areas/post-falls-idaho/new-construction">
-                Post Falls New Construction Guide <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="ed-link-underlined" href="/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho">
-                Post Falls &amp; Rathdrum Shops Guide <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="ed-link-underlined" href="/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens">
-                CdA &amp; Hayden Shops Guide <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="ed-link-underlined" href="/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho">
-                Sandpoint &amp; Bonner Shops Guide <span aria-hidden="true">→</span>
-              </Link>
-              <a className="ed-link-underlined" href="https://shirinabplanalp.jacklinrealestate.com" target="_blank" rel="noopener noreferrer">
-                Search Live MLS Homes <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+          <div className="ed-scroll-window-head">
+            <p className="ed-eyebrow ed-eyebrow-light">Ground Truth Over Guesswork</p>
+            <h2 id="buyers-window-title">
+              Five towns, <em>five completely different rhythms.</em>
+            </h2>
           </div>
 
-          <div className="ed-process-grid">
-            <article className="ed-process-step">
-              <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '46px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '22px' }}>01</span>
-              <h3 style={{ fontSize: '26px', lineHeight: 1.2, color: 'var(--pine)' }}>Buyers Consultation</h3>
-              <p style={{ marginTop: '14px', fontSize: '14px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
-                Understand your lifestyle, priorities, timeline, and budget before a single listing is pulled.
+          <div className="ed-monumental-grid">
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                5 <span>Towns</span>
               </p>
-            </article>
-            <article className="ed-process-step">
-              <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '46px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '22px' }}>02</span>
-              <h3 style={{ fontSize: '26px', lineHeight: 1.2, color: 'var(--pine)' }}>Market Education</h3>
-              <p style={{ marginTop: '14px', fontSize: '14px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
-                An honest picture of what’s available in your target areas and price range — no sugarcoating.
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">Kootenai &amp; Bonner Corridors</p>
+              <p className="ed-monumental-copy">
+                Walkable lakefront blocks in CdA, new builds in Post Falls, prairie acreage in Rathdrum, Hayden Lake access, and Sandpoint ski life.
               </p>
-            </article>
-            <article className="ed-process-step">
-              <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '46px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '22px' }}>03</span>
-              <h3 style={{ fontSize: '26px', lineHeight: 1.2, color: 'var(--pine)' }}>Curated Home Search</h3>
-              <p style={{ marginTop: '14px', fontSize: '14px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
-                Curated properties that match how you actually want to live, not just specs on a sheet.
+            </div>
+
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                35<span>–45m</span>
               </p>
-            </article>
-            <article className="ed-process-step">
-              <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '46px', lineHeight: 1, color: 'var(--bronze)', marginBottom: '22px' }}>04</span>
-              <h3 style={{ fontSize: '26px', lineHeight: 1.2, color: 'var(--pine)' }}>Offer to Close</h3>
-              <p style={{ marginTop: '14px', fontSize: '14px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
-                Negotiation, inspections, wells/septic checks, and paperwork handled with care from offer to keys.
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">Spokane Airport (GEG) via I-90</p>
+              <p className="ed-monumental-copy">
+                Direct interstate access from Post Falls and Coeur d’Alene makes out-of-state visits and remote work travel effortless year-round.
               </p>
-            </article>
+            </div>
+
+            <div className="ed-monumental-stat">
+              <p className="ed-monumental-value">
+                100<span>%</span>
+              </p>
+              <span className="ed-monumental-bar" aria-hidden="true" />
+              <p className="ed-monumental-label">Buyer-Side Representation</p>
+              <p className="ed-monumental-copy">
+                Registering with Shirin before your first builder model-home visit gives you independent advocacy at no added builder base-price markup.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -193,15 +274,17 @@ export default function BuyersPage() {
         <div className="ed-container ed-faq-layout">
           <div>
             <p className="ed-eyebrow">Common Questions</p>
-            <h2 id="buyers-faq-title" style={{ fontSize: 'clamp(34px, 3.4vw, 48px)', lineHeight: 1.1, marginTop: '14px', color: 'var(--pine)' }}>
-              Buyer questions, <em>answered clearly.</em>
+            <h2 id="buyers-faq-title" style={{ fontSize: 'clamp(34px, 3.4vw, 48px)', lineHeight: 1.08, letterSpacing: '-0.03em', marginTop: '14px', color: 'var(--pine)' }}>
+              Buyer questions, <em style={{ color: 'var(--bronze)' }}>answered clearly.</em>
             </h2>
             <p style={{ margin: '18px 0 28px', fontSize: '15px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
               Straightforward answers on representation, compensation, and how the North Idaho market really works.
             </p>
-            <Link className="ed-btn-outline-pine" href="/articles">
-              Browse All Buyer Guides <span aria-hidden="true">→</span>
-            </Link>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
+              <Link className="ed-btn-outline-pine" href="/articles">
+                Browse All Buyer Guides <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
           <FaqAccordion items={BUYER_FAQS} />
         </div>
@@ -217,11 +300,11 @@ export default function BuyersPage() {
             <h2 id="buyers-closing-title">
               Let’s talk about <em>buying.</em>
             </h2>
-            <p style={{ marginTop: '18px', fontSize: '16px', lineHeight: 1.72, color: 'rgba(247,244,238,0.84)' }}>
+            <p style={{ marginTop: '18px', fontSize: '16px', lineHeight: 1.72, color: 'rgba(250,247,242,0.88)' }}>
               Whether you have early questions about the market or you’re ready to start touring — reach out. No pressure, no pitch, just honest local guidance.
             </p>
             <div style={{ marginTop: '32px', display: 'flex', alignItems: 'center', gap: '32px', flexWrap: 'wrap' }}>
-              <Link className="ed-btn-alabaster" href="/contact">
+              <Link className="ed-btn-brass" href="/contact">
                 Start the Conversation <span aria-hidden="true">↗</span>
               </Link>
               <span className="ed-signature" aria-hidden="true">Shirin</span>
