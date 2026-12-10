@@ -263,6 +263,7 @@ const dickensVideoSchema = {
   duration: dickensBarndoVideo.duration,
   contentUrl: dickensBarndoVideo.contentUrl,
   embedUrl: dickensBarndoVideo.embedUrl,
+  ...(dickensBarndoVideo.sameAs ? { sameAs: dickensBarndoVideo.sameAs } : {}),
   url: `${articleUrl}#dickens-barndominium-fit-test`,
   transcript: dickensBarndoVideo.transcript,
   isPartOf: { '@id': `${articleUrl}#article` },

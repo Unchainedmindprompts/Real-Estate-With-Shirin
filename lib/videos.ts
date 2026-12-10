@@ -27,6 +27,7 @@ export type Video = {
   listingHref?: string
   listingLabel?: string
   courtesyNote?: string
+  sameAs?: readonly string[]    // verified cross-platform URLs (e.g. Facebook Reels)
 }
 
 export const videos: Video[] = [
@@ -64,6 +65,7 @@ export const videos: Video[] = [
       'Take a 31-second on-site walkthrough and physical Sprinter fit test of 25817 N. Dickens Rd in Bunco Ranch, Northern Kootenai County, Idaho (MLS #26-10504 · Active at $998,000 · 2,422 sq ft custom residential living · 3 bed / 3 bath + upper flex loft on 5.08 wooded acres), featuring an integrated 2,300+ sq ft drywall-finished pull-through heated RV shop with 14×14, 10×14, and rear 8×8 insulated roll-up doors, high-lift tracks, 50-amp RV power, and a ceiling-hung Modine Hot Dawg gas unit heater — shown with a 24 ft 2 in high-roof Mercedes-Benz Sprinter 170 EXT parked diagonally indoors with massive clearance to spare. Listing courtesy of Brad Jordan & Kaitlyn Jordan, Berkshire Hathaway HomeServices Jacklin Real Estate.',
     contentUrl: 'https://www.youtube.com/watch?v=gt3Q8gIIlDY',
     embedUrl: 'https://www.youtube-nocookie.com/embed/gt3Q8gIIlDY?rel=0',
+    sameAs: ['https://www.facebook.com/ShirinBend/videos/1145422521626564/'],
     thumbnail: '/images/dickens-barndo-fit-test/25817-dickens-shirin-14ft-rv-door-sprinter-fit-test.webp',
     publishedAt: '2026-12-05T11:55:00-08:00',
     duration: 'PT31S',
@@ -88,6 +90,10 @@ export const videos: Video[] = [
       'Take a 34-second day-to-twilight architectural tour of 11059 N. Armonia Way in Hayden’s Wyoming Estates (MLS #26-9005 · 3,549 sq ft · 4 bed / 3 bath · 0.27 ac), featuring a detached mini-split heated and cooled RV shop tape-measured at 35 ft 0 in clear interior depth × 21 ft 0 in width × 14 ft 3 in ceiling behind a 12-ft high-lift door—field-tested on-site with a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT. Built by West Cliff Homes; listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate.',
     contentUrl: 'https://www.youtube.com/watch?v=2ye-tc9Ty-M',
     embedUrl: 'https://www.youtube-nocookie.com/embed/2ye-tc9Ty-M?rel=0',
+    sameAs: [
+      'https://www.facebook.com/ShirinBend/videos/1157992903265524/',
+      'https://www.facebook.com/ShirinBend/videos/1138112659156309/',
+    ],
     thumbnail: '/images/hayden-rv-fit-test/wyoming-estates-35ft-heated-rv-shop-hayden.webp',
     publishedAt: '2026-12-03T19:14:35-08:00',
     duration: 'PT34S',
@@ -111,6 +117,9 @@ export const videos: Video[] = [
       'Tour 11033 N. Armonia Way in Hayden’s Wyoming Estates (MLS #26-11002 · 3,397 sq ft · 3 bed + office / 3.5 bath · 0.27 ac), showcasing paved double-gated side-yard RV parking, vaulted open-concept living with an expansive quartz island kitchen, and a matching detached heated and cooled RV garage/shop (12-ft high-lift door, 14 ft 3 in ceiling, 26 ft 5 in tape-measured interior depth, and 50A RV shore power) fit-tested on-site with a 24 ft 2 in Sprinter 170 EXT. Built by West Cliff Homes; listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate.',
     contentUrl: 'https://www.youtube.com/watch?v=FQptYFsoqtY',
     embedUrl: 'https://www.youtube-nocookie.com/embed/FQptYFsoqtY?rel=0',
+    sameAs: [
+      'https://www.facebook.com/ShirinBend/videos/beautiful-home-incredible-shop-endless-possibilities-love-the-north-idaho-lifest/929581120143926/',
+    ],
     thumbnail: '/images/hayden-rv-fit-test/11033-armonia-charcoal-26ft-rv-shop-shirin.webp',
     publishedAt: '2026-12-03T19:05:52-08:00',
     duration: 'PT20S',

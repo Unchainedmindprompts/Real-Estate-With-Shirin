@@ -278,6 +278,7 @@ const video11059Schema = {
   embedUrl: video11059.embedUrl.startsWith('http')
     ? video11059.embedUrl
     : `${BASE_URL}${video11059.embedUrl}`,
+  ...(video11059.sameAs ? { sameAs: video11059.sameAs } : {}),
   url: `${PAGE_URL}#wyoming-estates-west-cliff-luxury-hayden`,
   transcript: video11059.transcript,
   isPartOf: { '@id': `${PAGE_URL}#webpage` },

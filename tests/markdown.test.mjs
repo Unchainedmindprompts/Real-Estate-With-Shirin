@@ -104,12 +104,20 @@ test('videos library and /videos.md + Hayden RV-shop & Barndominium Markdown mir
   const v11033 = videos.find((v) => v.slug === '11033-armonia-way-hayden-rv-garage-tour')
   assert.ok(v25817 && v11059 && v11033, 'expected Dickens Rd + 11059 & 11033 Armonia Way video entries')
   assert.doesNotMatch(v11033.transcript, /waterfall/i, '11033 transcript must not claim waterfall island')
+  assert.ok(v25817.sameAs?.includes('https://www.facebook.com/ShirinBend/videos/1145422521626564/'))
+  assert.ok(v11059.sameAs?.includes('https://www.facebook.com/ShirinBend/videos/1157992903265524/'))
+  assert.ok(
+    v11033.sameAs?.includes(
+      'https://www.facebook.com/ShirinBend/videos/beautiful-home-incredible-shop-endless-possibilities-love-the-north-idaho-lifest/929581120143926/',
+    ),
+  )
 
   const videosMd = renderMarkdownForPath('/videos.md')
   assert.equal(videosMd.status, 200)
   assert.match(videosMd.body, /gt3Q8gIIlDY/)
   assert.match(videosMd.body, /2ye-tc9Ty-M/)
   assert.match(videosMd.body, /FQptYFsoqtY/)
+  assert.match(videosMd.body, /929581120143926/)
   assert.match(videosMd.body, /@ThisIsNorthIdaho/)
   assert.match(videosMd.body, /Brad Jordan & Kaitlyn Jordan/)
   assert.match(videosMd.body, /Jennifer Mandel/)

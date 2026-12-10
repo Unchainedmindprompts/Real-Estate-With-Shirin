@@ -516,6 +516,9 @@ function renderVideosMarkdown(): string {
   for (const v of videos) {
     lines.push(`### ${v.title}`, '')
     lines.push(`- **Watch on YouTube:** ${v.contentUrl}`)
+    if (v.sameAs && v.sameAs.length > 0) {
+      lines.push(`- **Facebook Video / Reel:** ${v.sameAs.join(' · ')}`)
+    }
     lines.push(`- **Canonical Section:** ${canonicalUrl}#${v.slug}`)
     lines.push(`- **Duration:** \`${v.duration}\` · **Published:** \`${v.publishedAt}\``)
     if (v.guideHref) {

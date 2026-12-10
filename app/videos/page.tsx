@@ -66,6 +66,7 @@ const videoSchemas = videos.map((v) => ({
   duration: v.duration,
   contentUrl: v.contentUrl,
   embedUrl: v.embedUrl.startsWith('http') ? v.embedUrl : `${BASE_URL}${v.embedUrl}`,
+  ...(v.sameAs ? { sameAs: v.sameAs } : {}),
   url: `${PAGE_URL}#${v.slug}`,
   transcript: v.transcript,
   isPartOf: { '@id': `${PAGE_URL}#collection` },
