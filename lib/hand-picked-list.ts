@@ -70,17 +70,17 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
     notePlaceholder: 'e.g. Zero stairs for parents, separate kitchen, or selling 2 homes…',
   },
   'new-construction': {
-    label: 'New Construction & Builder Incentives',
-    eyebrow: 'INDEPENDENT BUYER REPRESENTATION · BUILDER INCENTIVE SHEET',
-    headline: 'Want Shirin’s Unbiased Move-In-Ready & Builder Credit List?',
+    label: 'New Construction & True Finished-Cost Audit',
+    eyebrow: 'ZERO-LOCK-IN BUYER COURTESY · TRUE FINISHED-COST CHECK',
+    headline: 'Want Shirin’s Unbiased Move-In-Ready & True Finished-Cost Breakdown?',
     subhead:
-      'Before registering on a builder’s ad form (which forfeits independent representation), tell Shirin your floor-plan and budget goals—she’ll email active move-in-ready specs, current rate-buydown/closing credits, and true yard inclusions side by side.',
+      'Asking a question here never locks you into an agency contract — tell Shirin your floor-plan and budget goals and she’ll email active move-in-ready specs, true yard/fence inclusions, and how to keep your builder-paid representation options open before signing in at a model home.',
     chips: [
       'Single-Level Rancher',
       'Main-Floor Primary + Upstairs Guest Rooms',
       'New Build w/ 3-Car or RV Bay',
       'Turnkey Sod, Sprinklers & Fence',
-      'Max Builder Rate Buydown / Credit',
+      'Compare Published Builder Terms',
     ],
     defaultBudget: '$500K–$700K',
     notePlaceholder: 'e.g. 30–60 day move-in, fenced yard for dog, or comparing builders…',

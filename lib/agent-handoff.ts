@@ -142,7 +142,7 @@ export function parseContactPrefill(
   )
 
   const communityPrefix = community
-    ? `Visit #1 Builder Registration & True Finished-Cost Request: ${community}${
+    ? `Pre-Visit New-Build Questions & True Finished-Cost Check: ${community}${
         builder ? ` (${builder})` : ''
       }`
     : ''
@@ -224,9 +224,9 @@ export function parseHandPickedPrefill(
   const rawNote = sanitizeSingleLine(firstParam(params, ['note', 'notes', 'summary']), 650)
 
   const communityNote = community
-    ? `Register Visit #1 + send true finished-cost & incentive sheet for ${community}${
+    ? `Before visiting ${community}${
         builder ? ` (${builder})` : ''
-      }`
+      }: please send active spec availability, true finished-cost inclusions (sod/fence/sprinklers), and Visit #1 representation options`
     : ''
   const note = [communityNote, rawNote].filter(Boolean).join(' — ').slice(0, 750)
 
@@ -261,7 +261,11 @@ export function parseHandPickedPrefill(
 }
 
 export interface ShirinHandoffInput {
-  target: 'mls-match-list' | 'builder-visit-registration' | 'contact-or-call'
+  target:
+    | 'mls-match-list'
+    | 'pre-visit-new-build-check'
+    | 'builder-visit-registration'
+    | 'contact-or-call'
   focus?: DirectoryFocus
   city?: string
   budget?: string
@@ -421,9 +425,10 @@ export function buildShirinHandoffUrl(
     missingRequiredFields,
     requiresHumanSubmit: true as const,
     expectation:
+      input.target === 'pre-visit-new-build-check' ||
       input.target === 'builder-visit-registration'
-        ? `Opening this URL pre-fills Visit #1 independent buyer registration and true finished-cost sheet details with ${AGENT_NAME} (${PHONE_DISPLAY}) so the buyer protects representation before touring a builder model home.`
-        : `Opening this URL pre-fills ${AGENT_NAME}'s Hand-Picked Coeur d'Alene MLS Match List card for human review. Submitting requests a personal MLS pull within 1 business day.`,
+        ? `Opening this URL pre-fills a zero-lock-in pre-visit question and true finished-cost check with ${AGENT_NAME} (${PHONE_DISPLAY}) so the buyer sees out-the-door inclusions and keeps builder-paid representation options open before signing in at a model home.`
+        : `Opening this URL pre-fills ${AGENT_NAME}'s Hand-Picked Coeur d'Alene MLS Match List card for human review. Submitting requests a personal MLS pull within 1 business day and does not lock the buyer into an agency contract.`,
   }
 }
 
@@ -527,7 +532,7 @@ export function searchVerifiedNorthIdahoDirectories(
     verified55PlusAndSingleLevel: seniorOptions,
     buildersAuditedCount: NORTH_IDAHO_BUILDER_MATRIX.length,
     visitOneReminder:
-      'Always register Shirin Abplanalp before visiting a builder model home or submitting a builder website form so independent buyer representation is preserved.',
+      'Before signing in on a builder model-home iPad (which logs buyers as unrepresented), reach out to Shirin Abplanalp for a zero-lock-in finished-cost check and to keep your builder-paid representation options open.',
   }
 }
 

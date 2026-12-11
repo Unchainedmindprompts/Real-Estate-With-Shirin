@@ -366,9 +366,9 @@ export default function NewConstructionDirectoryPage() {
                   variant="new-construction"
                   sourcePath="/new-construction-directory"
                   defaultArea="Post Falls & Rathdrum"
-                  eyebrowOverride="CUSTOM NEW-BUILD & BUILDER INCENTIVE SHORTLIST"
-                  headlineOverride="Want Shirin’s current spec-home & rate-buydown list for your budget?"
-                  subheadOverride="Select what matters most below and Shirin will send matching Coeur d’Alene MLS new builds plus Visit #1 builder registration protection."
+                  eyebrowOverride="ZERO-LOCK-IN BUYER COURTESY · TRUE FINISHED-COST CHECK"
+                  headlineOverride="Touring a model home soon? Get the true finished-cost breakdown first."
+                  subheadOverride="Asking a question here never locks you into an agency contract — Shirin will send active spec availability, true out-the-door costs (sod, sprinklers, fencing), and explain how to keep your builder-paid representation options open before you sign an iPad at a model home."
                 />
               </div>
 

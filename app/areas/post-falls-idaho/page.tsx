@@ -492,9 +492,9 @@ export default function PostFallsAreaPage() {
                     variant="new-construction"
                     sourcePath="/areas/post-falls-idaho"
                     defaultArea="Post Falls & Rathdrum"
-                    eyebrowOverride="CUSTOM POST FALLS MLS & BUILDER INCENTIVE PULL"
-                    headlineOverride="Want Shirin’s hand-picked Post Falls list — resales, RV-bay homes & 2026 builder credits?"
-                    subheadOverride="Before signing a builder’s model-home tablet (which forfeits independent representation), tap your priorities below — Shirin will personally pull matching Post Falls resales and active spec homes with true sod/fence inclusions."
+                    eyebrowOverride="ZERO-LOCK-IN BUYER COURTESY · PERSONAL POST FALLS MLS PULL"
+                    headlineOverride="Want Shirin’s hand-picked Post Falls list — resales, RV-bay homes & true new-build finished costs?"
+                    subheadOverride="Asking a question here never locks you into an agency contract — tap your priorities below and Shirin will send matching Post Falls resales, active spec homes with true sod/fence inclusions, and how to keep your builder-paid representation options open before visiting a model home."
                   />
                 </div>
               </div>

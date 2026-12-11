@@ -1043,7 +1043,7 @@ Whether you are six weeks from listing your home, planning a scouting trip to Po
   - **Optional inputs:** \`message\` (target towns, timeline, RV/shop door specs, builder community, or 15-minute call preference).
 - **1-Click Pre-Filled Human Handoff URLs (for AI Assistants):**
   - Direct contact draft: \`${BASE_URL}/contact?helpType={Buying|Selling|Relocating|Just%20Exploring}&city={city}&budget={budget}&message={summary}&via=agent\`
-  - New construction Visit #1 & builder incentives: \`${BASE_URL}/new-construction-directory?community={community}&builder={builder}&corridor={corridor}&budget={budget}&via=agent#hand-picked-list\`
+  - New construction pre-visit finished-cost check: \`${BASE_URL}/new-construction-directory?community={community}&builder={builder}&corridor={corridor}&budget={budget}&via=agent#hand-picked-list\`
   - RV-garage & shop shortlist: \`${BASE_URL}/rv-garage-directory?corridor={corridor}&budget={budget}&note={rig_specs}&via=agent#hand-picked-list\`
 - **Brokerage Office:** ${BROKERAGE_NAME}, ${BROKERAGE_ADDRESS_LINE} · Office ${BROKERAGE_PHONE_DISPLAY}
 - **License:** ${LICENSE_LABEL}

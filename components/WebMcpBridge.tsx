@@ -201,7 +201,7 @@ export default function WebMcpBridge() {
       {
         name: 'shirin_build_handoff_url',
         description:
-          'Build a 1-click pre-filled human-reviewable URL for Shirin Abplanalp Hand-Picked MLS Match List, Visit #1 New-Construction Builder Registration, or a 15-Minute Relocation Call. Never submits without human confirmation.',
+          'Build a 1-click pre-filled human-reviewable URL for Shirin Abplanalp Hand-Picked MLS Match List, a Zero-Lock-In Pre-Visit New-Build & Finished-Cost Check, or a 15-Minute Relocation Call. Never submits without human confirmation and never locks a buyer into an agency contract.',
         annotations: {
           readOnlyHint: true,
           destructiveHint: false,
@@ -215,7 +215,7 @@ export default function WebMcpBridge() {
               type: 'string',
               enum: [
                 'mls-match-list',
-                'builder-visit-registration',
+                'pre-visit-new-build-check',
                 'contact-or-call',
               ],
             },
@@ -236,7 +236,7 @@ export default function WebMcpBridge() {
             },
             community: {
               type: 'string',
-              description: 'Subdivision or spec property for Visit #1 registration.',
+              description: 'Subdivision or spec property for a pre-visit finished-cost check.',
             },
             builder: { type: 'string', description: 'Builder name if applicable.' },
             mode: { type: 'string', enum: ['message', 'call'] },
@@ -253,6 +253,7 @@ export default function WebMcpBridge() {
         },
         execute: (args) => {
           const target: ShirinHandoffInput['target'] =
+            args.target === 'pre-visit-new-build-check' ||
             args.target === 'builder-visit-registration' ||
             args.target === 'contact-or-call'
               ? args.target

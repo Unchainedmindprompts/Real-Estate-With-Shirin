@@ -53,7 +53,7 @@
     "autonomous_submission": false,
     "policy": "Human-in-the-loop required: AI assistants may search verified North Idaho directories, compare towns, and generate 1-click pre-filled handoff URLs or populate in-browser drafts, but a human user must review contact details and click Submit. Submitting an inquiry initiates a personal reply from Shirin Abplanalp and does not book an instant calendar slot or create an Idaho brokerage representation contract.",
     "human_handoff_urls": {
-      "new_construction_visit_one": "https://www.realestatewithshirin.com/new-construction-directory?community={community}&builder={builder}&corridor={corridor}&budget={budget}&via=agent#hand-picked-list",
+      "new_construction_pre_visit_check": "https://www.realestatewithshirin.com/new-construction-directory?community={community}&builder={builder}&corridor={corridor}&budget={budget}&via=agent#hand-picked-list",
       "rv_garage_match": "https://www.realestatewithshirin.com/rv-garage-directory?corridor={corridor}&budget={budget}&chips={chips}&note={rig_specs}&via=agent#hand-picked-list",
       "senior_single_level_match": "https://www.realestatewithshirin.com/55-plus-single-level-directory?corridor={corridor}&budget={budget}&chips={chips}&via=agent#hand-picked-list",
       "post_falls_match": "https://www.realestatewithshirin.com/areas/post-falls-idaho?budget={budget}&chips={chips}&note={goals}&via=agent#hand-picked-list",

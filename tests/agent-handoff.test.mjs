@@ -19,7 +19,7 @@ test('parseContactPrefill normalizes URL params, Visit #1 community prefixes, an
   assert.equal(parsed.phone, '208-555-0199')
   assert.equal(parsed.helpType, 'Relocating')
   assert.equal(parsed.via, 'agent')
-  assert.match(parsed.message, /Visit #1 Builder Registration & True Finished-Cost Request: Crown Reserve \(Hayden Homes\)/)
+  assert.match(parsed.message, /Pre-Visit New-Build Questions & True Finished-Cost Check: Crown Reserve \(Hayden Homes\)/)
   assert.doesNotMatch(parsed.message, /javascript:/i)
   assert.ok(parsed.prefilledFields.includes('name'))
   assert.ok(parsed.prefilledFields.includes('message'))
@@ -35,7 +35,7 @@ test('parseHandPickedPrefill matches variant chips, normalizes budgets and corri
   assert.equal(nc.via, 'webmcp')
   assert.ok(nc.selectedChips?.includes('Single-Level Rancher'))
   assert.ok(nc.selectedChips?.includes('New Build w/ 3-Car or RV Bay'))
-  assert.match(nc.note, /Register Visit #1 \+ send true finished-cost & incentive sheet for Montrose \(Greenstone Homes\)/)
+  assert.match(nc.note, /Before visiting Montrose \(Greenstone Homes\): please send active spec availability, true finished-cost inclusions/)
 
   const rv = parseHandPickedPrefill(
     '?chips=sprinter,5th-wheel&budget=850k&city=Rathdrum&note=42ft%20fifth%20wheel&via=agent',
@@ -49,7 +49,7 @@ test('parseHandPickedPrefill matches variant chips, normalizes budgets and corri
 
 test('buildShirinHandoffUrl generates canonical pre-filled human handoff URLs with requiresHumanSubmit=true', () => {
   const visitOne = buildShirinHandoffUrl({
-    target: 'builder-visit-registration',
+    target: 'pre-visit-new-build-check',
     community: 'Trutina at North Place',
     builder: 'Greenstone Homes',
     city: 'Post Falls',

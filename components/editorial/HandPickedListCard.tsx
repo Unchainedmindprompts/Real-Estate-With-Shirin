@@ -140,7 +140,7 @@ export default function HandPickedListCard({
             },
             community: {
               type: 'string',
-              description: 'Optional subdivision or property for Visit #1 registration.',
+              description: 'Optional subdivision or property to check before a first model-home visit.',
             },
             builder: {
               type: 'string',
@@ -388,8 +388,9 @@ export default function HandPickedListCard({
             style={{ borderLeft: '3px solid #A45F4B' }}
             className="mb-5 pl-3.5 py-1 font-dm-sans text-xs sm:text-[13px] text-[#1E2426] bg-white/80 leading-relaxed"
           >
-            Draft details pre-filled — confirm your name and email below so Shirin can send your
-            matching MLS sheets and Visit #1 registration protection.
+            Draft details pre-filled — asking a question never locks you into an agency contract.
+            Confirm your name and email below so Shirin can send your true finished-cost breakdown
+            and active MLS matches.
           </p>
         )}
 

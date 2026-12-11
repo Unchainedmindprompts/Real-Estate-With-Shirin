@@ -248,7 +248,7 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
                   }
                   className="ed-btn-pine cursor-pointer"
                 >
-                  Register Visit #1 &amp; Get Incentives <span aria-hidden="true">↓</span>
+                  Ask Shirin Before Visiting <span aria-hidden="true">↓</span>
                 </button>
                 <a
                   href={entry.idxHref}
