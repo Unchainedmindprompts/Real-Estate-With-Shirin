@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import VideoPlayer from '@/components/VideoPlayer'
+import { dispatchHandPickedPrefill } from '@/components/WebMcpBridge'
 import {
   NEW_BUILD_CITIES,
   NEW_BUILD_FILTER_OPTIONS,
@@ -235,16 +236,31 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
                 Ask Shirin for Next Release <span aria-hidden="true">→</span>
               </a>
             ) : (
-              <a
-                href={entry.idxHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ed-btn-pine"
-              >
-                {entry.idxLabel} <span aria-hidden="true">↗</span>
-              </a>
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    dispatchHandPickedPrefill({
+                      community: entry.title,
+                      builder: entry.builderLabel,
+                      corridor: entry.city,
+                    })
+                  }
+                  className="ed-btn-pine cursor-pointer"
+                >
+                  Register Visit #1 &amp; Get Incentives <span aria-hidden="true">↓</span>
+                </button>
+                <a
+                  href={entry.idxHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ed-btn-outline-pine"
+                >
+                  {entry.idxLabel} <span aria-hidden="true">↗</span>
+                </a>
+              </>
             )}
-            <Link href={entry.guideHref} className="ed-btn-outline-pine">
+            <Link href={entry.guideHref} className="ed-link-underlined">
               {entry.guideLabel} <span aria-hidden="true">→</span>
             </Link>
             {entry.secondaryGuideHref && entry.secondaryGuideLabel && (

@@ -2,13 +2,18 @@ import { heroMetadata, riverfrontCard } from '@/lib/hero-share'
 import { BASE_URL, AGENT_ID, BUSINESS_ID, WEBSITE_ID, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import { IDX_SEARCH_BY_AREA } from '@/lib/idx-search'
 import AreaGuideTemplate from '@/components/editorial/AreaGuideTemplate'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 const PAGE_URL = `${BASE_URL}/areas/bonner-county`
+const PAGE_TITLE =
+  'Bonner County, Idaho Real Estate (2026): Sandpoint, Lake Pend Oreille, Wooded Acreage & Rural Buying Guide'
+const PAGE_DESCRIPTION =
+  'Explore Bonner County, Idaho real estate: compare Sandpoint (~$616K median), Sagle wooded acreage, Priest River (~$409K median) & Priest Lake waterfront, Bonner BLP barndominium & snow-load rules, and rural well/septic due diligence.'
 
 export const metadata = heroMetadata(
   '/areas/bonner-county',
-  'Bonner County, Idaho Real Estate & Rural Market Guide',
-  "Bonner County is Sandpoint, Ponderay, Priest River, Priest Lake, and Schweitzer — quieter, more rural, and a different set of buying considerations than Kootenai County. A local REALTOR's honest guide.",
+  PAGE_TITLE,
+  PAGE_DESCRIPTION,
   riverfrontCard,
 )
 
@@ -46,9 +51,10 @@ const jsonLdWebPage = {
   '@type': 'WebPage',
   '@id': `${PAGE_URL}#webpage`,
   url: PAGE_URL,
-  name: 'Bonner County, Idaho Real Estate & Rural Market Guide',
+  name: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   isPartOf: { '@id': WEBSITE_ID },
-  about: { '@id': BUSINESS_ID },
+  about: [{ '@id': BUSINESS_ID }, placeStub('bonner')],
   mainEntity: { '@id': `${PAGE_URL}#service` },
   breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
   inLanguage: 'en-US',
@@ -112,6 +118,10 @@ export default function BonnerCountyAreaPage() {
             'Buying in Bonner County requires a sharper rural due-diligence checklist than suburban Kootenai County: legal easements, winter road plowing, well flow, septic perc, power runs, and wildfire insurance all need answers before closing.',
           ],
           marketLinks: [
+            { label: 'Sandpoint, Idaho Community Field Guide', href: '/areas/sandpoint-idaho' },
+            { label: 'Verified RV-Garage & Shop Directory', href: '/rv-garage-directory' },
+            { label: 'Verified New Construction Directory', href: '/new-construction-directory' },
+            { label: '55+ & Zero-Step Single-Level Directory', href: '/55-plus-single-level-directory' },
             { label: 'Barndominiums & Shop-Homes: Bonner BLP & Snow-Load Rules', href: '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint' },
             { label: 'Shops & RV Garages: Sagle, Sandpoint & Bonner BLP Rules', href: '/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho' },
             { label: 'Buying Land in North Idaho Guide', href: '/articles/buying-land-north-idaho-cost-per-acre-perc-power-access' },
@@ -135,6 +145,8 @@ export default function BonnerCountyAreaPage() {
               img: '/images/skiing-action-4k.webp',
               alt: 'Sandpoint and Schweitzer mountain area',
               desc: 'The commercial, dining, and cultural heart of Bonner County with Lake Pend Oreille beaches and 20-minute access to Schweitzer Mountain.',
+              href: '/areas/sandpoint-idaho',
+              linkLabel: 'Explore Sandpoint Field Guide',
             },
             {
               name: 'Sagle, Hope & Clark Fork',
@@ -142,6 +154,8 @@ export default function BonnerCountyAreaPage() {
               img: '/images/field-guide/lake-house-editorial-4k.webp',
               alt: 'Wooded residential acreage in Sagle and Bonner County',
               desc: 'South and east of Sandpoint across the Long Bridge — prized for quiet timbered parcels, dramatic lake views, and slower rural rhythms.',
+              href: '/articles/buying-land-north-idaho-cost-per-acre-perc-power-access',
+              linkLabel: 'Bonner Land, Well & Perc Guide',
             },
             {
               name: 'Priest River & Priest Lake',
@@ -149,6 +163,8 @@ export default function BonnerCountyAreaPage() {
               img: '/images/lake-life.jpeg',
               alt: 'Priest River and Priest Lake waters in Bonner County',
               desc: 'Priest River delivers strong affordability (~$409K median) along the Pend Oreille River, while Priest Lake to the north is North Idaho’s legendary wilderness lake.',
+              href: '/articles/priest-river-idaho-real-estate-guide',
+              linkLabel: 'Read Priest River Market Guide',
             },
           ],
           spotlightEyebrow: 'Rural Buying Checklist',
@@ -208,6 +224,28 @@ export default function BonnerCountyAreaPage() {
               note: 'Many premier waterfront properties transact quietly or seasonally.',
             },
           ],
+          afterBudgetSlot: (
+            <section
+              style={{
+                padding: '72px 0',
+                background: 'var(--alabaster-warm)',
+                borderBottom: '1px solid var(--hairline)',
+              }}
+              aria-label="Request a hand-picked Bonner County MLS list"
+            >
+              <div className="ed-container">
+                <div style={{ maxWidth: '880px', margin: '0 auto' }}>
+                  <HandPickedListCard
+                    variant="relocation-custom"
+                    sourcePath="/areas/bonner-county"
+                    defaultArea="Sandpoint"
+                    headlineOverride="Want Shirin’s Hand-Picked Bonner County Acreage, Lake or Small-Town Match List?"
+                    subheadOverride="Comparing Sandpoint, Sagle timbered shop lots, Priest River affordability, or Lake Pend Oreille / Priest Lake shoreline? Tap your priorities below and Shirin will check easements, winter plowing, and active MLS remarks for you."
+                  />
+                </div>
+              </div>
+            </section>
+          ),
           faqHeadingLead: 'Bonner County questions,',
           faqHeadingEm: 'answered honestly.',
           faqIntro: 'Real answers on rural land, snowfall, Priest River, and how Bonner compares to Kootenai County.',

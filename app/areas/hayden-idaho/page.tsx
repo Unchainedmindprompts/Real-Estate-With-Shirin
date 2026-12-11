@@ -190,8 +190,10 @@ export default function HaydenAreaPage() {
             'Importantly, Hayden Lake is its own separate waterfront market with distinct pricing, dock rules, and shoreline topography compared to Lake Coeur d’Alene.',
           ],
           marketLinks: [
-            { label: 'Honeysuckle Glade New-Build Buyer’s Guide ($579K)', href: '/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide' },
+            { label: 'Verified New Construction Directory', href: '/new-construction-directory' },
             { label: 'Verified North Idaho RV Garage & Shop Directory', href: '/rv-garage-directory' },
+            { label: '55+ & Zero-Step Single-Level Directory', href: '/55-plus-single-level-directory' },
+            { label: 'Honeysuckle Glade New-Build Buyer’s Guide ($579K)', href: '/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide' },
             { label: 'Homes with Shops & RV Garages (CdA, Dalton & Hayden)', href: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens' },
             { label: 'Homes with ADUs, Guest Houses & Shop Apartments', href: '/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden' },
             { label: '2026 Hayden Cost Guide', href: '/articles/how-much-do-homes-cost-hayden-idaho' },
@@ -215,6 +217,8 @@ export default function HaydenAreaPage() {
               img: '/images/golf-4k.webp',
               alt: 'Avondale golf course neighborhood in Hayden',
               desc: 'Mature pines, generous lots, and classic North Idaho character surrounding Avondale Golf Club — minutes from Hayden Lake’s Honeysuckle Beach.',
+              href: '/55-plus-single-level-directory',
+              linkLabel: 'Compare Hayden Single-Level Homes',
             },
             {
               name: 'Hayden Lake & East Shore',
@@ -222,6 +226,8 @@ export default function HaydenAreaPage() {
               img: '/images/lake-life.jpeg',
               alt: 'Hayden Lake waterfront lifestyle',
               desc: 'Private-feeling shoreline, deep clear water, and wooded hillsides. Prices independently of inland Hayden comps.',
+              href: '/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille',
+              linkLabel: 'Hayden Lake Dock & Shoreline Guide',
             },
             {
               name: 'Stoddard & North Hayden',
@@ -229,6 +235,8 @@ export default function HaydenAreaPage() {
               img: '/images/field-guide/lake-house-editorial-4k.webp',
               alt: 'Newer residential homes in North Hayden',
               desc: 'Newer 3–4 bedroom homes, RV bays, and quiet cul-de-sacs with quick access to Highway 95 and Coeur d’Alene schools.',
+              href: '/rv-garage-directory',
+              linkLabel: 'Browse Hayden RV-Shop Fit Tests',
             },
           ],
           afterNeighborhoodsSlot: (

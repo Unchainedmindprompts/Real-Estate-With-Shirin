@@ -26,7 +26,15 @@ export interface AreaGuideConfig {
   hoodHeadingLead: string
   hoodHeadingEm: string
   hoodIntro: string
-  neighborhoods: { name: string; tag: string; img: string; alt: string; desc: string }[]
+  neighborhoods: {
+    name: string
+    tag: string
+    img: string
+    alt: string
+    desc: string
+    href?: string
+    linkLabel?: string
+  }[]
   afterNeighborhoodsSlot?: ReactNode
   spotlightEyebrow: string
   spotlightHeadingLead: string
@@ -75,11 +83,11 @@ export default function AreaGuideTemplate({ config }: { config: AreaGuideConfig 
               {config.heroLead}
             </p>
             <div className="ed-photo-hero-actions">
-              <a className="ed-btn-alabaster" href={config.idxUrl} target="_blank" rel="noopener noreferrer">
-                {config.idxLabel} <span aria-hidden="true">↗</span>
+              <a className="ed-btn-alabaster" href="#hand-picked-list">
+                Get Hand-Picked MLS Matches <span aria-hidden="true">↓</span>
               </a>
-              <a className="ed-link-light" href="#neighborhoods">
-                Explore Neighborhoods <span aria-hidden="true">↓</span>
+              <a className="ed-link-light" href={config.idxUrl} target="_blank" rel="noopener noreferrer">
+                {config.idxLabel} <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
@@ -171,6 +179,13 @@ export default function AreaGuideTemplate({ config }: { config: AreaGuideConfig 
                   <p className="ed-card-kicker" style={{ marginBottom: '10px' }}>{h.tag}</p>
                   <h3>{h.name}</h3>
                   <p>{h.desc}</p>
+                  {h.href && (
+                    <div style={{ marginTop: '14px' }}>
+                      <Link className="ed-link-underlined" href={h.href}>
+                        {h.linkLabel || 'Explore Corridor Guide'} <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  )}
                 </div>
               </article>
             ))}

@@ -1,16 +1,36 @@
+import Link from 'next/link'
 import { heroMetadata, riverfrontCard } from '@/lib/hero-share'
-import { BASE_URL, AGENT_ID, BUSINESS_ID, WEBSITE_ID, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import {
+  BASE_URL,
+  AGENT_ID,
+  BUSINESS_ID,
+  WEBSITE_ID,
+  AGENT_AUTHOR_STUB,
+  BRAND_PUBLISHER_STUB,
+  placeStub,
+  jsonLdGraph,
+  serializeJsonLd,
+} from '@/lib/schema-ids'
 import { IDX_SEARCH_BY_AREA } from '@/lib/idx-search'
+import { getVideoBySlug } from '@/lib/videos'
+import VideoPlayer from '@/components/VideoPlayer'
 import AreaGuideTemplate from '@/components/editorial/AreaGuideTemplate'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 const PAGE_URL = `${BASE_URL}/areas/kootenai-county`
+const PAGE_TITLE =
+  'Kootenai County, Idaho Real Estate (2026): Cities ($520K–$601K Medians), 0.452% Taxes, Acreage & Shop Tour'
+const PAGE_DESCRIPTION =
+  'Explore Kootenai County, Idaho homes for sale (~$569,900 county median): compare Coeur d’Alene, Post Falls, Hayden & Rathdrum, 0.452% property taxes, watch our 5-acre Bunco Ranch barndominium + 2,300 sq ft RV shop fit-test video, and browse verified directories.'
 
 export const metadata = heroMetadata(
   '/areas/kootenai-county',
-  'Kootenai County, Idaho Real Estate & Market Guide',
-  "Kootenai County holds Post Falls, Coeur d'Alene, Hayden, Rathdrum, and Dalton Gardens — the fastest-growing corner of North Idaho. A local REALTOR's county-scale market and tax guide.",
+  PAGE_TITLE,
+  PAGE_DESCRIPTION,
   riverfrontCard,
 )
+
+const video25817 = getVideoBySlug('25817-dickens-rd-north-idaho-barndominium-rv-shop-tour')!
 
 const FAQS = [
   {
@@ -46,11 +66,32 @@ const jsonLdWebPage = {
   '@type': 'WebPage',
   '@id': `${PAGE_URL}#webpage`,
   url: PAGE_URL,
-  name: 'Kootenai County, Idaho Real Estate & Market Guide',
+  name: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   isPartOf: { '@id': WEBSITE_ID },
-  about: { '@id': BUSINESS_ID },
+  about: [{ '@id': BUSINESS_ID }, placeStub('kootenai')],
   mainEntity: { '@id': `${PAGE_URL}#service` },
+  hasPart: [{ '@id': `${PAGE_URL}#video-25817-dickens` }],
   breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
+  inLanguage: 'en-US',
+}
+
+const jsonLdKootenaiVideo = {
+  '@type': 'VideoObject',
+  '@id': `${PAGE_URL}#video-25817-dickens`,
+  name: video25817.title,
+  description: video25817.description,
+  thumbnailUrl: `${BASE_URL}${video25817.thumbnail}`,
+  uploadDate: video25817.publishedAt,
+  duration: video25817.duration,
+  contentUrl: video25817.contentUrl,
+  embedUrl: video25817.embedUrl,
+  url: `${PAGE_URL}#kootenai-barndo-tour`,
+  transcript: video25817.transcript,
+  isPartOf: { '@id': `${PAGE_URL}#webpage` },
+  creator: AGENT_AUTHOR_STUB,
+  author: AGENT_AUTHOR_STUB,
+  publisher: BRAND_PUBLISHER_STUB,
   inLanguage: 'en-US',
 }
 
@@ -84,7 +125,11 @@ export default function KootenaiCountyAreaPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([jsonLdWebPage, jsonLdService, jsonLdBreadcrumb, jsonLdFaq])) }}
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            jsonLdGraph([jsonLdWebPage, jsonLdService, jsonLdBreadcrumb, jsonLdFaq, jsonLdKootenaiVideo]),
+          ),
+        }}
       />
 
       <AreaGuideTemplate
@@ -112,6 +157,9 @@ export default function KootenaiCountyAreaPage() {
             'Understanding county property taxes (~0.452% effective rate), open-enrollment school boundaries, and prairie aquifer rules helps relocating buyers choose the right town before touring.',
           ],
           marketLinks: [
+            { label: 'Verified New Construction Directory', href: '/new-construction-directory' },
+            { label: 'Verified RV-Garage & Shop Directory', href: '/rv-garage-directory' },
+            { label: '55+ & Zero-Step Single-Level Directory', href: '/55-plus-single-level-directory' },
             { label: 'Barndominiums & Shop-Homes (“Shouses”) in North Idaho', href: '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint' },
             { label: 'CdA, Dalton Gardens & Hayden Shops / RV Garages', href: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens' },
             { label: 'Post Falls & Rathdrum Shops / RV Garages', href: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho' },
@@ -136,6 +184,8 @@ export default function KootenaiCountyAreaPage() {
               img: '/images/field-guide/sunset-over-the-lake.webp',
               alt: "Lake Coeur d'Alene and Hayden corridor",
               desc: 'Downtown walkability, Sherman Avenue, Lake Coeur d’Alene, and Hayden’s larger lots and golf communities — all within CdA School District #271.',
+              href: '/areas/coeur-dalene-idaho',
+              linkLabel: 'Explore Coeur d’Alene Field Guide',
             },
             {
               name: 'Post Falls & State Line',
@@ -143,6 +193,8 @@ export default function KootenaiCountyAreaPage() {
               img: '/images/field-guide/townhome-walk.webp',
               alt: 'Post Falls residential neighborhoods',
               desc: 'Newer construction, light winter snowfall (~40 in), Spokane River trails, and the fastest daily drive into Spokane.',
+              href: '/areas/post-falls-idaho',
+              linkLabel: 'Explore Post Falls Field Guide',
             },
             {
               name: 'Rathdrum, Athol & Bayview',
@@ -150,8 +202,92 @@ export default function KootenaiCountyAreaPage() {
               img: '/images/golf-4k.webp',
               alt: 'Open prairie and northern Kootenai County',
               desc: 'Expanding north across the Rathdrum Prairie toward Twin Lakes, Farragut State Park, and the southern tip of Lake Pend Oreille.',
+              href: '/areas/rathdrum-idaho',
+              linkLabel: 'Explore Rathdrum Field Guide',
             },
           ],
+          afterNeighborhoodsSlot: (
+            <section
+              id="kootenai-barndo-tour"
+              aria-labelledby="kootenai-barndo-tour-title"
+              style={{
+                padding: '84px 0',
+                background: 'var(--alabaster)',
+                borderBottom: '1px solid var(--hairline)',
+              }}
+            >
+              <div className="ed-container">
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
+                    gap: '40px',
+                    alignItems: 'center',
+                  }}
+                >
+                  <div>
+                    <VideoPlayer
+                      embedUrl={video25817.embedUrl}
+                      thumbnail={video25817.thumbnail}
+                      title={video25817.title}
+                      aspectRatio="16 / 9"
+                    />
+                    <p
+                      style={{
+                        marginTop: '12px',
+                        fontSize: '12px',
+                        lineHeight: 1.55,
+                        color: 'var(--ink-muted)',
+                      }}
+                    >
+                      {video25817.courtesyNote}
+                    </p>
+                  </div>
+
+                  <div style={{ maxWidth: '620px' }}>
+                    <p className="ed-eyebrow">Northern Kootenai Acreage · @ThisIsNorthIdaho Fit-Test</p>
+                    <h2
+                      id="kootenai-barndo-tour-title"
+                      style={{
+                        fontSize: 'clamp(30px, 3.3vw, 44px)',
+                        lineHeight: 1.1,
+                        marginTop: '12px',
+                        color: 'var(--pine)',
+                      }}
+                    >
+                      5-acre Kootenai County barndominium +{' '}
+                      <em>2,300+ sq ft heated RV shop tour.</em>
+                    </h2>
+                    <p style={{ marginTop: '16px', fontSize: '15.5px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
+                      Watch Shirin physically fit-test a 24 ft 2 in high-roof Mercedes-Benz Sprinter 170 EXT diagonally inside 25817 N. Dickens Rd in Bunco Ranch (5.08 timbered acres · 2,422 sq ft residential living wing with 50%+ living-to-shop ratio for conventional mortgage underwriting + 2,300+ sq ft pull-through heated RV shop with 14×14, 10×14 &amp; rear 8×8 insulated doors).
+                    </p>
+                    <div
+                      style={{
+                        marginTop: '24px',
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '22px',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <Link
+                        className="ed-link-underlined"
+                        href="/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint#dickens-barndominium-fit-test"
+                      >
+                        Full Barndominium Underwriting &amp; Fit-Test Guide <span aria-hidden="true">→</span>
+                      </Link>
+                      <Link className="ed-link-underlined" href="/rv-garage-directory">
+                        Browse Verified RV-Garage &amp; Shop Directory <span aria-hidden="true">→</span>
+                      </Link>
+                      <Link className="ed-link-underlined" href={`/videos#${video25817.slug}`}>
+                        Read Scene-by-Scene Video Transcript <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ),
           spotlightEyebrow: 'County-Level Essentials',
           spotlightHeadingLead: 'Three fundamentals every',
           spotlightHeadingEm: 'Kootenai buyer checks.',
@@ -209,6 +345,28 @@ export default function KootenaiCountyAreaPage() {
               note: 'Waterfront and acreage both require dedicated local due diligence.',
             },
           ],
+          afterBudgetSlot: (
+            <section
+              style={{
+                padding: '72px 0',
+                background: 'var(--alabaster-warm)',
+                borderBottom: '1px solid var(--hairline)',
+              }}
+              aria-label="Request a hand-picked Kootenai County MLS list"
+            >
+              <div className="ed-container">
+                <div style={{ maxWidth: '880px', margin: '0 auto' }}>
+                  <HandPickedListCard
+                    variant="barndominium"
+                    sourcePath="/areas/kootenai-county"
+                    defaultArea="Open Across North Idaho"
+                    headlineOverride="Want Shirin’s Hand-Picked Kootenai County City, Shop-Home or Acreage Shortlist?"
+                    subheadOverride="Not sure whether Coeur d’Alene, Hayden, Post Falls, or Rathdrum fits your budget and shop/lot goals best? Tap your setup below and Shirin will email active MLS matches across Kootenai County’s four core submarkets."
+                  />
+                </div>
+              </div>
+            </section>
+          ),
           faqHeadingLead: 'Kootenai County questions,',
           faqHeadingEm: 'answered clearly.',
           faqIntro: 'County-wide facts on cities, taxes, healthcare, and choosing the right submarket.',

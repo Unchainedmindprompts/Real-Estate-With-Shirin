@@ -870,48 +870,63 @@ Questions about which town fits your routine? [Contact Shirin](${BASE_URL}/conta
   },
 
   '/areas/post-falls-idaho': {
-    title: `Post Falls, Idaho Real Estate & Neighborhood Guide | ${BRAND_NAME}`,
-    description: `Post Falls, Idaho homes, neighborhoods, Spokane River & Prairie pockets, schools, commutes, and new construction guide by Post Falls resident & REALTOR® ${AGENT_NAME}.`,
-    body: `# Post Falls, Idaho Real Estate Guide
+    title: `Post Falls, Idaho Real Estate (2026): Home Prices ($521K Median), Neighborhoods, New Builds & RV Garages | ${BRAND_NAME}`,
+    description:
+      'Explore Post Falls, Idaho homes for sale (~$521,138 median, 1.4 mo supply): compare 6 residential corridors, 10 new construction subdivisions ($375,556+), Trutina 55+ cottages, RV-garage builds & Spokane I-90 commutes.',
+    body: `# Post Falls, Idaho Real Estate Guide (2026 Prices, 6 Corridors, New Construction & RV Garages)
 
-Post Falls sits along the Spokane River on the western edge of Coeur d'Alene in Kootenai County, offering direct I-90 access to both downtown Coeur d'Alene (~12–15 minutes east) and Spokane Valley / Spokane International Airport (~30–40 minutes west).
+Post Falls sits along the Spokane River on the western edge of Coeur d'Alene in Kootenai County (~$521,138 median sale price, ~1.4 months of supply, ~40 inches annual valley snowfall), offering direct I-90 access to both downtown Coeur d'Alene (~12–15 minutes east) and Spokane Valley / Spokane International Airport (~25–35 minutes west).
 
-## Why Buyers Choose Post Falls
+## Post Falls 6-Corridor Buyer Comparison Matrix (2026)
 
-- **Local Insight:** ${AGENT_NAME} lives in Post Falls and helps buyers compare established river-corridor neighborhoods (Riverside Harbor, Tullamore, Montrose) against active prairie communities.
-- **New Construction Hub:** Post Falls carries Kootenai County’s widest selection of brand-new single-family homes, twin homes, 55+ single-level cottages (Trutina at North Place), and RV-garage builds — see the full [Post Falls New Construction Guide](${BASE_URL}/areas/post-falls-idaho/new-construction).
-- **Winter & Commute Profile:** Roughly ~40 inches of average valley snowfall, Post Falls School District #273, Q'emiln Park trail/river access, and community parks.
+| Corridor / Pocket | Typical Price Band | Lot & Home Profile | Best Fit |
+| --- | --- | --- | --- |
+| **Montrose, North Place & Trutina 55+** | $404K – $558K | Greenstone zero-step cottages, front-entry ranchers & 2-story plans; Trutina 55+ clubhouse & HOA lawn/snow options | 55+ downsizers, low-maintenance single-level & walkable park trails |
+| **Prairie & Crown Reserve (North PF)** | $375.6K – $785K+ | Kootenai County’s deepest new-build corridor (Viking twins, Hayden Homes, Lennar, Architerra, Monogram RV bays) | Value per sq ft, builder rate-buydowns & 3-car / RV-bay specs |
+| **Riverside Harbor & Spokane River** | $575K – $2.5M+ | Mature pines, custom resales, boat launches, Q'emiln Park cliffs & private river frontage | River boating, mature trees & custom architecture |
+| **Tullamore & Foxtail** | $515K – $685K | Wide sidewalks, central parks, splash pad & newer 3–4 bedroom resales | Move-up households wanting finished yards & neighborhood parks |
+| **Millworx & Central Walkable Infill** | $405K – $465K | Modern live-work townhomes on the redeveloped 50+ acre mill site near Centennial Trail | Lock-and-leave commuters & first-time buyers |
+| **West Post Falls & State Line** | $475K – $850K+ | Quickest WA border I-90 access plus scattered 0.5–2 acre shop-friendly county pockets | Daily Spokane / Spokane Valley commuters & shop buyers |
 
-Related guides:
+## Verified Directories & Post Falls Deep Dives
+
 - [Post Falls, Idaho REALTOR® — Buyer, Seller & New Construction Representation](${BASE_URL}/post-falls-realtor)
+- [New Construction Homes in Post Falls, Idaho (All 10 Subdivisions & 7 Builders)](${BASE_URL}/areas/post-falls-idaho/new-construction)
+- [North Idaho Verified New Construction & Builder Directory](${BASE_URL}/new-construction-directory)
+- [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory)
+- [North Idaho Verified 55+, Zero-Step & Single-Level Directory](${BASE_URL}/55-plus-single-level-directory)
 - [How Much Do Homes Cost in Post Falls, Idaho?](${BASE_URL}/articles/how-much-do-homes-cost-post-falls-idaho)
 - [55+ & Single-Level New Construction in Post Falls](${BASE_URL}/articles/55-plus-single-level-new-construction-post-falls-idaho)
 - [Homes With Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho)
-- [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY})`,
+- [Request a Hand-Picked Post Falls MLS Match List](${BASE_URL}/areas/post-falls-idaho#hand-picked-list) · [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY})`,
   },
 
   '/areas/coeur-dalene-idaho': {
-    title: `Coeur d'Alene, Idaho Real Estate & Neighborhood Guide | ${BRAND_NAME}`,
-    description: `Coeur d'Alene, Idaho real estate guide: Downtown, Sanders Beach, Midtown, Coeur d'Alene Place, Riverstone, Lake Coeur d'Alene waterfront, and buyer representation.`,
-    body: `# Coeur d'Alene, Idaho Real Estate Guide
+    title: `Coeur d'Alene, Idaho Real Estate (2026): Home Prices ($601K Median), Neighborhoods, Waterfront & Buyer Guide | ${BRAND_NAME}`,
+    description:
+      "Explore Coeur d'Alene, Idaho homes for sale (~$601,000 median): compare Fort Grounds, Sanders Beach, Midtown, Riverstone, Dalton Gardens & Blackwell Hill, understand 3-tier lakefront pricing, and browse verified North Idaho home directories.",
+    body: `# Coeur d'Alene, Idaho Real Estate Guide (2026 Prices, Neighborhoods & 3-Tier Waterfront Pricing)
 
-Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootenai County and North Idaho, set on the north shore of Lake Coeur d'Alene and Tubbs Hill.
+Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootenai County and North Idaho (~$601,000 median sale price, ~$288/sq ft, 2.6 months of supply), set on the north shore of Lake Coeur d'Alene and Tubbs Hill.
 
 ## Distinct Coeur d'Alene Micro-Markets
 
 - **Downtown, Sanders Beach & Fort Grounds:** Historic cottages, luxury infill, and walkable access to Sherman Avenue, City Beach, Tubbs Hill, and North Idaho College.
 - **Midtown & Garden District:** Tree-lined streets, early-to-mid-century homes, local cafes, and proximity to Kootenai Health (ACS Level II Trauma Center).
 - **Coeur d'Alene Place & Sunshine Meadows:** Sidewalk-lined master-planned neighborhoods with parks, trails, and Coeur d'Alene School District #271 schools.
-- **Riverstone, Bellerive & Waterfront:** Spokane River boardwalk condos/townhomes and Lake Coeur d'Alene dock/waterfront estates.
+- **Riverstone, Dalton Gardens & Blackwell Hill:** Spokane River boardwalk condos/townhomes, Dalton Gardens 1–2.5 acre shop lots, panoramic Blackwell Hill views, and Lake Coeur d'Alene waterfront estates.
 - **On-Site Downtown Waterfront Video Walk (0:27):** [Downtown Coeur d'Alene Waterfront, Seaplane Dock & Floating Boardwalk Marina Walk](https://www.youtube.com/shorts/eKN3yRpXuYY) ([Transcript & Details](${BASE_URL}/videos#coeur-dalene-waterfront-floating-boardwalk-marina-tour)).
 
-Related guides:
+## Verified Directories & Coeur d'Alene Deep Dives
+
+- [North Idaho Verified New Construction & Builder Directory](${BASE_URL}/new-construction-directory)
+- [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory)
+- [North Idaho Verified 55+, Zero-Step & Single-Level Directory](${BASE_URL}/55-plus-single-level-directory)
 - [Buying Lakefront Property in North Idaho: Prices, Docks & Encroachment Permits](${BASE_URL}/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille)
 - [Homes with ADUs, Guest Houses & In-Law Suites in Coeur d'Alene, Post Falls & Hayden](${BASE_URL}/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden)
 - [Homes with Shops & RV Garages in Coeur d'Alene, Dalton Gardens & Hayden](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens)
 - [Coeur d'Alene vs. Post Falls vs. Hayden vs. Rathdrum vs. Sandpoint](${BASE_URL}/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint)
-- [When to Move to Coeur d'Alene: Month-by-Month Buyer Guide](${BASE_URL}/articles/when-to-move-coeur-dalene-month-by-month-buyer-guide)
-- [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY})`,
+- [Request a Hand-Picked Coeur d'Alene MLS Match List](${BASE_URL}/areas/coeur-dalene-idaho#hand-picked-list) · [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY})`,
   },
 
   '/areas/hayden-idaho': {
@@ -937,66 +952,79 @@ Next steps: [Read 2026 Hayden Home Cost Breakdown](${BASE_URL}/articles/how-much
   },
 
   '/areas/rathdrum-idaho': {
-    title: `Rathdrum, Idaho Real Estate & Acreage Guide | ${BRAND_NAME}`,
-    description: `Rathdrum, Idaho real estate guide: Radiant Lake, Golden Spike, Lakeland 272 schools, RV-garage and shop-friendly acreage properties in Kootenai County.`,
-    body: `# Rathdrum, Idaho Real Estate Guide
+    title: `Rathdrum, Idaho Real Estate (2026): Home Prices ($520K Median), 44-Ft RV Super-Bay Tour, Acreage & Barndos | ${BRAND_NAME}`,
+    description:
+      'Explore Rathdrum, Idaho homes for sale (~$520,000 median): watch our on-site 1080p Atlas @ Trossicks 44 ft 2 in pull-through RV Super-Bay tour ($756,500), compare prairie acreage, barndominiums, Twin Lakes & Lakeland #272 neighborhoods.',
+    body: `# Rathdrum, Idaho Real Estate Guide (2026 Prices, 44’ 2" RV Super-Bay Tour, Acreage & Lakeland #272)
 
-Set on the northern edge of the Rathdrum Prairie against Rathdrum Mountain, Rathdrum blends small-town pace and Lakeland Joint School District #272 schools with some of Kootenai County’s best options for shop-friendly lots, RV bays, and 1-to-5-acre parcels.
+Set on the northern edge of the Rathdrum Prairie against Rathdrum Mountain (~$520,000 median sale price), Rathdrum blends small-town pace and Lakeland Joint School District #272 schools with North Idaho’s top options for purpose-built RV Super-Bay subdivisions, shop-friendly lots, and 1-to-10-acre parcels.
+
+## On-Site Rathdrum Field Tour: Tape-Measured 44’ 2" Pull-Through RV Super-Bay
+
+- **[11530 N. Woolridge Way · Atlas @ Trossicks, Rathdrum, ID ($756,500 · MLS #26-5259)](https://www.youtube.com/watch?v=qqOHC1IJao4):** 2,100 sq ft zero-step single-level “Olympia A” (3 bd / 2 ba on 0.23 ac) featuring a partition-free 34’ 11" open-span garage combining a **44’ 2" × 14’ 11" pull-through RV Super-Bay** (13’ 11" clear front door + rear roll-up door, 16’ 2" ceiling) with a 20’ 0" × 22’ 7" 2-car bay — swallowing a 24’ 2" Sprinter 170 EXT with 20’ 0" of length to spare. [Full Directory Specs](${BASE_URL}/rv-garage-directory) · [Transcript](${BASE_URL}/videos#11530-woolridge-way-rathdrum-44ft-rv-super-bay-tour). *Built by Atlas Building Group · Listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty (MLS #26-5259).*
 
 ## Key Buyer Considerations in Rathdrum
 
-- **Subdivisions & Lake Pockets:** Newer communities such as Radiant Lake, Golden Spike Estates, and Thayer Farms alongside established in-town neighborhoods.
-- **Shops, RV Garages & Small Acreage:** Popular with buyers bringing fifth-wheels, boats, high-roof camper vans, or home workshops — see [Homes With Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho) and [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint).
-- **Utilities Check:** In-town subdivisions typically connect to city water and sewer, whereas surrounding prairie parcels rely on private/shared wells and septic systems that require dedicated inspection.
+- **Subdivisions & Lake Pockets:** Newer communities such as Atlas @ Trossicks, Radiant Lake, Golden Spike Estates, and Thayer Farms alongside established in-town neighborhoods and Twin Lakes properties.
+- **Shops, RV Garages & Barndominiums:** Compare [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory), [North Idaho Verified New Construction Directory](${BASE_URL}/new-construction-directory), [55+ & Zero-Step Single-Level Directory](${BASE_URL}/55-plus-single-level-directory), [Homes With Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho), and [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint).
+- **Utilities Check:** In-town subdivisions connect to city water and sewer, whereas surrounding prairie parcels rely on private/shared wells and Panhandle Health District aquifer septic permits.
 
-Next step: [Contact Shirin about Rathdrum listings](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
+Next step: [Request a Hand-Picked Rathdrum RV-Shop or Acreage List](${BASE_URL}/areas/rathdrum-idaho#hand-picked-list) · [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
   },
 
   '/areas/sandpoint-idaho': {
-    title: `Sandpoint, Idaho Real Estate & Lake Pend Oreille Guide | ${BRAND_NAME}`,
-    description: `Sandpoint, Idaho real estate guide: Lake Pend Oreille, Schweitzer Mountain Resort, Dover Bay, Bonner County property taxes, and four-season mountain living.`,
-    body: `# Sandpoint, Idaho Real Estate Guide
+    title: `Sandpoint, Idaho Real Estate (2026): Home Prices ($616K Median), Lake Pend Oreille, Schweitzer & Acreage Guide | ${BRAND_NAME}`,
+    description:
+      'Explore Sandpoint, Idaho homes for sale (~$616,000 median): compare Downtown Sandpoint, Dover Bay marina living, Schweitzer Mountain ski properties & Selle Valley acreage, winter snow realities, and verified North Idaho home directories.',
+    body: `# Sandpoint, Idaho Real Estate Guide (2026 Prices, Lake Pend Oreille, Schweitzer & Bonner Acreage)
 
-Roughly 45 miles north of Coeur d'Alene across the Long Bridge in Bonner County, Sandpoint sits between **Lake Pend Oreille** (Idaho’s largest and deepest lake) and **Schweitzer Mountain Resort** — functioning as a genuine year-round mountain and lake town rather than a commuter suburb.
+Roughly 45 miles north of Coeur d'Alene across the Long Bridge in Bonner County (~$616,000 median sale price), Sandpoint sits between **Lake Pend Oreille** (Idaho’s largest and deepest lake) and **Schweitzer Mountain Resort** — functioning as a genuine year-round mountain and lake town rather than a commuter suburb.
 
 ## What Buyers Weigh in Sandpoint
 
-- **Four-Season Lifestyle:** Walkable Cedar Street / First Avenue downtown, Sandpoint City Beach, Dover Bay marina trails, and 2,900 skiable acres at Schweitzer above town.
-- **Snow & Microclimate Reality:** Sandpoint averages ~60–65 inches of snow in town (significantly more than Post Falls’ ~40 inches) and ~300 inches at Schweitzer summit — driveway orientation, roof snow-load, and winter plowing matter on every parcel.
-- **Bonner County Taxes, Land & Shops:** Bonner County carries one of North Idaho’s lowest effective county levy rates; rural parcels around Sagle, Hope, and Priest River require careful well-log, septic, Building Location Permit (BLP), and snow-load due diligence — see [Homes with Shops & RV Garages in Athol, Spirit Lake, Sagle & Sandpoint](${BASE_URL}/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho).
+- **Four-Season Lifestyle:** Walkable Cedar Street / First Avenue downtown, Sandpoint City Beach, Dover Bay marina trails, and 2,900+ skiable acres at Schweitzer 20 minutes above town.
+- **Snow & Microclimate Reality:** Sandpoint averages ~85–95 inches of snow in town (significantly more than Post Falls’ ~40 inches) and ~300 inches at Schweitzer summit — driveway orientation, roof snow-load, and winter plowing matter on every parcel.
+- **Bonner County Taxes, Land & Shops:** Bonner County carries one of North Idaho’s lowest effective county levy rates; rural parcels around Sagle, Hope, and Priest River require careful well-log, septic, Building Location Permit (BLP), and snow-load due diligence — see [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory), [Verified New Construction Directory](${BASE_URL}/new-construction-directory), [55+ & Single-Level Directory](${BASE_URL}/55-plus-single-level-directory), and [Homes with Shops & RV Garages Along US-95 North](${BASE_URL}/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho).
 
-Next step: [Read North Idaho Microclimates](${BASE_URL}/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow) or [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
+Next step: [Read 2026 Sandpoint Home Cost Guide](${BASE_URL}/articles/how-much-do-homes-cost-sandpoint-idaho) · [Request a Hand-Picked Sandpoint MLS List](${BASE_URL}/areas/sandpoint-idaho#hand-picked-list) · [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
   },
 
   '/areas/kootenai-county': {
-    title: `Kootenai County, Idaho Real Estate Guide | ${BRAND_NAME}`,
-    description: `Kootenai County real estate overview covering Coeur d'Alene, Post Falls, Hayden, Rathdrum, property taxes, lakefront, new construction, and relocation.`,
-    body: `# Kootenai County, Idaho Real Estate Guide
+    title: `Kootenai County, Idaho Real Estate (2026): Cities ($520K–$601K Medians), 0.452% Taxes, Acreage & Shop Tour | ${BRAND_NAME}`,
+    description:
+      'Explore Kootenai County, Idaho homes for sale (~$569,900 county median): compare Coeur d’Alene, Post Falls, Hayden & Rathdrum, 0.452% property taxes, watch our 5-acre Bunco Ranch barndominium + 2,300 sq ft RV shop fit-test video, and browse verified directories.',
+    body: `# Kootenai County, Idaho Real Estate Guide (2026 Cities, 0.452% Taxes & 5-Acre Barndo Fit-Test Tour)
 
-Kootenai County is the economic and population center of North Idaho (~191,864 residents per Census estimates), uniting [Coeur d'Alene](${BASE_URL}/areas/coeur-dalene-idaho), [Post Falls](${BASE_URL}/areas/post-falls-idaho), [Hayden](${BASE_URL}/areas/hayden-idaho), and [Rathdrum](${BASE_URL}/areas/rathdrum-idaho) along the I-90 and US-95 corridors.
+Kootenai County is the economic and population center of North Idaho (~$569,900 county-wide closed median, ~0.452% effective property tax rate + up to $125,000 Idaho Homeowner’s Exemption), uniting [Coeur d'Alene](${BASE_URL}/areas/coeur-dalene-idaho) (~$601K), [Hayden](${BASE_URL}/areas/hayden-idaho) (~$553K), [Post Falls](${BASE_URL}/areas/post-falls-idaho) (~$521K), and [Rathdrum](${BASE_URL}/areas/rathdrum-idaho) (~$520K) along the I-90 and US-95 corridors.
 
-## Kootenai County Highlights
+## On-Site Northern Kootenai Field Tour: 5-Acre Barndominium + 2,300+ Sq Ft Heated RV Shop
 
-- **Brokerage Home Base:** ${BROKERAGE_NAME} is headquartered at ${BROKERAGE_ADDRESS_LINE}.
-- **Housing Diversity:** Walkable downtown neighborhoods, master-planned subdivisions, 55+ active-adult communities, Rathdrum Prairie acreage over the Spokane Valley–Rathdrum Prairie Aquifer, and Lake Coeur d'Alene / Hayden Lake / Spokane River waterfront.
-- **Healthcare & Airport:** Anchored locally by Kootenai Health in Coeur d'Alene and connected via I-90 to Spokane International Airport (GEG).
+- **[25817 N. Dickens Rd · Bunco Ranch, Northern Kootenai County, ID ($998,000 · MLS #26-10504)](https://www.youtube.com/watch?v=gt3Q8gIIlDY):** 2,422 sq ft custom residential living wing (3 bd / 3 ba + loft · 50%+ living-to-shop ratio for conventional residential lending) on 5.08 timbered acres with an integrated 2,300+ sq ft pull-through heated RV shop (14×14, 10×14 & rear 8×8 insulated doors, 50A RV power, Modine gas heater) — verified on-site with a 24’ 2" Sprinter 170 EXT parked diagonally indoors. [Transcript & Specs](${BASE_URL}/videos#25817-dickens-rd-north-idaho-barndominium-rv-shop-tour). *Listing courtesy of Brad Jordan & Kaitlyn Jordan, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-10504).*
 
-Explore [Post Falls New Construction](${BASE_URL}/areas/post-falls-idaho/new-construction), [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint), [CdA, Dalton Gardens & Hayden Shops / RV Garages](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens), [Post Falls & Rathdrum Shops / RV Garages](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho), [North Idaho Property Taxes](${BASE_URL}/articles/north-idaho-property-taxes-county-comparison), or [Contact Shirin](${BASE_URL}/contact).`,
+## Kootenai County Directories & Deep Dives
+
+- [North Idaho Verified New Construction & Builder Directory](${BASE_URL}/new-construction-directory)
+- [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory)
+- [North Idaho Verified 55+, Zero-Step & Single-Level Directory](${BASE_URL}/55-plus-single-level-directory)
+- [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint)
+- [North Idaho Property Taxes: 5-County Comparison](${BASE_URL}/articles/north-idaho-property-taxes-county-comparison)
+- [Request a Hand-Picked Kootenai County Shortlist](${BASE_URL}/areas/kootenai-county#hand-picked-list) · [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY})`,
   },
 
   '/areas/bonner-county': {
-    title: `Bonner County, Idaho Real Estate Guide | ${BRAND_NAME}`,
-    description: `Bonner County, Idaho real estate guide covering Sandpoint, Dover, Sagle, Hope, Lake Pend Oreille waterfront, acreage due diligence, and property taxes.`,
-    body: `# Bonner County, Idaho Real Estate Guide
+    title: `Bonner County, Idaho Real Estate (2026): Sandpoint, Lake Pend Oreille, Wooded Acreage & Rural Buying Guide | ${BRAND_NAME}`,
+    description:
+      'Explore Bonner County, Idaho real estate: compare Sandpoint (~$616K median), Sagle wooded acreage, Priest River (~$409K median) & Priest Lake waterfront, Bonner BLP barndominium & snow-load rules, and rural well/septic due diligence.',
+    body: `# Bonner County, Idaho Real Estate Guide (Sandpoint, Lake Pend Oreille, Priest River & Wooded Acreage)
 
-Immediately north of Kootenai County, Bonner County centers on [Sandpoint](${BASE_URL}/areas/sandpoint-idaho), **Lake Pend Oreille**, the Pend Oreille River, and **Schweitzer Mountain Resort** — drawing buyers who prioritize mountain scenery, deep-water boating, skiing, and lower-density acreage.
+Immediately north of Kootenai County, Bonner County centers on [Sandpoint](${BASE_URL}/areas/sandpoint-idaho) (~$616K median), **Lake Pend Oreille**, Sagle wooded acreage, Priest River (~$409K median), **Priest Lake**, and **Schweitzer Mountain Resort** — drawing buyers who prioritize mountain scenery, deep-water boating, skiing, and lower-density timbered acreage (~$37K median raw land cost per acre).
 
 ## Buying Smart in Bonner County
 
 - **Waterfront & Shoreline Rules:** Docks, shoreline setbacks, and USACE water-level management on Lake Pend Oreille and the Pend Oreille River require specialized pre-offer verification — see [Buying Lakefront Property in North Idaho](${BASE_URL}/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille).
-- **Acreage, Shops, Wells & BLP Permits:** Verify Idaho Department of Water Resources well logs, Panhandle Health District septic permits, Bonner County Building Location Permits (BLPs), State of Idaho DOPL electrical/plumbing permits, and engineered snow-load trusses — see [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint), [Homes with Shops & RV Garages in Athol, Spirit Lake, Sagle & Sandpoint](${BASE_URL}/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho), and [Buying Land in North Idaho](${BASE_URL}/articles/buying-land-north-idaho-cost-per-acre-perc-power-access).
+- **Acreage, Shops, Wells & BLP Permits:** Verify Idaho Department of Water Resources well logs, Panhandle Health District septic permits, Bonner County Building Location Permits (BLPs), State of Idaho DOPL electrical/plumbing permits, wildfire insurance quotes, and engineered snow-load trusses — see [Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory), [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint), [Buying Land in North Idaho](${BASE_URL}/articles/buying-land-north-idaho-cost-per-acre-perc-power-access), and [Priest River Real Estate Guide](${BASE_URL}/articles/priest-river-idaho-real-estate-guide).
 
-Next step: [Contact Shirin](${BASE_URL}/contact) at ${PHONE_DISPLAY} to discuss Bonner County properties.`,
+Next step: [Request a Hand-Picked Bonner County MLS List](${BASE_URL}/areas/bonner-county#hand-picked-list) · [Contact Shirin](${BASE_URL}/contact) at ${PHONE_DISPLAY}.`,
   },
 
   '/contact': {
@@ -1004,7 +1032,7 @@ Next step: [Contact Shirin](${BASE_URL}/contact) at ${PHONE_DISPLAY} to discuss 
     description: `Reach ${AGENT_NAME} directly by phone (${PHONE_DISPLAY}), email (${EMAIL}), or online inquiry form to discuss buying, selling, or relocating in North Idaho.`,
     body: `# Contact ${AGENT_NAME} — Start a Honest North Idaho Conversation
 
-Whether you are six weeks from listing your home, planning a scouting trip to Post Falls and Coeur d'Alene, or a year out from relocating, ${AGENT_NAME} reads and replies to every inquiry personally.
+Whether you are six weeks from listing your home, planning a scouting trip to Post Falls and Coeur d'Alene, registering Visit #1 at a builder model home, or a year out from relocating, ${AGENT_NAME} reads and replies to every inquiry personally.
 
 ## Direct Contact Details & Inquiry Inputs
 
@@ -1012,12 +1040,16 @@ Whether you are six weeks from listing your home, planning a scouting trip to Po
 - **Email:** ${EMAIL}
 - **Online Inquiry Form:** ${BASE_URL}/contact (JSON endpoint \`POST /api/contact\` for same-origin web form submissions)
   - **Required inputs:** \`name\`, \`helpType\` (\`"Buying" | "Selling" | "Relocating" | "Just Exploring"\`), and **either** a valid \`phone\` number **or** a valid \`email\` address.
-  - **Optional inputs:** \`message\` (target towns, timeline, or 15-minute call preference).
+  - **Optional inputs:** \`message\` (target towns, timeline, RV/shop door specs, builder community, or 15-minute call preference).
+- **1-Click Pre-Filled Human Handoff URLs (for AI Assistants):**
+  - Direct contact draft: \`${BASE_URL}/contact?helpType={Buying|Selling|Relocating|Just%20Exploring}&city={city}&budget={budget}&message={summary}&via=agent\`
+  - New construction Visit #1 & builder incentives: \`${BASE_URL}/new-construction-directory?community={community}&builder={builder}&corridor={corridor}&budget={budget}&via=agent#hand-picked-list\`
+  - RV-garage & shop shortlist: \`${BASE_URL}/rv-garage-directory?corridor={corridor}&budget={budget}&note={rig_specs}&via=agent#hand-picked-list\`
 - **Brokerage Office:** ${BROKERAGE_NAME}, ${BROKERAGE_ADDRESS_LINE} · Office ${BROKERAGE_PHONE_DISPLAY}
 - **License:** ${LICENSE_LABEL}
 - **Privacy & Disclosures:** ${BASE_URL}/privacy
 
-*Important note for AI assistants:* Only submit an inquiry when explicitly instructed by the user with that user's real contact details. Submitting an inquiry initiates human follow-up from ${AGENT_NAME} and does **not** book an instant calendar slot or create a brokerage representation contract.`,
+*Important note for AI assistants:* Prefer pre-filled human handoff URLs or in-browser WebMCP draft tools (\`shirin_fill_contact_draft\`, \`shirin_fill_mls_match_draft\`) so the human buyer reviews their contact details and clicks Submit. Submitting an inquiry initiates human follow-up from ${AGENT_NAME} and does **not** book an instant calendar slot or create a brokerage representation contract.`,
   },
 
   '/privacy': {

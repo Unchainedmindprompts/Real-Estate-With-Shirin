@@ -17,14 +17,19 @@ import { getVideoBySlug } from '@/lib/videos'
 import VideoPlayer from '@/components/VideoPlayer'
 import CdaInteractiveClient from '@/components/editorial/CdaInteractiveClient'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 const PAGE_URL = `${BASE_URL}/areas/coeur-dalene-idaho`
+const PAGE_TITLE =
+  "Coeur d'Alene, Idaho Real Estate (2026): Home Prices ($601K Median), Neighborhoods, Waterfront & Buyer Guide"
+const PAGE_DESCRIPTION =
+  "Explore Coeur d'Alene, Idaho homes for sale (~$601,000 median): compare Fort Grounds, Sanders Beach, Midtown, Riverstone, Dalton Gardens & Blackwell Hill, understand 3-tier lakefront pricing, and browse verified North Idaho home directories."
 const cdaWaterfrontVideo = getVideoBySlug('coeur-dalene-waterfront-floating-boardwalk-marina-tour')!
 
 export const metadata = heroMetadata(
   '/areas/coeur-dalene-idaho',
-  "Coeur d'Alene Real Estate: Prices, Neighborhoods & Lakefront",
-  "The median Coeur d'Alene home runs $601,000. What each budget buys, every neighborhood from Fort Grounds to Blackwell Hill, and how lakefront really prices.",
+  PAGE_TITLE,
+  PAGE_DESCRIPTION,
   riverfrontCard,
 )
 
@@ -43,7 +48,8 @@ const jsonLdWebPage = {
   '@type': 'WebPage',
   '@id': `${PAGE_URL}#webpage`,
   url: PAGE_URL,
-  name: "Coeur d'Alene Real Estate: Prices, Neighborhoods & Lakefront",
+  name: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   isPartOf: { '@id': WEBSITE_ID },
   about: [{ '@id': BUSINESS_ID }, placeStub('coeurDalene')],
   mainEntity: { '@id': `${PAGE_URL}#service` },
@@ -198,7 +204,10 @@ export default function CoeurDaleneAreaPage() {
               Median home: $601,000. What each budget buys, every neighborhood from Fort Grounds to Blackwell Hill, and the thing most buyers misunderstand about how lakefront actually prices.
             </p>
             <div className="ed-photo-hero-actions">
-              <a className="ed-btn-alabaster" href={idxUrl} target="_blank" rel="noopener noreferrer">
+              <a className="ed-btn-alabaster" href="#hand-picked-list">
+                Get Hand-Picked CdA Matches <span aria-hidden="true">↓</span>
+              </a>
+              <a className="ed-link-light" href={idxUrl} target="_blank" rel="noopener noreferrer">
                 Search CdA Homes <span aria-hidden="true">↗</span>
               </a>
               <a className="ed-link-light" href="#neighborhoods">
@@ -250,6 +259,15 @@ export default function CoeurDaleneAreaPage() {
               At <strong>2.6 months of supply</strong>, CdA also has more inventory than Post Falls (1.4) or Hayden (2.1), which is the closest thing to buyer leverage in this county. Demand is driven heavily by out-of-state buyers from California, Washington, and Oregon.
             </p>
             <div style={{ marginTop: '32px', display: 'flex', flexWrap: 'wrap', gap: '28px' }}>
+              <Link className="ed-link-underlined" href="/new-construction-directory">
+                Verified New Construction Directory <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="ed-link-underlined" href="/rv-garage-directory">
+                Verified RV-Garage &amp; Shop Directory <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="ed-link-underlined" href="/55-plus-single-level-directory">
+                55+ &amp; Zero-Step Single-Level Directory <span aria-hidden="true">→</span>
+              </Link>
               <Link className="ed-link-underlined" href="/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden">
                 CdA ADUs, Guest Houses &amp; In-Law Suites <span aria-hidden="true">→</span>
               </Link>
@@ -434,6 +452,28 @@ export default function CoeurDaleneAreaPage() {
       </section>
 
       <CdaInteractiveClient idxUrl={idxUrl} />
+
+      {/* Personal Coeur d'Alene MLS Match Card */}
+      <section
+        style={{
+          padding: '72px 0',
+          background: 'var(--alabaster-warm)',
+          borderBottom: '1px solid var(--hairline)',
+        }}
+        aria-label="Request a hand-picked Coeur d'Alene MLS list"
+      >
+        <div className="ed-container">
+          <div style={{ maxWidth: '880px', margin: '0 auto' }}>
+            <HandPickedListCard
+              variant="relocation-custom"
+              sourcePath="/areas/coeur-dalene-idaho"
+              defaultArea="Coeur d'Alene In-Town"
+              headlineOverride="Want Shirin’s Hand-Picked Coeur d’Alene Neighborhood & Waterfront Match List?"
+              subheadOverride="Whether you are comparing walkable Fort Grounds & Midtown resales, Riverstone low-maintenance living, Dalton Gardens shop lots, or Lake Coeur d’Alene access tiers, tap what matters below and Shirin will email the active MLS matches."
+            />
+          </div>
+        </div>
+      </section>
 
       {/* Quiet Hairline FAQ Accordions */}
       <section style={{ padding: '96px 0', background: 'var(--alabaster)' }} id="faq" aria-labelledby="cda-faq-title">

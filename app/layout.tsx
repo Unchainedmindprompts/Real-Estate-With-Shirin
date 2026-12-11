@@ -3,6 +3,7 @@ import { riverfrontCard, shareImage } from '@/lib/hero-share'
 import './globals.css'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import WebMcpBridge from '@/components/WebMcpBridge'
 
 export const metadata: Metadata = {
   openGraph: { images: [shareImage(riverfrontCard)] },
@@ -30,6 +31,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
+        <WebMcpBridge />
         <Navigation />
         <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <Footer />

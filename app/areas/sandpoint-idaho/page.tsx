@@ -2,13 +2,18 @@ import { heroMetadata, riverfrontCard } from '@/lib/hero-share'
 import { BASE_URL, AGENT_ID, BUSINESS_ID, WEBSITE_ID, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import { IDX_SEARCH_BY_AREA } from '@/lib/idx-search'
 import AreaGuideTemplate from '@/components/editorial/AreaGuideTemplate'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 const PAGE_URL = `${BASE_URL}/areas/sandpoint-idaho`
+const PAGE_TITLE =
+  'Sandpoint, Idaho Real Estate (2026): Home Prices ($616K Median), Lake Pend Oreille, Schweitzer & Acreage Guide'
+const PAGE_DESCRIPTION =
+  'Explore Sandpoint, Idaho homes for sale (~$616,000 median): compare Downtown Sandpoint, Dover Bay marina living, Schweitzer Mountain ski properties & Selle Valley acreage, winter snow realities, and verified North Idaho home directories.'
 
 export const metadata = heroMetadata(
   '/areas/sandpoint-idaho',
-  'Sandpoint Idaho Real Estate | Homes for Sale | Shirin Abplanalp',
-  'Looking for homes in Sandpoint Idaho? Shirin Abplanalp is a licensed Sandpoint real estate agent with Berkshire Hathaway HomeServices Jacklin Real Estate. Expert buyer and seller representation.',
+  PAGE_TITLE,
+  PAGE_DESCRIPTION,
   riverfrontCard,
 )
 
@@ -46,9 +51,10 @@ const jsonLdWebPage = {
   '@type': 'WebPage',
   '@id': `${PAGE_URL}#webpage`,
   url: PAGE_URL,
-  name: 'Sandpoint Idaho Real Estate | Homes for Sale | Shirin Abplanalp',
+  name: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   isPartOf: { '@id': WEBSITE_ID },
-  about: { '@id': BUSINESS_ID },
+  about: [{ '@id': BUSINESS_ID }, placeStub('sandpoint')],
   mainEntity: { '@id': `${PAGE_URL}#service` },
   breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
   inLanguage: 'en-US',
@@ -112,6 +118,9 @@ export default function SandpointAreaPage() {
             'Because winter snowfall averages ~85–95 inches in town (and far more on the mountain), sun exposure, roof pitch, driveway grade, and winter road maintenance are essential checks on every showing.',
           ],
           marketLinks: [
+            { label: 'Verified RV-Garage & Shop Directory', href: '/rv-garage-directory' },
+            { label: 'Verified New Construction Directory', href: '/new-construction-directory' },
+            { label: '55+ & Zero-Step Single-Level Directory', href: '/55-plus-single-level-directory' },
             { label: 'Shops & RV Garages: Athol, Spirit Lake, Sagle & Sandpoint', href: '/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho' },
             { label: '2026 Sandpoint Cost Guide', href: '/articles/how-much-do-homes-cost-sandpoint-idaho' },
             { label: 'Bonner County Guide', href: '/areas/bonner-county' },
@@ -134,6 +143,8 @@ export default function SandpointAreaPage() {
               img: '/images/river-and-rye-dining-4k.webp',
               alt: 'Downtown Sandpoint dining and historic streets',
               desc: 'Character-filled homes within walking or biking distance of First Avenue, independent coffee shops, the Panida Theater, and Sandpoint City Beach.',
+              href: '/articles/how-much-do-homes-cost-sandpoint-idaho',
+              linkLabel: 'See Sandpoint Price Breakdown',
             },
             {
               name: 'Dover Bay & Waterfront',
@@ -141,6 +152,8 @@ export default function SandpointAreaPage() {
               img: '/images/lake-life.jpeg',
               alt: 'Waterfront marina lifestyle near Dover Bay and Lake Pend Oreille',
               desc: 'Three miles west of downtown with a full marina, waterfront bungalows, paved trails, and easy Pend Oreille River boat access.',
+              href: '/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille',
+              linkLabel: 'Lake Pend Oreille Dock & Shoreline Guide',
             },
             {
               name: 'Schweitzer & Selle Valley',
@@ -148,6 +161,8 @@ export default function SandpointAreaPage() {
               img: '/images/skiing-action-4k.webp',
               alt: 'Schweitzer Mountain skiing and Selkirk views',
               desc: 'Choose between ski-in/ski-out condos and chalets on Schweitzer Mountain or pastoral 5–20 acre valley parcels looking straight up at the Selkirks.',
+              href: '/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho',
+              linkLabel: 'Bonner County Acreage & Shop Rules',
             },
           ],
           spotlightEyebrow: 'Mountain Town Realities',
@@ -207,6 +222,28 @@ export default function SandpointAreaPage() {
               note: 'Waterfront sales in Sandpoint average over $1.2M.',
             },
           ],
+          afterBudgetSlot: (
+            <section
+              style={{
+                padding: '72px 0',
+                background: 'var(--alabaster-warm)',
+                borderBottom: '1px solid var(--hairline)',
+              }}
+              aria-label="Request a hand-picked Sandpoint MLS list"
+            >
+              <div className="ed-container">
+                <div style={{ maxWidth: '880px', margin: '0 auto' }}>
+                  <HandPickedListCard
+                    variant="relocation-custom"
+                    sourcePath="/areas/sandpoint-idaho"
+                    defaultArea="Sandpoint"
+                    headlineOverride="Want Shirin’s Hand-Picked Sandpoint, Dover Bay & Bonner Acreage Match List?"
+                    subheadOverride="Tell Shirin whether you want walkable South Sandpoint, Dover Bay marina access, Schweitzer ski proximity, or 5+ wooded acres with shop potential—she’ll check winter driveway grades and active MLS remarks personally."
+                  />
+                </div>
+              </div>
+            </section>
+          ),
           faqHeadingLead: 'Sandpoint questions,',
           faqHeadingEm: 'answered honestly.',
           faqIntro: 'Real answers on snowfall, Schweitzer, Lake Pend Oreille waterfront, and Bonner County living.',

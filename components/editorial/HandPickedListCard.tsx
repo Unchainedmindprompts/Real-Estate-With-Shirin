@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   AGENT_NAME,
   BROKERAGE_SHORT_NAME,
@@ -10,6 +10,7 @@ import {
   PHONE_DISPLAY,
   PHONE_HREF,
 } from '@/lib/business'
+import { parseHandPickedPrefill, type HandoffChannel } from '@/lib/agent-handoff'
 import {
   buildHandPickedInquiryPayload,
   HAND_PICKED_BUDGETS,
@@ -19,6 +20,12 @@ import {
   type HandPickedVariant,
 } from '@/lib/hand-picked-list'
 import { isValidEmail, isValidPhone } from '@/lib/inquiry-validation'
+import {
+  HANDPICKED_PREFILL_EVENT,
+  registerWebMcpTools,
+  useUrlSearch,
+  type HandPickedPrefillDetail,
+} from '@/components/WebMcpBridge'
 
 export interface HandPickedListCardProps {
   variant: HandPickedVariant
@@ -39,22 +46,43 @@ export default function HandPickedListCard({
 }: HandPickedListCardProps) {
   const uid = useId()
   const config = HAND_PICKED_CONFIGS[variant]
+  const urlSearch = useUrlSearch()
+  const urlPrefill = useMemo(
+    () => parseHandPickedPrefill(urlSearch, variant),
+    [urlSearch, variant],
+  )
 
   const [ready, setReady] = useState(false)
   const mountedAtRef = useRef<number>(0)
+  const cardRef = useRef<HTMLElement | null>(null)
+
   useEffect(() => {
     mountedAtRef.current = Date.now()
-    setReady(true)
+    const id = window.setTimeout(() => setReady(true), 0)
+    return () => window.clearTimeout(id)
   }, [])
 
-  const [selectedChips, setSelectedChips] = useState<string[]>([config.chips[0]])
-  const [budget, setBudget] = useState<string>(config.defaultBudget)
-  const [corridor, setCorridor] = useState<string>(() => normalizeCorridor(defaultArea))
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [phone, setPhone] = useState('')
-  const [note, setNote] = useState('')
+  const [chipsEdit, setChipsEdit] = useState<string[] | null>(null)
+  const [budgetEdit, setBudgetEdit] = useState<string | null>(null)
+  const [corridorEdit, setCorridorEdit] = useState<string | null>(null)
+  const [nameEdit, setNameEdit] = useState<string | null>(null)
+  const [emailEdit, setEmailEdit] = useState<string | null>(null)
+  const [phoneEdit, setPhoneEdit] = useState<string | null>(null)
+  const [noteEdit, setNoteEdit] = useState<string | null>(null)
+  const [customChannel, setCustomChannel] = useState<HandoffChannel | null>(null)
+  const [hasCardSelectionPrefill, setHasCardSelectionPrefill] = useState(false)
   const [website, setWebsite] = useState('')
+
+  const selectedChips = chipsEdit ?? urlPrefill.selectedChips ?? [config.chips[0]]
+  const budget = budgetEdit ?? urlPrefill.budget ?? config.defaultBudget
+  const corridor = corridorEdit ?? urlPrefill.corridor ?? normalizeCorridor(defaultArea)
+  const name = nameEdit ?? urlPrefill.name
+  const email = emailEdit ?? urlPrefill.email
+  const phone = phoneEdit ?? urlPrefill.phone
+  const note = noteEdit ?? urlPrefill.note
+  const viaChannel: HandoffChannel = customChannel ?? urlPrefill.via
+  const hasPrefillNotice =
+    hasCardSelectionPrefill || urlPrefill.prefilledFields.length > 0
 
   const [status, setStatus] = useState<'idle' | 'sending' | 'accepted'>('idle')
   const [error, setError] = useState('')
@@ -63,12 +91,133 @@ export default function HandPickedListCard({
   const requestIdRef = useRef<string | null>(null)
   const sendingRef = useRef(false)
 
+  useEffect(() => {
+    const onCardPrefill = (event: Event) => {
+      const detail = (event as CustomEvent<HandPickedPrefillDetail>).detail
+      if (!detail) return
+      const params = new URLSearchParams()
+      if (detail.community) params.set('community', detail.community)
+      if (detail.builder) params.set('builder', detail.builder)
+      if (detail.corridor) params.set('corridor', detail.corridor)
+      if (detail.note) params.set('note', detail.note)
+      const parsed = parseHandPickedPrefill(params, variant)
+      if (parsed.corridor) setCorridorEdit(parsed.corridor)
+      if (parsed.note) setNoteEdit(parsed.note)
+      setHasCardSelectionPrefill(true)
+      setError('')
+      requestIdRef.current = null
+      cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+
+    window.addEventListener(HANDPICKED_PREFILL_EVENT, onCardPrefill)
+    return () => window.removeEventListener(HANDPICKED_PREFILL_EVENT, onCardPrefill)
+  }, [variant])
+
+  useEffect(() => {
+    return registerWebMcpTools([
+      {
+        name: 'shirin_fill_mls_match_draft',
+        description: `Populate Shirin Abplanalp's visible Hand-Picked MLS Match List form (${config.label}) as a human-reviewable draft without submitting. The buyer confirms their name/email and clicks submit.`,
+        annotations: {
+          readOnlyHint: false,
+          destructiveHint: false,
+          idempotentHint: true,
+        },
+        inputSchema: {
+          type: 'object',
+          properties: {
+            corridor: {
+              type: 'string',
+              description: 'Target North Idaho city or corridor.',
+            },
+            budget: {
+              type: 'string',
+              description: 'Target budget band (e.g. $500K-$700K, $700K-$1M).',
+            },
+            chips: {
+              type: 'string',
+              description: 'Comma-separated must-have keywords to toggle on.',
+            },
+            community: {
+              type: 'string',
+              description: 'Optional subdivision or property for Visit #1 registration.',
+            },
+            builder: {
+              type: 'string',
+              description: 'Optional builder name.',
+            },
+            name: { type: 'string', description: 'Client full name.' },
+            email: { type: 'string', description: 'Client email address.' },
+            phone: { type: 'string', description: 'Optional phone number for text.' },
+            note: {
+              type: 'string',
+              description: 'Rig length, timeline, or specific questions.',
+            },
+          },
+          additionalProperties: false,
+        },
+        execute: (args) => {
+          const params = new URLSearchParams()
+          for (const key of [
+            'corridor',
+            'budget',
+            'chips',
+            'community',
+            'builder',
+            'name',
+            'email',
+            'phone',
+            'note',
+          ] as const) {
+            const val = args[key]
+            if (typeof val === 'string' && val.trim()) {
+              params.set(key, val)
+            }
+          }
+          const parsed = parseHandPickedPrefill(params, variant)
+          if (parsed.selectedChips) setChipsEdit(parsed.selectedChips)
+          if (parsed.budget) setBudgetEdit(parsed.budget)
+          if (parsed.corridor) setCorridorEdit(parsed.corridor)
+          if (parsed.name) setNameEdit(parsed.name)
+          if (parsed.email) setEmailEdit(parsed.email)
+          if (parsed.phone) setPhoneEdit(parsed.phone)
+          if (parsed.note) setNoteEdit(parsed.note)
+          setCustomChannel('webmcp')
+          setHasCardSelectionPrefill(true)
+          setError('')
+          requestIdRef.current = null
+
+          cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+
+          const missingRequiredFields: string[] = []
+          if (!parsed.name && !name) missingRequiredFields.push('name')
+          if (!parsed.email && !email) missingRequiredFields.push('email')
+
+          const payload = {
+            status: 'draft_ready_for_human_submit',
+            populatedFields: parsed.prefilledFields,
+            missingRequiredFields,
+            requiresHumanSubmit: true,
+            message:
+              'Criteria and draft fields are now visible on screen. Ask the buyer to review and click "Email Me the Matching Homes".',
+          }
+          return {
+            content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }],
+            structuredContent: payload,
+          }
+        },
+      },
+    ])
+  }, [config.label, email, name, variant])
+
   const toggleChip = (chip: string) => {
     if (status === 'sending' || status === 'accepted') return
     setError('')
     requestIdRef.current = null
-    setSelectedChips((prev) =>
-      prev.includes(chip) ? prev.filter((item) => item !== chip) : [...prev, chip],
+    setChipsEdit(
+      selectedChips.includes(chip)
+        ? selectedChips.filter((item) => item !== chip)
+        : [...selectedChips, chip],
     )
   }
 
@@ -107,6 +256,10 @@ export default function HandPickedListCard({
     try {
       requestIdRef.current ??= crypto.randomUUID()
       const currentRequestId = requestIdRef.current
+      const noteWithChannel =
+        viaChannel !== 'direct'
+          ? `[Handoff: ${viaChannel === 'webmcp' ? 'WebMCP browser draft' : 'Agent-prefilled link'}] ${note}`.trim()
+          : note
 
       const payload = buildHandPickedInquiryPayload({
         variant,
@@ -117,7 +270,7 @@ export default function HandPickedListCard({
         name: trimmedName,
         email: trimmedEmail,
         phone: trimmedPhone,
-        note,
+        note: noteWithChannel,
         website,
         requestId: currentRequestId,
       })
@@ -165,9 +318,11 @@ export default function HandPickedListCard({
 
   return (
     <aside
+      id="hand-picked-list"
+      ref={cardRef}
       aria-labelledby={`${uid}-heading`}
       style={{ borderTop: '3px solid #A45F4B' }}
-      className="my-10 w-full min-w-0 box-border border border-[#1E2426]/16 bg-[#FAF7F2] shadow-[0_24px_54px_-22px_rgba(12,16,18,0.28)] overflow-hidden"
+      className="my-10 w-full min-w-0 box-border border border-[#1E2426]/16 bg-[#FAF7F2] shadow-[0_24px_54px_-22px_rgba(12,16,18,0.28)] overflow-hidden scroll-mt-24"
     >
       {/* Advisor Header Strip */}
       <div className="bg-[#151A1C] px-5 sm:px-7 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3.5">
@@ -226,6 +381,17 @@ export default function HandPickedListCard({
         <p className="font-dm-sans text-sm sm:text-[15px] text-[#585A56] leading-relaxed mb-6">
           {subheadOverride ?? config.subhead}
         </p>
+
+        {hasPrefillNotice && status !== 'accepted' && (
+          <p
+            role="status"
+            style={{ borderLeft: '3px solid #A45F4B' }}
+            className="mb-5 pl-3.5 py-1 font-dm-sans text-xs sm:text-[13px] text-[#1E2426] bg-white/80 leading-relaxed"
+          >
+            Draft details pre-filled — confirm your name and email below so Shirin can send your
+            matching MLS sheets and Visit #1 registration protection.
+          </p>
+        )}
 
         {status === 'accepted' ? (
           <div
@@ -354,7 +520,7 @@ export default function HandPickedListCard({
                   name="budget"
                   value={budget}
                   onChange={(e) => {
-                    setBudget(e.target.value)
+                    setBudgetEdit(e.target.value)
                     resetSubmissionKey()
                   }}
                   disabled={!ready || status === 'sending'}
@@ -380,7 +546,7 @@ export default function HandPickedListCard({
                   name="corridor"
                   value={corridor}
                   onChange={(e) => {
-                    setCorridor(e.target.value)
+                    setCorridorEdit(e.target.value)
                     resetSubmissionKey()
                   }}
                   disabled={!ready || status === 'sending'}
@@ -419,7 +585,7 @@ export default function HandPickedListCard({
                     placeholder="First & last name"
                     value={name}
                     onChange={(e) => {
-                      setName(e.target.value)
+                      setNameEdit(e.target.value)
                       resetSubmissionKey()
                     }}
                     disabled={!ready || status === 'sending'}
@@ -444,7 +610,7 @@ export default function HandPickedListCard({
                     placeholder="you@domain.com"
                     value={email}
                     onChange={(e) => {
-                      setEmail(e.target.value)
+                      setEmailEdit(e.target.value)
                       resetSubmissionKey()
                     }}
                     disabled={!ready || status === 'sending'}
@@ -468,7 +634,7 @@ export default function HandPickedListCard({
                     placeholder="(208) 555-0199"
                     value={phone}
                     onChange={(e) => {
-                      setPhone(e.target.value)
+                      setPhoneEdit(e.target.value)
                       resetSubmissionKey()
                     }}
                     disabled={!ready || status === 'sending'}
@@ -493,7 +659,7 @@ export default function HandPickedListCard({
                   placeholder={config.notePlaceholder}
                   value={note}
                   onChange={(e) => {
-                    setNote(e.target.value)
+                    setNoteEdit(e.target.value)
                     resetSubmissionKey()
                   }}
                   disabled={!ready || status === 'sending'}

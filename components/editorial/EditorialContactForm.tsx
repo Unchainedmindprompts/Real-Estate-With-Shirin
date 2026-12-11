@@ -1,8 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { EMAIL, PHONE, PHONE_DISPLAY } from '@/lib/business'
+import { parseContactPrefill, type HandoffChannel } from '@/lib/agent-handoff'
 import { hasValidContactMethod } from '@/lib/inquiry-validation'
+import { registerWebMcpTools, useUrlSearch } from '@/components/WebMcpBridge'
 
 const TIME_SLOTS = [
   'Morning (9am–12pm PT)',
@@ -12,30 +14,156 @@ const TIME_SLOTS = [
 ]
 
 export default function EditorialContactForm() {
+  const urlSearch = useUrlSearch()
+  const urlPrefill = useMemo(() => parseContactPrefill(urlSearch), [urlSearch])
+
   const [ready, setReady] = useState(false)
   const mountedAtRef = useRef<number>(0)
+  const formRef = useRef<HTMLFormElement | null>(null)
+
   useEffect(() => {
     mountedAtRef.current = Date.now()
-    setReady(true)
+    const id = window.setTimeout(() => setReady(true), 0)
+    return () => window.clearTimeout(id)
   }, [])
-  const [mode, setMode] = useState<'message' | 'call'>('message')
+
+  const [modeEdit, setModeEdit] = useState<'message' | 'call' | null>(null)
   const [preferredTime, setPreferredTime] = useState(TIME_SLOTS[0])
   const [status, setStatus] = useState<'idle' | 'sending' | 'accepted'>('idle')
   const [error, setError] = useState('')
   const [reference, setReference] = useState('')
+  const [webMcpActive, setWebMcpActive] = useState(false)
   const requestId = useRef<string | null>(null)
   const sending = useRef(false)
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    helpType: '',
-    message: '',
-    website: '',
-  })
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value })
+  const [edits, setEdits] = useState<{
+    name?: string
+    email?: string
+    phone?: string
+    helpType?: string
+    message?: string
+    website: string
+  }>({ website: '' })
+
+  const mode = modeEdit ?? urlPrefill.mode
+  const formData = {
+    name: edits.name ?? urlPrefill.name,
+    email: edits.email ?? urlPrefill.email,
+    phone: edits.phone ?? urlPrefill.phone,
+    helpType: edits.helpType ?? urlPrefill.helpType,
+    message: edits.message ?? urlPrefill.message,
+    website: edits.website,
+  }
+  const viaChannel: HandoffChannel = webMcpActive ? 'webmcp' : urlPrefill.via
+  const hasPrefillDraft = webMcpActive || urlPrefill.prefilledFields.length > 0
+
+  useEffect(() => {
+    return registerWebMcpTools([
+      {
+        name: 'shirin_fill_contact_draft',
+        description:
+          'Populate Shirin Abplanalp visible Contact / 15-Minute Relocation Call form on /contact as a human-reviewable draft without submitting. The client reviews and clicks submit.',
+        annotations: {
+          readOnlyHint: false,
+          destructiveHint: false,
+          idempotentHint: true,
+        },
+        inputSchema: {
+          type: 'object',
+          properties: {
+            mode: {
+              type: 'string',
+              enum: ['message', 'call'],
+              description: 'Choose "call" for a 15-Minute Call or "message" for a written inquiry.',
+            },
+            name: { type: 'string', description: 'Client full name.' },
+            email: { type: 'string', description: 'Client email address.' },
+            phone: { type: 'string', description: 'Client phone number.' },
+            helpType: {
+              type: 'string',
+              enum: ['Buying', 'Selling', 'Relocating', 'Just Exploring'],
+            },
+            community: {
+              type: 'string',
+              description: 'Optional subdivision or property for Visit #1 registration.',
+            },
+            builder: { type: 'string', description: 'Optional builder name.' },
+            message: {
+              type: 'string',
+              description: 'Timeline, target North Idaho towns, or specific questions.',
+            },
+          },
+          additionalProperties: false,
+        },
+        execute: (args) => {
+          const params = new URLSearchParams()
+          for (const key of [
+            'mode',
+            'name',
+            'email',
+            'phone',
+            'helpType',
+            'community',
+            'builder',
+            'message',
+          ] as const) {
+            const val = args[key]
+            if (typeof val === 'string' && val.trim()) {
+              params.set(key, val)
+            }
+          }
+          const parsed = parseContactPrefill(params)
+          if (args.mode === 'call' || args.mode === 'message') {
+            setModeEdit(args.mode)
+          }
+          setEdits((prev) => ({
+            ...prev,
+            ...(parsed.name ? { name: parsed.name } : {}),
+            ...(parsed.email ? { email: parsed.email } : {}),
+            ...(parsed.phone ? { phone: parsed.phone } : {}),
+            ...(parsed.helpType ? { helpType: parsed.helpType } : {}),
+            ...(parsed.message ? { message: parsed.message } : {}),
+          }))
+          setWebMcpActive(true)
+          setError('')
+          setStatus('idle')
+          requestId.current = null
+
+          formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+
+          const missingRequiredFields: string[] = []
+          if (!parsed.name && !formData.name) missingRequiredFields.push('name')
+          if (!parsed.helpType && !formData.helpType) missingRequiredFields.push('helpType')
+          if (
+            !parsed.email &&
+            !formData.email &&
+            !parsed.phone &&
+            !formData.phone
+          ) {
+            missingRequiredFields.push('email_or_phone')
+          }
+
+          const payload = {
+            status: 'draft_ready_for_human_submit',
+            populatedFields: parsed.prefilledFields,
+            missingRequiredFields,
+            requiresHumanSubmit: true,
+            message:
+              'Draft fields are now visible on screen. Ask the client to review and click submit.',
+          }
+          return {
+            content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }],
+            structuredContent: payload,
+          }
+        },
+      },
+    ])
+  }, [formData.email, formData.helpType, formData.name, formData.phone])
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => {
+    setEdits((prev) => ({ ...prev, [e.target.name]: e.target.value }))
     setError('')
     setStatus('idle')
     requestId.current = null
@@ -65,10 +193,15 @@ export default function EditorialContactForm() {
     try {
       requestId.current ??= crypto.randomUUID()
       const currentRequestId = requestId.current
-      const compiledMessage =
+      const channelNote =
+        viaChannel !== 'direct'
+          ? `[Handoff: ${viaChannel === 'webmcp' ? 'WebMCP browser draft' : 'Agent-prefilled link'}]\n`
+          : ''
+      const compiledMessage = (
         mode === 'call'
-          ? `[15-Minute Relocation Call Request — Preferred Time: ${preferredTime}]\n\n${formData.message}`
-          : formData.message
+          ? `${channelNote}[15-Minute Relocation Call Request — Preferred Time: ${preferredTime}]\n\n${formData.message}`
+          : `${channelNote}${formData.message}`
+      ).slice(0, 5000)
 
       const elapsedMs = mountedAtRef.current > 0 ? Date.now() - mountedAtRef.current : 0
       const response = await fetch('/api/contact', {
@@ -77,11 +210,24 @@ export default function EditorialContactForm() {
           'Content-Type': 'application/json',
           'X-Client-Elapsed-Ms': String(elapsedMs),
         },
-        body: JSON.stringify({ ...formData, message: compiledMessage, requestId: currentRequestId }),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          helpType: formData.helpType,
+          message: compiledMessage,
+          website: formData.website,
+          requestId: currentRequestId,
+        }),
         signal: AbortSignal.timeout(15_000),
       })
       const result = await response.json().catch(() => null)
-      if (response.status !== 202 || result?.ok !== true || result?.status !== 'accepted' || result?.reference !== currentRequestId) {
+      if (
+        response.status !== 202 ||
+        result?.ok !== true ||
+        result?.status !== 'accepted' ||
+        result?.reference !== currentRequestId
+      ) {
         setError(
           typeof result?.error === 'string'
             ? result.error.slice(0, 400)
@@ -93,7 +239,9 @@ export default function EditorialContactForm() {
       setReference(result.reference)
       setStatus('accepted')
     } catch {
-      setError('We could not confirm your inquiry was accepted. Please try again or use the email or phone link on this page.')
+      setError(
+        'We could not confirm your inquiry was accepted. Please try again or use the email or phone link on this page.',
+      )
       setStatus('idle')
     } finally {
       sending.current = false
@@ -101,13 +249,28 @@ export default function EditorialContactForm() {
   }
 
   return (
-    <div style={{ background: 'var(--alabaster-card)', border: '1px solid var(--hairline)', padding: '40px 38px' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', border: '1px solid var(--hairline)', marginBottom: '32px' }} role="tablist" aria-label="Inquiry mode">
+    <div
+      style={{
+        background: 'var(--alabaster-card)',
+        border: '1px solid var(--hairline)',
+        padding: '40px 38px',
+      }}
+    >
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          border: '1px solid var(--hairline)',
+          marginBottom: hasPrefillDraft ? '18px' : '32px',
+        }}
+        role="tablist"
+        aria-label="Inquiry mode"
+      >
         <button
           type="button"
           role="tab"
           aria-selected={mode === 'message'}
-          onClick={() => setMode('message')}
+          onClick={() => setModeEdit('message')}
           style={{
             padding: '14px 16px',
             fontSize: '11px',
@@ -124,7 +287,7 @@ export default function EditorialContactForm() {
           type="button"
           role="tab"
           aria-selected={mode === 'call'}
-          onClick={() => setMode('call')}
+          onClick={() => setModeEdit('call')}
           style={{
             padding: '14px 16px',
             fontSize: '11px',
@@ -138,30 +301,111 @@ export default function EditorialContactForm() {
         </button>
       </div>
 
-      <form method="post" action="/api/contact" onSubmit={handleSubmit} noValidate className="ed-form-grid" aria-busy={status === 'sending'}>
-        <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', overflow: 'hidden' }}>
+      {hasPrefillDraft && status !== 'accepted' && (
+        <p
+          role="status"
+          style={{
+            marginBottom: '24px',
+            paddingLeft: '12px',
+            borderLeft: '3px solid var(--bronze)',
+            fontSize: '13px',
+            lineHeight: 1.55,
+            color: 'var(--pine)',
+          }}
+        >
+          Draft details pre-filled — review or edit anything below before sending directly to
+          Shirin.
+        </p>
+      )}
+
+      <form
+        ref={formRef}
+        method="post"
+        action="/api/contact"
+        onSubmit={handleSubmit}
+        noValidate
+        className="ed-form-grid"
+        aria-busy={status === 'sending'}
+      >
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: '-10000px',
+            width: '1px',
+            height: '1px',
+            overflow: 'hidden',
+          }}
+        >
           <label htmlFor="ed-contact-website">Leave this field empty</label>
-          <input id="ed-contact-website" name="website" type="text" autoComplete="off" tabIndex={-1} value={formData.website} onChange={handleChange} maxLength={200} />
+          <input
+            id="ed-contact-website"
+            name="website"
+            type="text"
+            autoComplete="off"
+            tabIndex={-1}
+            value={formData.website}
+            onChange={handleChange}
+            maxLength={200}
+          />
         </div>
 
         <div className="ed-field">
           <label htmlFor="name">Name *</label>
-          <input id="name" name="name" type="text" autoComplete="name" maxLength={100} required value={formData.name} onChange={handleChange} placeholder="Your full name" disabled={!ready || status === 'sending' || status === 'accepted'} />
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            maxLength={100}
+            required
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="Your full name"
+            disabled={!ready || status === 'sending' || status === 'accepted'}
+          />
         </div>
 
         <div className="ed-field">
           <label htmlFor="phone">{mode === 'call' ? 'Phone (or Email) *' : 'Phone'}</label>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} value={formData.phone} onChange={handleChange} placeholder="(208) 555-0199" disabled={!ready || status === 'sending' || status === 'accepted'} />
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            maxLength={40}
+            value={formData.phone}
+            onChange={handleChange}
+            placeholder="(208) 555-0199"
+            disabled={!ready || status === 'sending' || status === 'accepted'}
+          />
         </div>
 
         <div className="ed-field">
           <label htmlFor="email">{mode === 'call' ? 'Email (optional)' : 'Email (or Phone) *'}</label>
-          <input id="email" name="email" type="email" autoComplete="email" maxLength={254} value={formData.email} onChange={handleChange} placeholder="name@domain.com" disabled={!ready || status === 'sending' || status === 'accepted'} />
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            maxLength={254}
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="name@domain.com"
+            disabled={!ready || status === 'sending' || status === 'accepted'}
+          />
         </div>
 
         <div className="ed-field">
           <label htmlFor="helpType">How Can I Help? *</label>
-          <select id="helpType" name="helpType" required value={formData.helpType} onChange={handleChange} disabled={!ready || status === 'sending' || status === 'accepted'}>
+          <select
+            id="helpType"
+            name="helpType"
+            required
+            value={formData.helpType}
+            onChange={handleChange}
+            disabled={!ready || status === 'sending' || status === 'accepted'}
+          >
             <option value="">Select one…</option>
             <option value="Buying">Buying</option>
             <option value="Selling">Selling</option>
@@ -222,14 +466,32 @@ export default function EditorialContactForm() {
         )}
 
         {status === 'accepted' && (
-          <div role="status" className="ed-field is-full" style={{ color: 'var(--forest)', fontSize: '14px', lineHeight: 1.65 }}>
+          <div
+            role="status"
+            className="ed-field is-full"
+            style={{ color: 'var(--forest)', fontSize: '14px', lineHeight: 1.65 }}
+          >
             <p>Your inquiry was accepted for delivery to Shirin. Thank you for reaching out.</p>
             <p style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>Reference: {reference}</p>
           </div>
         )}
 
-        <div className="ed-field is-full" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginTop: '4px' }}>
-          <button type="submit" className="ed-btn-pine" disabled={!ready || status === 'sending' || status === 'accepted'}>
+        <div
+          className="ed-field is-full"
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '16px',
+            marginTop: '4px',
+          }}
+        >
+          <button
+            type="submit"
+            className="ed-btn-pine"
+            disabled={!ready || status === 'sending' || status === 'accepted'}
+          >
             {status === 'sending'
               ? 'Sending…'
               : status === 'accepted'
@@ -239,8 +501,17 @@ export default function EditorialContactForm() {
                   : 'Send Inquiry ↗'}
           </button>
           <span style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
-            Or call <a href={`tel:${PHONE}`} style={{ textDecoration: 'underline', color: 'var(--pine)' }}>{PHONE_DISPLAY}</a> ·{' '}
-            <a href={`mailto:${EMAIL}`} style={{ textDecoration: 'underline', color: 'var(--pine)' }}>{EMAIL}</a>
+            Or call{' '}
+            <a href={`tel:${PHONE}`} style={{ textDecoration: 'underline', color: 'var(--pine)' }}>
+              {PHONE_DISPLAY}
+            </a>{' '}
+            ·{' '}
+            <a
+              href={`mailto:${EMAIL}`}
+              style={{ textDecoration: 'underline', color: 'var(--pine)' }}
+            >
+              {EMAIL}
+            </a>
           </span>
         </div>
       </form>
