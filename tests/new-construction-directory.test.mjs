@@ -78,6 +78,14 @@ test('NEW_CONSTRUCTION_ENTRIES (11 options), NORTH_IDAHO_BUILDER_MATRIX (10 buil
       `${pinewoodId} must credit listing agents Felix Oleynik & Dan Carpenter, BHHS Jacklin Real Estate`,
     )
   }
+  const sapphireEntry = NEW_CONSTRUCTION_ENTRIES.find(
+    (e) => e.id === 'dr-horton-pinewood-sapphire-plan-cda',
+  )
+  assert.equal(sapphireEntry?.video?.watchUrl, 'https://www.youtube.com/watch?v=HEqMkZlHII8')
+  assert.equal(
+    sapphireEntry?.video?.embedUrl,
+    'https://www.youtube-nocookie.com/embed/HEqMkZlHII8?rel=0',
+  )
   assert.ok(
     NORTH_IDAHO_BUILDER_MATRIX.some((b) => b.id === 'builder-dr-horton'),
     'NORTH_IDAHO_BUILDER_MATRIX must include D.R. Horton',

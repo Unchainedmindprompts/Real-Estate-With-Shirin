@@ -444,7 +444,7 @@ export default function CoeurDaleneAreaPage() {
                     href="/new-construction-directory#dr-horton-pinewood-sapphire-plan-cda"
                     className="ed-link-underlined"
                   >
-                    4-Bed Sapphire (12 Photos) <span aria-hidden="true">→</span>
+                    4-Bed Sapphire (Video + 12 Photos) <span aria-hidden="true">→</span>
                   </Link>
                 </div>
                 <p className="font-dm-sans text-[11px] text-[#585A56] leading-snug">

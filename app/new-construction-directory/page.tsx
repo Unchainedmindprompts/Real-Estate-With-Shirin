@@ -79,8 +79,12 @@ export const metadata: Metadata = {
   },
 }
 
-const video11530 = getVideoBySlug('11530-woolridge-way-rathdrum-44ft-rv-super-bay-tour')!
-const video11059 = getVideoBySlug('11059-armonia-way-hayden-35ft-rv-shop-tour')!
+const entriesWithVideo = NEW_CONSTRUCTION_ENTRIES.flatMap((entry) => {
+  if (!entry.video) return []
+  const canonicalVideo = getVideoBySlug(entry.video.slug)
+  if (!canonicalVideo) return []
+  return [{ entryId: entry.id, video: canonicalVideo }]
+})
 
 const allDirectoryListItems = [
   ...NEW_CONSTRUCTION_ENTRIES.map((entry) => ({
@@ -111,10 +115,9 @@ const collectionPageSchema = {
     placeStub('bonner'),
   ],
   mainEntity: { '@id': `${PAGE_URL}#directory-list` },
-  hasPart: [
-    { '@id': `${PAGE_URL}#video-11530-woolridge` },
-    { '@id': `${PAGE_URL}#video-11059-armonia` },
-  ],
+  hasPart: entriesWithVideo.map(({ video }) => ({
+    '@id': `${PAGE_URL}#video-${video.slug}`,
+  })),
   primaryImageOfPage: {
     '@type': 'ImageObject',
     url: OG_IMAGE_URL,
@@ -251,48 +254,25 @@ const townPlaceNodes = NEW_BUILD_TOWN_CHEAT_SHEETS.map((town) => ({
   containedInPlace: placeStub(town.placeKey),
 }))
 
-const video11530Schema = {
+const directoryVideoSchemas = entriesWithVideo.map(({ entryId, video }) => ({
   '@type': 'VideoObject',
-  '@id': `${PAGE_URL}#video-11530-woolridge`,
-  name: video11530.title,
-  description: video11530.description,
-  thumbnailUrl: `${BASE_URL}${video11530.thumbnail}`,
-  uploadDate: video11530.publishedAt,
-  duration: video11530.duration,
-  contentUrl: video11530.contentUrl,
-  embedUrl: video11530.embedUrl.startsWith('http')
-    ? video11530.embedUrl
-    : `${BASE_URL}${video11530.embedUrl}`,
-  url: `${PAGE_URL}#atlas-trossicks-11530-woolridge-olympia-a`,
-  transcript: video11530.transcript,
+  '@id': `${PAGE_URL}#video-${video.slug}`,
+  name: video.title,
+  description: video.description,
+  thumbnailUrl: `${BASE_URL}${video.thumbnail}`,
+  uploadDate: video.publishedAt,
+  duration: video.duration,
+  contentUrl: video.contentUrl,
+  embedUrl: video.embedUrl.startsWith('http') ? video.embedUrl : `${BASE_URL}${video.embedUrl}`,
+  ...(video.sameAs ? { sameAs: video.sameAs } : {}),
+  url: `${PAGE_URL}#${entryId}`,
+  transcript: video.transcript,
   isPartOf: { '@id': `${PAGE_URL}#webpage` },
   creator: AGENT_AUTHOR_STUB,
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   inLanguage: 'en-US',
-}
-
-const video11059Schema = {
-  '@type': 'VideoObject',
-  '@id': `${PAGE_URL}#video-11059-armonia`,
-  name: video11059.title,
-  description: video11059.description,
-  thumbnailUrl: `${BASE_URL}${video11059.thumbnail}`,
-  uploadDate: video11059.publishedAt,
-  duration: video11059.duration,
-  contentUrl: video11059.contentUrl,
-  embedUrl: video11059.embedUrl.startsWith('http')
-    ? video11059.embedUrl
-    : `${BASE_URL}${video11059.embedUrl}`,
-  ...(video11059.sameAs ? { sameAs: video11059.sameAs } : {}),
-  url: `${PAGE_URL}#wyoming-estates-west-cliff-luxury-hayden`,
-  transcript: video11059.transcript,
-  isPartOf: { '@id': `${PAGE_URL}#webpage` },
-  creator: AGENT_AUTHOR_STUB,
-  author: AGENT_AUTHOR_STUB,
-  publisher: BRAND_PUBLISHER_STUB,
-  inLanguage: 'en-US',
-}
+}))
 
 const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
@@ -333,8 +313,7 @@ export default function NewConstructionDirectoryPage() {
               directoryItemListSchema,
               ...entryPlaceNodes,
               ...townPlaceNodes,
-              video11530Schema,
-              video11059Schema,
+              ...directoryVideoSchemas,
               breadcrumbSchema,
               faqSchema,
             ]),

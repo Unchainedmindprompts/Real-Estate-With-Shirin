@@ -165,6 +165,7 @@ export const NEW_BUILD_FILTER_OPTIONS: readonly {
 ] as const
 
 const video11530 = getVideoBySlug('11530-woolridge-way-rathdrum-44ft-rv-super-bay-tour')!
+const videoPinewoodSapphire = getVideoBySlug('dr-horton-pinewood-sapphire-4bed-2car-cda-tour')!
 const video11059 = getVideoBySlug('11059-armonia-way-hayden-35ft-rv-shop-tour')!
 
 export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] = [
@@ -556,6 +557,14 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
         height: 2400,
       },
     ],
+    video: {
+      slug: videoPinewoodSapphire.slug,
+      embedUrl: videoPinewoodSapphire.embedUrl,
+      watchUrl: videoPinewoodSapphire.contentUrl,
+      thumbnail: videoPinewoodSapphire.thumbnail,
+      title: videoPinewoodSapphire.title,
+      durationLabel: '2m 05s · 1080p 60fps Interior Walkthrough',
+    },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-2610113-1129-w-pinewood-loop-coeur-d-alene-ID-83814',
     idxLabel: 'View Sapphire MLS Spec ($529,995)',

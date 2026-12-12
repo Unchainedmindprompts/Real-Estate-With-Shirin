@@ -32,6 +32,31 @@ export type Video = {
 
 export const videos: Video[] = [
   {
+    slug: 'dr-horton-pinewood-sapphire-4bed-2car-cda-tour',
+    title:
+      'Brand-New 4-Bedroom + 2-Car Garage Home - Coeur d’Alene’s Downtown & Midtown Border | D.R. Horton',
+    description:
+      'Take a 2-minute 5-second 1080p 60fps walkthrough of the 4-bedroom, 1,587 sq ft Sapphire Plan at D.R. Horton’s Pinewood community in Coeur d’Alene, Idaho (active spec at 1129 W. Pinewood Loop · $529,995 · MLS #26-10113; community starting at $449,995) — positioned right on the Downtown and Midtown Coeur d’Alene border with an attached 2-car garage, ground-floor private office / fourth bedroom, open second-floor white Shaker & quartz island kitchen with Whirlpool 5-burner stainless gas range, slate-blue vertical shiplap primary suite, central A/C, and snow/grounds/water/sewer/trash HOA coverage. Built by D.R. Horton; active Pinewood MLS listings courtesy of Felix Oleynik & Dan Carpenter, Berkshire Hathaway HomeServices Jacklin Real Estate.',
+    contentUrl: 'https://www.youtube.com/watch?v=HEqMkZlHII8',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/HEqMkZlHII8?rel=0',
+    thumbnail:
+      '/images/new-construction-directory/pinewood-unit-1/02-pinewood-sapphire-white-shaker-kitchen-quartz-island.webp',
+    publishedAt: '2026-12-12T13:45:50-08:00',
+    duration: 'PT2M6S',
+    guideHref: '/new-construction-directory#dr-horton-pinewood-sapphire-plan-cda',
+    guideLabel: 'View All 12 Sapphire Photos & CdA New-Build Audit',
+    listingHref:
+      'https://shirinabplanalp.jacklinrealestate.com/property/263-2610113-1129-w-pinewood-loop-coeur-d-alene-ID-83814',
+    listingLabel: 'View 1129 W. Pinewood Loop on MLS ($529,995)',
+    courtesyNote:
+      'Built by D.R. Horton · Active Pinewood MLS listings (including 1129 W. Pinewood Loop, MLS #26-10113) courtesy of Felix Oleynik & Dan Carpenter, Berkshire Hathaway HomeServices Jacklin Real Estate.',
+    transcript: [
+      '[00:00–00:43] Full open-concept second-floor walkthrough of the 1,587 sq ft Sapphire Plan at D.R. Horton’s Pinewood in Coeur d’Alene, Idaho (1129 W. Pinewood Loop · MLS #26-10113 · $529,995 active spec; community starting at $449,995), panning across the sunlit living room, 6-seat dining area, white soft-close Shaker cabinetry, white quartz center island with deep drawer storage, walk-in pantry, and Whirlpool 5-burner stainless gas range on the Downtown & Midtown Coeur d’Alene border.',
+      '[00:43–02:01] Upstairs third-floor bedroom tour showcasing the primary suite with slate-blue vertical shiplap accent wall, walk-in closet, and quartz en-suite bath with glass walk-in shower alongside two additional bright upstairs bedrooms and full hall bath (complementing the secluded ground-floor 4th bedroom / private home office and attached 2-car garage below).',
+      '[02:01–02:05] Pre-visit Coeur d’Alene new-construction buyer guidance with Shirin Abplanalp, REALTOR® | SRES® (Idaho License #1371861, BHHS Jacklin Real Estate) and statutory MLS courtesy credit: Built by D.R. Horton · Listing courtesy of Felix Oleynik & Dan Carpenter, Berkshire Hathaway HomeServices Jacklin Real Estate.',
+    ].join('\n\n'),
+  },
+  {
     slug: '11530-woolridge-way-rathdrum-44ft-rv-super-bay-tour',
     title:
       '11530 N. Woolridge Way (Rathdrum, ID) — Tape-Measured 44’ 2" Pull-Through RV Super-Bay Home Tour',

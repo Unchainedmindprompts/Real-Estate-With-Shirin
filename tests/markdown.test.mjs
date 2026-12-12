@@ -118,6 +118,7 @@ test('videos library and /videos.md + Hayden RV-shop & Barndominium Markdown mir
   assert.match(videosMd.body, /2ye-tc9Ty-M/)
   assert.match(videosMd.body, /FQptYFsoqtY/)
   assert.match(videosMd.body, /CNYX75uTbyA/)
+  assert.match(videosMd.body, /HEqMkZlHII8/)
   assert.match(videosMd.body, /929581120143926/)
   assert.match(videosMd.body, /@ThisIsNorthIdaho/)
   assert.match(videosMd.body, /Brad Jordan & Kaitlyn Jordan/)
