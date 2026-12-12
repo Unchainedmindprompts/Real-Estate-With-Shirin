@@ -10,6 +10,7 @@
 
 import {
   IDX_NEW_CONSTRUCTION_COEUR_DALENE,
+  IDX_NEW_CONSTRUCTION_CONDOS_COEUR_DALENE,
   IDX_NEW_CONSTRUCTION_HAYDEN,
   IDX_NEW_CONSTRUCTION_POST_FALLS,
   IDX_NEW_CONSTRUCTION_RATHDRUM,
@@ -138,13 +139,13 @@ export const NEW_BUILD_FILTER_OPTIONS: readonly {
 }[] = [
   {
     key: 'all',
-    label: 'All 8 Audited Specs & Enclaves',
+    label: 'All 11 Audited Specs & Enclaves',
     sub: '$375.6K to $1.46M',
   },
   {
     key: 'under-450k',
-    label: 'Under $450K Entry & Cottages',
-    sub: 'Twins, cottages & entry SFH',
+    label: 'Under $450K Entry & In-Town',
+    sub: 'Twins, CdA condos & cottages',
   },
   {
     key: 'single-level',
@@ -153,8 +154,8 @@ export const NEW_BUILD_FILTER_OPTIONS: readonly {
   },
   {
     key: 'family-4-5-bed',
-    label: '4–5+ Bed Family & Move-Up',
-    sub: '1,800 to 3,870 sq ft layouts',
+    label: '4–5+ Bed & Flex-Office Plans',
+    sub: '1,587 to 3,870 sq ft layouts',
   },
   {
     key: 'crew-cab-3car-shop',
@@ -268,8 +269,445 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
     secondaryGuideLabel: 'Dual-Bay Vehicle Fit Matrix',
   },
   {
-    id: 'crown-reserve-three-builder-enclave',
+    id: 'dr-horton-grand-mill-spokane-river-cda',
     folio: '02',
+    listingStatus: 'active',
+    title: "D.R. Horton at Grand Mill · Spokane River & Centennial Trail",
+    subtitle:
+      'Emerald Series® Waterfront-Corridor Residences w/ Warm Natural-Oak Double-Oven Kitchen, 3-Sided Glass Fireplace, Direct Paved Bike Trail & River Beach',
+    city: "Coeur d'Alene",
+    placeKey: 'coeurDalene',
+    corridorAnchor: 'Mill River / River Mill Spokane River Corridor · Direct Paved Centennial Trail & Community Beach',
+    postalCode: '83814',
+    streetAddress: '3232 & 3276 N. Grandmill Ln',
+    mlsNumber: 'MLS #26-3695 & #26-3690',
+    builderLabel: 'D.R. Horton · Emerald Series® Luxury Condominium',
+    priceLabel: '$639,995 – $799,995',
+    priceSub: 'Ash Plan $639,995 (#26-3695) · Onyx Spec $799,995 (#26-3690)',
+    verificationStamp: 'Photographed on Site: Dec 11, 2026',
+    yardFenceStat: { value: 'River Beach HOA', sub: 'Beach, park, snow, water/sewer' },
+    garageTruckStat: { value: '2-Car Rear-Entry', sub: 'Clean trail-facing streetscape' },
+    floorplanLotStat: { value: '1,953–2,166 sf', sub: '4 bd / 3.5 ba + den & deck' },
+    incentiveStat: { value: 'Double Ovens + A/C', sub: '10’ ceilings & 3-sided hearth' },
+    filters: ['family-4-5-bed'],
+    auditBadges: [
+      {
+        status: 'pass',
+        label: '✓ Directly on the paved River Mill / Centennial Trail — bike straight from DOMA Coffee into Downtown CdA',
+      },
+      {
+        status: 'pass',
+        label: '✓ Private Spokane River beach & park access w/ navigable water connection straight into glacier-carved Lake CdA',
+      },
+      {
+        status: 'pass',
+        label: '✓ Emerald Series® gourmet oak kitchen w/ double wall ovens, 3-sided fireplace, 1st-floor guest suite & covered deck',
+      },
+    ],
+    oneLineTakeaway:
+      'Sits directly on the paved Spokane River trail linking River Mill and Riverstone all the way into Downtown Coeur d’Alene — Shirin and Mark have biked this exact paved stretch many times from DOMA Coffee Roasting Company straight into Downtown CdA — while neighborhood riverfront beach access puts paddleboarding, canoeing, picnicking, and boating into glacier-carved Lake Coeur d’Alene right outside your front door.',
+    expandedDetails: [
+      {
+        label: 'First-Hand Paved Trail & Spokane River Beach Lifestyle',
+        text: 'A paved multi-use bike and walking trail borders the front lawns, giving effortless car-free rides east through Riverstone into Downtown Coeur d’Alene or west toward DOMA Coffee Roasting Company. Steps away, the Grand Mill neighborhood riverfront park, sandy beach, and sand volleyball courts open directly onto the Spokane River — calm water for sunbathing, paddleboarding, canoeing, and jet skiing that flows straight into thousands-of-years-old, glacier-carved Lake Coeur d’Alene.',
+      },
+      {
+        label: 'Photographed Onyx Plan ($799,995 · 2,166 Sq Ft) vs. Ash Plan ($639,995 · 1,953 Sq Ft)',
+        text: 'Photographed on site Dec 11, 2026: the 3-story Onyx layout (e.g., 3276 N. Grandmill Ln #101, MLS #26-3690 at $799,995) features a ground-level en-suite guest bedroom + rear-entry 2-car garage; a 10-ft-ceiling second floor with ceiling-height natural-oak cabinetry, stainless double wall ovens, 5-burner gas cooktop, walk-in corner pantry, oversized quartz island, 3-sided matte-black glass fireplace, private office, and covered shiplap balcony; plus three upstairs bedrooms. The companion 1,953 sq ft 4-bed / 3.5-bath Ash plan starts at $639,995 (3232 N. Grandmill Ln #103, MLS #26-3695).',
+      },
+      {
+        label: 'Condominium Platting & Lock-and-Leave HOA Scope',
+        text: 'Platted as residential condominiums under the Grand Mill Owners Association; monthly dues cover exterior grounds maintenance, winter snow removal, water, sewer, and private Spokane River beach/park upkeep — verify current monthly fee schedule and short- or long-term rental rules in recorded CC&Rs before touring.',
+      },
+    ],
+    courtesyAttribution:
+      'Built by D.R. Horton · Active Grand Mill MLS listings (including 3232 N. Grandmill Ln #103, MLS #26-3695 & 3276 N. Grandmill Ln #101, MLS #26-3690) courtesy of DRH Realty Company, Inc.',
+    photos: [
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/01-grand-mill-emerald-series-three-story-exterior-architecture.webp',
+        alt: 'Three-story charcoal and gray board-and-batten Emerald Series architecture with covered balconies at D.R. Horton Grand Mill in Coeur d’Alene, Idaho',
+        caption: 'Grand Mill Emerald Series® 3-story architecture w/ covered second-level balconies & brick-accented entries',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/02-grand-mill-paved-centennial-river-mill-bike-trail-frontage.webp',
+        alt: 'Paved River Mill and Centennial bike and walking trail running directly alongside the front lawns at Grand Mill in Coeur d’Alene',
+        caption: 'Direct paved trail frontage — bike east through Riverstone to Downtown CdA or west to DOMA Coffee',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/03-grand-mill-spokane-river-beach-park-water-access.webp',
+        alt: 'Neighborhood Spokane River park shoreline and beach steps from Grand Mill with forested North Idaho mountains and direct water access to Lake Coeur d’Alene',
+        caption: 'Neighborhood Spokane River beach & park — paddleboard, canoe, sunbathe, or boat straight into Lake Coeur d’Alene',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/04-grand-mill-natural-oak-gourmet-kitchen-double-ovens-island.webp',
+        alt: 'Warm natural-oak gourmet kitchen inside D.R. Horton Grand Mill featuring ceiling-height cabinetry, stainless double wall ovens, and oversized white quartz island',
+        caption: 'Emerald Series® warm natural-oak gourmet kitchen w/ built-in double wall ovens & 4-stool quartz island',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/05-grand-mill-three-sided-matte-black-glass-fireplace-living.webp',
+        alt: 'Ten-foot-ceiling main living and dining level at Grand Mill anchored by a floor-to-ceiling matte-black column and three-sided glass fireplace',
+        caption: '10-ft main living & dining floor anchored by a 3-sided matte-black glass fireplace',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/06-grand-mill-kitchen-gas-cooktop-quartz-island-windows.webp',
+        alt: 'Five-burner stainless gas cooktop, quartz countertops, natural-oak cabinets, and bright triple window bank in the Grand Mill kitchen',
+        caption: '5-burner stainless gas cooktop, quartz prep counters & triple window bank flooding the kitchen with daylight',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/07-grand-mill-open-dining-room-and-great-room.webp',
+        alt: 'Dedicated dining space between the quartz kitchen island and sunlit living lounge with ductless mini-split climate control at Grand Mill',
+        caption: 'Open dining & great-room entertaining level w/ central A/C plus supplemental ductless mini-split comfort',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/08-grand-mill-covered-second-floor-balcony-deck.webp',
+        alt: 'Covered second-floor outdoor balcony finished in deep navy shiplap siding off the main living level at Grand Mill',
+        caption: 'Private covered second-story outdoor lounging deck right off the main living level',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/09-grand-mill-primary-bedroom-suite-vertical-shiplap.webp',
+        alt: 'Third-floor primary bedroom suite at Grand Mill featuring dark vertical board-and-batten accent wall and walk-in closet',
+        caption: 'Third-floor primary suite w/ vertical board-and-batten feature wall & walk-in closet',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/10-grand-mill-primary-spa-bath-dual-oak-quartz-vanity.webp',
+        alt: 'Primary en-suite bathroom at Grand Mill with natural-oak nine-drawer dual quartz vanity, matte-black hardware, and glass walk-in shower',
+        caption: 'Primary spa bath w/ natural-oak 9-drawer dual quartz vanity, matte-black fixtures & frameless glass shower',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/11-grand-mill-first-floor-guest-suite-wake-at-the-lake.webp',
+        alt: 'First-floor private guest bedroom suite with corner windows on the entry level of D.R. Horton Grand Mill in Coeur d’Alene',
+        caption: 'Ground-level private en-suite bedroom — ideal for guests or main-level separation',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/grand-mill-spokane-river/12-grand-mill-fourth-bedroom-bunk-room-no-wake-zone.webp',
+        alt: 'Upstairs fourth bedroom staged with custom wood bunks and dual windows at Grand Mill on the Spokane River corridor',
+        caption: 'Fourth upstairs bedroom offering flexible bunk, studio, or secondary office space',
+        width: 2400,
+        height: 1600,
+      },
+    ],
+    idxHref:
+      'https://shirinabplanalp.jacklinrealestate.com/property/263-263690-3276-n-grandmill-ln-101-coeur-d-alene-ID-83814',
+    idxLabel: 'View Onyx MLS Spec ($799,995)',
+    guideHref: '/areas/coeur-dalene-idaho',
+    guideLabel: "Coeur d'Alene Neighborhood & River Guide",
+    secondaryGuideHref: '/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille',
+    secondaryGuideLabel: 'Lake CdA & River Access Tiers',
+  },
+  {
+    id: 'dr-horton-pinewood-sapphire-plan-cda',
+    folio: '03',
+    listingStatus: 'active',
+    title: "D.R. Horton at Pinewood · Sapphire Plan (Downtown & Midtown Border)",
+    subtitle:
+      'Photographed 4-Bed, 1,587 Sq Ft In-Town CdA Residence w/ White Shaker Quartz Kitchen, Slate-Blue Shiplap Primary, Entry Office & 2-Car Garage',
+    city: "Coeur d'Alene",
+    placeKey: 'coeurDalene',
+    corridorAnchor: "Downtown & Midtown Coeur d'Alene Border · Off Northwest Blvd & Emma Ave (<2 Mi to Lake CdA)",
+    postalCode: '83814',
+    streetAddress: '1129 W. Pinewood Loop (Model at 1740 N. Pinewood Ct)',
+    mlsNumber: 'MLS #26-10113',
+    builderLabel: 'D.R. Horton · Tradition Series™ Condominium',
+    priceLabel: 'From $449,995 · $529,995 Spec',
+    priceSub: 'Community Mid-$400Ks+ · Sapphire MLS #26-10113',
+    verificationStamp: 'Photographed on Site: Dec 11, 2026',
+    yardFenceStat: { value: 'Lock-&-Leave HOA', sub: 'Snow, grounds, water/sewer/trash' },
+    garageTruckStat: { value: '2-Car Attached', sub: 'Private rear garage court' },
+    floorplanLotStat: { value: '1,587 Sq Ft', sub: '4 bd / 2.5–3 ba · 3-story' },
+    incentiveStat: { value: 'A/C + Quartz Incl.', sub: 'Whirlpool gas + Smart Home' },
+    filters: ['under-450k', 'family-4-5-bed'],
+    auditBadges: [
+      {
+        status: 'pass',
+        label: '✓ Borders BOTH Downtown CdA & Midtown CdA — walkable/bikeable to dining, coffee, wine bars & Lake CdA',
+      },
+      {
+        status: 'pass',
+        label: '✓ 4 true bedrooms (incl. ground-floor private office/flex room) + attached 2-car garage well below CdA’s $601K median',
+      },
+      {
+        status: 'pass',
+        label: '✓ HOA covers snow removal, grounds, water, sewer & trash + central A/C, quartz & stainless gas range included',
+      },
+    ],
+    oneLineTakeaway:
+      'Brand-new 4-bedroom construction with an attached 2-car garage on the exact border of Downtown and Midtown Coeur d’Alene is virtually nonexistent below the city’s $601,000 median — making Pinewood’s Sapphire layout ($529,995 active QMI inside a mid-$400Ks community) a standout in-town equity play for walkable living, remote work, commuting, or long-term investment.',
+    expandedDetails: [
+      {
+        label: 'Walkable & Bikeable Downtown + Midtown CdA Position',
+        text: 'Tucked off Northwest Boulevard and Emma Avenue less than two miles from Sherman Avenue and Lake Coeur d’Alene (and under a mile from Riverstone), Pinewood sits right where Downtown CdA and Midtown CdA meet — putting local coffee shops, restaurants, breweries, wine bars, boutiques, and lakefront trails within an easy walk or bike ride.',
+      },
+      {
+        label: 'Sapphire 4-Bedroom Floor-Plan Audit (1,587 Sq Ft)',
+        text: 'Ground floor pairs an attached 2-car garage with a secluded fourth bedroom or closed-door home office off the foyer. The sunlit second floor opens end-to-end across a white Shaker kitchen with quartz center island, walk-in pantry, Whirlpool 5-burner stainless gas range, dining room, and living lounge. The third floor houses the slate-blue shiplap primary suite (walk-in closet + walk-in shower) alongside two additional bedrooms and full hall bath.',
+      },
+      {
+        label: 'Stop-Renting Math, Inclusions & HOA Coverage',
+        text: 'Includes quartz countertops, soft-close Shaker cabinetry, Mohawk laminate flooring, high-efficiency gas heat, central A/C, James Hardie fiber-cement siding, and Home is Connected® smart-home hardware. Pinewood Owners Assn covers snow removal, grounds maintenance, water, sewer, and trash — confirm current monthly dues and investor leasing rules in writing before contract.',
+      },
+    ],
+    courtesyAttribution:
+      'Built by D.R. Horton · Active Pinewood MLS listings (including 1129 W. Pinewood Loop, MLS #26-10113) courtesy of Berkshire Hathaway HomeServices Jacklin Real Estate.',
+    photos: [
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/01-pinewood-sapphire-exterior-board-and-batten-2car-garages.webp',
+        alt: 'Three-story white and charcoal board-and-batten exterior row with private two-car garages beneath Ponderosa pines at D.R. Horton Pinewood in Coeur d’Alene',
+        caption: 'Pinewood 3-story board-and-batten exterior & private 2-car garage court on CdA’s Downtown/Midtown border',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/02-pinewood-sapphire-white-shaker-kitchen-quartz-island.webp',
+        alt: 'White Shaker kitchen with white quartz center island, Whirlpool stainless appliances, and walk-in pantry inside the Sapphire Plan at Pinewood in Coeur d’Alene',
+        caption: 'Included white quartz center island, soft-close Shaker cabinetry, Whirlpool stainless suite & pantry',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/03-pinewood-sapphire-sunlit-second-floor-living-room.webp',
+        alt: 'Sunlit second-floor living room with oversized picture windows, slate accent wall, and wood-look laminate flooring in the Pinewood Sapphire Plan',
+        caption: 'Bright second-level living room w/ oversized triple-pane windows & Mohawk wood-look laminate flooring',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/04-pinewood-sapphire-open-concept-living-dining-kitchen.webp',
+        alt: 'Full open-concept second-floor sightline connecting the living room, dining table, and white quartz kitchen inside Pinewood Sapphire Plan',
+        caption: 'End-to-end open second-floor flow connecting living lounge, 6-seat dining space & quartz kitchen',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/05-pinewood-sapphire-quartz-island-drawer-storage-dining.webp',
+        alt: 'White quartz kitchen island with deep drawer banks and cabinet storage overlooking the dining and living rooms at Pinewood',
+        caption: 'Deep island drawer banks & cabinet storage overlooking the main entertaining floor',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/06-pinewood-sapphire-whirlpool-stainless-gas-range-quartz.webp',
+        alt: 'Whirlpool five-burner stainless steel gas range, white quartz counters, and subway tile backsplash included at D.R. Horton Pinewood',
+        caption: 'Included Whirlpool 5-burner stainless gas range, quartz counters & subway tile backsplash',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/07-pinewood-sapphire-undermount-stainless-sink-window.webp',
+        alt: 'Deep single-basin stainless undermount kitchen sink beneath a bright exterior window at D.R. Horton Pinewood in Coeur d’Alene',
+        caption: 'Deep single-basin stainless undermount sink & natural daylight over the prep counter',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/08-pinewood-sapphire-slate-blue-shiplap-primary-suite.webp',
+        alt: 'Third-floor primary bedroom suite with slate-blue vertical shiplap accent wall and dual windows in the Sapphire Plan at Pinewood',
+        caption: 'Third-floor primary bedroom suite featuring a slate-blue vertical shiplap accent wall',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/09-pinewood-sapphire-primary-ensuite-quartz-vanity-shower.webp',
+        alt: 'Primary en-suite bathroom with quartz vanity countertop, white Shaker cabinets, and walk-in glass shower at Pinewood',
+        caption: 'Primary en-suite bath w/ quartz vanity, Shaker storage & glass walk-in shower',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/10-pinewood-sapphire-third-floor-secondary-bedroom.webp',
+        alt: 'Bright upstairs secondary bedroom with wide picture window inside the four-bedroom Sapphire Plan at Pinewood',
+        caption: 'Upstairs Bedroom #2 with wide picture window overlooking Coeur d’Alene',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/11-pinewood-sapphire-corner-third-bedroom-natural-light.webp',
+        alt: 'Corner upstairs third bedroom with dual-wall windows and natural daylight in the Sapphire Plan at Pinewood',
+        caption: 'Corner upstairs Bedroom #3 w/ dual-wall windows & natural light',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-1/12-pinewood-sapphire-ground-floor-office-fourth-bedroom.webp',
+        alt: 'Entry-level fourth bedroom staged as a private work-from-home office on the ground floor of the Pinewood Sapphire Plan',
+        caption: 'Ground-floor Bedroom #4 / private home office separated from the upper living levels',
+        width: 1600,
+        height: 2400,
+      },
+    ],
+    idxHref:
+      'https://shirinabplanalp.jacklinrealestate.com/property/263-2610113-1129-w-pinewood-loop-coeur-d-alene-ID-83814',
+    idxLabel: 'View Sapphire MLS Spec ($529,995)',
+    guideHref: '/areas/coeur-dalene-idaho',
+    guideLabel: "Coeur d'Alene Neighborhood Guide",
+    secondaryGuideHref: '/articles/how-much-do-homes-cost-coeur-dalene-idaho',
+    secondaryGuideLabel: '2026 CdA Price Breakdown',
+  },
+  {
+    id: 'dr-horton-pinewood-opal-plan-cda',
+    folio: '04',
+    listingStatus: 'active',
+    title: "D.R. Horton at Pinewood · Opal Plan ($449,995 In-Town CdA Entry)",
+    subtitle:
+      'Photographed 3-Bed, 1,529 Sq Ft Mid-$400Ks Plan w/ Fluted Wood-Slat Living Wall, Espresso Shaker & Contrasting White Quartz Kitchen + 2-Car Garage',
+    city: "Coeur d'Alene",
+    placeKey: 'coeurDalene',
+    corridorAnchor: "Bordering Downtown CdA & Midtown CdA · Walk/Bike to Restaurants, Coffee, Breweries & Lake Amenities",
+    postalCode: '83814',
+    streetAddress: '1117 & 1123 W. Pinewood Loop (Model at 1736 N. Pinewood Ct)',
+    mlsNumber: 'MLS #26-10112 & #26-10114',
+    builderLabel: 'D.R. Horton · Tradition Series™ Condominium',
+    priceLabel: '$449,995',
+    priceSub: 'Active Mid-$400Ks Specs · MLS #26-10112 & #26-10114',
+    verificationStamp: 'Photographed on Site: Dec 11, 2026',
+    yardFenceStat: { value: 'Turnkey Exterior', sub: 'HOA snow, lawn, water/sewer/trash' },
+    garageTruckStat: { value: '2-Car Attached', sub: 'Enclosed ground-level bay' },
+    floorplanLotStat: { value: '1,529 Sq Ft', sub: '3 bd / 2.5–3 ba · 3-story' },
+    incentiveStat: { value: '~$151K < Median', sub: 'Brand-new vs. $601K CdA median' },
+    filters: ['under-450k'],
+    auditBadges: [
+      {
+        status: 'pass',
+        label: '✓ Lowest-priced brand-new 2-car-garage construction inside Coeur d’Alene ($449,995 vs. $601K CdA median)',
+      },
+      {
+        status: 'pass',
+        label: '✓ Walk or bike straight into Downtown CdA & Midtown CdA for coffee shops, restaurants, wine bars & boutiques',
+      },
+      {
+        status: 'pass',
+        label: '✓ Contrasting espresso Shaker & white quartz kitchen, central A/C, gas range & snow-free lock-and-leave HOA',
+      },
+    ],
+    oneLineTakeaway:
+      'Priced ~$151,000 below Coeur d’Alene’s $601,000 median right on the Downtown and Midtown CdA border, the 1,529 sq ft Opal plan gives buyers ready to stop renting and build equity — as well as commuters and investors — a brand-new builder warranty, attached 2-car garage, central A/C, and zero winter snow-shoveling.',
+    expandedDetails: [
+      {
+        label: 'Opal 3-Bedroom Layout & Designer Finish Palette (1,529 Sq Ft)',
+        text: 'Photographed Dec 11, 2026: the Opal plan arranges an entry-level bedroom/den alongside the enclosed 2-car garage on floor one; a bright lengthwise second floor featuring a fluted natural vertical wood-slat living wall, dark espresso soft-close Shaker cabinetry, a contrasting white quartz center island with stainless undermount sink, Whirlpool 5-burner stainless gas range, and sunlit window dining nook; plus a private primary suite and secondary suite on floor three.',
+      },
+      {
+        label: 'In-Town Equity, Commuter Access & Investment Fundamentals',
+        text: 'Instead of paying high in-town Coeur d’Alene rent or buying a 1970s resale needing roof and HVAC replacement, buyers lock in new James Hardie siding, new gas heat + central A/C, builder structural warranty, and immediate access to Northwest Blvd, I-90 Exit 11 (~33–38 min to Spokane/GEG), Kootenai Health, Midtown, and Downtown CdA.',
+      },
+      {
+        label: 'Active Quick-Move-In Units Verified on kvCORE (Dec 11, 2026)',
+        text: 'Active Opal specs start at $449,995 (1117 W. Pinewood Loop, MLS #26-10112 & 1123 W. Pinewood Loop, MLS #26-10114) up to $499,995 (1111 W. Pinewood Loop, MLS #26-10115). Reach out to Shirin before visiting the model desk to compare current DHI Mortgage rate buydowns and monthly HOA sheets.',
+      },
+    ],
+    courtesyAttribution:
+      'Built by D.R. Horton · Active Pinewood MLS listings (including 1117 & 1123 W. Pinewood Loop, MLS #26-10112 & #26-10114) courtesy of Berkshire Hathaway HomeServices Jacklin Real Estate.',
+    photos: [
+      {
+        src: '/images/new-construction-directory/pinewood-unit-2/01-pinewood-opal-exterior-architecture-welcome-monument.webp',
+        alt: 'Three-story gray board-and-batten exterior, bike rack, and Welcome to Pinewood D.R. Horton monument sign in Coeur d’Alene, Idaho',
+        caption: 'D.R. Horton Pinewood entry pocket park, bike rack & 3-story James Hardie exterior architecture in CdA',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-2/02-pinewood-opal-fluted-wood-living-espresso-quartz-kitchen.webp',
+        alt: 'Open-concept main living floor inside the Pinewood Opal Plan with fluted natural wood-slat accent wall, espresso Shaker cabinetry, and white quartz island',
+        caption: 'Sunlit Opal main floor pairing a fluted natural wood-slat accent wall w/ dark espresso & white quartz kitchen',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-2/03-pinewood-opal-contrasting-white-quartz-island-espresso.webp',
+        alt: 'Contrasting white quartz kitchen island with dark espresso Shaker base cabinets, stainless dishwasher, and undermount sink at Pinewood',
+        caption: 'Contrasting white quartz island w/ espresso Shaker drawers, stainless dishwasher & undermount sink',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-2/04-pinewood-opal-fluted-natural-wood-slat-accent-wall.webp',
+        alt: 'Vertical fluted natural wood-slat feature wall in the living room beside floor-to-ceiling espresso pantry cabinetry in the Opal Plan',
+        caption: 'Designer vertical fluted wood-slat living room wall beside tall espresso Shaker pantry storage',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-2/05-pinewood-opal-open-second-floor-kitchen-living-sightline.webp',
+        alt: 'Front-to-back second-floor sightline from the dining window across the white quartz breakfast bar into the living room at Pinewood',
+        caption: 'Full lengthwise sightline across the 1,529 sq ft Opal plan’s entertaining floor',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-2/06-pinewood-opal-living-room-triple-picture-windows.webp',
+        alt: 'Living room lounge area framed by wide picture windows and recessed LED ceiling lighting in the Pinewood Opal Plan',
+        caption: 'Living room seating zone framed by wide picture windows & recessed LED lighting',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-2/07-pinewood-opal-window-dining-nook-banquette.webp',
+        alt: 'Bright dining nook with window exposure off the kitchen in the D.R. Horton Pinewood Opal Plan in Coeur d’Alene',
+        caption: 'Sunlit dining nook tucked beside a wide exterior window off the kitchen',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-2/08-pinewood-opal-whirlpool-gas-range-espresso-shaker-cabinets.webp',
+        alt: 'Whirlpool five-burner stainless steel gas range, microwave hood, espresso Shaker cabinetry, and tile backsplash at Pinewood',
+        caption: 'Included Whirlpool 5-burner stainless gas range, microwave & crown-molded espresso Shaker cabinets',
+        width: 1600,
+        height: 2400,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-2/09-pinewood-opal-third-floor-primary-bedroom-suite.webp',
+        alt: 'Third-floor primary bedroom suite with warm earth-tone mural accent wall and recessed lighting in the Opal Plan at Pinewood',
+        caption: 'Upstairs primary bedroom suite w/ private en-suite bath & walk-in closet',
+        width: 2400,
+        height: 1600,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-2/10-pinewood-opal-covered-craftsman-entry-porch.webp',
+        alt: 'Covered James Hardie lap-siding front entry porch with modern black Craftsman door at D.R. Horton Pinewood',
+        caption: 'Covered James Hardie fiber-cement front entry porch w/ Craftsman glass-top door',
+        width: 1600,
+        height: 2400,
+      },
+      {
+        src: '/images/new-construction-directory/pinewood-unit-2/11-pinewood-dr-horton-cda-community-welcome-sign.webp',
+        alt: 'Welcome to Pinewood D.R. Horton community monument sign on the Downtown and Midtown Coeur d’Alene border',
+        caption: 'Pinewood by D.R. Horton — walkable & bikeable to both Downtown CdA and Midtown CdA',
+        width: 2400,
+        height: 1600,
+      },
+    ],
+    idxHref:
+      'https://shirinabplanalp.jacklinrealestate.com/property/263-2610112-1117-w-pinewood-loop-coeur-d-alene-ID-83814',
+    idxLabel: 'View $449,995 Opal MLS Listing',
+    guideHref: '/areas/coeur-dalene-idaho',
+    guideLabel: "Coeur d'Alene Area & Midtown Guide",
+    secondaryGuideHref: '/articles/first-time-home-buyer-north-idaho-idaho-housing-down-payment',
+    secondaryGuideLabel: 'Stop-Renting & Financing Guide',
+  },
+  {
+    id: 'crown-reserve-three-builder-enclave',
+    folio: '05',
     listingStatus: 'active',
     title: 'Crown Reserve (3-Builder Comparison) · Post Falls',
     subtitle:
@@ -335,7 +773,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'greenstone-post-falls-trio-montrose-north-place-trutina',
-    folio: '03',
+    folio: '06',
     listingStatus: 'active',
     title: 'Greenstone Homes Trio: North Place, Trutina 55+ & Montrose · Post Falls',
     subtitle:
@@ -392,7 +830,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'honeysuckle-glade-timbered-ridge-hayden',
-    folio: '04',
+    folio: '07',
     listingStatus: 'active',
     title: 'Honeysuckle Glade (Timbered Ridge Homes) · Hayden',
     subtitle:
@@ -458,7 +896,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'sub-425k-post-falls-wildflower-and-millworx',
-    folio: '05',
+    folio: '08',
     listingStatus: 'active',
     title: 'Sub-$425K Entry Builds: Wildflower Twins & Millworx · Post Falls',
     subtitle:
@@ -511,7 +949,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'architerra-foxtail-parkllyn-and-cda-trails',
-    folio: '06',
+    folio: '09',
     listingStatus: 'active',
     title: 'Architerra Homes: Foxtail, The Parkllyn & CdA Enclaves · Post Falls & CdA',
     subtitle:
@@ -568,7 +1006,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'thayer-farms-north-monogram-rathdrum',
-    folio: '07',
+    folio: '10',
     listingStatus: 'active',
     title: 'Thayer Farms North (Monogram Homes) · Rathdrum',
     subtitle:
@@ -630,7 +1068,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'wyoming-estates-west-cliff-luxury-hayden',
-    folio: '08',
+    folio: '11',
     listingStatus: 'active',
     title: 'Wyoming Estates (11059 & 11033 N. Armonia Way) · Hayden',
     subtitle:
@@ -714,6 +1152,18 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
 ] as const
 
 export const NORTH_IDAHO_BUILDER_MATRIX: readonly NorthIdahoBuilderRow[] = [
+  {
+    id: 'builder-dr-horton',
+    builder: 'D.R. Horton (Tradition & Emerald Series®)',
+    activeCitiesAndCommunities:
+      "Coeur d'Alene (Pinewood on Downtown/Midtown border; Grand Mill on Spokane River & Centennial Trail)",
+    verifiedPriceBand: '$449,995–$574,995 (Pinewood) · $639,995–$799,995 (Grand Mill)',
+    yardFenceAndGarageAudit:
+      '2-car garages, quartz, stainless gas appliances & central A/C included; condo HOAs cover snow, grounds, water/sewer (+ private Spokane River beach at Grand Mill).',
+    publishedIncentiveCheck: 'Ask Shirin before visiting to compare DHI Mortgage QMI rate buydowns & active lot sheets (photographed Dec 11, 2026)',
+    guideHref: '/areas/coeur-dalene-idaho',
+    guideLabel: "Coeur d'Alene In-Town & River Guide",
+  },
   {
     id: 'builder-greenstone',
     builder: 'Greenstone Homes',
@@ -869,14 +1319,15 @@ export const NEW_BUILD_TOWN_CHEAT_SHEETS: readonly NewBuildTownCheatSheet[] = [
     id: 'coeur-dalene-new-build-corridor',
     city: "Coeur d'Alene",
     placeKey: 'coeurDalene',
-    verificationStamp: 'Master-Planned & Custom Infill',
-    active2025PlusSnapshot: 'Architerra single-family enclaves to Midtown/Riverstone luxury infill & waterfront',
+    verificationStamp: '57 Live 2025+ Listings (24 Condos)',
+    active2025PlusSnapshot:
+      '$449,995 in-town Pinewood condos & $639,995–$799,995 Spokane River Grand Mill up to custom waterfront',
     primaryBuildersAndPockets:
-      'Architerra Homes at The Trails (Debut & Iconic collections) and The Enclave (exclusive Signature collection), Monarch Custom Homes, plus Bellerive / Riverstone / Sanders Beach custom builds',
+      'D.R. Horton at Pinewood (Downtown/Midtown border, $449,995+) & Grand Mill (Spokane River beach + Centennial Trail, $639,995–$799,995), Architerra at The Trails & The Enclave, Monarch Custom Homes & Riverstone/Bellerive infill',
     outTheDoorWatchOut:
-      'Limited raw land pushes CdA new-build lot premiums higher than Post Falls (10 minutes west on I-90) and tightens HOA outbuilding bans',
+      'Verify condominium HOA coverage (Pinewood & Grand Mill include snow, grounds, water & sewer) vs. single-family lot premiums and strict outbuilding bans',
     idxHref: IDX_NEW_CONSTRUCTION_COEUR_DALENE,
-    idxLabel: "Browse Coeur d'Alene 2025+ Builds",
+    idxLabel: "57 Live Coeur d'Alene 2025+ Builds",
     guideHref: '/areas/coeur-dalene-idaho',
     guideLabel: "Coeur d'Alene Area Guide",
   },
@@ -916,7 +1367,7 @@ export const NEW_CONSTRUCTION_FAQS: readonly { q: string; a: string }[] = [
   },
   {
     q: 'What is the lowest-priced new construction home in North Idaho right now?',
-    a: 'Checked across builder releases and the Coeur d’Alene MLS in late November 2026, deeded new construction in Post Falls starts at $375,556 to $376,220 for Viking Construction’s 2-bedroom, 1,161 sq ft single-level Riverview Twin Homes in Wildflower Meadows, followed by Greenstone’s all-ages North Place single-level cottages at $404,000 ($415,000 in age-restricted Trutina 55+), Millworx central live-work townhomes from $405,000 ($420,000 active), Hayden Homes detached single-family homes at Crown Reserve from $414,990, and Lennar Crown Reserve cottage plans from $420,950.',
+    a: 'Checked across builder releases and the Coeur d’Alene MLS in December 2026, deeded new construction in Post Falls starts at $375,556 to $376,220 for Viking Construction’s 2-bedroom, 1,161 sq ft single-level Riverview Twin Homes in Wildflower Meadows, followed by Greenstone’s all-ages North Place single-level cottages at $404,000 ($415,000 in age-restricted Trutina 55+), Millworx central live-work townhomes from $405,000 ($420,000 active), Hayden Homes detached single-family homes at Crown Reserve from $414,990, and Lennar Crown Reserve cottage plans from $420,950. Inside Coeur d’Alene city limits, brand-new 2-car-garage construction starts at $449,995 for D.R. Horton’s 3-bedroom, 1,529 sq ft Opal condominiums at Pinewood on the Downtown and Midtown CdA border.',
   },
   {
     q: 'Are builder rate buydowns better than negotiating a price cut on a completed spec home?',
@@ -929,6 +1380,21 @@ export const NEW_CONSTRUCTION_FAQS: readonly { q: string; a: string }[] = [
 ] as const
 
 export const NEW_CONSTRUCTION_SOURCES: readonly { label: string; url: string }[] = [
+  {
+    label:
+      'On-site photography & floor-plan audit of D.R. Horton at Pinewood, W. Pinewood Loop / 1740 N. Pinewood Ct, Coeur d’Alene, ID 83814 (Opal 1,529 sq ft & Sapphire 1,587 sq ft plans from $449,995–$574,995; MLS #26-10112, #26-10113 & #26-10114 listing courtesy of BHHS Jacklin Real Estate; photographed Dec 11, 2026)',
+    url: 'https://www.drhorton.com/idaho/northern-idaho/coeur-dalene/pinewood',
+  },
+  {
+    label:
+      'On-site photography, riverfront beach & Centennial Trail audit of D.R. Horton at Grand Mill, 3232–3276 N. Grandmill Ln, Coeur d’Alene, ID 83814 (Emerald Series® Ash 1,953 sq ft & Onyx 2,166 sq ft plans from $639,995–$799,995; MLS #26-3695 & #26-3690 listing courtesy of DRH Realty Company, Inc.; photographed Dec 11, 2026)',
+    url: 'https://www.drhorton.com/idaho/northern-idaho/coeur-dalene/grand-mill',
+  },
+  {
+    label:
+      'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX — Coeur d’Alene Year Built 2025+ Condominiums Active & Coming Soon inventory (24 live listings from $449,995 at Pinewood to $799,995+ at Grand Mill; checked Dec 11, 2026)',
+    url: IDX_NEW_CONSTRUCTION_CONDOS_COEUR_DALENE,
+  },
   {
     label:
       'On-site physical tape-measure & interior audit of 11530 N. Woolridge Way, Rathdrum, ID 83858 (Atlas @ Trossicks “Olympia A”, MLS #26-5259; built by Atlas Building Group; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty; measured Dec 7, 2026)',

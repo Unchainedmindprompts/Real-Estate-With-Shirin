@@ -7,7 +7,7 @@ import Link from 'next/link'
 const COLLECTIONS = [
   {
     num: '01',
-    tag: '9 Active Builders',
+    tag: '10 Active Builders',
     title: 'New Construction & Specs',
     desc: 'Compare 2026 quick-move-in specs, sod & fence inclusions, and builder incentives across Post Falls, Rathdrum, Hayden, CdA, and Sandpoint.',
     href: '/new-construction-directory',

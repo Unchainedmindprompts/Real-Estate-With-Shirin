@@ -57,18 +57,18 @@ export const NEW_BUILD_HERO_SLIDES: readonly NewBuildHeroSlide[] = [
     toTransform: 'translate3d(-1.6%, -0.8%, 0) scale(1.15)',
   },
   {
-    id: 'nc-reel-11530-great-room',
+    id: 'nc-reel-grand-mill-cda',
     num: '03',
-    src: '/images/atlas-trossicks-fit-test/11530-woolridge-charcoal-fireplace-floating-led-hearth.webp',
-    alt: 'Vaulted great room inside 11530 N. Woolridge Way featuring floor-to-ceiling charcoal linear fireplace and floating LED-backlit hearth',
-    specPill: '2,100 Sq Ft · Single-Level',
-    shortLabel: 'Olympia A Great Room',
-    homeTitle: '11530 N. Woolridge Way · Atlas @ Trossicks',
-    priceAndMls: '$756,500 · MLS #26-5259',
-    targetAnchor: '#atlas-trossicks-11530-woolridge-olympia-a',
+    src: '/images/new-construction-directory/grand-mill-spokane-river/04-grand-mill-natural-oak-gourmet-kitchen-double-ovens-island.webp',
+    alt: 'Warm natural-oak gourmet kitchen with ceiling-height cabinetry, stainless double wall ovens, and oversized white quartz island at D.R. Horton Grand Mill on the Spokane River in Coeur d’Alene',
+    specPill: 'Coeur d’Alene · Spokane River & Trail',
+    shortLabel: 'Grand Mill CdA',
+    homeTitle: 'D.R. Horton at Grand Mill · Coeur d’Alene',
+    priceAndMls: '$639,995 – $799,995 · MLS #26-3695 & #26-3690',
+    targetAnchor: '#dr-horton-grand-mill-spokane-river-cda',
     courtesy:
-      'Built by Atlas Building Group · Listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty.',
-    objectPosition: '50% 48%',
+      'Built by D.R. Horton · Active Grand Mill listings courtesy of DRH Realty Company, Inc.',
+    objectPosition: '50% 50%',
     fromTransform: 'translate3d(1.4%, 0.6%, 0) scale(1.04)',
     toTransform: 'translate3d(-1.4%, -0.8%, 0) scale(1.15)',
   },
@@ -408,7 +408,7 @@ export default function NewConstructionHeroReel() {
               className="text-sm md:text-[15.5px] font-dm-sans max-w-md leading-relaxed mb-7"
               style={{ color: 'rgba(250, 247, 242, 0.88)' }}
             >
-              Active 2026 spec homes, 9 local builders, and honest finished-price audits across Post
+              Active 2026 spec homes, 10 builders, and honest finished-price audits across Post
               Falls, Rathdrum, Hayden, Coeur d’Alene, and Sandpoint.
             </p>
 

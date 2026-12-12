@@ -44,9 +44,9 @@ const PAGE_URL = `${BASE_URL}${PAGE_PATH}`
 const OG_IMAGE_URL = `${BASE_URL}/images/atlas-trossicks-fit-test/11530-woolridge-atlas-trossicks-og-1200x630.jpg`
 
 const PAGE_TITLE =
-  'North Idaho Verified New Construction & Builder Directory (2026 Specs, 9 Builders & True Finished Cost)'
+  'North Idaho Verified New Construction & Builder Directory (2026 Specs, 10 Builders & True Finished Cost)'
 const PAGE_DESCRIPTION =
-  'Compare 2026 new construction homes and 9 builders across Post Falls, Rathdrum, Hayden, Coeur d’Alene & Sandpoint ($375,556 twins to $1.46M specs): rear sod/fence inclusions, Crew-Cab garage fit & rate promos.'
+  'Compare 2026 new construction homes and 10 builders across Post Falls, Rathdrum, Hayden, Coeur d’Alene & Sandpoint ($375,556 twins & $449,995 CdA condos to $1.46M specs): sod/fence inclusions, garage fit & promos.'
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -131,6 +131,11 @@ const collectionPageSchema = {
     placeStub('sandpoint'),
     placeStub('kootenai'),
     placeStub('bonner'),
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'D.R. Horton',
+      url: 'https://www.drhorton.com/idaho/northern-idaho',
+    },
     {
       '@type': 'HomeAndConstructionBusiness',
       name: 'Greenstone Homes',
@@ -538,11 +543,16 @@ export default function NewConstructionDirectoryPage() {
                 listings cited for consumer education carry their full listing brokerage attribution
                 under Idaho Code § 54-2053: 11530 N. Woolridge Way (MLS #26-5259) built by Atlas
                 Building Group, courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker
-                Schneidmiller Realty; 8517 Avalanche Ln (MLS #26-5886) courtesy of Nicole Tripp,
-                Windermere/Coeur d’Alene Realty Inc.; 8429 Snowflake Ln (MLS #26-9250) courtesy of
-                Chad Salsbury, Windermere/Hayden, LLC; and 11059 &amp; 11033 N. Armonia Way (MLS
-                #26-9005 &amp; #26-11002) built by West Cliff Homes, courtesy of Jennifer Mandel,
-                Berkshire Hathaway HomeServices Jacklin Real Estate. Builder base prices,
+                Schneidmiller Realty; D.R. Horton at Grand Mill (3232 N. Grandmill Ln #103, MLS
+                #26-3695 &amp; 3276 N. Grandmill Ln #101, MLS #26-3690) built by D.R. Horton,
+                courtesy of DRH Realty Company, Inc.; D.R. Horton at Pinewood (1117, 1123 &amp; 1129
+                W. Pinewood Loop, MLS #26-10112, #26-10114 &amp; #26-10113) built by D.R. Horton,
+                courtesy of Berkshire Hathaway HomeServices Jacklin Real Estate; 8517 Avalanche Ln
+                (MLS #26-5886) courtesy of Nicole Tripp, Windermere/Coeur d’Alene Realty Inc.; 8429
+                Snowflake Ln (MLS #26-9250) courtesy of Chad Salsbury, Windermere/Hayden, LLC; and
+                11059 &amp; 11033 N. Armonia Way (MLS #26-9005 &amp; #26-11002) built by West Cliff
+                Homes, courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real
+                Estate. Builder base prices,
                 quick-move-in availability, rate-buydown promotions, and standard feature schedules
                 reflect point-in-time verification as dated on each card, change without notice, and
                 must be confirmed in writing on builder contract addenda and recorded CC&amp;Rs

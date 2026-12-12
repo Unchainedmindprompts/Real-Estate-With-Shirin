@@ -91,6 +91,20 @@ export const IDX_NEW_CONSTRUCTION_COEUR_DALENE =
   "&sortby=listings.price+ASC&rtype=grid" +
   `&display=${encodeURIComponent("Coeur d'Alene")}&pak=${encodeURIComponent("city:g30_c2kzqk60")}`;
 
+// Verified live on shirinabplanalp.jacklinrealestate.com on 2026-12-11:
+// `types[]=2` (Condos) + `yearbuilt=2025` + Active (`0`) / Coming Soon (`57`)
+// in Coeur d'Alene returns 24 live new-construction condominiums/townhome-style
+// residences ($449,995+ at D.R. Horton Pinewood and $639,995–$799,995+ at
+// D.R. Horton Grand Mill along the Spokane River).
+export const IDX_NEW_CONSTRUCTION_CONDOS_COEUR_DALENE =
+  `${KVCORE_BASE}/index.php?` +
+  "advanced=1&min=0&max=100000000&beds=0&baths=0" +
+  "&types%5B%5D=2&statuses%5B%5D=0&statuses%5B%5D=57" +
+  "&minfootage=0&maxfootage=30000&minacres=0&maxacres=0" +
+  "&yearbuilt=2025&maxyearbuilt=0&walkscore=0&keywords=" +
+  "&sortby=listings.price+ASC&rtype=grid" +
+  `&display=${encodeURIComponent("Coeur d'Alene")}&pak=${encodeURIComponent("city:g30_c2kzqk60")}`;
+
 export const IDX_NEW_CONSTRUCTION_SANDPOINT =
   `${KVCORE_BASE}/index.php?` +
   "advanced=1&min=0&max=100000000&beds=0&baths=0" +

@@ -313,11 +313,11 @@ function renderRvGarageDirectoryMarkdown(): string {
 function renderNewConstructionDirectoryMarkdown(): string {
   const canonicalUrl = `${BASE_URL}/new-construction-directory`
   const lines: string[] = [
-    '# North Idaho Verified New Construction & Builder Directory (2026 Specs, 9 Builders & True Finished Cost)',
+    '# North Idaho Verified New Construction & Builder Directory (2026 Specs, 10 Builders & True Finished Cost)',
     '',
     `Curated by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & ${AGENT_DESIGNATION_FULL} (${LICENSE_LABEL}) with ${BROKERAGE_NAME} (${BROKERAGE_ADDRESS_LINE} · Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}).`,
     '',
-    'Compare audited 2026 new construction spec homes, multi-builder subdivisions, 9 active builders, rear-yard & fence inclusions, Crew-Cab pickup garage depths, and rate-buydown promotions across Post Falls, Rathdrum, Hayden, Coeur d’Alene, and Sandpoint ($375,556 twin homes to $1,460,000 turnkey estates).',
+    'Compare audited 2026 new construction spec homes, multi-builder subdivisions, 10 active builders, rear-yard & fence inclusions, Crew-Cab pickup garage depths, and rate-buydown promotions across Post Falls, Rathdrum, Hayden, Coeur d’Alene, and Sandpoint ($375,556 twin homes & $449,995 in-town Coeur d’Alene condos to $1,460,000 turnkey estates).',
     '',
     '## Visit #1 Model-Home Registration Rule',
     '',
@@ -364,7 +364,7 @@ function renderNewConstructionDirectoryMarkdown(): string {
   }
 
   lines.push(
-    '## Part 02 — 9 Active North Idaho Homebuilders Compared',
+    '## Part 02 — 10 Active North Idaho Homebuilders Compared',
     '',
     '| Builder | Active North Idaho Pockets | Verified 2026 Price Band | Yard, Fence & Garage Audit | Published Promo Check |',
     '| --- | --- | --- | --- | --- |',
@@ -403,9 +403,9 @@ function renderNewConstructionDirectoryMarkdown(): string {
   return frontmatter(
     {
       title:
-        'North Idaho Verified New Construction & Builder Directory (2026 Specs, 9 Builders & True Finished Cost) | Shirin Abplanalp',
+        'North Idaho Verified New Construction & Builder Directory (2026 Specs, 10 Builders & True Finished Cost) | Shirin Abplanalp',
       description:
-        'Compare 2026 new construction homes and 9 builders across Post Falls, Rathdrum, Hayden, Coeur d’Alene & Sandpoint ($375,556 twins to $1.46M specs): rear sod/fence inclusions, Crew-Cab garage fit & rate promos.',
+        'Compare 2026 new construction homes and 10 builders across Post Falls, Rathdrum, Hayden, Coeur d’Alene & Sandpoint ($375,556 twins & $449,995 CdA condos to $1.46M specs): sod/fence inclusions, garage fit & promos.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -915,6 +915,9 @@ Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootena
 - **Midtown & Garden District:** Tree-lined streets, early-to-mid-century homes, local cafes, and proximity to Kootenai Health (ACS Level II Trauma Center).
 - **Coeur d'Alene Place & Sunshine Meadows:** Sidewalk-lined master-planned neighborhoods with parks, trails, and Coeur d'Alene School District #271 schools.
 - **Riverstone, Dalton Gardens & Blackwell Hill:** Spokane River boardwalk condos/townhomes, Dalton Gardens 1–2.5 acre shop lots, panoramic Blackwell Hill views, and Lake Coeur d'Alene waterfront estates.
+- **Photographed 2026 Coeur d'Alene New Construction Spotlights (D.R. Horton):**
+  - **[D.R. Horton at Pinewood — Opal ($449,995) & Sapphire ($529,995) Plans](${BASE_URL}/new-construction-directory#dr-horton-pinewood-opal-plan-cda):** Bordering both Downtown CdA and Midtown CdA (walkable/bikeable to restaurants, coffee shops, wine bars, breweries, boutiques & Lake CdA); 3–4 bedroom, 1,529–1,587 sq ft 3-story residences with 2-car garages, quartz, central A/C, and snow/grounds/water/sewer/trash HOA coverage. *Built by D.R. Horton · Active Pinewood MLS listings (#26-10112, #26-10113 & #26-10114) courtesy of Berkshire Hathaway HomeServices Jacklin Real Estate.*
+  - **[D.R. Horton at Grand Mill — Spokane River & Centennial Trail ($639,995–$799,995)](${BASE_URL}/new-construction-directory#dr-horton-grand-mill-spokane-river-cda):** Directly on the paved bike/walking trail connecting DOMA Coffee Roasting Company and Riverstone all the way into Downtown Coeur d'Alene, with private Spokane River beach & park access flowing straight into glacier-carved Lake Coeur d'Alene (1,953–2,166 sq ft Emerald Series® Ash & Onyx plans w/ double wall ovens & 3-sided fireplace). *Built by D.R. Horton · Active Grand Mill MLS listings (#26-3695 & #26-3690) courtesy of DRH Realty Company, Inc.*
 - **On-Site Downtown Waterfront Video Walk (0:27):** [Downtown Coeur d'Alene Waterfront, Seaplane Dock & Floating Boardwalk Marina Walk](https://www.youtube.com/shorts/eKN3yRpXuYY) ([Transcript & Details](${BASE_URL}/videos#coeur-dalene-waterfront-floating-boardwalk-marina-tour)).
 
 ## Verified Directories & Coeur d'Alene Deep Dives

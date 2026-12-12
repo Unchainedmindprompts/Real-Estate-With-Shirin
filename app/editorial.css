@@ -1389,17 +1389,30 @@
 }
 .ed-filmstrip {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
   margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(164, 95, 75, 0.45) transparent;
+}
+.ed-filmstrip::-webkit-scrollbar {
+  height: 4px;
+}
+.ed-filmstrip::-webkit-scrollbar-thumb {
+  background: rgba(164, 95, 75, 0.45);
 }
 .ed-filmstrip-thumb {
   position: relative;
+  flex: 0 0 auto;
   width: 68px;
   height: 46px;
   overflow: hidden;
   border: 2px solid transparent;
   opacity: 0.68;
+  scroll-snap-align: start;
   transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
 }
 .ed-filmstrip-thumb:hover {
@@ -1409,6 +1422,46 @@
   opacity: 1;
   border-color: var(--copper);
   transform: translateY(-1px);
+}
+.ed-stage-nav-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 20, 22, 0.82);
+  color: #FAF7F2;
+  border: 1px solid rgba(250, 247, 242, 0.24);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.ed-stage-nav-btn:hover {
+  background: rgba(15, 20, 22, 0.96);
+  border-color: var(--bronze-light);
+  color: var(--bronze-light);
+}
+.ed-lookbook-mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.ed-lookbook-tile {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #151A1C;
+  border: 2px solid rgba(30, 36, 38, 0.12);
+  opacity: 0.72;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+}
+.ed-lookbook-tile:hover {
+  opacity: 0.96;
+}
+.ed-lookbook-tile[data-active='true'] {
+  opacity: 1;
+  border-color: var(--copper);
+  box-shadow: 0 6px 16px -6px rgba(15, 20, 22, 0.35);
 }
 
 /* 4 Monumental Stat Cells */

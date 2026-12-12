@@ -12,7 +12,11 @@ import {
   jsonLdGraph,
   serializeJsonLd,
 } from '@/lib/schema-ids'
-import { IDX_SEARCH_BY_AREA } from '@/lib/idx-search'
+import {
+  IDX_NEW_CONSTRUCTION_COEUR_DALENE,
+  IDX_NEW_CONSTRUCTION_CONDOS_COEUR_DALENE,
+  IDX_SEARCH_BY_AREA,
+} from '@/lib/idx-search'
 import { getVideoBySlug } from '@/lib/videos'
 import VideoPlayer from '@/components/VideoPlayer'
 import CdaInteractiveClient from '@/components/editorial/CdaInteractiveClient'
@@ -339,6 +343,151 @@ export default function CoeurDaleneAreaPage() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* On-Site Photographed Coeur d'Alene New Construction Spotlights: Pinewood & Grand Mill */}
+      <section
+        id="cda-new-construction-spotlights"
+        aria-labelledby="cda-new-builds-title"
+        style={{
+          padding: '88px 0',
+          background: 'var(--alabaster)',
+          borderBottom: '1px solid var(--hairline)',
+        }}
+      >
+        <div className="ed-container space-y-10">
+          <div className="ed-section-header" style={{ marginBottom: 0 }}>
+            <div>
+              <p className="ed-eyebrow">Photographed on Site · Coeur d’Alene New Construction</p>
+              <h2 id="cda-new-builds-title">
+                Brand-new in Coeur d’Alene: <em>Midtown border &amp; Spokane River.</em>
+              </h2>
+            </div>
+            <p style={{ maxWidth: '46ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
+              Most buyers assume new 2-car-garage construction inside Coeur d’Alene starts well above the $601K median. Tour our 35-photo on-site shoot across two distinct in-town corridors.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Pinewood Card (Downtown & Midtown CdA Border) */}
+            <article className="border border-[#1E2426]/15 bg-[#FFFFFF] overflow-hidden flex flex-col justify-between shadow-sm">
+              <div>
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#151A1C]">
+                  <Image
+                    src="/images/new-construction-directory/pinewood-unit-2/02-pinewood-opal-fluted-wood-living-espresso-quartz-kitchen.webp"
+                    alt="Fluted natural wood-slat accent wall, espresso Shaker cabinetry, and white quartz center island inside D.R. Horton Pinewood in Coeur d’Alene"
+                    fill
+                    unoptimized
+                    sizes="(max-width: 1024px) 100vw, 600px"
+                    className="object-cover"
+                  />
+                  <span
+                    style={{ backgroundColor: 'rgba(21, 26, 28, 0.86)', color: '#D6B384' }}
+                    className="absolute top-3 left-3 px-3 py-1 font-dm-sans text-[10px] font-semibold uppercase tracking-[0.16em] border border-white/15 backdrop-blur-sm"
+                  >
+                    Downtown &amp; Midtown Border · From $449,995
+                  </span>
+                </div>
+                <div className="p-6 sm:p-7 space-y-3.5">
+                  <h3 className="font-cormorant text-2xl sm:text-3xl text-[#1E2426] leading-tight">
+                    D.R. Horton at Pinewood (Opal &amp; Sapphire Plans)
+                  </h3>
+                  <p className="font-dm-sans text-sm text-[#585A56] leading-relaxed">
+                    Walkable and bikeable to both <strong>Downtown Coeur d’Alene</strong> and{' '}
+                    <strong>Midtown CdA</strong> for restaurants, coffee shops, wine bars, breweries,
+                    boutiques, and Lake CdA amenities. Compare 3-bedroom Opal specs from{' '}
+                    <strong>$449,995</strong> (1,529 sq ft) and 4-bedroom Sapphire specs w/ ground-floor
+                    home office at <strong>$529,995</strong> (1,587 sq ft) — both with attached 2-car
+                    garages, central A/C, quartz counters, and snow/lawn/water/sewer/trash HOA coverage.
+                  </p>
+                </div>
+              </div>
+              <div className="px-6 sm:px-7 pb-6 pt-3 border-t border-[#1E2426]/10 space-y-3">
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link
+                    href="/new-construction-directory#dr-horton-pinewood-opal-plan-cda"
+                    className="ed-btn-pine"
+                  >
+                    Tour $449,995 Opal (11 Photos) <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link
+                    href="/new-construction-directory#dr-horton-pinewood-sapphire-plan-cda"
+                    className="ed-link-underlined"
+                  >
+                    4-Bed Sapphire (12 Photos) <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+                <p className="font-dm-sans text-[11px] text-[#585A56] leading-snug">
+                  Built by D.R. Horton · Active Pinewood MLS listings (#26-10112, #26-10113 &amp; #26-10114) courtesy of Berkshire Hathaway HomeServices Jacklin Real Estate.
+                </p>
+              </div>
+            </article>
+
+            {/* Grand Mill Card (Spokane River & Centennial Trail) */}
+            <article className="border border-[#1E2426]/15 bg-[#FFFFFF] overflow-hidden flex flex-col justify-between shadow-sm">
+              <div>
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#151A1C]">
+                  <Image
+                    src="/images/new-construction-directory/grand-mill-spokane-river/04-grand-mill-natural-oak-gourmet-kitchen-double-ovens-island.webp"
+                    alt="Warm natural-oak gourmet kitchen with double wall ovens and oversized white quartz island at D.R. Horton Grand Mill along the Spokane River in Coeur d’Alene"
+                    fill
+                    unoptimized
+                    sizes="(max-width: 1024px) 100vw, 600px"
+                    className="object-cover"
+                  />
+                  <span
+                    style={{ backgroundColor: 'rgba(21, 26, 28, 0.86)', color: '#D6B384' }}
+                    className="absolute top-3 left-3 px-3 py-1 font-dm-sans text-[10px] font-semibold uppercase tracking-[0.16em] border border-white/15 backdrop-blur-sm"
+                  >
+                    Spokane River &amp; Trail · $639,995 – $799,995
+                  </span>
+                </div>
+                <div className="p-6 sm:p-7 space-y-3.5">
+                  <h3 className="font-cormorant text-2xl sm:text-3xl text-[#1E2426] leading-tight">
+                    D.R. Horton at Grand Mill (Emerald Series®)
+                  </h3>
+                  <p className="font-dm-sans text-sm text-[#585A56] leading-relaxed">
+                    Set directly on the paved trail connecting River Mill and Riverstone all the way
+                    into Downtown Coeur d’Alene — Shirin and Mark have biked this exact stretch many
+                    times from <strong>DOMA Coffee Roasting Company</strong> straight into Downtown
+                    CdA. Includes private neighborhood <strong>Spokane River</strong> sandy beach &amp;
+                    park access for paddleboarding, canoeing, picnicking, and jet skiing right into
+                    thousands-of-years-old, glacier-carved <strong>Lake Coeur d’Alene</strong>.
+                  </p>
+                </div>
+              </div>
+              <div className="px-6 sm:px-7 pb-6 pt-3 border-t border-[#1E2426]/10 space-y-3">
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link
+                    href="/new-construction-directory#dr-horton-grand-mill-spokane-river-cda"
+                    className="ed-btn-pine"
+                  >
+                    Tour Grand Mill (12 Photos) <span aria-hidden="true">→</span>
+                  </Link>
+                  <a
+                    href={IDX_NEW_CONSTRUCTION_CONDOS_COEUR_DALENE}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ed-link-underlined"
+                  >
+                    24 Live CdA 2025+ Condos <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href={IDX_NEW_CONSTRUCTION_COEUR_DALENE}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ed-link-underlined"
+                  >
+                    All 57 CdA 2025+ Builds <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <p className="font-dm-sans text-[11px] text-[#585A56] leading-snug">
+                  Built by D.R. Horton · Active Grand Mill MLS listings (#26-3695 &amp; #26-3690) courtesy of DRH Realty Company, Inc.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>

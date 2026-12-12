@@ -48,8 +48,15 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
   const [activePhotoIdx, setActivePhotoIdx] = useState(0)
   const photos = entry.photos ?? []
   const currentPhoto = photos[activePhotoIdx] ?? photos[0]
+  const isPortraitPhoto = Boolean(currentPhoto && currentPhoto.height > currentPhoto.width)
+  const showLookbookMosaic = Boolean(currentPhoto && !entry.video && photos.length >= 6)
   const isSold = entry.listingStatus === 'sold'
   const isPending = entry.listingStatus === 'pending'
+
+  const stepPhoto = (delta: number) => {
+    if (photos.length <= 1) return
+    setActivePhotoIdx((curr) => ((curr + delta) % photos.length + photos.length) % photos.length)
+  }
 
   const statTiles = [
     { label: 'Plan & Size', stat: entry.floorplanLotStat },
@@ -89,13 +96,17 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
         </div>
       </div>
 
-      {/* 2. Optional Widescreen Photo Filmstrip + 60fps Video Tour Stage */}
+      {/* 2. Optional Widescreen Photo Filmstrip / Architectural Lookbook + 60fps Video Tour Stage */}
       {(currentPhoto || entry.video) && (
         <div className="ed-showroom-stage">
           <div
             className={`grid grid-cols-1 ${
-              currentPhoto && entry.video ? 'lg:grid-cols-2' : ''
-            } gap-7`}
+              currentPhoto && entry.video
+                ? 'lg:grid-cols-2'
+                : showLookbookMosaic
+                  ? 'lg:grid-cols-[1.52fr_1fr]'
+                  : ''
+            } gap-7 items-start`}
           >
             {currentPhoto && (
               <div className="flex flex-col">
@@ -105,17 +116,41 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
                     alt={currentPhoto.alt}
                     fill
                     unoptimized
-                    sizes="(max-width: 1024px) 100vw, 560px"
-                    className="object-cover"
+                    sizes={
+                      currentPhoto && (entry.video || showLookbookMosaic)
+                        ? '(max-width: 1024px) 100vw, 760px'
+                        : '(max-width: 1024px) 100vw, 1180px'
+                    }
+                    className={isPortraitPhoto ? 'object-contain' : 'object-cover'}
                   />
                   {photos.length > 1 && (
-                    <span
-                      style={{ backgroundColor: 'rgba(21, 26, 28, 0.84)', color: '#FAF7F2' }}
-                      className="absolute bottom-3 right-3 px-2.5 py-1 font-dm-sans text-[10px] font-semibold tracking-[0.16em] uppercase backdrop-blur-sm border border-white/15"
-                    >
-                      {String(activePhotoIdx + 1).padStart(2, '0')} /{' '}
-                      {String(photos.length).padStart(2, '0')}
-                    </span>
+                    <>
+                      <div className="absolute inset-y-0 left-3 right-3 flex items-center justify-between pointer-events-none">
+                        <button
+                          type="button"
+                          onClick={() => stepPhoto(-1)}
+                          aria-label={`Previous photo of ${entry.title}`}
+                          className="ed-stage-nav-btn pointer-events-auto cursor-pointer"
+                        >
+                          ←
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => stepPhoto(1)}
+                          aria-label={`Next photo of ${entry.title}`}
+                          className="ed-stage-nav-btn pointer-events-auto cursor-pointer"
+                        >
+                          →
+                        </button>
+                      </div>
+                      <span
+                        style={{ backgroundColor: 'rgba(21, 26, 28, 0.86)', color: '#FAF7F2' }}
+                        className="absolute bottom-3 right-3 px-2.5 py-1 font-dm-sans text-[10px] font-semibold tracking-[0.16em] uppercase backdrop-blur-sm border border-white/15"
+                      >
+                        {String(activePhotoIdx + 1).padStart(2, '0')} /{' '}
+                        {String(photos.length).padStart(2, '0')}
+                      </span>
+                    </>
                   )}
                 </div>
 
@@ -125,7 +160,7 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
 
                 {photos.length > 1 && (
                   <div
-                    className="ed-filmstrip"
+                    className={`ed-filmstrip ${showLookbookMosaic ? 'lg:hidden' : ''}`}
                     role="group"
                     aria-label={`Photos for ${entry.title}`}
                   >
@@ -154,6 +189,59 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
                     })}
                   </div>
                 )}
+              </div>
+            )}
+
+            {showLookbookMosaic && (
+              <div className="hidden lg:flex flex-col justify-between gap-3">
+                <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#1E2426]/12">
+                  <span className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#98523E]">
+                    On-Site Nikon Z 8 Photo Tour ({photos.length} Frames)
+                  </span>
+                  <span className="font-dm-sans text-[11px] text-[#585A56]">
+                    Select any room
+                  </span>
+                </div>
+                <div
+                  className="ed-lookbook-mosaic"
+                  role="group"
+                  aria-label={`Architectural gallery for ${entry.title}`}
+                >
+                  {photos.map((p, idx) => {
+                    const active = idx === activePhotoIdx
+                    return (
+                      <button
+                        key={p.src}
+                        type="button"
+                        onClick={() => setActivePhotoIdx(idx)}
+                        aria-pressed={active}
+                        data-active={active ? 'true' : 'false'}
+                        className="ed-lookbook-tile cursor-pointer"
+                        aria-label={`Show photo ${idx + 1}: ${p.caption}`}
+                      >
+                        <Image
+                          src={p.src}
+                          alt=""
+                          fill
+                          unoptimized
+                          sizes="150px"
+                          className="object-cover"
+                        />
+                        <span
+                          style={{
+                            backgroundColor: active
+                              ? 'rgba(164, 95, 75, 0.92)'
+                              : 'rgba(15, 20, 22, 0.72)',
+                            color: '#FAF7F2',
+                          }}
+                          className="absolute top-1.5 left-1.5 px-1.5 py-0.5 font-dm-sans text-[9px] font-bold tracking-[0.08em]"
+                        >
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
             )}
 
@@ -406,7 +494,7 @@ export default function NewConstructionDirectoryClient({
             </p>
             <p className="font-dm-sans text-sm text-[#585A56] max-w-lg mx-auto">
               Use the {selectedCity !== 'all' ? selectedCity : 'town'} live MLS feed below, or reset
-              filters to browse all 8 featured options.
+              filters to browse all {entries.length} featured options.
             </p>
             <button type="button" onClick={resetFilters} className="ed-btn-pine cursor-pointer">
               Show All Featured Options
@@ -471,7 +559,7 @@ export default function NewConstructionDirectoryClient({
 
             <div className="ed-monumental-stat">
               <p className="ed-monumental-value">
-                9 <span>Builders</span>
+                {builderMatrix.length} <span>Builders</span>
               </p>
               <span className="ed-monumental-bar" aria-hidden="true" />
               <p className="ed-monumental-label">Sod · Fence · Garage Audits</p>
@@ -500,7 +588,7 @@ export default function NewConstructionDirectoryClient({
           <div>
             <p className="ed-eyebrow">Builder-by-Builder Dossier</p>
             <h2 id="builder-matrix-heading">
-              Nine North Idaho builders, <em>compared side by side.</em>
+              {builderMatrix.length} North Idaho builders, <em>compared side by side.</em>
             </h2>
           </div>
           <p style={{ maxWidth: '42ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>

@@ -13,14 +13,14 @@ import {
 import { AGENT_NODE, BUSINESS_BASE_NODE } from '../lib/schema-ids.ts'
 import { renderMarkdownForPath } from '../lib/markdown.ts'
 
-test('NEW_CONSTRUCTION_ENTRIES (8 options), NORTH_IDAHO_BUILDER_MATRIX (9 builders), and NEW_BUILD_TOWN_CHEAT_SHEETS (5 towns) enforce structure and MLS courtesy rules', () => {
-  assert.equal(NEW_CONSTRUCTION_ENTRIES.length, 8)
-  assert.equal(NORTH_IDAHO_BUILDER_MATRIX.length, 9)
+test('NEW_CONSTRUCTION_ENTRIES (11 options), NORTH_IDAHO_BUILDER_MATRIX (10 builders), and NEW_BUILD_TOWN_CHEAT_SHEETS (5 towns) enforce structure and MLS courtesy rules', () => {
+  assert.equal(NEW_CONSTRUCTION_ENTRIES.length, 11)
+  assert.equal(NORTH_IDAHO_BUILDER_MATRIX.length, 10)
   assert.equal(NEW_BUILD_TOWN_CHEAT_SHEETS.length, 5)
   assert.equal(NEW_BUILD_CITIES.length, 5)
   assert.equal(NEW_BUILD_FILTER_OPTIONS.length, 5)
   assert.equal(NEW_CONSTRUCTION_FAQS.length, 7)
-  assert.ok(NEW_CONSTRUCTION_SOURCES.length >= 10)
+  assert.ok(NEW_CONSTRUCTION_SOURCES.length >= 13)
 
   const seenIds = new Set()
 
@@ -49,6 +49,23 @@ test('NEW_CONSTRUCTION_ENTRIES (8 options), NORTH_IDAHO_BUILDER_MATRIX (9 builde
       )
     }
   }
+
+  const drHortonIds = [
+    'dr-horton-grand-mill-spokane-river-cda',
+    'dr-horton-pinewood-sapphire-plan-cda',
+    'dr-horton-pinewood-opal-plan-cda',
+  ]
+  for (const id of drHortonIds) {
+    const found = NEW_CONSTRUCTION_ENTRIES.find((e) => e.id === id)
+    assert.ok(found, `expected D.R. Horton entry ${id}`)
+    assert.equal(found.city, "Coeur d'Alene")
+    assert.ok((found.photos ?? []).length >= 10, `${id} must include at least 10 curated Nikon Z 8 photos`)
+    assert.ok(found.courtesyAttribution?.includes('D.R. Horton'), `${id} must include D.R. Horton attribution`)
+  }
+  assert.ok(
+    NORTH_IDAHO_BUILDER_MATRIX.some((b) => b.id === 'builder-dr-horton'),
+    'NORTH_IDAHO_BUILDER_MATRIX must include D.R. Horton',
+  )
 
   for (const builder of NORTH_IDAHO_BUILDER_MATRIX) {
     assert.equal(seenIds.has(builder.id), false, `duplicate builder id ${builder.id}`)
@@ -128,9 +145,12 @@ test('/new-construction-directory and /new-construction-directory.md return rich
     )
     assert.doesNotMatch(res.body, /noindex/i)
     assert.match(res.body, /11530 N\. Woolridge Way/)
+    assert.match(res.body, /D\.R\. Horton at Grand Mill/)
+    assert.match(res.body, /D\.R\. Horton at Pinewood/)
+    assert.match(res.body, /DOMA Coffee Roasting Company/)
     assert.match(res.body, /Crown Reserve/)
     assert.match(res.body, /Honeysuckle Glade/)
-    assert.match(res.body, /## Part 02 — 9 Active North Idaho Homebuilders Compared/)
+    assert.match(res.body, /## Part 02 — 10 Active North Idaho Homebuilders Compared/)
     assert.match(res.body, /## Part 03 — 5-Town New Construction Cheat-Sheets/)
     assert.match(res.body, /## Primary Sources & Statutory Citations/)
   }
