@@ -448,7 +448,7 @@ export default function CoeurDaleneAreaPage() {
                   </Link>
                 </div>
                 <p className="font-dm-sans text-[11px] text-[#585A56] leading-snug">
-                  Built by D.R. Horton · Active Pinewood MLS listings (#26-10112, #26-10113 &amp; #26-10114) courtesy of Berkshire Hathaway HomeServices Jacklin Real Estate.
+                  Built by D.R. Horton · Active Pinewood MLS listings (#26-10112, #26-10113 &amp; #26-10114) courtesy of Felix Oleynik &amp; Dan Carpenter, Berkshire Hathaway HomeServices Jacklin Real Estate.
                 </p>
               </div>
             </article>
@@ -512,7 +512,7 @@ export default function CoeurDaleneAreaPage() {
                   </a>
                 </div>
                 <p className="font-dm-sans text-[11px] text-[#585A56] leading-snug">
-                  Built by D.R. Horton · Active Grand Mill MLS listings (#26-3695 &amp; #26-3690) courtesy of DRH Realty Company, Inc.
+                  Built by D.R. Horton · Active Grand Mill MLS listings (#26-3695 &amp; #26-3690) courtesy of Lilia Sandberg, DRH Realty Company, Inc.
                 </p>
               </div>
             </article>

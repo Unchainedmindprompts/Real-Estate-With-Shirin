@@ -545,9 +545,10 @@ export default function NewConstructionDirectoryPage() {
                 Building Group, courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker
                 Schneidmiller Realty; D.R. Horton at Grand Mill (3232 N. Grandmill Ln #103, MLS
                 #26-3695 &amp; 3276 N. Grandmill Ln #101, MLS #26-3690) built by D.R. Horton,
-                courtesy of DRH Realty Company, Inc.; D.R. Horton at Pinewood (1117, 1123 &amp; 1129
-                W. Pinewood Loop, MLS #26-10112, #26-10114 &amp; #26-10113) built by D.R. Horton,
-                courtesy of Berkshire Hathaway HomeServices Jacklin Real Estate; 8517 Avalanche Ln
+                courtesy of Lilia Sandberg, DRH Realty Company, Inc.; D.R. Horton at Pinewood (1117,
+                1123 &amp; 1129 W. Pinewood Loop, MLS #26-10112, #26-10114 &amp; #26-10113) built by
+                D.R. Horton, courtesy of Felix Oleynik &amp; Dan Carpenter, Berkshire Hathaway
+                HomeServices Jacklin Real Estate; 8517 Avalanche Ln
                 (MLS #26-5886) courtesy of Nicole Tripp, Windermere/Coeur d’Alene Realty Inc.; 8429
                 Snowflake Ln (MLS #26-9250) courtesy of Chad Salsbury, Windermere/Hayden, LLC; and
                 11059 &amp; 11033 N. Armonia Way (MLS #26-9005 &amp; #26-11002) built by West Cliff

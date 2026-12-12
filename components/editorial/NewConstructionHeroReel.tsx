@@ -67,7 +67,7 @@ export const NEW_BUILD_HERO_SLIDES: readonly NewBuildHeroSlide[] = [
     priceAndMls: '$639,995 – $799,995 · MLS #26-3695 & #26-3690',
     targetAnchor: '#dr-horton-grand-mill-spokane-river-cda',
     courtesy:
-      'Built by D.R. Horton · Active Grand Mill listings courtesy of DRH Realty Company, Inc.',
+      'Built by D.R. Horton · Active Grand Mill listings courtesy of Lilia Sandberg, DRH Realty Company, Inc.',
     objectPosition: '50% 50%',
     fromTransform: 'translate3d(1.4%, 0.6%, 0) scale(1.04)',
     toTransform: 'translate3d(-1.4%, -0.8%, 0) scale(1.15)',

@@ -321,7 +321,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
       },
     ],
     courtesyAttribution:
-      'Built by D.R. Horton · Active Grand Mill MLS listings (including 3232 N. Grandmill Ln #103, MLS #26-3695 & 3276 N. Grandmill Ln #101, MLS #26-3690) courtesy of DRH Realty Company, Inc.',
+      'Built by D.R. Horton · Active Grand Mill MLS listings (including 3232 N. Grandmill Ln #103, MLS #26-3695 & 3276 N. Grandmill Ln #101, MLS #26-3690) courtesy of Lilia Sandberg, DRH Realty Company, Inc.',
     photos: [
       {
         src: '/images/new-construction-directory/grand-mill-spokane-river/01-grand-mill-emerald-series-three-story-exterior-architecture.webp',
@@ -469,7 +469,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
       },
     ],
     courtesyAttribution:
-      'Built by D.R. Horton · Active Pinewood MLS listings (including 1129 W. Pinewood Loop, MLS #26-10113) courtesy of Berkshire Hathaway HomeServices Jacklin Real Estate.',
+      'Built by D.R. Horton · Active Pinewood MLS listings (including 1129 W. Pinewood Loop, MLS #26-10113) courtesy of Felix Oleynik & Dan Carpenter, Berkshire Hathaway HomeServices Jacklin Real Estate.',
     photos: [
       {
         src: '/images/new-construction-directory/pinewood-unit-1/01-pinewood-sapphire-exterior-board-and-batten-2car-garages.webp',
@@ -617,7 +617,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
       },
     ],
     courtesyAttribution:
-      'Built by D.R. Horton · Active Pinewood MLS listings (including 1117 & 1123 W. Pinewood Loop, MLS #26-10112 & #26-10114) courtesy of Berkshire Hathaway HomeServices Jacklin Real Estate.',
+      'Built by D.R. Horton · Active Pinewood MLS listings (including 1117 & 1123 W. Pinewood Loop, MLS #26-10112 & #26-10114) courtesy of Felix Oleynik & Dan Carpenter, Berkshire Hathaway HomeServices Jacklin Real Estate.',
     photos: [
       {
         src: '/images/new-construction-directory/pinewood-unit-2/01-pinewood-opal-exterior-architecture-welcome-monument.webp',
@@ -1382,12 +1382,12 @@ export const NEW_CONSTRUCTION_FAQS: readonly { q: string; a: string }[] = [
 export const NEW_CONSTRUCTION_SOURCES: readonly { label: string; url: string }[] = [
   {
     label:
-      'On-site photography & floor-plan audit of D.R. Horton at Pinewood, W. Pinewood Loop / 1740 N. Pinewood Ct, Coeur d’Alene, ID 83814 (Opal 1,529 sq ft & Sapphire 1,587 sq ft plans from $449,995–$574,995; MLS #26-10112, #26-10113 & #26-10114 listing courtesy of BHHS Jacklin Real Estate; photographed Dec 11, 2026)',
+      'On-site photography & floor-plan audit of D.R. Horton at Pinewood, W. Pinewood Loop / 1740 N. Pinewood Ct, Coeur d’Alene, ID 83814 (Opal 1,529 sq ft & Sapphire 1,587 sq ft plans from $449,995–$574,995; MLS #26-10112, #26-10113 & #26-10114 listing courtesy of Felix Oleynik & Dan Carpenter, BHHS Jacklin Real Estate; photographed Dec 11, 2026)',
     url: 'https://www.drhorton.com/idaho/northern-idaho/coeur-dalene/pinewood',
   },
   {
     label:
-      'On-site photography, riverfront beach & Centennial Trail audit of D.R. Horton at Grand Mill, 3232–3276 N. Grandmill Ln, Coeur d’Alene, ID 83814 (Emerald Series® Ash 1,953 sq ft & Onyx 2,166 sq ft plans from $639,995–$799,995; MLS #26-3695 & #26-3690 listing courtesy of DRH Realty Company, Inc.; photographed Dec 11, 2026)',
+      'On-site photography, riverfront beach & Centennial Trail audit of D.R. Horton at Grand Mill, 3232–3276 N. Grandmill Ln, Coeur d’Alene, ID 83814 (Emerald Series® Ash 1,953 sq ft & Onyx 2,166 sq ft plans from $639,995–$799,995; MLS #26-3695 & #26-3690 listing courtesy of Lilia Sandberg, DRH Realty Company, Inc.; photographed Dec 11, 2026)',
     url: 'https://www.drhorton.com/idaho/northern-idaho/coeur-dalene/grand-mill',
   },
   {

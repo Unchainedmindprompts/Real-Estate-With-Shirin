@@ -62,6 +62,22 @@ test('NEW_CONSTRUCTION_ENTRIES (11 options), NORTH_IDAHO_BUILDER_MATRIX (10 buil
     assert.ok((found.photos ?? []).length >= 10, `${id} must include at least 10 curated Nikon Z 8 photos`)
     assert.ok(found.courtesyAttribution?.includes('D.R. Horton'), `${id} must include D.R. Horton attribution`)
   }
+  assert.match(
+    NEW_CONSTRUCTION_ENTRIES.find((e) => e.id === 'dr-horton-grand-mill-spokane-river-cda')
+      ?.courtesyAttribution ?? '',
+    /Lilia Sandberg, DRH Realty Company, Inc\./,
+    'Grand Mill must credit listing agent Lilia Sandberg, DRH Realty Company, Inc.',
+  )
+  for (const pinewoodId of [
+    'dr-horton-pinewood-sapphire-plan-cda',
+    'dr-horton-pinewood-opal-plan-cda',
+  ]) {
+    assert.match(
+      NEW_CONSTRUCTION_ENTRIES.find((e) => e.id === pinewoodId)?.courtesyAttribution ?? '',
+      /Felix Oleynik & Dan Carpenter, Berkshire Hathaway HomeServices Jacklin Real Estate/,
+      `${pinewoodId} must credit listing agents Felix Oleynik & Dan Carpenter, BHHS Jacklin Real Estate`,
+    )
+  }
   assert.ok(
     NORTH_IDAHO_BUILDER_MATRIX.some((b) => b.id === 'builder-dr-horton'),
     'NORTH_IDAHO_BUILDER_MATRIX must include D.R. Horton',
