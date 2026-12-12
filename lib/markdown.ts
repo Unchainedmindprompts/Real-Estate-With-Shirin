@@ -772,6 +772,7 @@ ${AGENT_NAME} is a licensed Idaho REALTOR® (${LICENSE_LABEL}) and ${AGENT_DESIG
 
 - **Honest town & parcel vetting:** Explaining winter plowing, Rathdrum Prairie vs. Sandpoint snow bands, HOA/CC&R rules, well/septic records, and commute realities before you write an offer.
 - **No-pressure communication:** Direct phone and email access (${PHONE_DISPLAY} · ${EMAIL}) with zero automated drip-spam or call-center handoffs.
+- **Community & Four-Season Roots (@ThisIsNorthIdaho):** [Hot Cocoa, Reindeer, Santa and Unexpected Snow — BHHS Jacklin Real Estate Winter Gathering in North Idaho (0:34)](https://www.youtube.com/watch?v=CNYX75uTbyA) ([Transcript & Video Catalog](${BASE_URL}/videos#bhhs-jacklin-north-idaho-winter-community-holiday-gathering)).
 
 Next step: [Start a conversation with Shirin](${BASE_URL}/contact) or explore [Relocating to North Idaho](${BASE_URL}/relocating-to-north-idaho).`,
   },

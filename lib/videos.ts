@@ -159,6 +159,26 @@ export const videos: Video[] = [
       '[00:25–00:27] Close-up of The Boardwalk Marina bronze landmark plaque welcoming visitors to the 3,300-foot Floating Boardwalk and 362-slip Lake Coeur d’Alene marina.',
     ].join('\n\n'),
   },
+  {
+    slug: 'bhhs-jacklin-north-idaho-winter-community-holiday-gathering',
+    title: 'Hot Cocoa, Reindeer, Santa and Unexpected Snow | Holiday Fun in North Idaho',
+    description:
+      'Take a 34-second glimpse into four-season community life in North Idaho at Berkshire Hathaway HomeServices Jacklin Real Estate’s outdoor winter holiday gathering in Coeur d’Alene — featuring live reindeer, hot cocoa beneath the BHHS Jacklin Real Estate canopy, and fresh December snowfall.',
+    contentUrl: 'https://www.youtube.com/watch?v=CNYX75uTbyA',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/CNYX75uTbyA?rel=0',
+    thumbnail: '/images/north-idaho-snowfall-ranking.webp',
+    publishedAt: '2026-12-12T12:46:04-08:00',
+    duration: 'PT34S',
+    guideHref: '/articles/when-to-move-coeur-dalene-month-by-month-buyer-guide',
+    guideLabel: 'Read Month-by-Month Coeur d’Alene Four-Season Guide',
+    courtesyNote:
+      'Hosted by Berkshire Hathaway HomeServices Jacklin Real Estate · Filmed on site in Coeur d’Alene, Idaho (@ThisIsNorthIdaho).',
+    transcript: [
+      '[00:00–00:10] Fresh evening December snowfall arriving right on cue over Berkshire Hathaway HomeServices Jacklin Real Estate’s outdoor community holiday gathering in Coeur d’Alene, Idaho, framed by evergreens and winter lights.',
+      '[00:10–00:22] Live reindeer in jingle-bell harnesses and a winter petting enclosure greeting neighbors and guests out in the falling North Idaho snow.',
+      '[00:22–00:34] Neighbors warming up at the outdoor hot cocoa station beneath the Berkshire Hathaway HomeServices Jacklin Real Estate canopy tent as snow falls across the plaza.',
+    ].join('\n\n'),
+  },
 ]
 
 export function getVideoBySlug(slug: string): Video | undefined {

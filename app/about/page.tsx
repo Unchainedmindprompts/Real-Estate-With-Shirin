@@ -1,8 +1,21 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import VideoPlayer from '@/components/VideoPlayer'
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { heroMetadata, riverfrontCard } from '@/lib/hero-share'
-import { BASE_URL, WEBSITE_ID, AGENT_AUTHOR_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import { getVideoBySlug } from '@/lib/videos'
+import {
+  BASE_URL,
+  WEBSITE_ID,
+  AGENT_AUTHOR_STUB,
+  BRAND_PUBLISHER_STUB,
+  jsonLdGraph,
+  serializeJsonLd,
+} from '@/lib/schema-ids'
+
+const winterCommunityVideo = getVideoBySlug(
+  'bhhs-jacklin-north-idaho-winter-community-holiday-gathering',
+)!
 
 export const metadata = heroMetadata(
   '/about',
@@ -19,7 +32,27 @@ const jsonLdProfile = {
   name: 'About Shirin Abplanalp | North Idaho REALTOR®',
   isPartOf: { '@id': WEBSITE_ID },
   mainEntity: AGENT_AUTHOR_STUB,
+  hasPart: [{ '@id': `${BASE_URL}/about#video-bhhs-jacklin-winter-community` }],
   breadcrumb: { '@id': `${BASE_URL}/about#breadcrumb` },
+  inLanguage: 'en-US',
+}
+
+const jsonLdWinterCommunityVideo = {
+  '@type': 'VideoObject',
+  '@id': `${BASE_URL}/about#video-bhhs-jacklin-winter-community`,
+  name: winterCommunityVideo.title,
+  description: winterCommunityVideo.description,
+  thumbnailUrl: `${BASE_URL}${winterCommunityVideo.thumbnail}`,
+  uploadDate: winterCommunityVideo.publishedAt,
+  duration: winterCommunityVideo.duration,
+  contentUrl: winterCommunityVideo.contentUrl,
+  embedUrl: winterCommunityVideo.embedUrl,
+  url: `${BASE_URL}/about#community-roots`,
+  transcript: winterCommunityVideo.transcript,
+  isPartOf: { '@id': `${BASE_URL}/about#webpage` },
+  creator: AGENT_AUTHOR_STUB,
+  author: AGENT_AUTHOR_STUB,
+  publisher: BRAND_PUBLISHER_STUB,
   inLanguage: 'en-US',
 }
 
@@ -38,7 +71,11 @@ export default function AboutPage() {
     <div className="ed-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([jsonLdProfile, jsonLdBreadcrumb])) }}
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            jsonLdGraph([jsonLdProfile, jsonLdBreadcrumb, jsonLdWinterCommunityVideo]),
+          ),
+        }}
       />
 
       {/* Deep Forest-Green Hero with Shirin's Emerald-Blouse Editorial Portrait */}
@@ -206,6 +243,87 @@ export default function AboutPage() {
               sourcePath="/about"
               defaultArea="Open Across North Idaho"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* Community & Four-Season Roots Video Spotlight */}
+      <section
+        id="community-roots"
+        aria-labelledby="community-roots-title"
+        style={{
+          padding: '88px 0',
+          background: 'var(--alabaster)',
+          borderBottom: '1px solid var(--hairline)',
+        }}
+      >
+        <div className="ed-container">
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+              gap: '44px',
+              alignItems: 'center',
+            }}
+          >
+            <div>
+              <VideoPlayer
+                embedUrl={winterCommunityVideo.embedUrl}
+                thumbnail={winterCommunityVideo.thumbnail}
+                title={winterCommunityVideo.title}
+              />
+            </div>
+
+            <div style={{ maxWidth: '600px' }}>
+              <p className="ed-eyebrow">Community &amp; Four-Season Life · @ThisIsNorthIdaho</p>
+              <h2
+                id="community-roots-title"
+                style={{
+                  fontSize: 'clamp(30px, 3.3vw, 44px)',
+                  lineHeight: 1.1,
+                  marginTop: '12px',
+                  color: 'var(--pine)',
+                }}
+              >
+                Rooted in the community — in <em>every season.</em>
+              </h2>
+              <p
+                style={{
+                  marginTop: '16px',
+                  fontSize: '15.5px',
+                  lineHeight: 1.78,
+                  color: 'var(--ink-muted)',
+                }}
+              >
+                Life and real estate in North Idaho don’t pause when the snow starts falling. From
+                Berkshire Hathaway HomeServices Jacklin Real Estate’s outdoor winter holiday
+                gathering — complete with hot cocoa, live reindeer, and December snowfall arriving
+                right on cue — to summer evenings along Lake Coeur d’Alene, Shirin and her brokerage
+                are part of the year-round fabric of the communities they serve.
+              </p>
+              <div
+                style={{
+                  marginTop: '24px',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '22px',
+                  alignItems: 'center',
+                }}
+              >
+                <Link
+                  className="ed-link-underlined"
+                  href="/articles/when-to-move-coeur-dalene-month-by-month-buyer-guide"
+                >
+                  When to Move to Coeur d’Alene (Four-Season Guide) <span aria-hidden="true">→</span>
+                </Link>
+                <Link
+                  className="ed-link-underlined"
+                  href={`/videos#${winterCommunityVideo.slug}`}
+                >
+                  All North Idaho Video Walkthroughs <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
