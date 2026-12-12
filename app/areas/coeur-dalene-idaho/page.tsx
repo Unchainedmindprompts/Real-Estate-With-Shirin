@@ -58,6 +58,30 @@ const jsonLdWebPage = {
   about: [{ '@id': BUSINESS_ID }, placeStub('coeurDalene')],
   mainEntity: { '@id': `${PAGE_URL}#service` },
   hasPart: [{ '@id': `${PAGE_URL}#video-cda-waterfront-boardwalk` }],
+  mentions: [
+    placeStub('coeurDalene'),
+    placeStub('kootenai'),
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'D.R. Horton',
+      url: 'https://www.drhorton.com/idaho/northern-idaho',
+    },
+    {
+      '@type': 'BodyOfWater',
+      name: "Lake Coeur d'Alene",
+      sameAs: "https://en.wikipedia.org/wiki/Lake_Coeur_d%27Alene",
+    },
+    {
+      '@type': 'BodyOfWater',
+      name: 'Spokane River',
+      sameAs: 'https://en.wikipedia.org/wiki/Spokane_River',
+    },
+    {
+      '@type': 'CafeOrCoffeeShop',
+      name: 'DOMA Coffee Roasting Company',
+      url: 'https://www.domacoffee.com/',
+    },
+  ],
   breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
   inLanguage: 'en-US',
 }
@@ -112,14 +136,14 @@ const NEIGHBORHOODS = [
     tag: 'Arts-Forward · Value',
     img: '/images/rivaura-cda-tasting-room-4k.webp',
     alt: 'Local tasting rooms and neighborhood character in Midtown CdA',
-    d: 'More affordable, eclectic, and arts-forward. Attracts younger buyers and anyone who wants proximity to downtown and local restaurants without the downtown price premium.',
+    d: 'More approachable pricing, eclectic character, and arts-forward energy — popular with buyers who want walkable proximity to downtown, coffee shops, and local restaurants without the downtown price premium.',
   },
   {
-    n: 'Riverstone',
-    tag: 'Spokane River · Newer',
+    n: 'Riverstone & Mill River',
+    tag: 'Spokane River · Trail & Newer Builds',
     img: '/images/field-guide/townhome-walk.webp',
     alt: 'Walkable newer residences in Riverstone along the Spokane River',
-    d: 'Master-planned along the Spokane River. Popular with young professionals and families who want newer construction, walkable amenities, trails, and less exterior maintenance.',
+    d: 'Master-planned along the Spokane River and Centennial Trail — connecting Riverstone dining, neighborhood river beaches, and DOMA Coffee straight into Downtown CdA with low-maintenance new construction.',
   },
   {
     n: 'Dalton Gardens',
@@ -147,8 +171,12 @@ const FAQS = [
     a: 'For buyers who want a walkable lake town with a real downtown, it is genuinely hard to beat in the Inland Northwest. Sherman Avenue, the waterfront, dining, and Tubbs Hill are all reachable on foot from the right neighborhoods, and Spokane International Airport is 35–45 minutes west. The honest tradeoffs: you pay roughly $80,000–$100,000 more than Post Falls for comparable size, summer brings tourist traffic downtown, and buyers wanting acreage or maximum square footage per dollar often prefer Hayden, Rathdrum, or Post Falls.',
   },
   {
+    q: 'Where can you buy new construction condos or townhomes in Coeur d’Alene (including under $500K or on the Spokane River)?',
+    a: 'Two D.R. Horton communities deliver brand-new 2-car-garage living inside Coeur d’Alene city limits: Pinewood sits right on the Downtown and Midtown CdA border (walkable and bikeable to restaurants, coffee shops, wine bars, breweries, and Lake CdA) with 3-bedroom Opal plans starting at $449,995 and 4-bedroom Sapphire plans at $529,995 — ~$71K to $151K below Coeur d’Alene’s $601K median. Along the Spokane River corridor, Grand Mill ($639,995–$799,995 Emerald Series®) sits directly on the paved bike trail connecting DOMA Coffee Roasting Company and Riverstone straight into Downtown CdA, complete with neighborhood Spokane River beach access flowing directly into glacier-carved Lake Coeur d’Alene.',
+  },
+  {
     q: 'How does Coeur d’Alene compare to Post Falls for home buyers?',
-    a: 'Coeur d’Alene carries a higher median price than Post Falls — roughly $601,000 versus $521,000 — in exchange for lake proximity, a walkable downtown, and Sherman Avenue. CdA also has 2.6 months of housing supply compared to Post Falls’s 1.4 months, which means slightly more choice and negotiating leverage. For newer construction and value per square foot, Post Falls sits just 10 minutes west on I-90.',
+    a: 'Coeur d’Alene carries a higher overall median price than Post Falls — roughly $601,000 versus $521,000 — in exchange for Lake Coeur d’Alene proximity, Sherman Avenue, and walkable Midtown/Riverstone corridors (though brand-new 2-car-garage condos at Pinewood in CdA start at $449,995). CdA also has 2.6 months of housing supply compared to Post Falls’s 1.4 months. Buyers wanting detached single-family new construction or 3-car/RV-bay yards find wider subdivision choice 10 minutes west on I-90 in Post Falls.',
   },
   {
     q: 'How does Coeur d’Alene compare to Hayden?',

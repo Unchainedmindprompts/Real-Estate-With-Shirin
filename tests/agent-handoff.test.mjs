@@ -102,12 +102,47 @@ test('searchVerifiedNorthIdahoDirectories and compareNorthIdahoCities return det
     needsSingleLevel: true,
   })
   assert.ok(pfSingle.verifiedNewConstruction.length >= 1)
-  assert.ok(pfSingle.buildersAuditedCount >= 7)
+  assert.equal(pfSingle.buildersAuditedCount, 10)
+
+  const cdaNewBuilds = searchVerifiedNorthIdahoDirectories({
+    city: "Coeur d'Alene",
+    focus: 'new-construction',
+  })
+  assert.equal(cdaNewBuilds.verifiedNewConstruction.length, 3)
+  assert.deepEqual(
+    cdaNewBuilds.verifiedNewConstruction.map((e) => e.id),
+    [
+      'dr-horton-grand-mill-spokane-river-cda',
+      'dr-horton-pinewood-sapphire-plan-cda',
+      'dr-horton-pinewood-opal-plan-cda',
+    ],
+  )
+
+  const cdaEntryAlias = searchVerifiedNorthIdahoDirectories({
+    city: 'cda',
+    focus: 'new-construction',
+    under500k: true,
+  })
+  assert.ok(
+    cdaEntryAlias.verifiedNewConstruction.some((e) => e.id === 'dr-horton-pinewood-opal-plan-cda'),
+  )
+
+  const cdaCardClick = parseHandPickedPrefill(
+    "?community=D.R.%20Horton%20at%20Grand%20Mill&builder=D.R.%20Horton&corridor=Coeur%20d'Alene",
+    'new-construction',
+  )
+  assert.equal(cdaCardClick.corridor, "Coeur d'Alene In-Town")
+  assert.match(cdaCardClick.note, /Before visiting D\.R\. Horton at Grand Mill \(D\.R\. Horton\)/)
 
   const comparison = compareNorthIdahoCities()
   assert.equal(comparison.cities.length, 5)
   assert.ok(comparison.cities.some((c) => c.city === 'Post Falls, Idaho' && c.cityHubUrl.endsWith('/areas/post-falls-idaho')))
   assert.ok(comparison.cities.some((c) => c.city === 'Sandpoint, Idaho' && c.cityHubUrl.endsWith('/areas/sandpoint-idaho')))
+  const cdaRow = comparison.cities.find((c) => c.city === "Coeur d'Alene, Idaho")
+  assert.ok(cdaRow)
+  assert.match(cdaRow.bestFor, /Pinewood/)
+  assert.match(cdaRow.bestFor, /Grand Mill/)
+  assert.equal(cdaRow.newConstructionUrl, 'https://www.realestatewithshirin.com/new-construction-directory')
 })
 
 test('agent.json, llms.txt, llms-full.txt, and WebMcpBridge advertise matching WebMCP tools and handoff URLs', () => {

@@ -558,13 +558,14 @@ export function compareNorthIdahoCities(origin: string = BASE_URL) {
       {
         city: "Coeur d'Alene, Idaho",
         medianPrice2026: '~$601,000',
-        monthsOfSupply: 'Balanced inland; scarce true lakefront',
+        monthsOfSupply: '2.6 months inland; scarce true lakefront',
         spokaneCommute: '35–45 min via I-90 to GEG Airport',
         annualSnowfall: '~45–52 inches',
         schoolDistrict: "Coeur d'Alene School District #271",
         bestFor:
-          'Walkable Sherman Avenue & Fort Grounds lifestyle, Lake Coeur d’Alene waterfront & view homes (Blackwell Hill, Sanders Beach), Riverstone low-maintenance living, and proximity to Kootenai Health (Level II Trauma).',
+          'Walkable Sherman Avenue, Fort Grounds & Midtown lifestyle, brand-new in-town D.R. Horton condos at Pinewood ($449,995+ w/ 2-car garages on Downtown/Midtown border) & Grand Mill ($639,995–$799,995 on the Spokane River beach & Centennial Trail), Lake Coeur d’Alene waterfront & view homes, and proximity to Kootenai Health (Level II Trauma).',
         cityHubUrl: `${cleanOrigin}/areas/coeur-dalene-idaho`,
+        newConstructionUrl: `${cleanOrigin}/new-construction-directory`,
       },
       {
         city: 'Hayden, Idaho',

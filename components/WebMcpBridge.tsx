@@ -110,7 +110,7 @@ export default function WebMcpBridge() {
       {
         name: 'shirin_search_verified_directories',
         description:
-          'Search Shirin Abplanalp verified North Idaho property ledgers across New Construction (9 builders, yard/fence inclusions, Crew-Cab garage fit), Tape-Measured RV Garage & Shop Homes (12-ft vs 14-ft doors, interior clear depth), and SRES 55+ & Zero-Step Single-Level Homes.',
+          'Search Shirin Abplanalp verified North Idaho property ledgers across New Construction (10 builders incl. D.R. Horton Pinewood & Grand Mill in Coeur d’Alene, yard/fence/HOA inclusions, Crew-Cab garage fit), Tape-Measured RV Garage & Shop Homes (12-ft vs 14-ft doors, interior clear depth), and SRES 55+ & Zero-Step Single-Level Homes.',
         annotations: {
           readOnlyHint: true,
           destructiveHint: false,
@@ -149,7 +149,8 @@ export default function WebMcpBridge() {
             },
             under500k: {
               type: 'boolean',
-              description: 'Filter for sub-$450K / entry new-construction tier.',
+              description:
+                'Filter for sub-$450K / mid-$400Ks entry new-construction tier (including $375.6K Post Falls twins and $449,995 in-town Coeur d’Alene Pinewood condos).',
             },
           },
           additionalProperties: false,

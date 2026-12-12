@@ -274,7 +274,7 @@ export default function PostFallsNewConstructionPage() {
                 Compare All 10 Communities <span aria-hidden="true">↓</span>
               </a>
               <Link className="ed-link-light" href="/new-construction-directory">
-                All 5 North Idaho Towns &amp; 9 Builders <span aria-hidden="true">→</span>
+                All 5 North Idaho Towns &amp; 10 Builders <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

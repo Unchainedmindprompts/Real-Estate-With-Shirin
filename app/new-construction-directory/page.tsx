@@ -205,7 +205,7 @@ const directoryServiceSchema = {
   name: 'North Idaho New Construction Buyer Representation & Spec Home Audits',
   serviceType: 'Independent New Construction Buyer Representation',
   description:
-    'Independent buyer representation across North Idaho new construction communities and spec homes — including Visit #1 model-home registration, out-the-door sod/fence/upgrade pricing audits, Crew-Cab garage measurements, and pre-closing inspection coordination.',
+    'Independent buyer representation across 10 North Idaho builders and 11 audited new construction communities and spec homes — including zero-lock-in pre-visit finished-cost checks, out-the-door sod/fence/HOA pricing audits, Crew-Cab garage measurements, and pre-closing inspection coordination.',
   provider: [{ '@id': BUSINESS_ID }, { '@id': AGENT_ID }],
   areaServed: MARKET_AREA_SERVED,
 }
@@ -347,7 +347,7 @@ export default function NewConstructionDirectoryPage() {
         <NewConstructionHeroReel />
 
         <div className="ed-reel-sheet">
-          {/* Command Bar + 8 Audited Cards + Scroll Window + 9 Builder Monoliths + 5 Photo Town Cards */}
+          {/* Command Bar + 11 Audited Cards + Lookbook Mosaic + 10 Builder Monoliths + 5 Photo Town Cards */}
           <section
             className="py-14 md:py-20 border-b border-[#1E2426]/12"
             style={{ background: 'var(--alabaster)' }}
