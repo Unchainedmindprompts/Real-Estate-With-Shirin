@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/how-much-can-you-negotiate-north-idaho-home-november-2026'
 const sources = [
   { label: 'Fannie Mae Selling Guide B3-4.1-02, Interested Party Contributions, dated May 7, 2025 (checked November 6, 2026): on a conventional loan, maximum financing concessions for a principal residence or second home are 3% when loan to value is above 90%, 6% at 75.01% to 90%, and 9% at 75% or less, and 2% for an investment property at all ratios, calculated on the lower of the sales price or appraised value; contributions cannot fund the down payment, reserves, or minimum borrower contribution, cannot exceed the borrower actual closing costs, and a seller funded rate buydown counts toward the same maximum', url: 'https://selling-guide.fanniemae.com/sel/b3-4.1-02/interested-party-contributions-ipcs' },
@@ -345,7 +346,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Fannie Mae Selling Guide B3-4.1-02 (conventional loan contribution limits), Realtor.com Economic Research (national, October 2026), Freddie Mac Primary Mortgage Market Survey (national, as of November 5, 2026), Coeur d’Alene Regional REALTORS September 2026 Market Snapshot (Kootenai County, data as of October 5, 2026), and this site published market update, as detailed in Sources and Scope above. Confirm your lender ceiling and the current local snapshot before you act on any figure here.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/how-much-can-you-negotiate-north-idaho-home-november-2026"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/sell-before-holidays-or-wait-until-spring-north-idaho'
 const sources = [
   { label: 'National Association of REALTORS, Economists Outlook, December Market Dynamics: Sales, Inventory, and Buyer Trends (checked November 7, 2026): historical national seasonal averages show December is usually the month with the fewest homes for sale, inventory typically drops about 9.4% from November to December, average existing home sales typically rise about 3.9% from November to December and then fall about 27.2% in January, December prices average about 0.5% higher than November which NAR attributes to fewer listings, first time buyers average about 31.8% of sales and all cash buyers about 21.7%, and NAR attributes December motivated buyers to year end tax incentives, January job relocations, and families wanting a child in a new school for the second term', url: 'https://www.nar.realtor/news/economists-outlook/decembers-market-dynamics-sales-inventory-and-buyer-trends' },
@@ -326,7 +327,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: National Association of REALTORS (historical December seasonality, national), Realtor.com Research (best week seasonal research and October 2026 national report), Freddie Mac Primary Mortgage Market Survey (national, as of November 5, 2026), Coeur d’Alene Regional REALTORS September 2026 Market Snapshot (Kootenai County, data as of October 5, 2026), and this site published market update and selling guide, as detailed in Sources and Scope above. Confirm the current local snapshot before you act on any figure here.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="seller-valuation"
+                  sourcePath="/articles/sell-before-holidays-or-wait-until-spring-north-idaho"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

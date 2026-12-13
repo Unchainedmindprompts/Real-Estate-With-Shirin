@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/are-north-idaho-buyers-pulling-back-housing-market'
 const sources = [
   { label: 'Realtor.com Economic Research, October 2026 Housing Report, published November 4, 2026 (checked November 5, 2026): nationally, homes under contract down 10.5% year over year, the steepest annual decline since October 2023, contract signings down 17%, active listings up 7.4% year over year to 1,183,500, new listings down 7.5% year over year to 357,000, median listing price $415,000 down 2.2% year over year, 20.5% of listings with a price reduction, delistings 4.4% of active listings compared with 4.6% a year earlier; all figures are national, not North Idaho figures', url: 'https://www.realtor.com/research/october-2026-data/' },
@@ -334,7 +335,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Realtor.com Economic Research (national, October 2026), Freddie Mac Primary Mortgage Market Survey (national, week ending October 29, 2026), Coeur d’Alene Regional REALTORS September 2026 Market Snapshot (Kootenai County, data as of October 5, 2026), and this site’s published market update and city comparison, as detailed in Sources and Scope above. Market conditions change, so confirm the current local snapshot before you act on any figure here.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/are-north-idaho-buyers-pulling-back-housing-market"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

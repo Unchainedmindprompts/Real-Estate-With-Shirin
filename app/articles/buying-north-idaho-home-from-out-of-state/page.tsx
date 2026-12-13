@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const SLUG = 'buying-north-idaho-home-from-out-of-state'
 const BASE_URL = 'https://www.realestatewithshirin.com'
 const PAGE_URL = `${BASE_URL}/articles/${SLUG}`
@@ -430,6 +431,12 @@ export default function BuyingFromOutOfStatePage() {
                 ))}
               </div>
 
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/buying-north-idaho-home-from-out-of-state"
+                />
+              </div>
             </article>
 
             {/* Sidebar */}

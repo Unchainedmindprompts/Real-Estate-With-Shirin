@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/appeal-property-tax-assessment-idaho-kootenai-bonner'
 const sources = [
   { label: 'Idaho Legislature, Idaho Code 63-501A (checked November 1, 2026): a taxpayer may appeal an assessment in writing on a form provided by the county board of equalization or assessor, identifying the taxpayer, the property, and the reason; an appeal on the property roll must be filed on or before the end of the county normal business hours on the fourth Monday of June, on the subsequent roll by the fourth Monday of November, and on the missed roll before the board adjourns at its January meeting', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH5/SECT63-501A/' },
@@ -382,7 +383,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Code 63-308, 63-501, 63-501A, and 63-511 on the Idaho Legislature site, checked November 1, 2026; Idaho Board of Tax Appeals site and its filing warning that a notice of appeal must be filed with the county auditor; Kootenai County Assessor appeal instructions and Appeal Process page; and Bonner County Assessment Notices and Appeals page and 2025 Board of Equalization appeal form. Statutes, forms, and county procedures change, so confirm current terms with your county assessor, your county commissioners office, or an Idaho attorney before filing.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/appeal-property-tax-assessment-idaho-kootenai-bonner"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

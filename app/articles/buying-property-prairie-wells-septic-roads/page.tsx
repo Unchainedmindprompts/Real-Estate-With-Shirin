@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 export const metadata: Metadata = {
   title: 'Buying Property on the Prairie: Wells, Septic, and Road Rights-of-Way | Shirin Abplanalp',
@@ -585,6 +586,13 @@ export default function PrairiePropertyArticlePage() {
                 ))}
               </div>
 
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/buying-property-prairie-wells-septic-roads"
+                  defaultArea="Post Falls & Rathdrum"
+                />
+              </div>
             </article>
 
             {/* Sidebar */}

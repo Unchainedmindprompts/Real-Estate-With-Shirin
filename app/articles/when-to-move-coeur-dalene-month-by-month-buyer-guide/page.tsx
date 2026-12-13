@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const SLUG = 'when-to-move-coeur-dalene-month-by-month-buyer-guide'
 const BASE_URL = 'https://www.realestatewithshirin.com'
 const PAGE_URL = `${BASE_URL}/articles/${SLUG}`
@@ -498,6 +499,13 @@ export default function WhenToMoveCdAPage() {
                 Shirin Abplanalp is a licensed Idaho REALTOR&reg; (IREC License #SP-1371861) and SRES (Seniors Real Estate Specialist) with Berkshire Hathaway HomeServices Jacklin Real Estate, serving Coeur d&rsquo;Alene, Post Falls, Hayden, Rathdrum, and Sandpoint. Brokerage office: 1927 W. Riverstone Drive, Coeur d&rsquo;Alene, ID 83814 · (208) 758-7474.
               </p>
 
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/when-to-move-coeur-dalene-month-by-month-buyer-guide"
+                  defaultArea="Coeur d'Alene In-Town"
+                />
+              </div>
             </article>
 
             {/* Sidebar */}

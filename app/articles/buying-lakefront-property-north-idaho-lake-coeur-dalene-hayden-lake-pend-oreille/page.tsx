@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille'
 const sources = [
   { label: 'Idaho Department of Lands: navigable waterways, the Lake Protection Act, and dock and encroachment permits', url: 'https://www.idl.idaho.gov/lakes-rivers/' },
@@ -551,7 +552,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: this site&apos;s Coeur d&apos;Alene, Hayden, Sandpoint, and Rathdrum cost guides and buy-now-or-wait guide, as detailed in Sources and Scope above, with external corroboration from the Idaho Department of Lands, the Panhandle Health District, the U.S. Army Corps of Engineers, the National Academies, and the Northwest Power and Conservation Council. Market conditions change, so contact Shirin for the most current figures specific to your price range.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

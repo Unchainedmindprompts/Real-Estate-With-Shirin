@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/are-north-idaho-home-prices-falling'
 const sources = [
   { label: 'Realtor.com Economic Research, October 2026 Housing Report, published November 4, 2026 (checked November 8, 2026): nationally, median list price $415,000, down 2.2% year over year, active listings up 7.4%, new listings down 7.5%, homes under contract down 10.5%, and 20.5% of listings had a price reduction in October, the highest October share since 2022; all figures are national asking prices and listing activity, not North Idaho figures and not sold prices', url: 'https://www.realtor.com/research/october-2026-data/' },
@@ -344,7 +345,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Realtor.com Economic Research (national list prices, October 2026), National Association of REALTORS (national sold prices, September 2026), S&P Dow Jones Indices and FHFA (national repeat sales indexes, August 2026), Coeur d’Alene Regional REALTORS September 2026 Market Snapshot (Kootenai County, data as of October 5, 2026), Zillow Research public data via CDA Market Trends (typical value, September 2026), Windermere Real Estate (third quarter regional report, October 26, 2026), and Freddie Mac Primary Mortgage Market Survey (national, as of November 5, 2026), as detailed in Sources and Scope above. Confirm the current local snapshot before you act on any figure here.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/are-north-idaho-home-prices-falling"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

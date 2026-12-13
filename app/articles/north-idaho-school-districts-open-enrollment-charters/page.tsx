@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 export const metadata: Metadata = {
   title: 'North Idaho School Districts: Open Enrollment, Charters & District Boundaries | Shirin Abplanalp',
@@ -626,6 +627,12 @@ export default function NorthIdahoSchoolDistrictsPage() {
                 ))}
               </div>
 
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/north-idaho-school-districts-open-enrollment-charters"
+                />
+              </div>
             </article>
 
             {/* Sidebar */}

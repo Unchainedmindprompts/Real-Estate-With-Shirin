@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/new-construction-vs-resale-north-idaho-better-value'
 const sources = [
   { label: 'Lennar, Crown Reserve community page, Post Falls (checked November 9, 2026 on Lennar’s own site): actively selling, community price range $416,950 to $492,950, Willow plan 3 bed, 2 bath, 1,526 square feet starting at $439,950; the page invites buyers to ask about special promotions when financing through Lennar Mortgage and publishes no incentive amount or expiration date for Crown Reserve in the page checked', url: 'https://www.lennar.com/new-homes/idaho/inland-northwest/post-falls/crown-reserve' },
@@ -371,7 +372,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Lennar and Monogram Homes builder sites (community and plan prices and incentives, checked November 9, 2026), Homes.com city guides for Post Falls and Rathdrum (median sale prices, last 12 months, checked November 9, 2026), NAHB Construction Cost Survey 2024 and the NAHB and Bank of America life expectancy study from 2007, Idaho Code and the U.S. Department of Energy Building Energy Codes Program (Idaho energy code), and Freddie Mac Primary Mortgage Market Survey (national, as of November 5, 2026), as detailed in Sources and Scope above. Confirm the finished price, warranty, and any incentive with the builder for a specific home before you act on any figure here.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="new-construction"
+                  sourcePath="/articles/new-construction-vs-resale-north-idaho-better-value"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

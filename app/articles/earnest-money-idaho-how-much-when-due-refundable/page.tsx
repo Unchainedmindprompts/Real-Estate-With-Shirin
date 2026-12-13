@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/earnest-money-idaho-how-much-when-due-refundable'
 const sources = [
   { label: 'Idaho Code 54-2051, Idaho Legislature: every offer to purchase must state (b) the actual form and amount of the consideration received as earnest money, and (e) a provision for division of earnest money retained as forfeited payment if the transaction does not close (checked October 29, 2026)', url: 'https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch20/sect54-2051/' },
@@ -360,7 +361,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Code 54-2051, 54-2045, and 54-2041; the RE-21 form text and Idaho REALTORS Legal Hotline compilation; Consumer Financial Protection Bureau guidance on lender documentation and mortgage closing scams; and Homes.com median sale prices as published on this site, checked October 28, 2026, for the computed examples. Contract forms and law change, so confirm the terms in your own signed agreement.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/earnest-money-idaho-how-much-when-due-refundable"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

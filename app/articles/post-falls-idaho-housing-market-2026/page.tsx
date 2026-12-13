@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 export const metadata: Metadata = {
 title: 'Post Falls, ID Housing Market 2026: Trends & Forecast',
@@ -523,7 +524,15 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Redfin Post Falls Market Data, Zillow Post Falls Home Values, JVM Lending Idaho Market Forecast. Data current as of February–March 2026. Market conditions change — contact Shirin for the most current figures.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/post-falls-idaho-housing-market-2026"
+                  defaultArea="Post Falls & Rathdrum"
+                />
+              </div>
+            </article>
 {/* Sidebar */}
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">

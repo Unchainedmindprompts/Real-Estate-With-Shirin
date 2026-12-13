@@ -6,6 +6,7 @@ import { BASE_URL, AGENT_ID, BUSINESS_ID, WEBSITE_ID, MARKET_AREA_SERVED, jsonLd
 import BuyersSpecialtyGallery from '@/components/editorial/BuyersSpecialtyGallery'
 import BuyersFitClient from '@/components/editorial/BuyersFitClient'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 export const metadata = heroMetadata(
   '/buyers',
@@ -284,6 +285,20 @@ export default function BuyersPage() {
       </section>
 
       <BuyersFitClient />
+
+      {/* 2-Tab Buyer's-Side Concierge & Pre-Tour Listing Sanity-Check (#hand-picked-list) */}
+      <section
+        style={{
+          padding: '72px 0 24px',
+          background: 'var(--alabaster)',
+          borderBottom: '1px solid var(--hairline)',
+        }}
+        aria-label="Pre-tour listing sanity check and custom MLS match pull"
+      >
+        <div className="ed-container" style={{ maxWidth: '1040px' }}>
+          <HandPickedListCard variant="relocation-custom" sourcePath="/buyers" />
+        </div>
+      </section>
 
       {/* Quiet Hairline Buyer FAQs */}
       <section style={{ padding: '96px 0', background: 'var(--alabaster)' }} id="faq" aria-labelledby="buyers-faq-title">

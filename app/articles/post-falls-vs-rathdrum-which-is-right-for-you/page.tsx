@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/post-falls-vs-rathdrum-which-is-right-for-you'
 const sources = [
   { label: 'Zillow: Post Falls housing market and ZHVI typical home values', url: 'https://www.zillow.com/home-values/40420/post-falls-id/' },
@@ -433,7 +434,15 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: this site&apos;s Post Falls and Rathdrum cost guides and five city comparison, as detailed in Sources and Scope above, with external corroboration from Zillow, Homes.com, the Idaho State Tax Commission, Post Falls School District 273, Lakeland Joint School District 272, Kootenai Health, and Idaho 511. Market conditions change, so contact Shirin for the most current figures specific to your price range.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/post-falls-vs-rathdrum-which-is-right-for-you"
+                  defaultArea="Post Falls & Rathdrum"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

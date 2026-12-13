@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
+import type { HandPickedVariant } from '@/lib/hand-picked-list'
 import { AGENT_NAME, BASE_URL, BROKERAGE_NAME, EMAIL, PHONE, PHONE_DISPLAY, WEBSITE_ID, AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 type Source = { name: string; url: string }
@@ -16,10 +18,12 @@ type GuideProps = {
   faqs: FAQ[]
   sources: Source[]
   mentions?: Record<string, unknown>[]
+  conciergeVariant?: HandPickedVariant
+  defaultArea?: string
   children: ReactNode
 }
 
-export default function RelocationGuide({ slug, title, description, datePublished, dateModified, image, imageAlt, faqs, sources, mentions = [], children }: GuideProps) {
+export default function RelocationGuide({ slug, title, description, datePublished, dateModified, image, imageAlt, faqs, sources, mentions = [], conciergeVariant = 'relocation-custom', defaultArea, children }: GuideProps) {
   const url = `${BASE_URL}/articles/${slug}`
   const defaultMentions: Record<string, unknown>[] = [
     placeStub('postFalls'),
@@ -94,6 +98,13 @@ export default function RelocationGuide({ slug, title, description, datePublishe
           <p className="text-sm">This is general home-buying information, not tax, legal, insurance, or lending advice.</p>
         </section>
       </article>
+      <div className="max-w-4xl mx-auto px-6 lg:px-8 pb-8">
+        <HandPickedListCard
+          variant={conciergeVariant}
+          sourcePath={`/articles/${slug}`}
+          defaultArea={defaultArea}
+        />
+      </div>
       <section className="bg-[#1C1A17] py-16 px-6 text-center">
         <div className="max-w-2xl mx-auto">
           <p className="eyebrow mb-4">PLAN YOUR NORTH IDAHO SEARCH</p>

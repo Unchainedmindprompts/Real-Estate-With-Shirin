@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/first-time-home-buyer-north-idaho-idaho-housing-down-payment'
 const sources = [
   { label: 'Idaho Housing and Finance Association: down payment and closing cost assistance (up to 8% of the sales price as a second mortgage, $500 minimum own funds, $170,000 income limit, Finally Home! education)', url: 'https://www.idahohousing.com/homebuyers/down-payment-closing-cost-assistance/' },
@@ -371,7 +372,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Housing and Finance Association program pages (down payment assistance, home loans, the eight-step homebuyer path, and the Idaho Heroes Loan) and Consumer Financial Protection Bureau guidance on down payments and Closing Disclosure review; and this site’s Coeur d’Alene, Post Falls, and Rathdrum cost guides for the median sale prices. Program terms and limits change, so confirm the current figures with a participating lender for your situation.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/first-time-home-buyer-north-idaho-idaho-housing-down-payment"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

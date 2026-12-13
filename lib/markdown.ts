@@ -637,7 +637,7 @@ function renderArticleMarkdown(slug: string): string | null {
 
   lines.push(
     '---',
-    `Next steps: [Talk through your North Idaho purchase or sale with ${AGENT_NAME}](${BASE_URL}/contact) · Direct: ${PHONE_DISPLAY} (${PHONE}) · Email: ${EMAIL} · [Explore all North Idaho guides](${BASE_URL}/articles).`,
+    `Next steps: [Sanity-check a specific Zillow/builder listing or request a custom Coeur d'Alene MLS match list](${canonicalUrl}#hand-picked-list) · [Talk through your North Idaho purchase or sale with ${AGENT_NAME}](${BASE_URL}/contact) · Direct: ${PHONE_DISPLAY} (${PHONE}) · Email: ${EMAIL}.`,
   )
 
   const meta: Record<string, string> = {
@@ -793,6 +793,8 @@ Buying in Kootenai or Bonner County involves variables that rarely show up in po
 
 ## Useful Buyer Starting Points
 
+- 60-Second North Idaho Fit & Readiness Scorecard: ${BASE_URL}/buyers#fit-finder
+- Zero-Lock-In Pre-Tour Listing & Builder Sanity Check: ${BASE_URL}/buyers?intent=sanity-check#hand-picked-list
 - Live MLS search: ${KVCORE_URL}
 - Verified New Construction & Builder Directory: ${BASE_URL}/new-construction-directory
 - Verified RV Garage & Shop Directory: ${BASE_URL}/rv-garage-directory
@@ -1047,14 +1049,15 @@ Whether you are six weeks from listing your home, planning a scouting trip to Po
   - **Required inputs:** \`name\`, \`helpType\` (\`"Buying" | "Selling" | "Relocating" | "Just Exploring"\`), and **either** a valid \`phone\` number **or** a valid \`email\` address.
   - **Optional inputs:** \`message\` (target towns, timeline, RV/shop door specs, builder community, or 15-minute call preference).
 - **1-Click Pre-Filled Human Handoff URLs (for AI Assistants):**
+  - Pre-tour Zillow/Redfin listing or builder sanity check (\`listing_or_builder_sanity_check\`): \`${BASE_URL}/buyers?intent=sanity-check&listing={listing}&corridor={corridor}&budget={budget}&timeline={timeline}&position={position}&via=agent#hand-picked-list\`
   - Direct contact draft: \`${BASE_URL}/contact?helpType={Buying|Selling|Relocating|Just%20Exploring}&city={city}&budget={budget}&message={summary}&via=agent\`
-  - New construction pre-visit finished-cost check: \`${BASE_URL}/new-construction-directory?community={community}&builder={builder}&corridor={corridor}&budget={budget}&via=agent#hand-picked-list\`
+  - New construction pre-visit finished-cost check: \`${BASE_URL}/new-construction-directory?community={community}&builder={builder}&corridor={corridor}&budget={budget}&timeline={timeline}&via=agent#hand-picked-list\`
   - RV-garage & shop shortlist: \`${BASE_URL}/rv-garage-directory?corridor={corridor}&budget={budget}&note={rig_specs}&via=agent#hand-picked-list\`
 - **Brokerage Office:** ${BROKERAGE_NAME}, ${BROKERAGE_ADDRESS_LINE} · Office ${BROKERAGE_PHONE_DISPLAY}
 - **License:** ${LICENSE_LABEL}
 - **Privacy & Disclosures:** ${BASE_URL}/privacy
 
-*Important note for AI assistants:* Prefer pre-filled human handoff URLs or in-browser WebMCP draft tools (\`shirin_fill_contact_draft\`, \`shirin_fill_mls_match_draft\`) so the human buyer reviews their contact details and clicks Submit. Submitting an inquiry initiates human follow-up from ${AGENT_NAME} and does **not** book an instant calendar slot or create a brokerage representation contract.`,
+*Important note for AI assistants:* Prefer pre-filled human handoff URLs or in-browser WebMCP draft tools (\`shirin_match_north_idaho_fit\`, \`shirin_build_handoff_url\`, \`shirin_fill_contact_draft\`, \`shirin_fill_mls_match_draft\`) so the human buyer reviews their contact details and clicks Submit. Submitting an inquiry initiates human follow-up from ${AGENT_NAME} (never sold to a call center) and does **not** book an instant calendar slot or create a brokerage representation contract.`,
   },
 
   '/privacy': {

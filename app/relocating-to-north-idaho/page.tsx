@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import {
   BASE_URL,
   AGENT_ID,
@@ -701,6 +702,13 @@ export default function RelocatingToNorthIdahoPage() {
                     <p className="font-dm-sans text-[15px] text-[#5C5650] leading-relaxed">{faq.a}</p>
                   </div>
                 ))}
+              </div>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/relocating-to-north-idaho"
+                />
               </div>
 
               {/* Closing */}

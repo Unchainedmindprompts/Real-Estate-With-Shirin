@@ -8,6 +8,19 @@ import {
   type DirectoryFocus,
   type ShirinHandoffInput,
 } from '@/lib/agent-handoff'
+import {
+  BUYER_FIT_BUDGET_OPTIONS,
+  evaluateNorthIdahoBuyerFit,
+  type BuyerFitBudget,
+  type BuyerFitLifestyle,
+  type BuyerFitSpecialty,
+  type BuyerFitWinter,
+} from '@/lib/buyer-fit-scorecard'
+import type {
+  BuyingPosition,
+  ConciergeMode,
+  MoveTimeline,
+} from '@/lib/hand-picked-list'
 import type { HelpType } from '@/lib/inquiry-validation'
 
 export interface WebMcpToolDefinition {
@@ -32,9 +45,13 @@ export interface WebMcpModelContext {
 export const HANDPICKED_PREFILL_EVENT = 'shirin:handpicked-prefill'
 
 export interface HandPickedPrefillDetail {
+  intent?: ConciergeMode
+  listing?: string
   community?: string
   builder?: string
   corridor?: string
+  timeline?: MoveTimeline
+  position?: BuyingPosition
   note?: string
 }
 
@@ -200,9 +217,110 @@ export default function WebMcpBridge() {
         },
       },
       {
+        name: 'shirin_match_north_idaho_fit',
+        description:
+          'Run Shirin Abplanalp deterministic 60-Second North Idaho Fit & Buying-Readiness Scorecard across 5 physical geography, garage/build specialty, winter snowfall, budget, and move-window inputs to return primary + secondary corridors, recommended specialty directory, and Tier A/B/C readiness.',
+        annotations: {
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+        },
+        inputSchema: {
+          type: 'object',
+          properties: {
+            lifestyle: {
+              type: 'string',
+              enum: [
+                'lake-water',
+                'walkable-town',
+                'commute-convenience',
+                'acreage-privacy',
+              ],
+            },
+            specialty: {
+              type: 'string',
+              enum: [
+                'residential',
+                'rv-garage-shop',
+                'new-construction',
+                'single-level-55',
+                'adu-multigen',
+              ],
+            },
+            winter: {
+              type: 'string',
+              enum: [
+                'low-snow-prairie',
+                'hoa-plowed-turnkey',
+                'mountain-timber-ok',
+              ],
+            },
+            budget: {
+              type: 'string',
+              enum: [...BUYER_FIT_BUDGET_OPTIONS],
+            },
+            timeline: {
+              type: 'string',
+              enum: ['0-90-days', '3-6-months', '6-12-plus-months'],
+            },
+            position: {
+              type: 'string',
+              enum: ['cash-preapproved', 'selling-first', 'exploring'],
+            },
+          },
+          additionalProperties: false,
+        },
+        execute: (args) => {
+          const lifestyle: BuyerFitLifestyle =
+            args.lifestyle === 'walkable-town' ||
+            args.lifestyle === 'commute-convenience' ||
+            args.lifestyle === 'acreage-privacy'
+              ? args.lifestyle
+              : 'lake-water'
+          const specialty: BuyerFitSpecialty =
+            args.specialty === 'rv-garage-shop' ||
+            args.specialty === 'new-construction' ||
+            args.specialty === 'single-level-55' ||
+            args.specialty === 'adu-multigen'
+              ? args.specialty
+              : 'residential'
+          const winter: BuyerFitWinter =
+            args.winter === 'hoa-plowed-turnkey' ||
+            args.winter === 'mountain-timber-ok'
+              ? args.winter
+              : 'low-snow-prairie'
+          const budget: BuyerFitBudget = (
+            BUYER_FIT_BUDGET_OPTIONS as readonly string[]
+          ).includes(String(args.budget))
+            ? (args.budget as BuyerFitBudget)
+            : '$500K–$700K'
+          const timeline: MoveTimeline =
+            args.timeline === '0-90-days' || args.timeline === '6-12-plus-months'
+              ? args.timeline
+              : '3-6-months'
+          const position: BuyingPosition =
+            args.position === 'cash-preapproved' || args.position === 'selling-first'
+              ? args.position
+              : 'exploring'
+
+          const result = evaluateNorthIdahoBuyerFit({
+            lifestyle,
+            specialty,
+            winter,
+            budget,
+            timeline,
+            position,
+          })
+          return {
+            content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
+            structuredContent: result,
+          }
+        },
+      },
+      {
         name: 'shirin_build_handoff_url',
         description:
-          'Build a 1-click pre-filled human-reviewable URL for Shirin Abplanalp Hand-Picked MLS Match List, a Zero-Lock-In Pre-Visit New-Build & Finished-Cost Check, or a 15-Minute Relocation Call. Never submits without human confirmation and never locks a buyer into an agency contract.',
+          'Build a 1-click pre-filled human-reviewable URL for Shirin Abplanalp Pre-Tour Listing & Builder Sanity-Check (Zillow/Redfin link, MLS #, address, or subdivision), Hand-Picked MLS Match List, Pre-Visit New-Build Check, or 15-Minute Relocation Call. Never submits without human confirmation and never locks a buyer into an agency contract.',
         annotations: {
           readOnlyHint: true,
           destructiveHint: false,
@@ -215,10 +333,31 @@ export default function WebMcpBridge() {
             target: {
               type: 'string',
               enum: [
+                'listing-sanity-check',
                 'mls-match-list',
                 'pre-visit-new-build-check',
                 'contact-or-call',
               ],
+            },
+            intent: {
+              type: 'string',
+              enum: ['mls-match', 'sanity-check'],
+              description: 'Optional concierge tab override.',
+            },
+            listing: {
+              type: 'string',
+              description:
+                'Zillow/Redfin listing URL, street address, MLS #, or builder subdivision to sanity-check.',
+            },
+            timeline: {
+              type: 'string',
+              enum: ['0-90-days', '3-6-months', '6-12-plus-months'],
+              description: 'Client move window.',
+            },
+            position: {
+              type: 'string',
+              enum: ['cash-preapproved', 'selling-first', 'exploring'],
+              description: 'Client buying readiness position.',
             },
             focus: {
               type: 'string',
@@ -230,10 +369,12 @@ export default function WebMcpBridge() {
               ],
             },
             city: { type: 'string', description: 'Preferred North Idaho city or corridor.' },
+            corridor: { type: 'string', description: 'Alias for preferred North Idaho corridor.' },
             budget: { type: 'string', description: 'Target budget band (e.g. $500K-$700K).' },
             chips: {
               type: 'string',
-              description: 'Comma-separated must-have criteria (e.g. rv, single-level, sod).',
+              description:
+                'Comma-separated must-have or sanity-check focus criteria (e.g. remarks, hoa, sod, rv, single-level).',
             },
             community: {
               type: 'string',
@@ -247,13 +388,14 @@ export default function WebMcpBridge() {
             },
             name: { type: 'string', description: 'Client name.' },
             email: { type: 'string', description: 'Client email address.' },
-            phone: { type: 'string', description: 'Client phone number.' },
+            phone: { type: 'string', description: 'Optional client phone number.' },
             notes: { type: 'string', description: 'Timeline, rig length, or specific questions.' },
           },
           additionalProperties: false,
         },
         execute: (args) => {
           const target: ShirinHandoffInput['target'] =
+            args.target === 'listing-sanity-check' ||
             args.target === 'pre-visit-new-build-check' ||
             args.target === 'builder-visit-registration' ||
             args.target === 'contact-or-call'
@@ -262,6 +404,13 @@ export default function WebMcpBridge() {
           const result = buildShirinHandoffUrl(
             {
               target,
+              intent:
+                args.intent === 'sanity-check' || args.intent === 'mls-match'
+                  ? args.intent
+                  : undefined,
+              listing: typeof args.listing === 'string' ? args.listing : undefined,
+              timeline: typeof args.timeline === 'string' ? args.timeline : undefined,
+              position: typeof args.position === 'string' ? args.position : undefined,
               focus:
                 args.focus === 'new-construction' ||
                 args.focus === 'rv-garage-shop' ||
@@ -269,6 +418,7 @@ export default function WebMcpBridge() {
                   ? (args.focus as DirectoryFocus)
                   : 'all',
               city: typeof args.city === 'string' ? args.city : undefined,
+              corridor: typeof args.corridor === 'string' ? args.corridor : undefined,
               budget: typeof args.budget === 'string' ? args.budget : undefined,
               chips: typeof args.chips === 'string' ? args.chips : undefined,
               community:

@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage'
 const sources = [
   { label: 'Idaho Department of Insurance, Disasters page (checked October 30, 2026): homeowner and renter policies usually do not provide coverage for damages caused by flooding; not all policies provide earthquake coverage and carriers that offer it typically require a separate, higher deductible; wildfire preparation guidance for rural homeowners; Consumer Affairs (208) 334-4319 and Consumer Hotline 1-800-721-3272', url: 'https://doi.idaho.gov/consumers/home-renters-insurance/disasters/' },
@@ -408,7 +409,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Department of Insurance Disasters page and March 2026 flood release; Consumer Financial Protection Bureau homeowner and force-placed insurance guidance; Insurance Information Institute coverage and disaster pages; FloodSmart and NFIP terms; NAIC data as compiled by MonitorBankRates, and quote averages from ValuePenguin, Insurify, LendingTree, and InsuranceQuotes, each checked October 29 to 30, 2026 with its basis stated; and Homes.com median sale prices as published on this site, checked October 28, 2026, for the NFIP cap comparison. Rates, program terms, and authorizations change, so confirm current terms with your agent.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/homeowners-insurance-idaho-cost-wildfire-flood-coverage"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

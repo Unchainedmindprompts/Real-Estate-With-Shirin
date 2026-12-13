@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, AGENT_NAME, BASE_URL, BRAND_PUBLISHER_STUB, EMAIL, PHONE, PHONE_DISPLAY, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = `${BASE_URL}/articles/north-idaho-cost-of-living-comparison`
 const title = 'North Idaho Cost of Living: Compare the Full Cost of a Home'
 const description = 'Compare North Idaho with Spokane and Seattle using a practical homeownership budget: mortgage, parcel taxes, insurance, utilities, commuting, and maintenance.'
@@ -233,7 +234,14 @@ export default function CostOfLivingArticlePage() {
 
             <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-6 font-semibold">Frequently asked questions</h2>
             <div className="space-y-6">{faqs.map((faq) => <div key={faq.q} className="border border-[#E8DDD0] rounded-sm p-6 bg-[#F5EFE6]"><h3 className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-3">{faq.q}</h3><p className="text-[15px] leading-relaxed">{faq.a}</p></div>)}</div>
-          </article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/north-idaho-cost-of-living-comparison"
+                />
+              </div>
+            </article>
 
           <aside className="lg:col-span-1 mt-12 lg:mt-0">
             <div className="lg:sticky lg:top-28 space-y-6">

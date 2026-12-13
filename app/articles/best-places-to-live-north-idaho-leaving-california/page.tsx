@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const sources = [
   {
     label:
@@ -496,6 +497,12 @@ export default function BestPlacesNorthIdahoCaliforniaPage() {
                 </ul>
               </div>
 
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/best-places-to-live-north-idaho-leaving-california"
+                />
+              </div>
             </article>
 
             {/* Sidebar */}

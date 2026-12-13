@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import path from 'node:path'
 import crypto from 'node:crypto'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
@@ -12,15 +13,50 @@ import {
   buildHandPickedInquiryPayload,
   HAND_PICKED_CONFIGS,
   normalizeCorridor,
+  SANITY_CHECK_FOCUS_CHIPS,
+  scoreReadinessTier,
 } from '../lib/hand-picked-list.ts'
-import { validateInquiry } from '../lib/inquiry-validation.ts'
+import { isSolicitationSpam, validateInquiry } from '../lib/inquiry-validation.ts'
 
 const require = createRequire(import.meta.url)
 const project = resolve(import.meta.dirname, '..')
 
 const EXACT_SEVEN_KEYS = ['name', 'email', 'phone', 'helpType', 'message', 'website', 'requestId']
 
-test('HandPickedListCard payload passes validateInquiry across all 6 variants with exact 7-key contract', () => {
+test('scoreReadinessTier computes Priestley Tier A / B / C and elevates sanity-check or 0-90-days to Tier A', () => {
+  assert.equal(
+    scoreReadinessTier('mls-match', '0-90-days', 'exploring'),
+    'Tier A (Priority Ready · 0–90d)',
+  )
+  assert.equal(
+    scoreReadinessTier('mls-match', '3-6-months', 'cash-preapproved'),
+    'Tier B (3–6m Narrowing)',
+  )
+  assert.equal(
+    scoreReadinessTier('mls-match', '6-12-plus-months', 'exploring'),
+    'Tier C (6–12m+ Watch)',
+  )
+  // Sanity-check with target listing or 3-arg default elevates to Tier A even on 6-12+ months
+  assert.equal(
+    scoreReadinessTier('sanity-check', '6-12-plus-months', 'exploring'),
+    'Tier A (Priority Ready · 0–90d)',
+  )
+  assert.equal(
+    scoreReadinessTier(
+      'sanity-check',
+      '6-12-plus-months',
+      'exploring',
+      'https://www.zillow.com/homedetails/11530-N-Woolridge-Way-Rathdrum-ID-83858/123_zpid/',
+    ),
+    'Tier A (Priority Ready · 0–90d)',
+  )
+  assert.equal(
+    scoreReadinessTier('sanity-check', '6-12-plus-months', 'exploring', ''),
+    'Tier C (6–12m+ Watch)',
+  )
+})
+
+test('HandPickedListCard payload passes validateInquiry across all 7 variants with exact 7-key contract and dossier formatting', () => {
   const variants = [
     'rv-shop',
     'adu-multigen',
@@ -28,6 +64,7 @@ test('HandPickedListCard payload passes validateInquiry across all 6 variants wi
     'senior-single-level',
     'barndominium',
     'relocation-custom',
+    'seller-valuation',
   ]
 
   for (const variant of variants) {
@@ -40,57 +77,97 @@ test('HandPickedListCard payload passes validateInquiry across all 6 variants wi
       selectedChips: [cfg.chips[0], cfg.chips[2]],
       budget: cfg.defaultBudget,
       corridor: normalizeCorridor('Post Falls & Rathdrum'),
-      name: 'Mark & Shirin Buyer',
-      email: 'buyer@northidahotest.org',
+      name: 'Mark & Shirin Client',
+      email: 'client@northidahotest.org',
       phone: '(208) 555-0199',
       note: '24-ft Sprinter 170 EXT with rooftop A/C; moving in July.',
       website: '',
       requestId,
+      timeline: '3-6-months',
+      position: 'cash-preapproved',
+      via: 'direct',
+      submittedAt: '2026-12-13T18:00:00.000Z',
     })
 
     assert.deepEqual(Object.keys(payload), EXACT_SEVEN_KEYS)
-    assert.equal(payload.helpType, 'Buying')
+    const expectedHelpType =
+      variant === 'seller-valuation'
+        ? 'Selling'
+        : variant === 'relocation-custom'
+          ? 'Relocating'
+          : 'Buying'
+    assert.equal(payload.helpType, expectedHelpType)
     assert.equal(payload.website, '')
     assert.equal(payload.requestId, requestId)
-    assert.ok(payload.message.includes(`[Hand-Picked MLS Match List Request — ${cfg.label}]`))
+
+    if (variant === 'seller-valuation') {
+      assert.match(payload.message, /^\[North Idaho Seller Valuation — TIER B \(3–6m Narrowing\)\]/)
+      assert.ok(payload.message.includes('Property Corridor: Post Falls & Rathdrum'))
+    } else {
+      assert.match(payload.message, /^\[North Idaho Buyer Dossier — TIER B \(3–6m Narrowing\)\]/)
+      assert.ok(payload.message.includes(`Target Budget: ${cfg.defaultBudget}`))
+      assert.ok(payload.message.includes('Preferred Corridor: Post Falls & Rathdrum'))
+      assert.ok(payload.message.includes('Buying Position: Cash or Pre-Approved'))
+    }
+
     assert.ok(payload.message.includes(`https://www.realestatewithshirin.com/articles/test-${variant}`))
     assert.ok(payload.message.includes(cfg.chips[0]))
     assert.ok(payload.message.includes(cfg.chips[2]))
-    assert.ok(payload.message.includes(`Target Budget: ${cfg.defaultBudget}`))
-    assert.ok(payload.message.includes('Preferred Corridor: Post Falls & Rathdrum'))
+    assert.ok(payload.message.includes('Referral Channel: direct'))
+    assert.ok(payload.message.includes('Compiled UTC: 2026-12-13T18:00:00.000Z'))
 
     const validated = validateInquiry(payload)
     assert.ok(validated !== null, `validateInquiry rejected ${variant} payload`)
-    assert.equal(validated.helpType, 'Buying')
+    assert.equal(validated.helpType, expectedHelpType)
     assert.equal(validated.requestId, requestId)
+    assert.equal(isSolicitationSpam(validated), false)
   }
 
-  assert.equal(HAND_PICKED_CONFIGS['rv-shop'].defaultBudget, '$700K–$1M')
-  assert.equal(HAND_PICKED_CONFIGS['adu-multigen'].defaultBudget, '$700K–$1M')
-  assert.equal(HAND_PICKED_CONFIGS['barndominium'].defaultBudget, '$700K–$1M')
-
-  const barndoPayload = buildHandPickedInquiryPayload({
-    variant: 'barndominium',
-    sourcePath: '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint',
-    selectedChips: [
-      'Move-In-Ready Permitted Barndo / Shouse',
-      'Integrated 12–14 Ft RV / Boat / Shop Bay',
-    ],
-    budget: '$700K–$1M',
-    corridor: normalizeCorridor('Post Falls & Rathdrum'),
-    name: 'Alex & Dana',
-    email: 'alex@northidahotest.org',
-    phone: '',
-    note: '2,200 sq ft radiant single-level living + 40x60 shop bay',
-    website: '',
+  // relocation-custom with 0-90-days switches helpType to Buying and Tier A
+  const urgentReloc = buildHandPickedInquiryPayload({
+    variant: 'relocation-custom',
+    sourcePath: '/relocating-to-north-idaho',
+    selectedChips: ['Low-Snow Prairie / HOA Plowed'],
+    budget: '$500K–$700K',
+    corridor: 'Post Falls & Rathdrum',
+    name: 'Casey',
+    email: 'casey@northidahotest.org',
+    timeline: '0-90-days',
+    position: 'cash-preapproved',
     requestId: crypto.randomUUID(),
   })
-  assert.ok(
-    barndoPayload.message.includes(
-      '[Hand-Picked MLS Match List Request — Barndominiums, Shouses & Barndo-Ready Acreage]',
-    ),
+  assert.equal(urgentReloc.helpType, 'Buying')
+  assert.match(
+    urgentReloc.message,
+    /^\[North Idaho Buyer Dossier — TIER A \(Priority Ready · 0–90d\)\]/,
   )
-  assert.ok(validateInquiry(barndoPayload) !== null)
+
+  // Tab 2 Sanity-Check mode elevates to Tier A and formats Pre-Tour Listing & Builder Sanity Check
+  const sanityPayload = buildHandPickedInquiryPayload({
+    variant: 'new-construction',
+    sourcePath: '/new-construction-directory',
+    mode: 'sanity-check',
+    targetListing: 'https://www.drhorton.com/idaho/north-idaho/coeur-dalene/pinewood (MLS #26-10112)',
+    selectedChips: [SANITY_CHECK_FOCUS_CHIPS[0], SANITY_CHECK_FOCUS_CHIPS[2]],
+    budget: 'Under $500K',
+    corridor: "Coeur d'Alene In-Town",
+    name: 'Morgan Lee',
+    email: 'morgan@northidahotest.org',
+    timeline: '6-12-plus-months',
+    position: 'exploring',
+    via: 'agent',
+    requestId: crypto.randomUUID(),
+  })
+  assert.equal(sanityPayload.helpType, 'Buying')
+  assert.match(
+    sanityPayload.message,
+    /^\[Pre-Tour Listing & Builder Sanity Check — TIER A \(Priority Ready · 0–90d\)\]/,
+  )
+  assert.ok(sanityPayload.message.includes('Target Listing / Builder Sheet: https://www.drhorton.com/'))
+  assert.ok(sanityPayload.message.includes('True Finished Builder Cost (Sod, Fence, A/C)'))
+  assert.ok(sanityPayload.message.includes('Referral Channel: agent'))
+  assert.ok(validateInquiry(sanityPayload) !== null)
+  assert.equal(isSolicitationSpam(sanityPayload), false)
 })
 
 test('HandPickedListCard email-only submission, zero-chip fallback, CRLF stripping, and honeypot rejection work cleanly', () => {
@@ -131,17 +208,51 @@ test('HandPickedListCard email-only submission, zero-chip fallback, CRLF strippi
   assert.equal(validateInquiry(botAttempt), null)
 })
 
-test('HandPickedListCard component uses useId(), emits 0 JSON-LD scripts, and keeps package.json at 3 runtime deps', () => {
+test('HandPickedListCard component uses useId(), emits 0 JSON-LD scripts, enforces 2-tab concierge copy, and achieves 100% article coverage', () => {
   const componentSrc = fs.readFileSync('components/editorial/HandPickedListCard.tsx', 'utf8')
+  const normalizedSrc = componentSrc.replace(/\s+/g, ' ')
   assert.ok(componentSrc.startsWith("'use client'"))
   assert.ok(componentSrc.includes('useId()'))
   assert.equal((componentSrc.match(/application\/ld\+json/g) || []).length, 0)
+  assert.match(normalizedSrc, /Pull My Hidden-Remarks MLS List/)
+  assert.match(normalizedSrc, /Sanity-Check a Zillow Listing or Builder Sheet/)
+  assert.match(normalizedSrc, /Copy My Dossier Summary/)
+  assert.match(normalizedSrc, /Optional — only if you prefer a text or call/)
+  assert.match(
+    normalizedSrc,
+    /never sold or routed to a call center, and asking a question never locks you into an agency contract/,
+  )
 
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   assert.deepEqual(Object.keys(pkg.dependencies).sort(), ['next', 'react', 'react-dom'])
+
+  // 100% conversion coverage across /buyers, /relocating-to-north-idaho, and all 62 /articles/* routes
+  assert.match(fs.readFileSync('app/buyers/page.tsx', 'utf8'), /<HandPickedListCard\b/)
+  assert.match(
+    fs.readFileSync('app/relocating-to-north-idaho/page.tsx', 'utf8'),
+    /<HandPickedListCard\b/,
+  )
+  assert.match(fs.readFileSync('components/RelocationGuide.tsx', 'utf8'), /<HandPickedListCard\b/)
+
+  const articlesBase = path.join(project, 'app/articles')
+  const articleSlugs = fs
+    .readdirSync(articlesBase)
+    .filter((d) => fs.existsSync(path.join(articlesBase, d, 'page.tsx')))
+  assert.ok(articleSlugs.length >= 62, `expected >= 62 articles, found ${articleSlugs.length}`)
+
+  for (const slug of articleSlugs) {
+    const src = fs.readFileSync(path.join(articlesBase, slug, 'page.tsx'), 'utf8')
+    const directCount = (src.match(/<HandPickedListCard\b/g) || []).length
+    const relocCount = (src.match(/<RelocationGuide\b/g) || []).length
+    assert.equal(
+      directCount + relocCount,
+      1,
+      `app/articles/${slug}/page.tsx must render exactly 1 HandPickedListCard (found direct=${directCount}, RelocationGuide=${relocCount})`,
+    )
+  }
 })
 
-test('HandPickedListCard payload achieves end-to-end 202 Accepted through handleContact with structured buyer brief', async () => {
+test('HandPickedListCard payload achieves end-to-end 202 Accepted through handleContact with structured buyer dossier', async () => {
   const calls = []
   const compiled = ts.transpileModule(
     fs.readFileSync(resolve(project, 'lib/contact-delivery.ts'), 'utf8'),
@@ -165,7 +276,9 @@ test('HandPickedListCard payload achieves end-to-end 202 Accepted through handle
     },
     require: (name) => {
       if (name === './business.ts' || name === '@/lib/business') return business
-      if (name === './inquiry-validation.ts' || name === '@/lib/inquiry-validation') return inquiryValidation
+      if (name === './inquiry-validation.ts' || name === '@/lib/inquiry-validation') {
+        return inquiryValidation
+      }
       return require(name)
     },
     console: { error: () => {} },
@@ -180,16 +293,17 @@ test('HandPickedListCard payload achieves end-to-end 202 Accepted through handle
   const payload = buildHandPickedInquiryPayload({
     variant: 'rv-shop',
     sourcePath: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
-    selectedChips: [
-      "High-Roof Sprinter / Class B (12'+ Door)",
-      'Heated Workshop / Lift Bay',
-    ],
+    mode: 'sanity-check',
+    targetListing: 'https://www.zillow.com/homedetails/11530-N-Woolridge-Way-Rathdrum-ID/123_zpid/',
+    selectedChips: [SANITY_CHECK_FOCUS_CHIPS[0], SANITY_CHECK_FOCUS_CHIPS[1]],
     budget: '$700K–$1M',
     corridor: 'Post Falls & Rathdrum',
     name: 'TEST ONLY Buyer',
     email: 'buyer@northidahotest.org',
     phone: '',
     note: '24-ft Sprinter 170 EXT; moving June 2027',
+    timeline: '0-90-days',
+    position: 'cash-preapproved',
     website: '',
     requestId,
   })
@@ -211,8 +325,15 @@ test('HandPickedListCard payload achieves end-to-end 202 Accepted through handle
   const emailBody = JSON.parse(calls[0][1].body)
   assert.deepEqual(emailBody.to, [business.EMAIL])
   assert.equal(emailBody.subject, 'Website inquiry: Buying')
-  assert.ok(emailBody.text.includes('[Hand-Picked MLS Match List Request — RV-Garage & Shop Homes]'))
-  assert.ok(emailBody.text.includes("High-Roof Sprinter / Class B (12'+ Door) · Heated Workshop / Lift Bay"))
-  assert.ok(emailBody.text.includes('Buyer Note / Must-Haves: 24-ft Sprinter 170 EXT; moving June 2027'))
+  assert.ok(
+    emailBody.text.includes(
+      '[Pre-Tour Listing & Builder Sanity Check — TIER A (Priority Ready · 0–90d)]',
+    ),
+  )
+  assert.ok(
+    emailBody.text.includes(
+      'Private MLS Agent Remarks & Disclosures · HOA, CCR, Shop or STR Rules',
+    ),
+  )
+  assert.ok(emailBody.text.includes('Buyer Notes / Must-Haves: 24-ft Sprinter 170 EXT; moving June 2027'))
 })
-

@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/idaho-property-tax-relief-circuit-breaker-exemptions'
 const sources = [
   { label: 'Idaho State Tax Commission, Property Tax Reduction page (updated September 23, 2026, rechecked November 12, 2026): the program could reduce property taxes by $250 to $1,500 on a home and up to one acre of land; 2027 eligibility requires total 2026 income after deducting medical expenses of $40,030 or less, a qualifying status as of January 1, 2027, and ownership and primary residence before April 15, 2027 with a current homeowner\'s exemption; applications run January 1 to April 15, 2027 and an approved benefit appears on the December 2027 bill; the program does not reduce solid waste, irrigation, or other fees; program phone (208) 334-7736', url: 'https://tax.idaho.gov/taxes/property/homeowners/reduction/' },
@@ -398,7 +399,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho State Tax Commission Property Tax Reduction, Property Tax Benefit for Disabled Veterans, Property Tax Deferral, and Homeowner&apos;s Exemption pages; the Commission&apos;s 2027 guides Pub. 135 and Pub. 67 and 2027 income brackets EPB00168; and Idaho Code 63-705 and 63-602G, each checked November 12, 2026, with the program year stated in the article.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/idaho-property-tax-relief-circuit-breaker-exemptions"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

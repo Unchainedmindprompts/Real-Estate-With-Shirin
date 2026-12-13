@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 export const metadata: Metadata = {
   title: "North Idaho to Spokane Commute Times (Town by Town)",
@@ -380,7 +381,15 @@ export default function CommuteTimesPage() {
                 Talk through your commute →
               </a>
             </div>
-          </article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/north-idaho-to-spokane-commute-times"
+                  defaultArea="Post Falls & Rathdrum"
+                />
+              </div>
+            </article>
 
           {/* Sidebar */}
           <aside className="space-y-6" style={{ position: 'sticky', top: '32px' }}>

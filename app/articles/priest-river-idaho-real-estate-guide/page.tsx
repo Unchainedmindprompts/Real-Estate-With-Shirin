@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/priest-river-idaho-real-estate-guide'
 const sources = [
   { label: 'Homes.com: Priest River, ID city guide and housing trends (median sale price $409,000 over the last 12 months, up 4%; median list price $449,000; median single-family sale price $419,950; $335 average price per square foot; 67 sales; 3.6 months of supply; checked October 2026)', url: 'https://www.homes.com/local-guide/priest-river-id/' },
@@ -473,7 +474,15 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Homes.com Priest River market data (checked October 2026), Wikipedia for census population and geography, the National Center for Education Statistics for West Bonner County School District 83, Realtor.com cited only in the boundary discussion, Bonner County, and Land.com for the county land listing median, as detailed in Sources and Scope above. Market conditions change, so contact Shirin for the most current figures specific to your price range.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/priest-river-idaho-real-estate-guide"
+                  defaultArea="Athol, Spirit Lake & Sandpoint"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

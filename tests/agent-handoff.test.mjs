@@ -25,11 +25,13 @@ test('parseContactPrefill normalizes URL params, Visit #1 community prefixes, an
   assert.ok(parsed.prefilledFields.includes('message'))
 })
 
-test('parseHandPickedPrefill matches variant chips, normalizes budgets and corridors, and formats Visit #1 notes', () => {
+test('parseHandPickedPrefill matches variant chips, normalizes budgets/corridors, and auto-activates sanity-check for listing or community URLs', () => {
   const nc = parseHandPickedPrefill(
     '?chips=rancher,rv%20bay&budget=600k&corridor=Post%20Falls&community=Montrose&builder=Greenstone%20Homes&name=Dana&email=dana@example.com&via=webmcp',
     'new-construction',
   )
+  assert.equal(nc.intent, 'sanity-check')
+  assert.equal(nc.listing, 'Montrose (Greenstone Homes)')
   assert.equal(nc.budget, '$500K–$700K')
   assert.equal(nc.corridor, 'Post Falls & Rathdrum')
   assert.equal(nc.via, 'webmcp')
@@ -37,17 +39,64 @@ test('parseHandPickedPrefill matches variant chips, normalizes budgets and corri
   assert.ok(nc.selectedChips?.includes('New Build w/ 3-Car or RV Bay'))
   assert.match(nc.note, /Before visiting Montrose \(Greenstone Homes\): please send active spec availability, true finished-cost inclusions/)
 
+  const sanity = parseHandPickedPrefill(
+    '?intent=sanity-check&listing=https%3A%2F%2Fwww.zillow.com%2Fhomedetails%2F11530-Woolridge%2F1_zpid%2F&timeline=0-90-days&position=cash-preapproved&chips=remarks,sod&budget=750k&corridor=Rathdrum&via=agent',
+    'relocation-custom',
+  )
+  assert.equal(sanity.intent, 'sanity-check')
+  assert.match(sanity.listing, /zillow\.com/)
+  assert.equal(sanity.timeline, '0-90-days')
+  assert.equal(sanity.position, 'cash-preapproved')
+  assert.equal(sanity.budget, '$700K–$1M')
+  assert.equal(sanity.corridor, 'Post Falls & Rathdrum')
+  assert.ok(sanity.sanityChips?.includes('Private MLS Agent Remarks & Disclosures'))
+  assert.ok(sanity.sanityChips?.includes('True Finished Builder Cost (Sod, Fence, A/C)'))
+  assert.equal(sanity.via, 'agent')
+
   const rv = parseHandPickedPrefill(
     '?chips=sprinter,5th-wheel&budget=850k&city=Rathdrum&note=42ft%20fifth%20wheel&via=agent',
     'rv-shop',
   )
+  assert.equal(rv.intent, null)
   assert.equal(rv.budget, '$700K–$1M')
   assert.equal(rv.corridor, 'Post Falls & Rathdrum')
   assert.ok(rv.selectedChips?.some((c) => c.includes('Sprinter')))
   assert.ok(rv.selectedChips?.some((c) => c.includes('5th-Wheel')))
 })
 
-test('buildShirinHandoffUrl generates canonical pre-filled human handoff URLs with requiresHumanSubmit=true', () => {
+test('buildShirinHandoffUrl generates canonical pre-filled human handoff URLs including listing-sanity-check with requiresHumanSubmit=true', () => {
+  const zillowSanity = buildShirinHandoffUrl({
+    target: 'listing-sanity-check',
+    listing: 'https://www.zillow.com/homedetails/cda-id/999_zpid/',
+    corridor: "Coeur d'Alene",
+    budget: '$625K',
+    timeline: '0-90-days',
+    position: 'cash-preapproved',
+  })
+  assert.equal(zillowSanity.requiresHumanSubmit, true)
+  assert.ok(zillowSanity.url.startsWith('https://www.realestatewithshirin.com/buyers?'))
+  assert.ok(zillowSanity.url.endsWith('#hand-picked-list'))
+  assert.match(zillowSanity.url, /intent=sanity-check/)
+  assert.match(zillowSanity.url, /listing=https%3A%2F%2Fwww\.zillow\.com/)
+  assert.match(zillowSanity.url, /timeline=0-90-days/)
+  assert.match(zillowSanity.url, /position=cash-preapproved/)
+  assert.match(zillowSanity.url, /via=agent/)
+
+  const builderSanity = buildShirinHandoffUrl({
+    target: 'listing-sanity-check',
+    community: 'Pinewood',
+    builder: 'D.R. Horton',
+    city: "Coeur d'Alene",
+    budget: '$450K',
+    timeline: '3-6-months',
+  })
+  assert.ok(
+    builderSanity.url.startsWith('https://www.realestatewithshirin.com/new-construction-directory?'),
+  )
+  assert.ok(builderSanity.url.endsWith('#hand-picked-list'))
+  assert.match(builderSanity.url, /intent=sanity-check/)
+  assert.match(builderSanity.url, /builder=D\.R\.\+Horton/)
+
   const visitOne = buildShirinHandoffUrl({
     target: 'pre-visit-new-build-check',
     community: 'Trutina at North Place',
@@ -131,6 +180,8 @@ test('searchVerifiedNorthIdahoDirectories and compareNorthIdahoCities return det
     "?community=D.R.%20Horton%20at%20Grand%20Mill&builder=D.R.%20Horton&corridor=Coeur%20d'Alene",
     'new-construction',
   )
+  assert.equal(cdaCardClick.intent, 'sanity-check')
+  assert.equal(cdaCardClick.listing, 'D.R. Horton at Grand Mill (D.R. Horton)')
   assert.equal(cdaCardClick.corridor, "Coeur d'Alene In-Town")
   assert.match(cdaCardClick.note, /Before visiting D\.R\. Horton at Grand Mill \(D\.R\. Horton\)/)
 
@@ -145,15 +196,21 @@ test('searchVerifiedNorthIdahoDirectories and compareNorthIdahoCities return det
   assert.equal(cdaRow.newConstructionUrl, 'https://www.realestatewithshirin.com/new-construction-directory')
 })
 
-test('agent.json, llms.txt, llms-full.txt, and WebMcpBridge advertise matching WebMCP tools and handoff URLs', () => {
+test('agent.json, llms.txt, llms-full.txt, and WebMcpBridge advertise matching WebMCP tools and sanity-check handoff URLs', () => {
   const agentJson = JSON.parse(fs.readFileSync('public/agent.json', 'utf8'))
   assert.equal(agentJson.capabilities.prefilled_handoff_urls, true)
   assert.equal(agentJson.capabilities.webmcp_progressive, true)
   assert.equal(agentJson.agent_interaction.autonomous_submission, false)
+  assert.ok(
+    agentJson.agent_interaction.human_handoff_urls.listing_or_builder_sanity_check.includes(
+      '/buyers?intent=sanity-check&listing={listing}',
+    ),
+  )
 
   const expectedTools = [
     'shirin_search_verified_directories',
     'shirin_compare_north_idaho_cities',
+    'shirin_match_north_idaho_fit',
     'shirin_build_handoff_url',
     'shirin_fill_mls_match_draft',
     'shirin_fill_contact_draft',
@@ -165,6 +222,9 @@ test('agent.json, llms.txt, llms-full.txt, and WebMcpBridge advertise matching W
   const bridge = fs.readFileSync('components/WebMcpBridge.tsx', 'utf8')
   const handPicked = fs.readFileSync('components/editorial/HandPickedListCard.tsx', 'utf8')
   const contactForm = fs.readFileSync('components/editorial/EditorialContactForm.tsx', 'utf8')
+
+  assert.ok(llms.includes('listing_or_builder_sanity_check'))
+  assert.ok(llmsFull.includes('listing_or_builder_sanity_check'))
 
   for (const toolName of expectedTools) {
     assert.ok(llms.includes(toolName), `public/llms.txt missing ${toolName}`)

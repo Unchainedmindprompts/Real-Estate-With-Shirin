@@ -1,5 +1,5 @@
 import { BASE_URL } from './business.ts'
-import type { ContactInquiry } from './inquiry-validation.ts'
+import type { ContactInquiry, HelpType } from './inquiry-validation.ts'
 
 export type HandPickedVariant =
   | 'rv-shop'
@@ -8,6 +8,70 @@ export type HandPickedVariant =
   | 'senior-single-level'
   | 'barndominium'
   | 'relocation-custom'
+  | 'seller-valuation'
+
+export type ConciergeMode = 'mls-match' | 'sanity-check'
+
+export type MoveTimeline = '0-90-days' | '3-6-months' | '6-12-plus-months'
+
+export type BuyingPosition = 'cash-preapproved' | 'selling-first' | 'exploring'
+
+export type ReadinessTier =
+  | 'Tier A (Priority Ready · 0–90d)'
+  | 'Tier B (3–6m Narrowing)'
+  | 'Tier C (6–12m+ Watch)'
+
+export const MOVE_TIMELINE_OPTIONS: readonly {
+  value: MoveTimeline
+  shortLabel: string
+  fullLabel: string
+}[] = [
+  {
+    value: '0-90-days',
+    shortLabel: '0–90 Days',
+    fullLabel: '0–90 Days · Ready / Touring Soon',
+  },
+  {
+    value: '3-6-months',
+    shortLabel: '3–6 Months',
+    fullLabel: '3–6 Months',
+  },
+  {
+    value: '6-12-plus-months',
+    shortLabel: '6–12+ Months',
+    fullLabel: '6–12+ Months · Early Research',
+  },
+] as const
+
+export const BUYING_POSITION_OPTIONS: readonly {
+  value: BuyingPosition
+  shortLabel: string
+  fullLabel: string
+}[] = [
+  {
+    value: 'cash-preapproved',
+    shortLabel: 'Cash / Pre-Approved',
+    fullLabel: 'Cash or Pre-Approved',
+  },
+  {
+    value: 'selling-first',
+    shortLabel: 'Home to Sell First',
+    fullLabel: 'Selling Current Home First',
+  },
+  {
+    value: 'exploring',
+    shortLabel: 'Exploring',
+    fullLabel: 'Exploring Options',
+  },
+] as const
+
+export const SANITY_CHECK_FOCUS_CHIPS = [
+  'Private MLS Agent Remarks & Disclosures',
+  'HOA, CCR, Shop or STR Rules',
+  'True Finished Builder Cost (Sod, Fence, A/C)',
+  'Snow Zone, Winter Access, Well & Septic',
+  'Closed Comps & Fair Offer Range',
+] as const
 
 export const HAND_PICKED_BUDGETS = [
   'Under $500K',
@@ -42,7 +106,7 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
     eyebrow: 'SKIP BROKEN PORTAL FILTERS · PERSONAL MLS PULL',
     headline: 'Want Shirin’s Hand-Picked List of True 12–14 Ft Door RV-Shop Homes?',
     subhead:
-      'Because Zillow and public MLS checkboxes miss unmarked shops and misstate interior bay depth, tap what needs to fit below — Shirin will personally pull and email the active North Idaho listings (and quiet builder specs) that actually clear your rig.',
+      'Because Zillow and public MLS checkboxes miss unmarked shops and misstate interior bay depth, tap what needs to fit below — or paste a specific listing on Tab 2 for an on-the-ground door, driveway-pinch, and CCR sanity check.',
     chips: [
       "High-Roof Sprinter / Class B (12'+ Door)",
       "Class A / 5th-Wheel (14' Door · 40'+ Deep)",
@@ -58,7 +122,7 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
     eyebrow: 'HIDDEN MLS REMARKS SEARCH · SRES® MULTI-GEN',
     headline: 'Want Shirin’s Hand-Picked List of Active ADU, Guest-House & In-Law Homes?',
     subhead:
-      'Public portals have no ADU checkbox—hiding 80% of carriage houses, casitas, and shop apartments inside private agent remarks. Tap your family’s setup below and Shirin will email the verified active matches.',
+      'Public portals have no ADU checkbox—hiding 80% of carriage houses, casitas, and shop apartments inside private agent remarks. Tap your household setup below or paste a Zillow link on Tab 2 to verify zoning and septic rules before you tour.',
     chips: [
       'Zero-Step Ground-Floor Casita / Suite',
       'Detached Guest House (City Sewer)',
@@ -67,14 +131,14 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
       'ADU-Eligible Lot to Build',
     ],
     defaultBudget: '$700K–$1M',
-    notePlaceholder: 'e.g. Zero stairs for parents, separate kitchen, or selling 2 homes…',
+    notePlaceholder: 'e.g. Zero-step suite, separate kitchen, or pooling two home sales…',
   },
   'new-construction': {
     label: 'New Construction & True Finished-Cost Audit',
     eyebrow: 'ZERO-LOCK-IN BUYER COURTESY · TRUE FINISHED-COST CHECK',
     headline: 'Want Shirin’s Unbiased Move-In-Ready & True Finished-Cost Breakdown?',
     subhead:
-      'Asking a question here never locks you into an agency contract — tell Shirin your floor-plan and budget goals and she’ll email active move-in-ready specs, true yard/fence inclusions, and how to keep your builder-paid representation options open before signing in at a model home.',
+      'Asking a question here never locks you into an agency contract — tell Shirin your floor-plan and budget goals (or paste a builder spec sheet on Tab 2) and she’ll email true sod/fence/A-C inclusions and Visit #1 options.',
     chips: [
       'Single-Level Rancher',
       'Main-Floor Primary + Upstairs Guest Rooms',
@@ -83,14 +147,14 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
       'Compare Published Builder Terms',
     ],
     defaultBudget: '$500K–$700K',
-    notePlaceholder: 'e.g. 30–60 day move-in, fenced yard for dog, or comparing builders…',
+    notePlaceholder: 'e.g. 30–60 day move-in, fenced yard, or comparing two builders…',
   },
   'senior-single-level': {
     label: '55+ & True Single-Level Homes (SRES®)',
     eyebrow: 'SRES® SCREENED · STEP-FREE & LOW-MAINTENANCE',
     headline: 'Want Shirin’s Hand-Picked List of True Single-Level & 55+ Homes?',
     subhead:
-      'Public “Master on Main” checkboxes break on North Idaho portals. Tap what matters most and Shirin will personally pull verified single-level ranchers and 55+ cottages matching your criteria.',
+      'Public “Master on Main” checkboxes break on North Idaho portals. Tap what matters most — or paste a listing on Tab 2 so Shirin can verify entry thresholds, HOA snow-removal triggers, and hospital drive times.',
     chips: [
       '55+ Community (Trutina / Cottages)',
       'All-Ages Single-Level Rancher',
@@ -99,14 +163,15 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
       '3-Car Garage / Hobby Space',
     ],
     defaultBudget: '$500K–$700K',
-    notePlaceholder: 'e.g. Zero-step garage entry, close to Kootenai Health, or downsizing…',
+    notePlaceholder: 'e.g. Zero-step garage entry, proximity to Kootenai Health, or downsizing…',
   },
   barndominium: {
     label: 'Barndominiums, Shouses & Barndo-Ready Acreage',
     eyebrow: 'ZERO-RESULT PORTAL FIX · PRIVATE MLS REMARKS PULL',
-    headline: 'Want Shirin’s Hand-Picked List of Permitted North Idaho Barndominiums, Shouses & Barndo-Ready Land?',
+    headline:
+      'Want Shirin’s Hand-Picked List of Permitted North Idaho Barndominiums, Shouses & Barndo-Ready Land?',
     subhead:
-      'Selecting “Barndominium” or “Shouse” on public portals returns 0 Idaho results because Coeur d’Alene MLS hides shop-homes inside agent remarks. Tap what you want below — Shirin will personally pull active permitted shouses and unrestricted 1–20 acre homesites.',
+      'Selecting “Barndominium” or “Shouse” on public portals returns 0 Idaho results because Coeur d’Alene MLS hides shop-homes inside agent remarks. Tap what you want below or sanity-check a rural listing’s permit and loan ratio on Tab 2.',
     chips: [
       'Move-In-Ready Permitted Barndo / Shouse',
       'Integrated 12–14 Ft RV / Boat / Shop Bay',
@@ -115,14 +180,15 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
       'Conventional / Construction-Loan Eligible',
     ],
     defaultBudget: '$700K–$1M',
-    notePlaceholder: 'e.g. 2,000+ sq ft living + 40x60 shop, 2–5 flat acres near Rathdrum/Hayden, or timeline…',
+    notePlaceholder:
+      'e.g. 2,000+ sq ft living + 40x60 shop, 2–5 flat acres near Rathdrum/Hayden, or timeline…',
   },
   'relocation-custom': {
     label: 'Relocation, Snow-Zone & Custom Neighborhood Match',
     eyebrow: 'SKIP GENERIC PORTAL GRIDS · PERSONAL MLS PULL',
     headline: 'Want Shirin’s Hand-Picked List of North Idaho Homes Matching Your Priorities?',
     subhead:
-      'Public portals can’t filter by snow belt, HOA plowing, non-HOA short-term rental eligibility, or real shop/RV clearance. Tap what matters below — Shirin will personally pull and email active Coeur d’Alene MLS matches.',
+      'Public portals can’t filter by snow belt, HOA plowing, non-HOA short-term rental eligibility, or real shop/RV clearance. Tap your must-haves below — or switch to Tab 2 to sanity-check any Zillow/Redfin link before booking a tour.',
     chips: [
       'Low-Snow Prairie / HOA Plowed',
       'True Single-Level / 55+ Cottage',
@@ -131,7 +197,24 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
       'Fast Spokane Airport (GEG) / Lake Access',
     ],
     defaultBudget: '$500K–$700K',
-    notePlaceholder: 'e.g. Moving from WA/CA/AZ, max 40" snow, non-HOA, or summer timeline…',
+    notePlaceholder: 'e.g. Moving from WA/CA/AZ, max 40" snow, non-HOA, or target move month…',
+  },
+  'seller-valuation': {
+    label: 'North Idaho Home Valuation & Closed-Comp Review',
+    eyebrow: 'CLOSED-SALE MLS COMPS · ZERO-PRESSURE SELLER READ',
+    headline: 'Want Shirin’s Closed-Sale Valuation & Timing Breakdown for Your North Idaho Home?',
+    subhead:
+      'Automated portal Zestimates miss detached heated shops, RV bays, finished landscaping, view corridors, and competing builder rate buydowns. Tap what you want analyzed below — Shirin will personally pull closed Coeur d’Alene MLS comps and email an honest read.',
+    chips: [
+      'Closed-Sale Comps (Not Portal Zestimates)',
+      'Shop / RV Bay / Acreage Valuation',
+      'Sell Now vs. Wait Timing Read',
+      'Net Proceeds & Prep Checklist',
+      'Buying & Selling Simultaneously',
+    ],
+    defaultBudget: '$500K–$700K',
+    notePlaceholder:
+      'e.g. Street address or subdivision, shop/RV bay dimensions, upgrades, or target listing window…',
   },
 }
 
@@ -149,9 +232,34 @@ export function normalizeCorridor(defaultArea?: string): string {
   }
   if (/hayden|dalton/i.test(trimmed)) return 'Hayden, Dalton Gardens & CdA'
   if (/post falls|rathdrum/i.test(trimmed)) return 'Post Falls & Rathdrum'
-  if (/athol|spirit lake|sandpoint|bonner/i.test(trimmed)) return 'Athol, Spirit Lake & Sandpoint'
-  if (/coeur/i.test(trimmed)) return "Coeur d'Alene In-Town"
+  if (/athol|spirit lake|sandpoint|bonner|priest/i.test(trimmed)) {
+    return 'Athol, Spirit Lake & Sandpoint'
+  }
+  if (/coeur|\bcda\b/i.test(trimmed)) return "Coeur d'Alene In-Town"
   return 'Open Across North Idaho'
+}
+
+export function scoreReadinessTier(
+  mode: ConciergeMode,
+  timeline: MoveTimeline,
+  _position: BuyingPosition,
+  targetListingOrHasTarget?: string | boolean,
+): ReadinessTier {
+  void _position
+  const hasTarget =
+    targetListingOrHasTarget === undefined
+      ? mode === 'sanity-check'
+      : typeof targetListingOrHasTarget === 'string'
+        ? targetListingOrHasTarget.trim().length > 0
+        : Boolean(targetListingOrHasTarget)
+
+  if (timeline === '0-90-days' || (mode === 'sanity-check' && hasTarget)) {
+    return 'Tier A (Priority Ready · 0–90d)'
+  }
+  if (timeline === '3-6-months') {
+    return 'Tier B (3–6m Narrowing)'
+  }
+  return 'Tier C (6–12m+ Watch)'
 }
 
 export interface BuildHandPickedPayloadInput {
@@ -166,6 +274,12 @@ export interface BuildHandPickedPayloadInput {
   note?: string
   website?: string
   requestId: string
+  mode?: ConciergeMode
+  targetListing?: string
+  timeline?: MoveTimeline
+  position?: BuyingPosition
+  via?: 'direct' | 'agent' | 'webmcp'
+  submittedAt?: string
 }
 
 /**
@@ -174,29 +288,92 @@ export interface BuildHandPickedPayloadInput {
  */
 export function buildHandPickedInquiryPayload(input: BuildHandPickedPayloadInput): ContactInquiry {
   const cfg = HAND_PICKED_CONFIGS[input.variant]
+  const isSeller = input.variant === 'seller-valuation'
+  const mode: ConciergeMode = isSeller ? 'mls-match' : (input.mode ?? 'mls-match')
+  const timeline: MoveTimeline = input.timeline ?? '3-6-months'
+  const position: BuyingPosition = input.position ?? 'exploring'
+  const via = input.via ?? 'direct'
+
   const cleanPath = input.sourcePath.startsWith('/') ? input.sourcePath : `/${input.sourcePath}`
   const cleanNote = sanitizeSingleLine(input.note ?? '', 800)
+  const cleanTarget = sanitizeSingleLine(input.targetListing ?? '', 400)
+
+  const tier = scoreReadinessTier(mode, timeline, position, cleanTarget)
+  const tierHeaderBadge = tier.replace(/^Tier /, 'TIER ')
+
+  const timelineLabel =
+    MOVE_TIMELINE_OPTIONS.find((opt) => opt.value === timeline)?.fullLabel ?? timeline
+  const positionLabel =
+    BUYING_POSITION_OPTIONS.find((opt) => opt.value === position)?.fullLabel ?? position
+
   const specsLine =
     input.selectedChips.length > 0
       ? input.selectedChips.map((c) => sanitizeSingleLine(c, 120)).join(' · ')
-      : 'Open — send best active matches'
+      : isSeller
+        ? 'Closed-Sale Comps & Local Valuation Read'
+        : mode === 'sanity-check'
+          ? 'Private MLS Remarks, CCR/HOA Rules & True Finished-Cost Check'
+          : 'Open — send best active matches'
 
-  const messageLines = [
-    `[Hand-Picked MLS Match List Request — ${cfg.label}]`,
+  const headerLine = isSeller
+    ? `[North Idaho Seller Valuation — ${tierHeaderBadge}]`
+    : mode === 'sanity-check'
+      ? `[Pre-Tour Listing & Builder Sanity Check — ${tierHeaderBadge}]`
+      : `[North Idaho Buyer Dossier — ${tierHeaderBadge}]`
+
+  const modeLine = isSeller
+    ? `Mode: Seller Closed-Comp Valuation (${cfg.label})`
+    : mode === 'sanity-check'
+      ? `Mode: Pre-Tour Listing & Builder Sanity-Check (${cfg.label})`
+      : `Mode: Hand-Picked Hidden-Remarks MLS Match List (${cfg.label})`
+
+  const timestampIso = sanitizeSingleLine(input.submittedAt ?? new Date().toISOString(), 40)
+
+  const messageLines: string[] = [
+    headerLine,
+    `Readiness Tier: ${tier}`,
+    modeLine,
     `Source Guide: ${BASE_URL}${cleanPath}`,
-    `Selected Criteria: ${specsLine}`,
-    `Target Budget: ${sanitizeSingleLine(input.budget, 80)}`,
-    `Preferred Corridor: ${sanitizeSingleLine(input.corridor, 80)}`,
-    ...(cleanNote ? [`Buyer Note / Must-Haves: ${cleanNote}`] : []),
+    ...(mode === 'sanity-check'
+      ? [
+          `Target Listing / Builder Sheet: ${cleanTarget || 'Not specified — see notes below'}`,
+          `Sanity-Check Focus: ${specsLine}`,
+        ]
+      : [
+          ...(cleanTarget ? [`Property / Community: ${cleanTarget}`] : []),
+          `Selected Criteria: ${specsLine}`,
+        ]),
+    `Move Window: ${timelineLabel}`,
+    ...(isSeller
+      ? [
+          `Estimated Value Band: ${sanitizeSingleLine(input.budget, 80)}`,
+          `Property Corridor: ${sanitizeSingleLine(input.corridor, 80)}`,
+        ]
+      : [
+          `Buying Position: ${positionLabel}`,
+          `Target Budget: ${sanitizeSingleLine(input.budget, 80)}`,
+          `Preferred Corridor: ${sanitizeSingleLine(input.corridor, 80)}`,
+        ]),
+    `Referral Channel: ${via}`,
+    ...(cleanNote
+      ? [`${isSeller ? 'Seller Notes / Property Details' : 'Buyer Notes / Must-Haves'}: ${cleanNote}`]
+      : []),
+    `Compiled UTC: ${timestampIso}`,
   ]
 
   const compiledMessage = messageLines.join('\n').replace(CONTROL_STRIP, '').slice(0, 4_800)
+
+  const helpType: HelpType = isSeller
+    ? 'Selling'
+    : input.variant === 'relocation-custom' && timeline !== '0-90-days'
+      ? 'Relocating'
+      : 'Buying'
 
   return {
     name: sanitizeSingleLine(input.name, 100),
     email: sanitizeSingleLine(input.email, 254),
     phone: sanitizeSingleLine(input.phone ?? '', 40),
-    helpType: 'Buying',
+    helpType,
     message: compiledMessage,
     website: (input.website ?? '').replace(CONTROL_STRIP, '').trim(),
     requestId: input.requestId.trim(),

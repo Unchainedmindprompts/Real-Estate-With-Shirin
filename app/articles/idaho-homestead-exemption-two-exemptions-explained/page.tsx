@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/idaho-homestead-exemption-two-exemptions-explained'
 const sources = [
   { label: 'Idaho Legislature, Idaho Code 55-1003 (checked October 31, 2026): a homestead may consist of lands regardless of area, but the homestead exemption amount shall not exceed $175,000', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH10/SECT55-1003' },
@@ -376,7 +377,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Code Title 55, Chapter 10 (sections 55-1001, 55-1002 as amended in 2025, 55-1003, 55-1004, 55-1005, 55-1006, and 55-1008) and section 63-602G in its current text, plus House Bill 843 (2026) status, all on the Idaho Legislature&apos;s site and checked October 31, 2026; Idaho State Tax Commission homeowner&apos;s exemption page and March 5, 2026 Property Tax Reduction release; and the Kootenai County Assessor homeowner&apos;s exemption handout. Statutes and program terms change, so confirm current terms with your county assessor or an Idaho attorney before acting.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/idaho-homestead-exemption-two-exemptions-explained"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

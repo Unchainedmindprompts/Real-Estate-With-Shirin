@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/buying-manufactured-home-on-land-north-idaho'
 const sources = [
   { label: 'Idaho Legislature, Idaho Code 63-304 (checked November 2, 2026): a manufactured home may constitute real property if the running gear is removed, it becomes permanently affixed to a foundation on land the owner owns or is purchasing (leased land only when the financing follows Freddie Mac, Fannie Mae, USDA, or similar guidelines), and the owner records a Statement of Intent to Declare the manufactured home as real property with the county recorder; assessors must then treat the home as any other site-built residence and lending institutions may treat it as real property; the Tax Commission form must have the certificate of origin or the original title attached', url: 'https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch3/sect63-304/' },
@@ -390,7 +391,15 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Idaho Code 63-304 and 63-305 and Idaho Administrative Code rule 35.01.03.304, checked November 2, 2026; Consumer Financial Protection Bureau manufactured housing finance report, May 2021, on 2019 data; Fannie Mae Selling Guide B5-2-02, checked November 2, 2026; HUD Financing Manufactured Homes (Title I) and Title I Insured Programs, checked November 2, 2026; Panhandle Health District sewage guidelines, checked November 1, 2026; and Kootenai County Code section 8.7.302, checked November 2, 2026. Statutes, program terms, and lender overlays change, so confirm current terms with your county assessor, a title company, or a lender before you buy.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/buying-manufactured-home-on-land-north-idaho"
+                  defaultArea="Post Falls & Rathdrum"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

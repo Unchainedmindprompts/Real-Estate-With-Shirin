@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, BASE_URL, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const SLUG = 'buying-north-idaho-buy-now-or-wait'
 const PAGE_URL = `${BASE_URL}/articles/${SLUG}`
 const HERO_IMAGE = `${BASE_URL}/images/buying-north-idaho-buy-now-or-wait.png`
@@ -863,6 +864,13 @@ export default function BuyNowOrWaitNorthIdahoPage() {
                     <a href="mailto:dreamlifeinidaho@gmail.com" className="font-dm-sans text-sm text-[#9A9590] hover:text-[#C4842A] transition-colors">dreamlifeinidaho@gmail.com</a>
                   </div>
                 </div>
+              </div>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/buying-north-idaho-buy-now-or-wait"
+                />
               </div>
             </article>
             <aside className="lg:col-span-1 mt-12 lg:mt-0">

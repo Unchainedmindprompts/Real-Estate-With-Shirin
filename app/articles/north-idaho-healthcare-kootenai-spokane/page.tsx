@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 export const metadata: Metadata = {
   title: 'North Idaho Healthcare Guide: Kootenai Health, Northwest Specialty & Spokane Commutes | Shirin Abplanalp',
@@ -570,6 +571,12 @@ export default function NorthIdahoHealthcarePage() {
                 ))}
               </div>
 
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/north-idaho-healthcare-kootenai-spokane"
+                />
+              </div>
             </article>
 
             {/* Sidebar */}

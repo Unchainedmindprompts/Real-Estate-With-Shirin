@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const sources = [
   {
     label:
@@ -601,7 +602,15 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Homes.com Hayden market data (median sale price, last 12 months, checked October 2026), Redfin Hayden listing medians (October 2026), Zillow home values. Market conditions change, so contact Shirin for the most current figures specific to your price range.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/how-much-do-homes-cost-hayden-idaho"
+                  defaultArea="Hayden, Dalton Gardens & CdA"
+                />
+              </div>
+            </article>
 {/* Sidebar */}
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">

@@ -1,6 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { hasValidContactMethod, validateInquiry } from '../lib/inquiry-validation.ts'
+import {
+  hasValidContactMethod,
+  isSolicitationSpam,
+  validateInquiry,
+} from '../lib/inquiry-validation.ts'
 
 const VALID_UUID = '550e8400-e29b-41d4-a716-446655440000'
 
@@ -54,4 +58,57 @@ test('rejects honeypot spam, CRLF/control-character injection, invalid helpType,
   assert.equal(validateInquiry(basePayload({ helpType: 'Renting' })), null)
   assert.equal(validateInquiry(basePayload({ requestId: 'not-a-uuid' })), null)
   assert.equal(validateInquiry({ ...basePayload(), extraField: 'unexpected' }), null)
+})
+
+test('safe-harbor whitelist allows buyers pasting multiple North Idaho builder, MLS, and portal links or Dossier headers', () => {
+  const multiBuilderInquiry = validateInquiry(
+    basePayload({
+      email: 'relocating@partner.familyoffice.org',
+      message: [
+        '[Pre-Tour Listing & Builder Sanity Check — TIER A (Priority Ready · 0–90d)]',
+        'Comparing these 5 sheets before flying in:',
+        'https://www.drhorton.com/idaho/north-idaho/coeur-dalene/pinewood',
+        'https://www.greenstonehomes.com/communities/post-falls/trutina/',
+        'https://www.hayden-homes.com/idaho/post-falls/crown-reserve/',
+        'https://www.lennar.com/new-homes/idaho/coeur-dalene',
+        'https://www.flexmls.com/share/abc123/listing',
+      ].join('\n'),
+    }),
+  )
+  assert.ok(multiBuilderInquiry !== null)
+  assert.equal(isSolicitationSpam(multiBuilderInquiry), false)
+
+  const moreWhitelistedDomains = validateInquiry(
+    basePayload({
+      message: [
+        '[North Idaho Buyer Dossier — TIER B (3–6m Narrowing)]',
+        'https://www.architerragroup.com/communities/',
+        'https://www.vikinghomes.com/communities/',
+        'https://www.cdamls.com/listings/26-10112',
+        'https://www.zillow.com/homedetails/123_zpid/',
+      ].join('\n'),
+    }),
+  )
+  assert.ok(moreWhitelistedDomains !== null)
+  assert.equal(isSolicitationSpam(moreWhitelistedDomains), false)
+
+  const sellerDossier = validateInquiry(
+    basePayload({
+      email: 'owner@team.localbusiness.com',
+      helpType: 'Selling',
+      message: '[North Idaho Seller Valuation — TIER B (3–6m Narrowing)]\nWorth a quick conversation on closed comps.',
+    }),
+  )
+  assert.ok(sellerDossier !== null)
+  assert.equal(isSolicitationSpam(sellerDossier), false)
+
+  // Genuine B2B cold-outreach solicitation is still caught
+  const coldPitch = validateInquiry(
+    basePayload({
+      email: 'sales@outreach.leadagency.io',
+      message: 'We provide guaranteed buyer leads — one real estate agent per zip code.',
+    }),
+  )
+  assert.ok(coldPitch !== null)
+  assert.equal(isSolicitationSpam(coldPitch), true)
 })

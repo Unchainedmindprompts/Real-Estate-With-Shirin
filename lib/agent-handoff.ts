@@ -2,8 +2,12 @@ import { AGENT_NAME, BASE_URL, LICENSE_LABEL, PHONE_DISPLAY } from './business.t
 import {
   HAND_PICKED_BUDGETS,
   HAND_PICKED_CONFIGS,
+  SANITY_CHECK_FOCUS_CHIPS,
   normalizeCorridor,
+  type BuyingPosition,
+  type ConciergeMode,
   type HandPickedVariant,
+  type MoveTimeline,
 } from './hand-picked-list.ts'
 import { HELP_TYPES, type HelpType } from './inquiry-validation.ts'
 import {
@@ -18,7 +22,7 @@ export type HandoffChannel = 'direct' | 'agent' | 'webmcp'
 export type NorthIdahoCityFilter =
   | 'all'
   | 'Post Falls'
-  | 'Coeur d\'Alene'
+  | "Coeur d'Alene"
   | 'Hayden'
   | 'Rathdrum'
   | 'Sandpoint'
@@ -36,6 +40,7 @@ function sanitizeSingleLine(raw: string | null | undefined, maxLen: number): str
   return raw
     .replace(/[\r\n]+/g, ' ')
     .replace(CONTROL_STRIP, '')
+    .replace(/\b(?:javascript|data|vbscript|file):/gi, '')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, maxLen)
@@ -55,6 +60,72 @@ function firstParam(params: URLSearchParams, keys: readonly string[]): string | 
   for (const key of keys) {
     const val = params.get(key)
     if (val && val.trim() !== '') return val
+  }
+  return null
+}
+
+export function resolveMoveTimeline(raw: string | null | undefined): MoveTimeline | null {
+  if (!raw) return null
+  const clean = raw.trim().toLowerCase()
+  if (
+    clean === '0-90-days' ||
+    clean === '0-90' ||
+    clean === 'now' ||
+    clean === 'asap' ||
+    clean.includes('90') ||
+    clean.includes('60') ||
+    clean.includes('30') ||
+    clean.includes('ready') ||
+    clean.includes('soon')
+  ) {
+    return '0-90-days'
+  }
+  if (
+    clean === '3-6-months' ||
+    clean === '3-6' ||
+    clean.includes('3-6') ||
+    clean.includes('3–6') ||
+    clean.includes('three')
+  ) {
+    return '3-6-months'
+  }
+  if (
+    clean === '6-12-plus-months' ||
+    clean === '6-12' ||
+    clean === '6-plus' ||
+    clean === '6+' ||
+    clean.includes('6-12') ||
+    clean.includes('6–12') ||
+    clean.includes('12') ||
+    clean.includes('year') ||
+    clean.includes('early')
+  ) {
+    return '6-12-plus-months'
+  }
+  return null
+}
+
+export function resolveBuyingPosition(raw: string | null | undefined): BuyingPosition | null {
+  if (!raw) return null
+  const clean = raw.trim().toLowerCase()
+  if (
+    clean === 'cash-preapproved' ||
+    clean.includes('cash') ||
+    clean.includes('pre-approv') ||
+    clean.includes('preapprov')
+  ) {
+    return 'cash-preapproved'
+  }
+  if (
+    clean === 'selling-first' ||
+    clean.includes('sell') ||
+    clean.includes('contingent') ||
+    clean.includes('home first')
+  ) {
+    return 'selling-first'
+  }
+  if (clean === 'exploring' || clean.includes('explor') || clean.includes('research')) {
+    return 'exploring'
   }
   return null
 }
@@ -99,7 +170,7 @@ function resolveHelpType(raw: string | null | undefined): HelpType | null {
   for (const h of HELP_TYPES) {
     if (h.toLowerCase() === clean) return h
   }
-  if (clean.includes('buy') || clean.includes('new')) return 'Buying'
+  if (clean.includes('buy') || clean.includes('new') || clean.includes('sanity')) return 'Buying'
   if (clean.includes('sell') || clean.includes('list')) return 'Selling'
   if (clean.includes('reloc') || clean.includes('mov')) return 'Relocating'
   if (clean.includes('explor') || clean.includes('question')) return 'Just Exploring'
@@ -134,7 +205,7 @@ export function parseContactPrefill(
   const phone = sanitizeSingleLine(firstParam(params, ['phone', 'tel']), 40)
   const helpType = resolveHelpType(firstParam(params, ['helpType', 'intent'])) ?? ''
 
-  const community = sanitizeSingleLine(firstParam(params, ['community', 'property']), 160)
+  const community = sanitizeSingleLine(firstParam(params, ['community', 'property', 'listing']), 240)
   const builder = sanitizeSingleLine(firstParam(params, ['builder']), 120)
   const rawMessage = sanitizeMultiLine(
     firstParam(params, ['message', 'notes', 'note', 'summary']),
@@ -176,7 +247,12 @@ export function parseContactPrefill(
 }
 
 export interface ParsedHandPickedPrefill {
+  intent: ConciergeMode | null
+  listing: string
   selectedChips: string[] | null
+  sanityChips: string[] | null
+  timeline: MoveTimeline | null
+  position: BuyingPosition | null
   budget: string | null
   corridor: string | null
   name: string
@@ -199,6 +275,7 @@ export function parseHandPickedPrefill(
   const config = HAND_PICKED_CONFIGS[variant]
   const chipsRaw = firstParam(params, ['chips', 'criteria', 'mustHaves'])
   let selectedChips: string[] | null = null
+  let sanityChips: string[] | null = null
   if (chipsRaw) {
     const tokens = chipsRaw
       .split(/[,|]/)
@@ -209,7 +286,41 @@ export function parseHandPickedPrefill(
       return tokens.some((tok) => lowerChip.includes(tok))
     })
     if (matched.length > 0) selectedChips = matched
+
+    const matchedSanity = SANITY_CHECK_FOCUS_CHIPS.filter((chip) => {
+      const lowerChip = chip.toLowerCase()
+      return tokens.some((tok) => lowerChip.includes(tok))
+    })
+    if (matchedSanity.length > 0) sanityChips = matchedSanity
   }
+
+  const rawListing = sanitizeSingleLine(
+    firstParam(params, ['listing', 'listingUrl', 'address', 'mls']),
+    400,
+  )
+  const community = sanitizeSingleLine(firstParam(params, ['community', 'property']), 160)
+  const builder = sanitizeSingleLine(firstParam(params, ['builder']), 120)
+
+  const listing =
+    rawListing || (community ? `${community}${builder ? ` (${builder})` : ''}` : '')
+
+  const intentRaw = (firstParam(params, ['intent', 'conciergeMode', 'tab']) ?? '')
+    .trim()
+    .toLowerCase()
+  const intent: ConciergeMode | null =
+    variant === 'seller-valuation'
+      ? 'mls-match'
+      : intentRaw === 'sanity-check' ||
+          intentRaw === 'sanity' ||
+          Boolean(rawListing) ||
+          Boolean(community)
+        ? 'sanity-check'
+        : intentRaw === 'mls-match'
+          ? 'mls-match'
+          : null
+
+  const timeline = resolveMoveTimeline(firstParam(params, ['timeline', 'moveWindow', 'window']))
+  const position = resolveBuyingPosition(firstParam(params, ['position', 'buyingPosition']))
 
   const budget = resolveBudget(firstParam(params, ['budget', 'price']))
   const corridorRaw = firstParam(params, ['corridor', 'city', 'area'])
@@ -218,9 +329,6 @@ export function parseHandPickedPrefill(
   const name = sanitizeSingleLine(firstParam(params, ['name']), 100)
   const email = sanitizeSingleLine(firstParam(params, ['email']), 254)
   const phone = sanitizeSingleLine(firstParam(params, ['phone', 'tel']), 40)
-
-  const community = sanitizeSingleLine(firstParam(params, ['community', 'property']), 160)
-  const builder = sanitizeSingleLine(firstParam(params, ['builder']), 120)
   const rawNote = sanitizeSingleLine(firstParam(params, ['note', 'notes', 'summary']), 650)
 
   const communityNote = community
@@ -231,7 +339,12 @@ export function parseHandPickedPrefill(
   const note = [communityNote, rawNote].filter(Boolean).join(' — ').slice(0, 750)
 
   const prefilledFields: string[] = []
+  if (intent) prefilledFields.push('intent')
+  if (listing) prefilledFields.push('listing')
   if (selectedChips) prefilledFields.push('selectedChips')
+  if (sanityChips) prefilledFields.push('sanityChips')
+  if (timeline) prefilledFields.push('timeline')
+  if (position) prefilledFields.push('position')
   if (budget) prefilledFields.push('budget')
   if (corridor) prefilledFields.push('corridor')
   if (name) prefilledFields.push('name')
@@ -248,7 +361,12 @@ export function parseHandPickedPrefill(
         : 'direct'
 
   return {
+    intent,
+    listing,
     selectedChips,
+    sanityChips,
+    timeline,
+    position,
     budget,
     corridor,
     name,
@@ -263,11 +381,17 @@ export function parseHandPickedPrefill(
 export interface ShirinHandoffInput {
   target:
     | 'mls-match-list'
+    | 'listing-sanity-check'
     | 'pre-visit-new-build-check'
     | 'builder-visit-registration'
     | 'contact-or-call'
   focus?: DirectoryFocus
+  intent?: ConciergeMode
+  listing?: string
+  timeline?: MoveTimeline | string
+  position?: BuyingPosition | string
   city?: string
+  corridor?: string
   budget?: string
   chips?: string
   community?: string
@@ -291,10 +415,13 @@ export function buildShirinHandoffUrl(
   const cleanName = sanitizeSingleLine(input.name, 100)
   const cleanEmail = sanitizeSingleLine(input.email, 254)
   const cleanPhone = sanitizeSingleLine(input.phone, 40)
+  const cleanListing = sanitizeSingleLine(input.listing, 400)
   const cleanCommunity = sanitizeSingleLine(input.community, 160)
   const cleanBuilder = sanitizeSingleLine(input.builder, 120)
-  const cleanCity = sanitizeSingleLine(input.city, 80)
+  const cleanCity = sanitizeSingleLine(input.corridor || input.city, 80)
   const cleanBudget = resolveBudget(input.budget)
+  const resolvedTimeline = resolveMoveTimeline(input.timeline)
+  const resolvedPosition = resolveBuyingPosition(input.position)
   const cleanNotes = sanitizeSingleLine(input.notes, 650)
 
   if (input.target === 'contact-or-call') {
@@ -314,6 +441,10 @@ export function buildShirinHandoffUrl(
     if (cleanPhone) {
       params.set('phone', cleanPhone)
       prefilledFields.push('phone')
+    }
+    if (cleanListing) {
+      params.set('listing', cleanListing)
+      prefilledFields.push('listing')
     }
     if (cleanCommunity) {
       params.set('community', cleanCommunity)
@@ -344,35 +475,54 @@ export function buildShirinHandoffUrl(
   }
 
   let routePath = '/new-construction-directory'
-  let anchor = '#hand-picked-list'
-  if (input.target === 'mls-match-list') {
-    if (input.focus === 'rv-garage-shop') {
+  const anchor = '#hand-picked-list'
+
+  if (input.target === 'listing-sanity-check') {
+    if (cleanBuilder || cleanCommunity || input.focus === 'new-construction') {
+      routePath = '/new-construction-directory'
+    } else if (input.focus === 'rv-garage-shop') {
       routePath = '/rv-garage-directory'
-      anchor = '#hand-picked-list'
     } else if (input.focus === '55-plus-single-level') {
       routePath = '/55-plus-single-level-directory'
-      anchor = '#hand-picked-list'
+    } else {
+      routePath = '/buyers'
+    }
+  } else if (input.target === 'mls-match-list') {
+    if (input.focus === 'rv-garage-shop') {
+      routePath = '/rv-garage-directory'
+    } else if (input.focus === '55-plus-single-level') {
+      routePath = '/55-plus-single-level-directory'
     } else if (cleanCity && (!input.focus || input.focus === 'all')) {
       const lowerCity = cleanCity.toLowerCase()
       if (lowerCity.includes('post falls')) {
         routePath = '/areas/post-falls-idaho'
-        anchor = '#hand-picked-list'
       } else if (lowerCity.includes('rathdrum')) {
         routePath = '/areas/rathdrum-idaho'
-        anchor = '#hand-picked-list'
       } else if (lowerCity.includes('hayden')) {
         routePath = '/areas/hayden-idaho'
-        anchor = '#hand-picked-list'
       } else if (lowerCity.includes('coeur') || lowerCity === 'cda') {
         routePath = '/areas/coeur-dalene-idaho'
-        anchor = '#hand-picked-list'
       } else if (lowerCity.includes('sandpoint')) {
         routePath = '/areas/sandpoint-idaho'
-        anchor = '#hand-picked-list'
       }
     }
   }
 
+  const effectiveIntent: ConciergeMode | null =
+    input.target === 'listing-sanity-check' || input.intent === 'sanity-check'
+      ? 'sanity-check'
+      : input.intent === 'mls-match'
+        ? 'mls-match'
+        : null
+
+  if (effectiveIntent) {
+    params.set('intent', effectiveIntent)
+    prefilledFields.push('intent')
+  }
+  if (cleanListing) {
+    params.set('listing', cleanListing)
+    prefilledFields.push('listing')
+  }
   if (cleanCity) {
     params.set('corridor', cleanCity)
     prefilledFields.push('corridor')
@@ -380,6 +530,14 @@ export function buildShirinHandoffUrl(
   if (cleanBudget) {
     params.set('budget', cleanBudget)
     prefilledFields.push('budget')
+  }
+  if (resolvedTimeline) {
+    params.set('timeline', resolvedTimeline)
+    prefilledFields.push('timeline')
+  }
+  if (resolvedPosition) {
+    params.set('position', resolvedPosition)
+    prefilledFields.push('position')
   }
   if (input.chips) {
     const c = sanitizeSingleLine(input.chips, 200)
@@ -425,10 +583,12 @@ export function buildShirinHandoffUrl(
     missingRequiredFields,
     requiresHumanSubmit: true as const,
     expectation:
-      input.target === 'pre-visit-new-build-check' ||
-      input.target === 'builder-visit-registration'
-        ? `Opening this URL pre-fills a zero-lock-in pre-visit question and true finished-cost check with ${AGENT_NAME} (${PHONE_DISPLAY}) so the buyer sees out-the-door inclusions and keeps builder-paid representation options open before signing in at a model home.`
-        : `Opening this URL pre-fills ${AGENT_NAME}'s Hand-Picked Coeur d'Alene MLS Match List card for human review. Submitting requests a personal MLS pull within 1 business day and does not lock the buyer into an agency contract.`,
+      input.target === 'listing-sanity-check'
+        ? `Opening this URL pre-fills ${AGENT_NAME}'s Zero-Lock-In Pre-Tour Listing & Builder Sanity-Check card (${PHONE_DISPLAY}) so the buyer can verify private Coeur d'Alene MLS agent remarks, CCR/HOA/shop rules, winter access, or true finished builder costs (sod, fence, A/C) without call-center spam or signing an agency contract.`
+        : input.target === 'pre-visit-new-build-check' ||
+            input.target === 'builder-visit-registration'
+          ? `Opening this URL pre-fills a zero-lock-in pre-visit question and true finished-cost check with ${AGENT_NAME} (${PHONE_DISPLAY}) so the buyer sees out-the-door inclusions and keeps builder-paid representation options open before signing in at a model home.`
+          : `Opening this URL pre-fills ${AGENT_NAME}'s Hand-Picked Coeur d'Alene MLS Match List card for human review. Submitting requests a personal MLS pull within 1 business day and does not lock the buyer into an agency contract.`,
   }
 }
 

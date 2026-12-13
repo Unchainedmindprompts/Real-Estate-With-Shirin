@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/closing-costs-idaho-what-buyers-pay'
 const sources = [
   { label: 'Consumer Financial Protection Bureau (Ask CFPB): what fees or charges are paid when closing on a mortgage and who pays them', url: 'https://www.consumerfinance.gov/ask-cfpb/what-fees-or-charges-are-paid-when-closing-on-a-mortgage-and-who-pays-them-en-1845/' },
@@ -394,7 +395,14 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
                 Data sources: Consumer Financial Protection Bureau guidance on closing costs, down payment budgeting, and Closing Disclosure review; Bankrate’s average closing costs by state (LodeStar Software Solutions data); Old Republic Title’s state customs guide and North Idaho Title’s who-pays-what chart for the customary Idaho split; and this site’s five city cost guides for the median sale prices. Market conditions and lender pricing change, so contact Shirin for the figures that apply to your price range and loan.
 </p>
-</article>
+
+              <div className="my-10">
+                <HandPickedListCard
+                  variant="relocation-custom"
+                  sourcePath="/articles/closing-costs-idaho-what-buyers-pay"
+                />
+              </div>
+            </article>
 <aside className="lg:col-span-1 mt-12 lg:mt-0">
 <div className="sticky top-28 space-y-6">
 <div className="bg-[#1C1A17] rounded-sm p-6">

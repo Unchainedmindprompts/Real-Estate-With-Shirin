@@ -93,12 +93,12 @@ const SOFT_SOLICITATION_PATTERNS: readonly RegExp[] = [
 ]
 
 // Safe-harbor signal: genuine buyers, sellers, and out-of-state referring agents mention
-// North Idaho places, MLS numbers, or use the structured HandPickedListCard selector.
+// North Idaho places, MLS numbers, or use the structured Buyer Dossier / Sanity-Check selectors.
 const NORTH_IDAHO_INTENT =
-  /\b(?:idaho|post falls|coeur d'?alene|\bcda\b|hayden|rathdrum|sandpoint|dalton gardens|kootenai|bonner|sagle|spirit lake|athol|bunco|armonia|mls\s*#?\s*\d{2})\b|\[Hand-Picked MLS Match List Request/i
+  /\b(?:idaho|post falls|coeur d'?alene|\bcda\b|hayden|rathdrum|sandpoint|dalton gardens|kootenai|bonner|sagle|spirit lake|athol|bunco|armonia|mls\s*#?\s*\d{2})\b|\[Hand-Picked MLS Match List Request|\[North Idaho Buyer Dossier|\[Pre-Tour Listing & Builder Sanity Check|\[North Idaho Seller Valuation/i
 
 const ALLOWED_URL_HOST =
-  /(?:^|\.)(?:realestatewithshirin\.com|jacklinrealestate\.com|zillow\.com|redfin\.com|realtor\.com|homes\.com|youtube\.com|youtu\.be|google\.com)$/i
+  /(?:^|\.)(?:realestatewithshirin\.com|jacklinrealestate\.com|zillow\.com|redfin\.com|realtor\.com|homes\.com|drhorton\.com|hayden-homes\.com|architerragroup\.com|vikinghomes\.com|greenstonehomes\.com|lennar\.com|cdamls\.com|flexmls\.com|youtube\.com|youtu\.be|google\.com)$/i
 
 function countSuspiciousExternalUrls(message: string): number {
   const matches = message.match(/https?:\/\/[^\s<>)"']+/gi) ?? []
