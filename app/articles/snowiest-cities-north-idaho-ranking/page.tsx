@@ -478,8 +478,12 @@ export default function SnowestCitiesArticlePage() {
                 or store winter gear, Sprinters, and boats indoors in a heated bay from our{' '}
                 <Link href="/rv-garage-directory" className="text-[#8B5416] hover:underline font-semibold">
                   Verified North Idaho RV Garage &amp; Shop Directory
+                </Link>{' '}
+                (or compare snow-free HOA new builds across all 5 towns in our{' '}
+                <Link href="/new-construction-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  North Idaho New Construction Homes &amp; Builder Directory
                 </Link>
-                . The City of Coeur d&apos;Alene doesn&apos;t initiate plowing until 4 to 5 inches accumulate — which tells you something about the typical event size. The one exception is rural acreage with a driveway longer than a quarter mile, or properties on private roads off Highway 41 or toward Twin Lakes, where a compact tractor starts to earn its keep.
+                ). The City of Coeur d&apos;Alene doesn&apos;t initiate plowing until 4 to 5 inches accumulate — which tells you something about the typical event size. The one exception is rural acreage with a driveway longer than a quarter mile, or properties on private roads off Highway 41 or toward Twin Lakes, where a compact tractor starts to earn its keep.
               </p>
 
               <div className="my-10">

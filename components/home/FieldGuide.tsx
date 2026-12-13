@@ -15,7 +15,7 @@ import {
   CAREER_TOP_PRODUCER_STAT,
   CAREER_TOP_PRODUCER_LABEL,
 } from '@/lib/business'
-import { KVCORE_BASE, IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
+import { KVCORE_BASE } from '@/lib/idx-search'
 import s from './Home.module.css'
 
 export default function FieldGuide({ reviews }: { reviews: { name:string; context:string; quote:string }[] }) {
@@ -33,7 +33,7 @@ export default function FieldGuide({ reviews }: { reviews: { name:string; contex
           <p>Would you trade a shorter commute for a few acres? How does that hillside road feel in January? We’ll look past the listing photos and find the homes that fit your day.</p>
           <div className={s.chapterActions}>
             <Link className={s.chapterLink} href="/buyers">Buying with Shirin <span aria-hidden="true">→</span></Link>
-            <Link href="/areas/post-falls-idaho/new-construction">Post Falls new construction <span aria-hidden="true">→</span></Link>
+            <Link href="/new-construction-directory">North Idaho new construction <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>
@@ -76,17 +76,17 @@ export default function FieldGuide({ reviews }: { reviews: { name:string; contex
         <p className={s.kicker}><span className={s.shortRule}/>Where to start</p>
         <article className={s.dispatchFeature}>
           <div className={s.dispatchFeatureCopy}>
-            <p className={s.dispatchTag}><span>Featured Hub</span>Post Falls, Idaho · 2026 Builder &amp; Spec Guide</p>
-            <h3>New construction homes<br/><i>for sale in Post Falls.</i></h3>
-            <p>Compare all 10 active Post Falls communities and 7 builders side by side — from $375,556 twin homes and $415,000 Trutina 55+ cottages to Crown Reserve floor plans, RV-garage pockets, and quick-move-in specs.</p>
+            <p className={s.dispatchTag}><span>Featured Hub</span>North Idaho · 2026 Builder &amp; Spec Directory</p>
+            <h3>New construction homes<br/><i>across North Idaho.</i></h3>
+            <p>Compare 10 active North Idaho builders and 11 audited spec pockets across Coeur d’Alene, Post Falls, Hayden, Rathdrum, and Sandpoint — from $375,556 twin homes and $449,995 in-town Coeur d’Alene builds to Spokane River beach residences and 44-ft RV Super-Bay specs.</p>
           </div>
           <div className={s.dispatchFeatureActions}>
-            <Link className={s.lightButton} href="/areas/post-falls-idaho/new-construction">
-              Explore Post Falls new construction <span aria-hidden="true">→</span>
+            <Link className={s.lightButton} href="/new-construction-directory">
+              Explore North Idaho new construction <span aria-hidden="true">→</span>
             </Link>
-            <a className={s.dispatchLink} href={IDX_NEW_CONSTRUCTION_POST_FALLS} target="_blank" rel="noopener noreferrer">
-              Browse 37 live Post Falls new builds <span aria-hidden="true">↗</span>
-            </a>
+            <Link className={s.dispatchLink} href="/areas/post-falls-idaho/new-construction">
+              Post Falls 10-subdivision hub <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </article>
         <div className={s.dispatchGrid}>

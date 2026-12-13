@@ -391,7 +391,7 @@ export default function NewConstructionHeroReel() {
 
             <h1
               id="nc-directory-hero-title"
-              className="font-cormorant text-4xl sm:text-5xl xl:text-[62px] leading-[1.0] tracking-[-0.035em] font-normal mb-4"
+              className="font-cormorant text-4xl sm:text-5xl xl:text-[60px] leading-[1.0] tracking-[-0.035em] font-normal mb-4"
               style={{
                 color: '#FAF7F2',
                 textShadow: '0 2px 24px rgba(10, 14, 16, 0.5)',
@@ -399,17 +399,18 @@ export default function NewConstructionHeroReel() {
             >
               North Idaho{' '}
               <em style={{ fontStyle: 'italic', color: '#D6B384', paddingRight: '0.06em' }}>
-                New Construction
+                New Construction Homes
               </em>{' '}
-              Directory
+              &amp; Builders
             </h1>
 
             <p
               className="text-sm md:text-[15.5px] font-dm-sans max-w-md leading-relaxed mb-7"
               style={{ color: 'rgba(250, 247, 242, 0.88)' }}
             >
-              Active 2026 spec homes, 10 builders, and honest finished-price audits across Post
-              Falls, Rathdrum, Hayden, Coeur d’Alene, and Sandpoint.
+              Compare new construction homes for sale across Coeur d’Alene, Post Falls, Hayden,
+              Rathdrum, and Sandpoint — 10 builders, $375K to $1.46M specs, and real finished-price
+              audits national portals hide.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">

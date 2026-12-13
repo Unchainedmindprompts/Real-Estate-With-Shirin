@@ -326,7 +326,11 @@ export default function NewConstructionUnder425kPostFallsPage() {
           <div className="lg:grid lg:grid-cols-3 lg:gap-12">
             <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
               <p className="mb-6">
-                Inside our complete hub for{' '}
+                Inside our{' '}
+                <Link href="/new-construction-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  North Idaho New Construction Homes &amp; 10-Builder Directory
+                </Link>{' '}
+                and our hub for{' '}
                 <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline font-medium">
                   new construction homes for sale in Post Falls, Idaho
                 </Link>

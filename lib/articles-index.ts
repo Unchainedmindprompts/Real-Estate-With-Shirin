@@ -11,6 +11,16 @@ export interface ArticleEntry {
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    "href": "/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders",
+    "title": "New Construction Homes in Coeur d\u2019Alene, Idaho (2026): From $449,995 In-Town Pinewood to Spokane River Grand Mill & Custom Builders",
+    "excerpt": "On-site Dec 2026 Coeur d\u2019Alene new construction guide (57 live 2025+ builds, 35 Nikon Z 8 photos & 1080p 60fps video): comparing D.R. Horton Pinewood ($449,995+ Downtown/Midtown border) vs. Grand Mill ($639,995\u2013$799,995 Spokane River beach & Centennial Trail), Architerra, Greenstone & custom builders.",
+    "category": "Buyer Guides",
+    "rawCategory": "Coeur d\u2019Alene New Construction",
+    "readTime": "13 min read",
+    "date": "December 13, 2026",
+    "badge": "New \u2014 December 2026"
+  },
+  {
     "href": "/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide",
     "title": "Greenstone Homes in Post Falls, Idaho: Comparing Montrose, North Place & Trutina 55+ Floor Plans Side by Side",
     "excerpt": "Independent buyer\u2019s guide to all 3 Greenstone Homes Post Falls communities ($404K\u2013$558K): why the same 1,586 sq ft Springfield Rancher varies by $30,000 across Montrose, North Place & Trutina 55+, alley-cottage vs. front-entry snow rules, CMG promos, and Visit #1 registration.",
@@ -392,13 +402,13 @@ export const ARTICLES_INDEX: ArticleEntry[] = [
   },
   {
     "href": "/articles/new-construction-north-idaho-builders-costs-process",
-    "title": "New Construction in North Idaho: Builders, Costs, and Process",
-    "excerpt": "New construction communities checked October 27, 2026 start at $429,950 in Post Falls and $459,900 in Rathdrum, against a $525,000 Post Falls median. The builders, the NAHB cost breakdown at $162 per square foot, and the process from lot to keys.",
+    "title": "Cost to Build a House in North Idaho (2026): On-Your-Land $/Sq Ft, Permits & Build Process",
+    "excerpt": "How custom on-your-land construction contracts differ from turnkey subdivision specs across Kootenai and Bonner Counties: the $162/sq ft NAHB construction-only benchmark, rural well/septic site work, Kootenai County Fast Track permits, and finished-price math.",
     "category": "Buyer Guides",
     "rawCategory": "Buyer Resources",
     "readTime": "12 min read",
-    "date": "October 27, 2026",
-    "badge": ""
+    "date": "December 13, 2026",
+    "badge": "Updated \u2014 December 2026"
   },
   {
     "href": "/articles/selling-a-home-north-idaho-what-your-home-is-worth",

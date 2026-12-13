@@ -530,14 +530,24 @@ export default function CrownReservePostFallsComparisonPage() {
                     Connected Post Falls Guides
                   </p>
                   <div className="space-y-4">
-                    <Link href="/areas/post-falls-idaho/new-construction" className="block group">
+                    <Link href="/new-construction-directory" className="block group">
                       <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
-                        New Construction Homes for Sale in Post Falls (Hub)
+                        North Idaho New Construction &amp; 10-Builder Directory →
                       </p>
                       <p className="font-dm-sans text-xs text-[#66605A] mt-1">
-                        All 10 communities, 7 builders &amp; move-in spec table
+                        Compare all 11 audited specs ($375.6K–$1.46M) across 5 towns
                       </p>
                     </Link>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/areas/post-falls-idaho/new-construction" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          New Construction Homes for Sale in Post Falls (Hub)
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          All 10 communities, 7 builders &amp; move-in spec table
+                        </p>
+                      </Link>
+                    </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades" className="block group">
                         <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">

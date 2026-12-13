@@ -107,6 +107,10 @@ const GOAL_MATRIX = [
       'Pre-tour builder registration so you keep independent representation, side-by-side floor plan and lot-premium analysis across all 10 Post Falls subdivisions, builder addendum review, and third-party pre-drywall + final + radon inspections.',
     links: [
       {
+        label: 'North Idaho New Construction & 10-Builder Directory',
+        href: '/new-construction-directory',
+      },
+      {
         label: 'Post Falls New Construction Hub (All 10 Communities)',
         href: '/areas/post-falls-idaho/new-construction',
       },

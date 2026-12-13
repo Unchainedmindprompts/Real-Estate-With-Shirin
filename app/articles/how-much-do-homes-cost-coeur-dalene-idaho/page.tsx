@@ -388,8 +388,16 @@ style={{ width: `${tier.width}%`, backgroundColor: tier.color }}
                   Coeur d&apos;Alene
                 </Link>
                 {' '}(with{' '}
+                <Link href="/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders" className="text-[#8B5416] hover:underline font-semibold">
+                  brand-new in-town Coeur d’Alene 2-car-garage construction starting at $449,995
+                </Link>
+                ,{' '}
+                <Link href="/new-construction-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  10 North Idaho builders compared in our New Construction Directory
+                </Link>
+                ,{' '}
                 <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">
-                  brand-new Post Falls construction starting from $375,556+
+                  Post Falls new builds from $375,556+
                 </Link>
                 , and just north in{' '}
                 <Link href="/areas/hayden-idaho" className="text-[#8B5416] hover:underline">

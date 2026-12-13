@@ -464,9 +464,14 @@ export default function NARSettlementPage() {
             <div className="p-5 rounded-sm mb-8" style={{ backgroundColor: '#F5EFE6', borderLeft: '3px solid #C4842A' }}>
               <p style={{ color: '#3A3530', margin: 0, fontSize: '15px' }}>
                 The buyers ghosting after the BRA conversation are mostly not running from representation — they are running from <em>the way representation is being offered to them</em>. Long exclusive terms, vague fee language, and high-pressure paperwork at the first showing are exactly what makes the BRA feel adversarial. None of those things are required — especially when touring{' '}
+                <Link href="/new-construction-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  North Idaho new construction model homes
+                </Link>
+                ,{' '}
                 <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline font-semibold">
-                  Post Falls new construction model homes
-                </Link>{' '}
+                  Post Falls builder enclaves
+                </Link>
+                ,{' '}
                 or{' '}
                 <Link href="/rv-garage-directory" className="text-[#8B5416] hover:underline font-semibold">
                   North Idaho RV-garage &amp; shop properties

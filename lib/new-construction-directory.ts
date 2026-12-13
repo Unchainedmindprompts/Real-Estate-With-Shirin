@@ -412,10 +412,10 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-263690-3276-n-grandmill-ln-101-coeur-d-alene-ID-83814',
     idxLabel: 'View Onyx MLS Spec ($799,995)',
-    guideHref: '/areas/coeur-dalene-idaho',
-    guideLabel: "Coeur d'Alene Neighborhood & River Guide",
-    secondaryGuideHref: '/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille',
-    secondaryGuideLabel: 'Lake CdA & River Access Tiers',
+    guideHref: '/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders#grand-mill-spokane-river',
+    guideLabel: "CdA New Construction & Grand Mill Guide",
+    secondaryGuideHref: '/areas/coeur-dalene-idaho',
+    secondaryGuideLabel: "Coeur d'Alene Neighborhood Hub",
   },
   {
     id: 'dr-horton-pinewood-sapphire-plan-cda',
@@ -568,8 +568,8 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-2610113-1129-w-pinewood-loop-coeur-d-alene-ID-83814',
     idxLabel: 'View Sapphire MLS Spec ($529,995)',
-    guideHref: '/areas/coeur-dalene-idaho',
-    guideLabel: "Coeur d'Alene Neighborhood Guide",
+    guideHref: '/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders#pinewood-midtown-downtown-border',
+    guideLabel: 'CdA Pinewood vs. Grand Mill Guide',
     secondaryGuideHref: '/articles/how-much-do-homes-cost-coeur-dalene-idaho',
     secondaryGuideLabel: '2026 CdA Price Breakdown',
   },
@@ -709,8 +709,8 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-2610112-1117-w-pinewood-loop-coeur-d-alene-ID-83814',
     idxLabel: 'View $449,995 Opal MLS Listing',
-    guideHref: '/areas/coeur-dalene-idaho',
-    guideLabel: "Coeur d'Alene Area & Midtown Guide",
+    guideHref: '/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders#pinewood-midtown-downtown-border',
+    guideLabel: 'CdA $449.9K Pinewood Deep Dive',
     secondaryGuideHref: '/articles/first-time-home-buyer-north-idaho-idaho-housing-down-payment',
     secondaryGuideLabel: 'Stop-Renting & Financing Guide',
   },
@@ -1170,8 +1170,8 @@ export const NORTH_IDAHO_BUILDER_MATRIX: readonly NorthIdahoBuilderRow[] = [
     yardFenceAndGarageAudit:
       '2-car garages, quartz, stainless gas appliances & central A/C included; condo HOAs cover snow, grounds, water/sewer (+ private Spokane River beach at Grand Mill).',
     publishedIncentiveCheck: 'Ask Shirin before visiting to compare DHI Mortgage QMI rate buydowns & active lot sheets (photographed Dec 11, 2026)',
-    guideHref: '/areas/coeur-dalene-idaho',
-    guideLabel: "Coeur d'Alene In-Town & River Guide",
+    guideHref: '/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders',
+    guideLabel: 'D.R. Horton CdA Pinewood & Grand Mill Guide',
   },
   {
     id: 'builder-greenstone',
@@ -1337,8 +1337,8 @@ export const NEW_BUILD_TOWN_CHEAT_SHEETS: readonly NewBuildTownCheatSheet[] = [
       'Verify condominium HOA coverage (Pinewood & Grand Mill include snow, grounds, water & sewer) vs. single-family lot premiums and strict outbuilding bans',
     idxHref: IDX_NEW_CONSTRUCTION_COEUR_DALENE,
     idxLabel: "57 Live Coeur d'Alene 2025+ Builds",
-    guideHref: '/areas/coeur-dalene-idaho',
-    guideLabel: "Coeur d'Alene Area Guide",
+    guideHref: '/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders',
+    guideLabel: "Coeur d'Alene New Construction Guide",
   },
   {
     id: 'sandpoint-new-build-corridor',

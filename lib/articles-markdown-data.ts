@@ -17,6 +17,84 @@ export interface ArticleMarkdownRecord {
 }
 
 export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
+  "new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders": {
+    "slug": "new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders",
+    "title": "New Construction Homes in Coeur d’Alene, ID (2026): $449,995 Pinewood, Spokane River Grand Mill & Builders",
+    "excerpt": "On-site buyer’s guide to new construction homes in Coeur d’Alene, Idaho (57 live 2025+ builds): tour D.R. Horton Pinewood ($449,995+ Downtown/Midtown border) & Grand Mill ($639,995+ Spokane River beach & trail), Architerra, Greenstone & custom builders.",
+    "category": "Coeur d’Alene New Construction",
+    "date": "December 13, 2026",
+    "publishedIso": "2026-12-13T07:30:00-08:00",
+    "modifiedIso": "2026-12-13T07:30:00-08:00",
+    "headings": [
+      "1. Why Portals Miss Half of Coeur d’Alene’s New Builds — & All 4 CdA Price Tiers",
+      "2. D.R. Horton at Pinewood ($449,995–$529,995): Rare Mid-$400Ks In-Town Coeur d’Alene on the Downtown & Midtown Border",
+      "3. D.R. Horton at Grand Mill ($639,995–$799,995): Paved Trail From DOMA Coffee to Downtown CdA + Spokane River Beach Access",
+      "4. Detached Single-Family, RV-Shop Alternatives & Pre-Closing Due Diligence in Coeur d’Alene"
+    ],
+    "paragraphs": [
+      "Most buyers searching for new construction homes in Coeur d’Alene, Idaho assume every brand-new 2-car-garage build inside city limits starts well north of Coeur d’Alene’s ~$601,000 median sale price — forcing them west to the Post Falls prairie. In reality, our December 2026 Coeur d’Alene MLS audit uncovered 57 live 2025+ new builds right inside Coeur d’Alene, spanning $449,995 lock-and-leave residences on the Downtown/Midtown border up to $639,995–$799,995 Spokane River beach-and-trail homes and custom waterfront estates.",
+      "Checking the generic boolean “New Construction” filter on a Coeur d’Alene MLS feed routinely drops active new-build listings because Coeur d’Alene MLS agents do not consistently toggle that optional checkbox. Filtering instead by numeric Year Built 2025+ across Active and Coming Soon statuses immediately surfaces 57 live Coeur d’Alene new-construction homes — including 24 brand-new condominiums and townhome-style residences with attached 2-car garages.",
+      "Tucked off Northwest Boulevard and Emma Avenue less than two miles from Sherman Avenue and Lake Coeur d’Alene, Pinewood by D.R. Horton sits right where Downtown Coeur d’Alene and Midtown CdA meet. Photographed December 11, 2026, active 3-bedroom Opal specs start at $449,995 (1,529 sq ft, fluted natural wood-slat accent wall, dark espresso Shaker & contrasting white quartz island, MLS #26-10112 & #26-10114) while 4-bedroom Sapphire specs list at $529,995 (1,587 sq ft with ground-floor closed-door office, white Shaker quartz kitchen, and slate-blue shiplap primary, MLS #26-10113; active Pinewood MLS listings courtesy of Felix Oleynik & Dan Carpenter, Berkshire Hathaway HomeServices Jacklin Real Estate).",
+      "Along the Spokane River in the Mill River / River Mill corridor, Grand Mill by D.R. Horton ($639,995 Ash plan, 1,953 sq ft, MLS #26-3695 up to $799,995 Onyx plan, 2,166 sq ft, 4 bed / 3.5 bath + office & covered balcony, MLS #26-3690; active Grand Mill MLS listings courtesy of Lilia Sandberg, DRH Realty Company, Inc.) sits directly on the paved trail connecting DOMA Coffee Roasting Company and Riverstone straight into Downtown Coeur d’Alene, with private neighborhood Spokane River sandy beach and park access flowing directly into glacier-carved Lake Coeur d’Alene.",
+      "For detached single-family construction inside Coeur d’Alene, buyers compare Architerra Homes at The Trails and The Enclave (Signature Collection, backed by Architerra’s published 4.99% FHA / 5.49% Conventional Loan Peak promo), Greenstone Homes in Coeur d’Alene Place (~$537,000 Springfield Rancher base), Atlas Building Group custom design-build, and Monarch Custom Homes across Blackwell Hill, Fort Grounds, Sanders Beach, and Lake Coeur d’Alene."
+    ],
+    "faqs": [
+      {
+        "q": "What is the lowest-priced new construction home in Coeur d’Alene, Idaho right now?",
+        "a": "Checked live on the Coeur d’Alene MLS and photographed on site December 11, 2026, brand-new construction with an attached 2-car garage inside Coeur d’Alene city limits starts at $449,995 for D.R. Horton’s 3-bedroom, 1,529 sq ft Opal Plan at Pinewood (1117 & 1123 W. Pinewood Loop, MLS #26-10112 & #26-10114, listing courtesy of Felix Oleynik & Dan Carpenter, BHHS Jacklin Real Estate) — ~$151,000 below Coeur d’Alene’s ~$601,000 median."
+      },
+      {
+        "q": "What is the difference between D.R. Horton’s Pinewood and Grand Mill communities in Coeur d’Alene?",
+        "a": "Pinewood ($449,995–$574,995 · Tradition Series™ · 1,529–1,587 sq ft · 3–4 beds) sits on the Downtown & Midtown CdA border off Northwest Blvd and Emma Ave. Grand Mill ($639,995–$799,995 · Emerald Series® · 1,953–2,166 sq ft · 4 beds / 3.5 baths + office & balcony) sits directly on the Spokane River and paved River Mill / Centennial Trail with private neighborhood sandy river beach access flowing into Lake Coeur d’Alene."
+      },
+      {
+        "q": "Why does the “New Construction” filter on public real estate portals miss active Coeur d’Alene new homes?",
+        "a": "Coeur d’Alene MLS agents do not consistently populate the optional boolean New Construction checkbox; querying numeric Year Built 2025+ across Active and Coming Soon statuses reveals 57 live Coeur d’Alene new builds (including 24 new condominiums)."
+      },
+      {
+        "q": "Which builders are constructing detached single-family and custom homes in Coeur d’Alene?",
+        "a": "Active Coeur d’Alene detached single-family and custom builders include Architerra Homes (The Trails & The Enclave Signature Collection), Greenstone Homes (Coeur d’Alene Place), Atlas Building Group, and Monarch Custom Homes."
+      },
+      {
+        "q": "What do the Pinewood and Grand Mill HOA dues cover in Coeur d’Alene?",
+        "a": "Both are platted as condominiums whose HOAs cover exterior grounds maintenance, winter snow removal, water, and sewer (plus trash at Pinewood and private Spokane River beach/park upkeep at Grand Mill)."
+      },
+      {
+        "q": "Should I contact my own buyer’s agent before visiting Pinewood, Grand Mill, or Architerra model homes in Coeur d’Alene?",
+        "a": "Yes. Model-home reps represent the builder under Idaho Code § 54-2085. Reaching out to Shirin before Visit #1 never locks you into an agency contract and protects your independent buyer representation, HOA budget review, and inspection advocacy."
+      }
+    ],
+    "sources": [
+      {
+        "label": "On-site photography & floor-plan audit of D.R. Horton at Pinewood, Coeur d’Alene, ID 83814 (MLS #26-10112, #26-10113 & #26-10114 courtesy of Felix Oleynik & Dan Carpenter, BHHS Jacklin Real Estate; Dec 11, 2026)",
+        "url": "https://www.drhorton.com/idaho/northern-idaho/coeur-dalene/pinewood"
+      },
+      {
+        "label": "On-site photography, Spokane River beach & Centennial Trail audit of D.R. Horton at Grand Mill, Coeur d’Alene, ID 83814 (MLS #26-3695 & #26-3690 courtesy of Lilia Sandberg, DRH Realty Company, Inc.; Dec 11, 2026)",
+        "url": "https://www.drhorton.com/idaho/northern-idaho/coeur-dalene/grand-mill"
+      },
+      {
+        "label": "Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX — 57 Active & Coming Soon Coeur d’Alene Year Built 2025+ listings (Dec 11, 2026)",
+        "url": "https://shirinabplanalp.jacklinrealestate.com/index.php?advanced=1&display=Coeur+d%27Alene&areas%5B%5D=city%3ACoeur+d%27Alene&types%5B%5D=1&types%5B%5D=2&types%5B%5D=3&types%5B%5D=31&statuses%5B%5D=0&statuses%5B%5D=57&yearbuilt=2025&sortby=listings.price+ASC"
+      },
+      {
+        "label": "Architerra Homes — Coeur d’Alene communities (The Trails & The Enclave) and Loan Peak Financial promo schedule",
+        "url": "https://myarchiterra.com/"
+      },
+      {
+        "label": "Greenstone Homes — Coeur d’Alene Place published community schedule",
+        "url": "https://greenstonehomes.com/community/coeur-dalene-place"
+      },
+      {
+        "label": "Idaho Department of Health and Welfare — Idaho Radon Program (EPA Radon Zone 1)",
+        "url": "https://healthandwelfare.idaho.gov/health-wellness/environmental-health/radon"
+      },
+      {
+        "label": "Idaho Code § 54-2053 & § 54-2085 — Real Estate Advertising & Brokerage Representation Disclosure",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/"
+      }
+    ]
+  },
   "greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide": {
     "slug": "greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide",
     "title": "Greenstone Homes in Post Falls, Idaho: Comparing Montrose, North Place & Trutina 55+ Floor Plans Side by Side",
@@ -2765,12 +2843,12 @@ export const ARTICLE_MARKDOWN_DATA: Record<string, ArticleMarkdownRecord> = {
   },
   "new-construction-north-idaho-builders-costs-process": {
     "slug": "new-construction-north-idaho-builders-costs-process",
-    "title": "New Construction in North Idaho: Builders, Costs, and Process",
-    "excerpt": "New construction communities checked October 27, 2026 start at $429,950 in Post Falls and $459,900 in Rathdrum, against a $525,000 Post Falls median. The builders, the NAHB cost breakdown at $162 per square foot, and the process from lot to keys.",
+    "title": "Cost to Build a House in North Idaho (2026): Custom On-Your-Land $/Sq Ft, Permits & Process",
+    "excerpt": "What does it cost to build a house in North Idaho in 2026? Compare the $162/sq ft NAHB construction-only benchmark, Kootenai & Bonner County rural permits, well/septic site work, and custom vs. subdivision build routes.",
     "category": "Buyer Resources",
-    "date": "October 27, 2026",
+    "date": "December 13, 2026",
     "publishedIso": "2026-10-27T00:00:00-07:00",
-    "modifiedIso": "2026-10-27T00:00:00-07:00",
+    "modifiedIso": "2026-12-13T07:30:00-08:00",
     "headings": [
       "The Three Ways to Buy New in North Idaho",
       "The Builders Working Here",

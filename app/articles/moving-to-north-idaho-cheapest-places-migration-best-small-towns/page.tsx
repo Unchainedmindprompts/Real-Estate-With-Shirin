@@ -356,6 +356,10 @@ export default function MovingToNorthIdahoArticlePage() {
                 and all 10 subdivisions on our{' '}
                 <Link href="/areas/post-falls-idaho/new-construction" className={linkClass}>
                   Post Falls New Construction Hub
+                </Link>{' '}
+                plus region-wide specs across all 5 towns in our{' '}
+                <Link href="/new-construction-directory" className={linkClass}>
+                  North Idaho New Construction Homes &amp; Builder Directory
                 </Link>
                 ). You&apos;re still close to everything — minutes to I-90, 30 minutes to Spokane International Airport, 15 minutes to downtown Coeur d&apos;Alene — but the lake-adjacent premium isn&apos;t there yet. It&apos;s also growing fast, with new construction everywhere and the brand-new{' '}
                 <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className={linkClass}>Prairie Medical Campus being built right now</a> — the biggest infrastructure announcement Kootenai County has seen in a decade.

@@ -510,6 +510,10 @@ export default function PropertyTaxesArticlePage() {
                   Kootenai County&apos;s
                 </Link>{' '}
                 broad tax base keeps the most populous county (including{' '}
+                <Link href="/new-construction-directory" className="text-[#8B5416] hover:underline">
+                  North Idaho new construction homes
+                </Link>
+                ,{' '}
                 <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">
                   Post Falls new construction
                 </Link>

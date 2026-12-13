@@ -393,9 +393,17 @@ export default function CoeurDaleneAreaPage() {
                 Brand-new in Coeur d’Alene: <em>Midtown border &amp; Spokane River.</em>
               </h2>
             </div>
-            <p style={{ maxWidth: '46ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
-              Most buyers assume new 2-car-garage construction inside Coeur d’Alene starts well above the $601K median. Tour our 35-photo on-site shoot across two distinct in-town corridors.
-            </p>
+            <div className="space-y-3" style={{ maxWidth: '46ch' }}>
+              <p style={{ fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
+                Most buyers assume new 2-car-garage construction inside Coeur d’Alene starts well above the $601K median. Tour our 35-photo on-site shoot across two distinct in-town corridors.
+              </p>
+              <Link
+                href="/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders"
+                className="ed-link-underlined"
+              >
+                Read Complete Coeur d’Alene New Construction &amp; 4-Tier Builder Guide <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

@@ -44,9 +44,9 @@ const PAGE_URL = `${BASE_URL}${PAGE_PATH}`
 const OG_IMAGE_URL = `${BASE_URL}/images/atlas-trossicks-fit-test/11530-woolridge-atlas-trossicks-og-1200x630.jpg`
 
 const PAGE_TITLE =
-  'North Idaho Verified New Construction & Builder Directory (2026 Specs, 10 Builders & True Finished Cost)'
+  'New Construction Homes in North Idaho (2026): 10 Builders, Prices ($375K–$1.46M) & Spec Audits'
 const PAGE_DESCRIPTION =
-  'Compare 2026 new construction homes and 10 builders across Post Falls, Rathdrum, Hayden, Coeur d’Alene & Sandpoint ($375,556 twins & $449,995 CdA condos to $1.46M specs): sod/fence inclusions, garage fit & promos.'
+  'Browse 2026 new construction homes for sale across Coeur d’Alene, Post Falls, Hayden, Rathdrum & Sandpoint ($375,556 twins & $449,995 CdA builds to $1.46M shop estates): compare 10 builders, sod/fence/HOA inclusions & rate buydowns.'
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -375,34 +375,40 @@ export default function NewConstructionDirectoryPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {[
                     {
                       num: '01',
-                      tag: '10 Subdivisions',
-                      title: 'Post Falls New Construction Hub',
-                      href: '/areas/post-falls-idaho/new-construction',
+                      tag: '35 On-Site Photos + Video',
+                      title: 'Coeur d’Alene New Construction: Pinewood ($449.9K) vs. Grand Mill & Custom Builders',
+                      href: '/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders',
                     },
                     {
                       num: '02',
+                      tag: '10 Subdivisions',
+                      title: 'Post Falls New Construction Homes & 7-Builder Hub',
+                      href: '/areas/post-falls-idaho/new-construction',
+                    },
+                    {
+                      num: '03',
                       tag: 'Finished-Price Math',
                       title: 'What Base Prices Leave Out (Sod, Fence & AC)',
                       href: '/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades',
                     },
                     {
-                      num: '03',
+                      num: '04',
                       tag: '3 Builders Compared',
                       title: 'Crown Reserve: Hayden vs. Lennar vs. Monogram',
                       href: '/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans',
                     },
                     {
-                      num: '04',
+                      num: '05',
                       tag: '22 Floor Plans',
                       title: 'Greenstone: Montrose, North Place & Trutina',
                       href: '/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide',
                     },
                     {
-                      num: '05',
+                      num: '06',
                       tag: 'Hayden Infill',
                       title: 'Honeysuckle Glade ($579K + $10K Promo)',
                       href: '/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide',

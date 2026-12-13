@@ -1,8 +1,10 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 const articleUrl = 'https://www.realestatewithshirin.com/articles/new-construction-north-idaho-builders-costs-process'
+const ogImageUrl = 'https://www.realestatewithshirin.com/images/atlas-trossicks-fit-test/11530-woolridge-atlas-trossicks-og-1200x630.jpg'
 const sources = [
   { label: 'National Association of Home Builders: Cost of Constructing a Home, 2024 Construction Cost Survey (average construction cost $428,215, about $162 per finished square foot on a 2,647 square foot home; construction is 64.4% of the average final sales price of $665,298; stage shares: interior finishes 24.1%, major systems rough-ins 19.2%, framing 16.6%, exterior finishes 13.4%, foundations 10.5%, site work 7.6%, final steps 6.5%; checked October 27, 2026)', url: 'https://www.nahb.org/-/media/AB4EFC742624475A97A0A62189986FF8.ashx?utm_medium=blog&utm_source=houseplans&utm_campaign=how-much-does-it-cost-to-build-a-small-house' },
   { label: 'Homes.com: Idaho New Construction Homes for Sale (Crown Reserve in Post Falls by Lennar listed at $429,950 to $509,950, 3 to 4 beds, 1,526+ square feet; Thayer Farms North in Rathdrum by Monogram Homes listed at $459,900 to $599,900, 3 to 4 beds, 1,280+ square feet; checked October 27, 2026)', url: 'https://www.homes.com/idaho/new-construction/' },
@@ -18,20 +20,29 @@ const sources = [
   { label: 'Kootenai County: Application and Permit Forms (building permit application may be submitted online; Fast Track Permit program offers an expedited review pathway for eligible permits; checked October 27, 2026)', url: 'https://www.kcgov.us/221/Application-Permit-Forms' },
 ]
 export const metadata: Metadata = {
-title: "New Construction in North Idaho: Builders, Costs, and Process",
-description:
-    "New construction communities checked October 27, 2026 start at $429,950 in Post Falls and $459,900 in Rathdrum, against a $525,000 Post Falls median sale price. The builders, the NAHB cost breakdown at $162 per square foot, and the build process step by step, from a local REALTOR.",
-alternates: {
-canonical: articleUrl,
+  title: 'Cost to Build a House in North Idaho (2026): Custom On-Your-Land $/Sq Ft, Permits & Process',
+  description:
+    'What does it cost to build a house in North Idaho in 2026? Compare the $162/sq ft NAHB construction-only benchmark, Kootenai & Bonner County rural permits, well/septic site work, and custom vs. subdivision build routes.',
+  alternates: {
+    canonical: articleUrl,
   },
-openGraph: {
-title: "New Construction in North Idaho: Builders, Costs, and Process (2026)",
-description: "What does it cost to build new in Post Falls, Rathdrum, and Coeur d'Alene right now? The builders working here, the published starting prices, where the construction money goes, and the process from lot to keys, from a local REALTOR.",
-url: articleUrl,
-type: 'article',
-publishedTime: '2026-10-27T00:00:00-07:00',
-authors: ['Shirin Abplanalp'],
-    images: ['https://www.realestatewithshirin.com/images/shirin-headshot-professional.png'],
+  openGraph: {
+    title: 'Cost to Build a House in North Idaho (2026): $/Sq Ft, On-Your-Land Permits & Build Timeline',
+    description:
+      'Break down North Idaho custom vs. subdivision building costs, where the construction money goes by stage, Kootenai County Fast Track permits, and how to compare building on your land against active 2026 spec homes.',
+    url: articleUrl,
+    type: 'article',
+    publishedTime: '2026-10-27T00:00:00-07:00',
+    modifiedTime: '2026-12-13T07:30:00-08:00',
+    authors: ['Shirin Abplanalp'],
+    images: [
+      {
+        url: ogImageUrl,
+        width: 1200,
+        height: 630,
+        alt: 'Mountain-modern new construction home in North Idaho with attached RV Super-Bay and 2-car garage',
+      },
+    ],
   },
 }
 const faqs = [
@@ -64,30 +75,29 @@ const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   '@id': `${articleUrl}#article`,
-  headline: "New Construction in North Idaho: Builders, Costs, and Process",
-  description: "What does it cost to build new in Post Falls, Rathdrum, and Coeur d'Alene right now? The builders working here, the published starting prices, where the construction money goes, and the process from lot to keys, from a local REALTOR.",
+  headline: 'Cost to Build a House in North Idaho (2026): Custom On-Your-Land $/Sq Ft, Permits & Build Process',
+  description:
+    'What does it cost to build a house in North Idaho in 2026? Compare the $162/sq ft NAHB construction-only benchmark, Kootenai & Bonner County rural permits, well/septic site costs, and custom vs. subdivision build routes.',
   image: {
     '@type': 'ImageObject',
-    url: 'https://www.realestatewithshirin.com/images/shirin-headshot-professional.png',
-    width: 1122,
-    height: 1402,
+    url: ogImageUrl,
+    width: 1200,
+    height: 630,
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-10-27T00:00:00-07:00',
-  dateModified: '2026-10-27T00:00:00-07:00',
+  dateModified: '2026-12-13T07:30:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
   keywords: [
-    'new construction North Idaho',
-    'home builders Post Falls Idaho',
-    'home builders Rathdrum Idaho',
+    'cost to build a house in North Idaho',
     'cost to build a house Idaho 2026',
-    'Rathdrum Prairie new construction',
-    'Architerra Homes Post Falls',
-    'new homes Post Falls Idaho prices',
-    'building on your land North Idaho',
+    'building on your own land North Idaho',
+    'Kootenai County building permit process',
+    'custom home builders Coeur d Alene Idaho',
+    'Simplicity on your land North Idaho',
   ],
   articleSection: 'Buyer Resources',
   wordCount: 1850,
@@ -188,13 +198,13 @@ return (
 <span className="text-[#66605A] text-xs font-dm-sans">·</span>
 <span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
 <span className="text-[#66605A] text-xs font-dm-sans">·</span>
-<span className="text-xs text-[#66605A] font-dm-sans">October 2026</span>
+<span className="text-xs text-[#66605A] font-dm-sans">Updated December 2026</span>
 </div>
-<h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
-            New Construction in North Idaho: Builders, Costs, and Process
+<h1 className="font-cormorant text-4xl sm:text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
+            Cost to Build a House in North Idaho (2026): On-Your-Land $/Sq Ft, Permits &amp; Build Process
 </h1>
 <p className="font-dm-sans text-lg text-[#5C5650] max-w-3xl mb-8 leading-relaxed">
-            The builders working in Post Falls, Rathdrum, and Coeur d&apos;Alene, the published starting prices checked this week, where the construction money actually goes, and the process from choosing a lot to holding the keys.</p>
+            How custom on-your-land construction contracts differ from turnkey subdivision specs across Kootenai and Bonner Counties — where every dollar of the build budget goes by stage, Kootenai County’s permitting checklist, and how to compare raw-land building math against move-in-ready 2026 homes.</p>
 <div className="flex items-center gap-4">
 <Image
 src="/images/shirin-headshot-studio.webp"
@@ -213,14 +223,14 @@ width={40} height={40} sizes="40px" />
 <div className="max-w-5xl mx-auto px-6">
 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
 <div className="text-center">
-<p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$429,950</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Lowest Community Starting Price Checked</p>
-<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Crown Reserve, Post Falls · Homes.com, Oct 27, 2026</p>
+<p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$375,556</p>
+<p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Lowest Deeded New-Build Start</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Post Falls Twin Homes · Verified Dec 2026</p>
 </div>
 <div className="text-center">
-<p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$459,900</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Rathdrum Community Starting Price</p>
-<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Thayer Farms North · Homes.com, Oct 27, 2026</p>
+<p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$449,995</p>
+<p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Lowest In-Town CdA 2-Car Build</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">D.R. Horton Pinewood · Verified Dec 11, 2026</p>
 </div>
 <div className="text-center">
 <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$162</p>
@@ -228,9 +238,9 @@ width={40} height={40} sizes="40px" />
 <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">NAHB 2024 survey · Construction only, lot excluded</p>
 </div>
 <div className="text-center">
-<p className="font-cormorant text-3xl text-[#C4842A] font-semibold">$525,000</p>
-<p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Post Falls Median Sale Price</p>
-<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Homes.com · Last 12 months, checked Oct 27, 2026</p>
+<p className="font-cormorant text-3xl text-[#C4842A] font-semibold">10 Builders</p>
+<p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Audited Across 5 North Idaho Cities</p>
+<p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">CdA, Post Falls, Hayden, Rathdrum &amp; Sandpoint</p>
 </div>
 </div>
 </div>
@@ -239,10 +249,29 @@ width={40} height={40} sizes="40px" />
 <div className="max-w-5xl mx-auto px-6">
 <div className="lg:grid lg:grid-cols-3 lg:gap-12">
 <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
+<div className="mb-8 p-6 bg-[#1C1A17] text-[#FAF7F1] rounded-sm border border-[#C4842A]/40 space-y-3">
+  <p className="text-xs font-semibold uppercase tracking-widest text-[#C4842A]">
+    Looking for Active 2026 New Construction Homes for Sale?
+  </p>
+  <p className="text-sm text-[#E8DDD0] leading-relaxed">
+    This guide breaks down the <strong>cost-per-square-foot math, permitting checklist, and step-by-step process of building</strong>. To browse live move-in-ready spec homes, 10 compared North Idaho builders, sod/fence/HOA inclusion audits, and rate-buydown promos ($375,556 to $1.46M), go straight to our{' '}
+    <Link href="/new-construction-directory" className="text-[#C4842A] font-semibold underline underline-offset-4">
+      North Idaho New Construction Homes &amp; 10-Builder Directory →
+    </Link>
+  </p>
+  <div className="flex flex-wrap gap-4 pt-1 text-xs font-semibold">
+    <Link href="/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders" className="text-[#FAF7F1] hover:text-[#C4842A] underline underline-offset-4">
+      Coeur d’Alene New Construction ($449,995+ Pinewood &amp; Grand Mill) →
+    </Link>
+    <Link href="/areas/post-falls-idaho/new-construction" className="text-[#FAF7F1] hover:text-[#C4842A] underline underline-offset-4">
+      Post Falls 10-Subdivision Hub →
+    </Link>
+  </div>
+</div>
 <p className="mb-6">
-                New construction in North Idaho starts, on paper, below the median existing home. In the new construction listings checked on Homes.com on October 27, 2026, Crown Reserve in Post Falls, built by Lennar, is listed from $429,950 to $509,950 for 3 to 4 bedroom homes of 1,526 square feet and up, and Thayer Farms North in Rathdrum, built by Monogram Homes, is listed from $459,900 to $599,900. Against that, the median sale price for all homes is $525,000 in Post Falls and $520,000 in Rathdrum over the last 12 months (Homes.com, checked October 27, 2026). The gap between a starting price and a median is the whole subject of this article: a starting price is a base plan on a standard lot, and the finished price is what you actually pay.
+                New construction in North Idaho starts, on paper, below the median existing home. Checked across builder releases and the Coeur d’Alene MLS in late 2026, entry new construction spans $375,556 twin homes in Post Falls, $414,990–$492,950 detached single-family plans at Crown Reserve in Post Falls, $449,995 2-car-garage in-town residences at D.R. Horton’s Pinewood in Coeur d’Alene, and $539,999+ shop-capable lots at Thayer Farms North in Rathdrum (originally checked October 27, 2026 at $429,950–$509,950 for Lennar Crown Reserve and $459,900–$599,900 for Thayer Farms North on Homes.com). Against that, the median sale price for all homes sits around $521,000–$525,000 in Post Falls, $520,000 in Rathdrum, and ~$601,000 in Coeur d’Alene. The gap between a base starting price and a finished move-in total is the whole subject of this article: a starting price is a base plan on a standard lot, and the finished price is what you actually pay.
 </p>
-<p className="mb-10">If you are actively shopping Kootenai County’s largest building corridor right now, compare all 10 subdivisions, 7 builders, and move-in-ready specs in our{' '}<Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">new construction homes for sale in Post Falls, Idaho</Link>{' '}hub. For the existing home prices this article compares against, start with{' '}<Link href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the flagship North Idaho city comparison</Link>{' '}and the Post Falls and Rathdrum cost guides linked in the sidebar.</p>
+<p className="mb-10">Compare all 11 audited North Idaho spec pockets and 10 builders side by side in our{' '}<Link href="/new-construction-directory" className="text-[#8B5416] font-semibold hover:underline">North Idaho New Construction Homes &amp; Builder Directory</Link>, explore{' '}<Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">new construction homes for sale in Post Falls, Idaho</Link>, or compare all five cities in{' '}<Link href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">our flagship North Idaho city comparison</Link>.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Three Ways to Buy New in North Idaho
 </h2>
@@ -363,6 +392,16 @@ width={40} height={40} sizes="40px" />
 <p className="mb-8">
                 Neither answer is right for everyone, and the starting prices in this article should never be the reason you choose. Run both searches side by side, at the finished price, and let the specific homes decide.
 </p>
+<div className="my-10">
+  <HandPickedListCard
+    variant="new-construction"
+    sourcePath="/articles/new-construction-north-idaho-builders-costs-process"
+    defaultArea="Post Falls & Rathdrum"
+    eyebrowOverride="CUSTOM BUILD VS. COMPLETED SPEC · ZERO-LOCK-IN CHECK"
+    headlineOverride="Comparing an on-your-land build against completed 2026 spec homes?"
+    subheadOverride="Tell Shirin your target town and budget — she will send active move-in-ready spec sheets alongside buildable parcel comps and true finished-cost estimates before you sign a builder contract."
+  />
+</div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Sources and Scope
 </h2>
@@ -450,10 +489,22 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
+<Link href="/new-construction-directory" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho New Construction &amp; 10-Builder Directory →</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All 11 audited spec pockets ($375.6K–$1.46M), sod/fence audits &amp; rate buydowns</p>
+</Link>
+<div className="border-t border-[#E8DDD0] pt-4">
+<Link href="/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d’Alene New Construction Guide →</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">$449,995 Pinewood vs. Spokane River Grand Mill &amp; CdA custom builders</p>
+</Link>
+</div>
+<div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="block group">
 <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho City Comparison</p>
 <p className="font-dm-sans text-xs text-[#66605A] mt-1">All five cities, head to head, the flagship comparison</p>
 </a>
+</div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/areas/rathdrum-idaho" className="block group">
 <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Rathdrum Real Estate</p>

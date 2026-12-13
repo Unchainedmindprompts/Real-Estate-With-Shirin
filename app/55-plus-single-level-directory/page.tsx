@@ -404,12 +404,20 @@ export default function SeniorSingleLevelDirectoryPage() {
               <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#8B5416]">
                 Companion 55+, Downsizing, Healthcare &amp; Tax Guides
               </p>
-              <Link
-                href="/rv-garage-directory"
-                className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
-              >
-                Also Need a Shop or RV Bay? Open Verified RV Garage Directory →
-              </Link>
+              <div className="flex flex-wrap items-center gap-5">
+                <Link
+                  href="/new-construction-directory"
+                  className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
+                >
+                  Compare All 10 North Idaho Home Builders &amp; 2026 Specs →
+                </Link>
+                <Link
+                  href="/rv-garage-directory"
+                  className="font-dm-sans text-xs font-semibold text-[#8B5416] hover:underline"
+                >
+                  Also Need a Shop or RV Bay? Open Verified RV Garage Directory →
+                </Link>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">

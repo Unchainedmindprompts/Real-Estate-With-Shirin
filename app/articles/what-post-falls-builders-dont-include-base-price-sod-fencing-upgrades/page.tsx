@@ -316,8 +316,12 @@ export default function WhatPostFallsBuildersDontIncludePage() {
             <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
               <p className="mb-6">
                 Every week, buyers touring{' '}
+                <Link href="/new-construction-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  new construction homes in North Idaho
+                </Link>{' '}
+                and{' '}
                 <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline font-medium">
-                  new construction homes for sale in Post Falls, Idaho
+                  Post Falls subdivisions
                 </Link>{' '}
                 walk into a decorated model home, fall in love with the ceiling beams, full-height quartz backsplash, covered patio, and manicured backyard, and then ask what the floor plan starts at. The sales rep quotes the honest base elevation price — but almost every upgrade you just admired in the model is an optional addendum.
               </p>

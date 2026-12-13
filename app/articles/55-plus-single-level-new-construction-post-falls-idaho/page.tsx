@@ -358,6 +358,10 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
               </p>
               <p className="mb-10">
                 In Post Falls, you no longer have to guess because both options sit minutes apart on the same flat Rathdrum Prairie — and in one case, the <strong>exact same builder builds the exact same floor plans</strong> on both sides of the 55+ boundary line. This guide extends our{' '}
+                <Link href="/new-construction-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  North Idaho New Construction Homes &amp; 10-Builder Directory
+                </Link>{' '}
+                and our{' '}
                 <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline font-medium">
                   Post Falls New Construction Communities &amp; Builders Hub
                 </Link>{' '}

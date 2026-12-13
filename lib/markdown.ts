@@ -313,7 +313,7 @@ function renderRvGarageDirectoryMarkdown(): string {
 function renderNewConstructionDirectoryMarkdown(): string {
   const canonicalUrl = `${BASE_URL}/new-construction-directory`
   const lines: string[] = [
-    '# North Idaho Verified New Construction & Builder Directory (2026 Specs, 10 Builders & True Finished Cost)',
+    '# New Construction Homes in North Idaho (2026): 10 Builders, Prices ($375K–$1.46M) & Spec Audits',
     '',
     `Curated by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & ${AGENT_DESIGNATION_FULL} (${LICENSE_LABEL}) with ${BROKERAGE_NAME} (${BROKERAGE_ADDRESS_LINE} · Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}).`,
     '',
@@ -403,9 +403,9 @@ function renderNewConstructionDirectoryMarkdown(): string {
   return frontmatter(
     {
       title:
-        'North Idaho Verified New Construction & Builder Directory (2026 Specs, 10 Builders & True Finished Cost) | Shirin Abplanalp',
+        'New Construction Homes in North Idaho (2026): 10 Builders, Prices ($375K–$1.46M) & Spec Audits | Shirin Abplanalp',
       description:
-        'Compare 2026 new construction homes and 10 builders across Post Falls, Rathdrum, Hayden, Coeur d’Alene & Sandpoint ($375,556 twins & $449,995 CdA condos to $1.46M specs): sod/fence inclusions, garage fit & promos.',
+        'Browse 2026 new construction homes for sale across Coeur d’Alene, Post Falls, Hayden, Rathdrum & Sandpoint ($375,556 twins & $449,995 CdA builds to $1.46M shop estates): compare 10 builders, sod/fence/HOA inclusions & rate buydowns.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -672,7 +672,7 @@ const STATIC_PAGES: Record<string, { title: string; description: string; robots?
 
 1. **[Post Falls, Idaho REALTOR® Hub](${BASE_URL}/post-falls-realtor):** Checkable local agent-comparison criteria and dedicated Post Falls buyer, seller, new construction, 55+ SRES®, and relocation representation.
 2. **[Buying & Relocation in North Idaho](${BASE_URL}/buyers):** Town-by-town matching, winter road and microclimate checks, well/septic vs. city utility due diligence, new construction model-home representation, and unedited remote video walkthroughs for out-of-state buyers.
-3. **[Post Falls New Construction Hub](${BASE_URL}/areas/post-falls-idaho/new-construction):** Independent comparison of all 10 Post Falls new-build communities and 7 builders, including Trutina 55+ cottages and RV-garage pockets.
+3. **[North Idaho New Construction Homes & 10-Builder Directory](${BASE_URL}/new-construction-directory):** Compare 11 audited spec pockets ($375,556 twins & $449,995 Coeur d'Alene builds to $1.46M shop estates), 10 builders, sod/fence/HOA inclusions, and [Post Falls New Construction](${BASE_URL}/areas/post-falls-idaho/new-construction).
 4. **[Selling Your North Idaho Home](${BASE_URL}/sellers):** Pricing grounded in closed Kootenai and Bonner County comps, room-by-room pre-listing ROI guidance, 4K editorial presentation, and steady RE-21 contract negotiation.
 5. **[Live MLS Home Search](${KVCORE_URL}):** Browse active Coeur d'Alene MLS listings across North Idaho.
 
@@ -923,6 +923,7 @@ Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootena
 
 ## Verified Directories & Coeur d'Alene Deep Dives
 
+- [New Construction Homes in Coeur d'Alene, Idaho ($449,995 Pinewood vs. Spokane River Grand Mill & All CdA Builders)](${BASE_URL}/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders)
 - [North Idaho Verified New Construction & Builder Directory](${BASE_URL}/new-construction-directory)
 - [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory)
 - [North Idaho Verified 55+, Zero-Step & Single-Level Directory](${BASE_URL}/55-plus-single-level-directory)

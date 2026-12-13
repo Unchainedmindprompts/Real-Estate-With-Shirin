@@ -369,6 +369,39 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
   )
 }
 
+const FINISHED_COST_ADDONS = [
+  {
+    id: 'rear-sod-sprinklers',
+    label: 'Rear Sod & Irrigation Zones',
+    cost: 11500,
+    note: 'Most sub-$550K single-family base prices deliver bare graded dirt behind the back patio.',
+  },
+  {
+    id: 'perimeter-fence',
+    label: 'Vinyl or Cedar Perimeter Fence + Gate',
+    cost: 8500,
+    note: 'Often excluded on production lots (bundled on Monogram Park Enclave & Wyoming Estates).',
+  },
+  {
+    id: 'blinds-appliances',
+    label: 'Whole-Home Blinds + Fridge / Washer-Dryer',
+    cost: 6200,
+    note: 'Check per-builder spec addendum — refrigerator and window coverings rarely ship standard.',
+  },
+  {
+    id: 'qmi-builder-credit',
+    label: 'Completed-Spec Builder Credit / Buydown',
+    cost: -10000,
+    note: 'Typical $5K–$20K preferred-lender closing or permanent rate-buydown credit on standing specs.',
+  },
+] as const
+
+const BASE_PRICE_PRESETS = [
+  { label: '$420K Post Falls Base', base: 420000, sub: 'Typical entry 3-bed production base' },
+  { label: '$449,995 CdA Pinewood', base: 449995, sub: 'HOA covers lawn/snow + A/C incl.' },
+  { label: '$579K Hayden Infill', base: 579000, sub: 'Honeysuckle Glade ($10K Phase 1 promo)' },
+] as const
+
 export default function NewConstructionDirectoryClient({
   entries,
   builderMatrix,
@@ -376,6 +409,13 @@ export default function NewConstructionDirectoryClient({
 }: NewConstructionDirectoryClientProps) {
   const [selectedTier, setSelectedTier] = useState<NewBuildFilterKey>('all')
   const [selectedCity, setSelectedCity] = useState<NewBuildCity | 'all'>('all')
+  const [presetIdx, setPresetIdx] = useState(0)
+  const [checkedAddons, setCheckedAddons] = useState<Record<string, boolean>>({
+    'rear-sod-sprinklers': true,
+    'perimeter-fence': true,
+    'blinds-appliances': true,
+    'qmi-builder-credit': false,
+  })
 
   const hasActiveFilter = selectedTier !== 'all' || selectedCity !== 'all'
 
@@ -471,13 +511,13 @@ export default function NewConstructionDirectoryClient({
       <section aria-labelledby="audited-new-builds-heading" className="ed-container space-y-10">
         <div className="ed-section-header" style={{ marginBottom: 0 }}>
           <div>
-            <p className="ed-eyebrow">Active Specs &amp; Communities</p>
+            <p className="ed-eyebrow">Active 2026 New Construction Homes &amp; Enclaves</p>
             <h2 id="audited-new-builds-heading">
-              Verified New-Build <em>Showroom</em> ({activeEntries.length})
+              New Construction Homes <em>for Sale &amp; Audited Specs</em> ({activeEntries.length})
             </h2>
           </div>
-          <p style={{ maxWidth: '44ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
-            Audited for real finished-price inclusions — rear sod, fencing, A/C, Crew-Cab garage depth, and current lender rate buydowns.
+          <p style={{ maxWidth: '46ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
+            Photographed and audited for real finished-price inclusions — rear sod, fencing, HOA snow coverage, Crew-Cab garage depth, and builder rate buydowns.
           </p>
         </div>
 
@@ -582,13 +622,225 @@ export default function NewConstructionDirectoryClient({
         </div>
       </section>
 
+      {/* Interactive True Out-the-Door Cost Estimator (What Zillow & Portal Base Prices Hide) */}
+      <section
+        id="true-finished-cost-estimator"
+        aria-labelledby="finished-cost-estimator-heading"
+        className="ed-container"
+      >
+        <div className="border border-[#1E2426]/18 bg-[#14191B] text-[#FAF7F2] p-6 sm:p-10 shadow-md">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-8 lg:gap-12 items-center">
+            <div className="space-y-6">
+              <div>
+                <p
+                  style={{ color: '#D6B384' }}
+                  className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.22em]"
+                >
+                  Portal Blindspot Interactive Check · Base Price vs. Move-In Reality
+                </p>
+                <h2
+                  id="finished-cost-estimator-heading"
+                  style={{ color: '#FAF7F2' }}
+                  className="font-cormorant text-3xl sm:text-4xl leading-[1.08] mt-2"
+                >
+                  Why a “$420K base price” often costs{' '}
+                  <em style={{ color: '#D6B384', fontStyle: 'italic' }}>$26,000+ more after closing.</em>
+                </h2>
+                <p
+                  style={{ color: 'rgba(250, 247, 242, 0.78)' }}
+                  className="font-dm-sans text-sm leading-relaxed mt-2.5"
+                >
+                  National portals scrape headline builder base prices without flagging whether the
+                  backyard is bare dirt or turnkey HOA-maintained. Pick a starting tier and toggle
+                  common post-closing items to compare true Day-1 cash reality:
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5" role="group" aria-label="Select starting new-build tier">
+                {BASE_PRICE_PRESETS.map((preset, idx) => {
+                  const active = presetIdx === idx
+                  return (
+                    <button
+                      key={preset.label}
+                      type="button"
+                      onClick={() => {
+                        setPresetIdx(idx)
+                        if (idx === 1) {
+                          setCheckedAddons({
+                            'rear-sod-sprinklers': false,
+                            'perimeter-fence': false,
+                            'blinds-appliances': true,
+                            'qmi-builder-credit': false,
+                          })
+                        } else if (idx === 2) {
+                          setCheckedAddons({
+                            'rear-sod-sprinklers': false,
+                            'perimeter-fence': true,
+                            'blinds-appliances': true,
+                            'qmi-builder-credit': true,
+                          })
+                        } else {
+                          setCheckedAddons({
+                            'rear-sod-sprinklers': true,
+                            'perimeter-fence': true,
+                            'blinds-appliances': true,
+                            'qmi-builder-credit': false,
+                          })
+                        }
+                      }}
+                      aria-pressed={active}
+                      style={{
+                        backgroundColor: active ? '#C5A273' : 'rgba(255, 255, 255, 0.06)',
+                        color: active ? '#13181A' : '#FAF7F2',
+                        borderColor: active ? '#C5A273' : 'rgba(255, 255, 255, 0.16)',
+                      }}
+                      className="px-3.5 py-2 border font-dm-sans text-xs font-semibold tracking-[0.04em] transition-colors cursor-pointer text-left"
+                    >
+                      <span className="block">{preset.label}</span>
+                      <span
+                        style={{ color: active ? 'rgba(19, 24, 26, 0.78)' : 'rgba(250, 247, 242, 0.62)' }}
+                        className="block text-[10.5px] font-normal"
+                      >
+                        {preset.sub}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {FINISHED_COST_ADDONS.map((addon) => {
+                  const checked = Boolean(checkedAddons[addon.id])
+                  const sign = addon.cost >= 0 ? '+' : '−'
+                  const formatted = `$${Math.abs(addon.cost).toLocaleString('en-US')}`
+                  return (
+                    <button
+                      key={addon.id}
+                      type="button"
+                      onClick={() =>
+                        setCheckedAddons((prev) => ({ ...prev, [addon.id]: !prev[addon.id] }))
+                      }
+                      aria-pressed={checked}
+                      style={{
+                        backgroundColor: checked
+                          ? 'rgba(197, 162, 115, 0.14)'
+                          : 'rgba(255, 255, 255, 0.03)',
+                        borderColor: checked ? 'rgba(214, 179, 132, 0.65)' : 'rgba(255, 255, 255, 0.12)',
+                      }}
+                      className="p-3.5 border text-left transition-colors cursor-pointer flex flex-col justify-between gap-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2 w-full">
+                        <span className="font-dm-sans text-xs font-semibold text-[#FAF7F2]">
+                          {checked ? '✓ ' : '+ '}
+                          {addon.label}
+                        </span>
+                        <span
+                          style={{ color: addon.cost < 0 ? '#9CD3A8' : '#D6B384' }}
+                          className="font-dm-sans text-xs font-bold shrink-0"
+                        >
+                          {sign}
+                          {formatted}
+                        </span>
+                      </div>
+                      <span
+                        style={{ color: 'rgba(250, 247, 242, 0.64)' }}
+                        className="font-dm-sans text-[11px] leading-snug"
+                      >
+                        {addon.note}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            {(() => {
+              const base = BASE_PRICE_PRESETS[presetIdx].base
+              const delta = FINISHED_COST_ADDONS.reduce(
+                (sum, item) => sum + (checkedAddons[item.id] ? item.cost : 0),
+                0,
+              )
+              const finished = base + delta
+              return (
+                <div className="border border-[#C5A273]/35 bg-[#0D1113] p-6 sm:p-8 space-y-5">
+                  <p
+                    style={{ color: '#D6B384' }}
+                    className="font-dm-sans text-[10px] font-semibold uppercase tracking-[0.22em]"
+                  >
+                    Estimated Move-In Total ({BASE_PRICE_PRESETS[presetIdx].label})
+                  </p>
+
+                  <div className="space-y-2 pb-4 border-b border-white/12 font-dm-sans text-xs">
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: 'rgba(250, 247, 242, 0.72)' }}>Advertised Portal Price</span>
+                      <span className="font-semibold text-[#FAF7F2]">
+                        ${base.toLocaleString('en-US')}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: 'rgba(250, 247, 242, 0.72)' }}>
+                        Selected Yard / Fence / Promo Delta
+                      </span>
+                      <span
+                        style={{ color: delta <= 0 ? '#9CD3A8' : '#D6B384' }}
+                        className="font-semibold"
+                      >
+                        {delta >= 0 ? '+' : '−'}${Math.abs(delta).toLocaleString('en-US')}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p
+                      style={{ color: 'rgba(250, 247, 242, 0.62)' }}
+                      className="font-dm-sans text-[11px] uppercase tracking-[0.14em]"
+                    >
+                      Estimated True Day-1 Cost
+                    </p>
+                    <p
+                      style={{ color: '#FAF7F2' }}
+                      className="font-cormorant text-5xl sm:text-[54px] leading-none mt-1"
+                    >
+                      ${finished.toLocaleString('en-US')}
+                    </p>
+                  </div>
+
+                  <p
+                    style={{ color: 'rgba(250, 247, 242, 0.74)' }}
+                    className="font-dm-sans text-xs leading-relaxed"
+                  >
+                    Planning benchmark only — exact lot premiums, rear-yard addenda, and DHI / Loan
+                    Peak / CMG permanent rate buydowns vary by lot. Shirin pulls the written
+                    inclusion sheet on any home before you tour.
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      dispatchHandPickedPrefill({
+                        community: `${BASE_PRICE_PRESETS[presetIdx].label} (~$${finished.toLocaleString('en-US')} est. finished)`,
+                        corridor: selectedCity === 'all' ? "Coeur d'Alene & Post Falls" : selectedCity,
+                      })
+                    }
+                    style={{ backgroundColor: '#C5A273', color: '#13181A' }}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 font-dm-sans text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#D8B78A] transition-colors cursor-pointer"
+                  >
+                    Get Exact Finished-Cost Sheet From Shirin <span aria-hidden="true">↓</span>
+                  </button>
+                </div>
+              )
+            })()}
+          </div>
+        </div>
+      </section>
+
       {/* Section 2: 3x3 High-Contrast Charcoal-Slate & Copper Builder Monolith Grid (Replaces 9-Row Spreadsheet Table) */}
       <section aria-labelledby="builder-matrix-heading" className="ed-container space-y-10">
         <div className="ed-section-header" style={{ marginBottom: 0 }}>
           <div>
             <p className="ed-eyebrow">Builder-by-Builder Dossier</p>
             <h2 id="builder-matrix-heading">
-              {builderMatrix.length} North Idaho builders, <em>compared side by side.</em>
+              {builderMatrix.length} North Idaho Home Builders, <em>compared side by side.</em>
             </h2>
           </div>
           <p style={{ maxWidth: '42ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
@@ -665,12 +917,20 @@ export default function NewConstructionDirectoryClient({
           <div>
             <p className="ed-eyebrow">Browse Live New Builds by Town</p>
             <h2 id="town-new-build-heading">
-              Five North Idaho <em>new-build markets.</em>
+              New Construction Homes <em>by North Idaho City.</em>
             </h2>
           </div>
-          <Link href="/areas/post-falls-idaho/new-construction" className="ed-link-underlined">
-            Open Post Falls 10-Subdivision Hub <span aria-hidden="true">→</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link
+              href="/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders"
+              className="ed-link-underlined"
+            >
+              Coeur d’Alene New Construction Guide <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/areas/post-falls-idaho/new-construction" className="ed-link-underlined">
+              Post Falls 10-Subdivision Hub <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
 
         <div className="ed-town-grid">

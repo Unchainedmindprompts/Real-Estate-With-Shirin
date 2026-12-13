@@ -168,14 +168,34 @@ test('/new-construction-directory and /new-construction-directory.md return rich
       'https://www.realestatewithshirin.com/new-construction-directory',
     )
     assert.doesNotMatch(res.body, /noindex/i)
+    assert.match(res.body, /# New Construction Homes in North Idaho \(2026\)/)
     assert.match(res.body, /11530 N\. Woolridge Way/)
     assert.match(res.body, /D\.R\. Horton at Grand Mill/)
     assert.match(res.body, /D\.R\. Horton at Pinewood/)
     assert.match(res.body, /DOMA Coffee Roasting Company/)
+    assert.match(res.body, /HEqMkZlHII8/)
+    assert.match(res.body, /Felix Oleynik & Dan Carpenter/)
+    assert.match(res.body, /Lilia Sandberg/)
     assert.match(res.body, /Crown Reserve/)
     assert.match(res.body, /Honeysuckle Glade/)
     assert.match(res.body, /## Part 02 — 10 Active North Idaho Homebuilders Compared/)
     assert.match(res.body, /## Part 03 — 5-Town New Construction Cheat-Sheets/)
     assert.match(res.body, /## Primary Sources & Statutory Citations/)
   }
+
+  const cdaSpokeMd = renderMarkdownForPath(
+    '/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders.md',
+  )
+  assert.equal(cdaSpokeMd.status, 200)
+  assert.match(cdaSpokeMd.body, /Pinewood/)
+  assert.match(cdaSpokeMd.body, /Grand Mill/)
+  assert.match(cdaSpokeMd.body, /Felix Oleynik & Dan Carpenter/)
+  assert.match(cdaSpokeMd.body, /Lilia Sandberg/)
+
+  const pageSrc = fs.readFileSync('app/new-construction-directory/page.tsx', 'utf8')
+  const heroSrc = fs.readFileSync('components/editorial/NewConstructionHeroReel.tsx', 'utf8')
+  const clientSrc = fs.readFileSync('components/editorial/NewConstructionDirectoryClient.tsx', 'utf8')
+  assert.match(pageSrc, /New Construction Homes in North Idaho \(2026\)/)
+  assert.match(heroSrc, /New Construction Homes/)
+  assert.match(clientSrc, /true-finished-cost-estimator/)
 })

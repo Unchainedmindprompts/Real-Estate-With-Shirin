@@ -709,6 +709,13 @@ export default function HoneysuckleGladeHaydenBuyerGuidePage() {
                 </strong>{' '}
                 As we document in our{' '}
                 <Link
+                  href="/new-construction-directory"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  North Idaho New Construction &amp; 10-Builder Directory
+                </Link>{' '}
+                and our{' '}
+                <Link
                   href="/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades"
                   className="text-[#8B5416] hover:underline font-medium"
                 >

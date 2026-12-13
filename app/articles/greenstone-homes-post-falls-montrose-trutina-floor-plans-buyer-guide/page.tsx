@@ -818,6 +818,14 @@ export default function GreenstoneHomesPostFallsBuyerGuidePage() {
                   <ul className="space-y-2.5 text-sm font-dm-sans">
                     <li>
                       <Link
+                        href="/new-construction-directory"
+                        className="text-[#1C1A17] hover:text-[#8B5416] font-semibold underline underline-offset-4"
+                      >
+                        North Idaho New Construction &amp; 10-Builder Directory →
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
                         href="/55-plus-single-level-directory"
                         className="text-[#1C1A17] hover:text-[#8B5416] font-semibold underline underline-offset-4"
                       >

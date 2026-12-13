@@ -398,7 +398,11 @@ export default function MicroClimatesArticlePage() {
                 says crews initiate plowing operations once accumulation reaches 4 to 5 inches on city streets — which gives you a sense of the scale we plan for. Most prairie storms come in under that threshold.
               </p>
               <p className="mb-8">
-                For longer rural driveways (a quarter mile or more), or properties on private roads off Highway 41 or out toward Twin Lakes, a compact tractor with a front blade or rear blower starts to make sense. But for the typical 0.2- to 0.5-acre lot inside{' '}
+                For longer rural driveways (a quarter mile or more), or properties on private roads off Highway 41 or out toward Twin Lakes, a compact tractor with a front blade or rear blower starts to make sense. But for the typical 0.2- to 0.5-acre lot inside our{' '}
+                <Link href="/new-construction-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  North Idaho New Construction &amp; 10-Builder Directory
+                </Link>{' '}
+                or{' '}
                 <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline font-semibold">
                   Post Falls new construction
                 </Link>

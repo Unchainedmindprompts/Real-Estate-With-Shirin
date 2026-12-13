@@ -404,6 +404,8 @@ export default function CityComparisonArticlePage() {
               <p className="mb-8 text-[15px] text-[#66605A] italic">
                 Deeper read on the city, its neighborhoods, and current pricing:{' '}
                 <a href="/areas/post-falls-idaho" className={linkClass}>the Post Falls living guide</a>,{' '}
+                <Link href="/new-construction-directory" className={linkClass}>our North Idaho New Construction &amp; 10-Builder Directory</Link>,{' '}
+                <Link href="/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders" className={linkClass}>Coeur d’Alene $449.9K+ new construction</Link>,{' '}
                 <Link href="/areas/post-falls-idaho/new-construction" className={linkClass}>all 10 Post Falls new-construction subdivisions</Link>, and{' '}
                 <Link href="/articles/55-plus-single-level-new-construction-post-falls-idaho" className={linkClass}>Trutina 55+ vs. single-level ranchers</Link>.
               </p>
