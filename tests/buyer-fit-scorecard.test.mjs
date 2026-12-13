@@ -5,7 +5,9 @@ import fs from 'node:fs'
 import {
   buildBuyerFitDossierPayload,
   evaluateNorthIdahoBuyerFit,
+  toBuyerFitBudget,
 } from '../lib/buyer-fit-scorecard.ts'
+import { parseHandPickedPrefill } from '../lib/agent-handoff.ts'
 import { isSolicitationSpam, validateInquiry } from '../lib/inquiry-validation.ts'
 
 const EXACT_SEVEN_KEYS = ['name', 'email', 'phone', 'helpType', 'message', 'website', 'requestId']
@@ -112,14 +114,27 @@ test('buildBuyerFitDossierPayload produces 7-key ContactInquiry and elevates pas
   assert.equal(isSolicitationSpam(linkPayload), false)
 })
 
-test('BuyersFitClient and scorecard enforce 0 JSON-LD scripts and zero-lock-in transparent language', () => {
-  const clientSrc = fs.readFileSync('components/editorial/BuyersFitClient.tsx', 'utf8')
-  const normalizedSrc = clientSrc.replace(/\s+/g, ' ')
-  assert.ok(clientSrc.startsWith("'use client'"))
-  assert.equal((clientSrc.match(/application\/ld\+json/g) || []).length, 0)
+test('unified 3-tab concierge supports town-fit URL prefill, shared budget mapping, and zero-lock-in transparent language', () => {
+  const prefill = parseHandPickedPrefill('?intent=town-fit&budget=650k&timeline=3-6-months', 'relocation-custom')
+  assert.equal(prefill.intent, 'town-fit')
+  assert.equal(prefill.budget, '$500K–$700K')
+  assert.equal(prefill.timeline, '3-6-months')
+
+  assert.equal(toBuyerFitBudget('Pooling Two Home Sales / Cash'), '$1M–$1.5M')
+  assert.equal(toBuyerFitBudget('Under $500K'), 'Under $500K')
+
+  const wrapperSrc = fs.readFileSync('components/editorial/BuyersFitClient.tsx', 'utf8')
+  assert.ok(wrapperSrc.startsWith("'use client'"))
+  assert.equal((wrapperSrc.match(/application\/ld\+json/g) || []).length, 0)
+  assert.match(wrapperSrc, /enableTownFitTab/)
+
+  const conciergeSrc = fs
+    .readFileSync('components/editorial/HandPickedListCard.tsx', 'utf8')
+    .replace(/\s+/g, ' ')
+  assert.match(conciergeSrc, /Not Sure Which Town Fits\?/)
   assert.match(
-    normalizedSrc,
+    conciergeSrc,
     /never sold or routed to a call center, and asking a question never locks you into an agency contract/,
   )
-  assert.match(normalizedSrc, /Optional — only if you prefer a text or call/)
+  assert.match(conciergeSrc, /Optional — only if you prefer a text or call/)
 })

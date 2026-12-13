@@ -51,7 +51,12 @@ export default function BuyersSpecialtyGallery() {
   const [activeIndex, setActiveIndex] = useState(0)
 
   return (
-    <section className="ed-expand-section" aria-labelledby="collections-title">
+    <section
+      id="collections"
+      style={{ scrollMarginTop: '88px' }}
+      className="ed-expand-section"
+      aria-labelledby="collections-title"
+    >
       <div className="ed-container">
         <div className="ed-section-header">
           <div>

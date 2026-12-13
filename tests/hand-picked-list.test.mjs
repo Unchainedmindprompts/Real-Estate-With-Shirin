@@ -208,7 +208,7 @@ test('HandPickedListCard email-only submission, zero-chip fallback, CRLF strippi
   assert.equal(validateInquiry(botAttempt), null)
 })
 
-test('HandPickedListCard component uses useId(), emits 0 JSON-LD scripts, enforces 2-tab concierge copy, and achieves 100% article coverage', () => {
+test('HandPickedListCard component uses useId(), emits 0 JSON-LD scripts, enforces 3-tab + progressive disclosure UX, and achieves 100% article coverage', () => {
   const componentSrc = fs.readFileSync('components/editorial/HandPickedListCard.tsx', 'utf8')
   const normalizedSrc = componentSrc.replace(/\s+/g, ' ')
   assert.ok(componentSrc.startsWith("'use client'"))
@@ -216,6 +216,9 @@ test('HandPickedListCard component uses useId(), emits 0 JSON-LD scripts, enforc
   assert.equal((componentSrc.match(/application\/ld\+json/g) || []).length, 0)
   assert.match(normalizedSrc, /Pull My Hidden-Remarks MLS List/)
   assert.match(normalizedSrc, /Sanity-Check a Zillow Listing or Builder Sheet/)
+  assert.match(normalizedSrc, /Not Sure Which Town Fits\?/)
+  assert.match(normalizedSrc, /\+ Add phone number or specific question \(optional\)/)
+  assert.doesNotMatch(normalizedSrc, />Buying Position</)
   assert.match(normalizedSrc, /Copy My Dossier Summary/)
   assert.match(normalizedSrc, /Optional — only if you prefer a text or call/)
   assert.match(
@@ -226,8 +229,21 @@ test('HandPickedListCard component uses useId(), emits 0 JSON-LD scripts, enforc
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   assert.deepEqual(Object.keys(pkg.dependencies).sort(), ['next', 'react', 'react-dom'])
 
-  // 100% conversion coverage across /buyers, /relocating-to-north-idaho, and all 62 /articles/* routes
-  assert.match(fs.readFileSync('app/buyers/page.tsx', 'utf8'), /<HandPickedListCard\b/)
+  // /buyers renders ONE unified 3-tab HandPickedListCard (enableTownFitTab) with zero stacked duplicate forms
+  const buyersSrc = fs.readFileSync('app/buyers/page.tsx', 'utf8')
+  const gallerySrc = fs.readFileSync('components/editorial/BuyersSpecialtyGallery.tsx', 'utf8')
+  assert.equal((buyersSrc.match(/<HandPickedListCard\b/g) || []).length, 1)
+  assert.match(buyersSrc, /enableTownFitTab/)
+  assert.doesNotMatch(buyersSrc, /<BuyersFitClient\b/)
+  assert.doesNotMatch(buyersSrc, /ed-process-grid/)
+  assert.doesNotMatch(buyersSrc, /ed-scroll-window/)
+  assert.doesNotMatch(buyersSrc, /href="\/contact"/)
+  assert.match(buyersSrc, /id="fit-finder"/)
+  assert.match(buyersSrc, /href="#hand-picked-list"/)
+  assert.match(buyersSrc, /href="#collections"/)
+  assert.match(gallerySrc, /id="collections"/)
+
+  // 100% conversion coverage across /relocating-to-north-idaho and all 62 /articles/* routes
   assert.match(
     fs.readFileSync('app/relocating-to-north-idaho/page.tsx', 'utf8'),
     /<HandPickedListCard\b/,

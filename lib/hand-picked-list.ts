@@ -10,7 +10,7 @@ export type HandPickedVariant =
   | 'relocation-custom'
   | 'seller-valuation'
 
-export type ConciergeMode = 'mls-match' | 'sanity-check'
+export type ConciergeMode = 'mls-match' | 'sanity-check' | 'town-fit'
 
 export type MoveTimeline = '0-90-days' | '3-6-months' | '6-12-plus-months'
 

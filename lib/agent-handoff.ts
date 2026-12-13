@@ -310,14 +310,16 @@ export function parseHandPickedPrefill(
   const intent: ConciergeMode | null =
     variant === 'seller-valuation'
       ? 'mls-match'
-      : intentRaw === 'sanity-check' ||
-          intentRaw === 'sanity' ||
-          Boolean(rawListing) ||
-          Boolean(community)
-        ? 'sanity-check'
-        : intentRaw === 'mls-match'
-          ? 'mls-match'
-          : null
+      : intentRaw === 'town-fit' || intentRaw === 'fit' || intentRaw === 'scorecard'
+        ? 'town-fit'
+        : intentRaw === 'sanity-check' ||
+            intentRaw === 'sanity' ||
+            Boolean(rawListing) ||
+            Boolean(community)
+          ? 'sanity-check'
+          : intentRaw === 'mls-match'
+            ? 'mls-match'
+            : null
 
   const timeline = resolveMoveTimeline(firstParam(params, ['timeline', 'moveWindow', 'window']))
   const position = resolveBuyingPosition(firstParam(params, ['position', 'buyingPosition']))

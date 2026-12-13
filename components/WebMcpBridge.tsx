@@ -341,7 +341,7 @@ export default function WebMcpBridge() {
             },
             intent: {
               type: 'string',
-              enum: ['mls-match', 'sanity-check'],
+              enum: ['mls-match', 'sanity-check', 'town-fit'],
               description: 'Optional concierge tab override.',
             },
             listing: {

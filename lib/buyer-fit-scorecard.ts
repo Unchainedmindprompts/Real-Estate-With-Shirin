@@ -79,6 +79,16 @@ export const BUYER_FIT_BUDGET_OPTIONS: readonly BuyerFitBudget[] = [
   '$1.5M+',
 ] as const
 
+export function toBuyerFitBudget(raw: string): BuyerFitBudget {
+  if ((BUYER_FIT_BUDGET_OPTIONS as readonly string[]).includes(raw)) {
+    return raw as BuyerFitBudget
+  }
+  if (/pool|cash|two/i.test(raw)) {
+    return '$1M–$1.5M'
+  }
+  return '$500K–$700K'
+}
+
 export interface BuyerFitCorridorProfile {
   id: NorthIdahoCorridorId
   name: string

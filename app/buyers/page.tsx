@@ -2,9 +2,16 @@ import { heroMetadata, lakeHouseCard } from '@/lib/hero-share'
 import Image from 'next/image'
 import Link from 'next/link'
 import { BROKERAGE_NAME, LICENSE_SHORT_LABEL, PHONE_DISPLAY, PHONE_HREF } from '@/lib/business'
-import { BASE_URL, AGENT_ID, BUSINESS_ID, WEBSITE_ID, MARKET_AREA_SERVED, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import {
+  BASE_URL,
+  AGENT_ID,
+  BUSINESS_ID,
+  WEBSITE_ID,
+  MARKET_AREA_SERVED,
+  jsonLdGraph,
+  serializeJsonLd,
+} from '@/lib/schema-ids'
 import BuyersSpecialtyGallery from '@/components/editorial/BuyersSpecialtyGallery'
-import BuyersFitClient from '@/components/editorial/BuyersFitClient'
 import FaqAccordion from '@/components/editorial/FaqAccordion'
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
@@ -92,10 +99,14 @@ export default function BuyersPage() {
     <div className="ed-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph([jsonLdWebPage, jsonLdService, jsonLdBreadcrumb, jsonLdFaq])) }}
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            jsonLdGraph([jsonLdWebPage, jsonLdService, jsonLdBreadcrumb, jsonLdFaq]),
+          ),
+        }}
       />
 
-      {/* Curtain Pair: Pinned Daylight Hero + Gliding Warm Limestone Welcome Sheet */}
+      {/* Section 1 & 2 Curtain Pair: Daylight Hero + Personal Intro & 4-Panel Specialty Directories */}
       <div className="ed-curtain-pair">
         <section className="ed-photo-hero is-curtain" aria-labelledby="buyers-title">
           <Image
@@ -114,23 +125,30 @@ export default function BuyersPage() {
                 Find your place <em>in North Idaho.</em>
               </h1>
               <p className="ed-hero-lead">
-                From your first Tuesday-morning lifestyle question to closing day — honest neighborhood reads, private on-the-ground showings, and steady local advocacy.
+                From your first Tuesday-morning lifestyle question to closing day — honest
+                neighborhood reads, private on-the-ground showings, and steady local advocacy.
               </p>
               <div className="ed-photo-hero-actions">
-                <Link className="ed-btn-brass" href="/contact">
-                  Start the Conversation <span aria-hidden="true">↗</span>
-                </Link>
-                <a className="ed-link-light" href="#fit-finder">
-                  Find Your Town Fit <span aria-hidden="true">↓</span>
+                <a className="ed-btn-brass" href="#hand-picked-list">
+                  Sanity-Check a Listing or Get Matched <span aria-hidden="true">↓</span>
+                </a>
+                <a className="ed-link-light" href="#collections">
+                  Browse New Builds, RV Shops &amp; 55+ <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Gliding Warm Limestone Curtain Sheet */}
+        {/* Section 2: Concise Personal Intro With Shirin + Immediate 4-Panel Visual Specialty Directories (#collections) */}
         <div className="ed-curtain-sheet">
-          <section style={{ padding: 'clamp(76px, 8.5vw, 128px) 0', background: 'var(--alabaster)' }} aria-labelledby="process-title">
+          <section
+            style={{
+              padding: 'clamp(72px, 8vw, 112px) 0 clamp(44px, 5vw, 68px)',
+              background: 'var(--alabaster)',
+            }}
+            aria-labelledby="process-title"
+          >
             <div className="ed-container">
               <div className="ed-human-split">
                 <div className="ed-human-media">
@@ -154,13 +172,20 @@ export default function BuyersPage() {
                     Look past the listing photos <em>before you make a move.</em>
                   </h2>
                   <p>
-                    Listing photos never tell you how steep a driveway feels in January, whether an HOA quietly bans a detached shop, or why two streets a mile apart sit in completely different snow and commute zones.
+                    Listing photos never tell you how steep a driveway feels in January, whether an
+                    HOA quietly bans a detached shop, or why two streets a mile apart sit in
+                    completely different snow and commute zones.
                   </p>
                   <p>
-                    Whether you already live ten minutes away in Kootenai County or you’re relocating here like my own family did, we start with how you actually live day to day — then verify every measurement, well log, builder addendum, and street sightline on the ground.
+                    Whether you already live ten minutes away in Kootenai County or you’re
+                    relocating here like my own family did, we start with how you actually live day
+                    to day — then verify every measurement, well log, builder addendum, and street
+                    sightline on the ground.
                   </p>
                   <div className="ed-human-sig-row">
-                    <span className="ed-human-sig" aria-hidden="true">Shirin</span>
+                    <span className="ed-human-sig" aria-hidden="true">
+                      Shirin
+                    </span>
                     <Link className="ed-link-underlined" href="/relocating-to-north-idaho">
                       Out-of-State Relocation Guide <span aria-hidden="true">→</span>
                     </Link>
@@ -168,148 +193,104 @@ export default function BuyersPage() {
                       {PHONE_DISPLAY}
                     </a>
                   </div>
-                  <p style={{ marginTop: '14px', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-muted)' }}>
+                  <p
+                    style={{
+                      marginTop: '14px',
+                      fontSize: '11px',
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      color: 'var(--ink-muted)',
+                    }}
+                  >
                     {BROKERAGE_NAME} · {LICENSE_SHORT_LABEL}
                   </p>
                 </div>
               </div>
-
-              <div className="ed-process-grid" style={{ marginTop: 'clamp(56px, 6vw, 84px)' }}>
-                <article className="ed-process-step">
-                  <div className="ed-process-top">
-                    <span className="ed-process-kicker">Step One</span>
-                    <span className="ed-process-num" aria-hidden="true">01</span>
-                  </div>
-                  <h3>Lifestyle Conversation</h3>
-                  <span className="ed-process-rule" aria-hidden="true" />
-                  <p>
-                    Routine, commute, shop or single-level needs, and budget mapped out before pulling a single MLS sheet.
-                  </p>
-                </article>
-                <article className="ed-process-step">
-                  <div className="ed-process-top">
-                    <span className="ed-process-kicker">Step Two</span>
-                    <span className="ed-process-num" aria-hidden="true">02</span>
-                  </div>
-                  <h3>Street-Level Shortlist</h3>
-                  <span className="ed-process-rule" aria-hidden="true" />
-                  <p>
-                    Curated homes and builder pockets filtered for real garage clearances, CC&amp;Rs, and closed comps.
-                  </p>
-                </article>
-                <article className="ed-process-step">
-                  <div className="ed-process-top">
-                    <span className="ed-process-kicker">Step Three</span>
-                    <span className="ed-process-num" aria-hidden="true">03</span>
-                  </div>
-                  <h3>On-the-Ground &amp; Video Tours</h3>
-                  <span className="ed-process-rule" aria-hidden="true" />
-                  <p>
-                    Private local showings on your schedule — plus unedited FaceTime and 4K tours whenever you’re out of town.
-                  </p>
-                </article>
-                <article className="ed-process-step">
-                  <div className="ed-process-top">
-                    <span className="ed-process-kicker">Step Four</span>
-                    <span className="ed-process-num" aria-hidden="true">04</span>
-                  </div>
-                  <h3>Offer to Keys</h3>
-                  <span className="ed-process-rule" aria-hidden="true" />
-                  <p>
-                    Idaho RE-21 contract strategy, radon/well/septic inspections, and builder walk-through protection.
-                  </p>
-                </article>
-              </div>
             </div>
           </section>
 
-          {/* OGroup-Inspired 4-Panel Interactive Expanding Specialty Showcase */}
           <BuyersSpecialtyGallery />
         </div>
       </div>
 
-      {/* Viewport-Locked Panoramic Scroll Window — Page Scrolls Smoothly Over Lake Coeur d'Alene */}
-      <section className="ed-scroll-window" aria-labelledby="buyers-window-title">
-        <div className="ed-scroll-window-photo" aria-hidden="true">
-          <Image
-            src="/images/field-guide/cda-marina-still-water.jpeg"
-            alt=""
-            fill
-            sizes="100vw"
-          />
-        </div>
-        <div className="ed-scroll-window-scrim" aria-hidden="true" />
-        <div className="ed-container">
-          <div className="ed-scroll-window-head">
-            <p className="ed-eyebrow ed-eyebrow-light">Ground Truth Over Guesswork</p>
-            <h2 id="buyers-window-title">
-              Five towns, <em>five completely different rhythms.</em>
-            </h2>
-          </div>
-
-          <div className="ed-monumental-grid">
-            <div className="ed-monumental-stat">
-              <p className="ed-monumental-value">
-                5 <span>Towns</span>
-              </p>
-              <span className="ed-monumental-bar" aria-hidden="true" />
-              <p className="ed-monumental-label">Kootenai &amp; Bonner Corridors</p>
-              <p className="ed-monumental-copy">
-                Walkable lakefront blocks in CdA, new builds in Post Falls, prairie acreage in Rathdrum, Hayden Lake access, and Sandpoint ski life.
-              </p>
-            </div>
-
-            <div className="ed-monumental-stat">
-              <p className="ed-monumental-value">
-                1.4<span>–2.6m</span>
-              </p>
-              <span className="ed-monumental-bar" aria-hidden="true" />
-              <p className="ed-monumental-label">Months of Local Supply</p>
-              <p className="ed-monumental-copy">
-                Negotiating leverage shifts town by town — Post Falls moves tighter near ~1.4 months of supply while Coeur d’Alene offers ~2.6 months.
-              </p>
-            </div>
-
-            <div className="ed-monumental-stat">
-              <p className="ed-monumental-value">
-                100<span>%</span>
-              </p>
-              <span className="ed-monumental-bar" aria-hidden="true" />
-              <p className="ed-monumental-label">Buyer-Side Representation</p>
-              <p className="ed-monumental-copy">
-                Registering with Shirin before your first builder model-home visit gives you independent advocacy at no added builder base-price markup.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <BuyersFitClient />
-
-      {/* 2-Tab Buyer's-Side Concierge & Pre-Tour Listing Sanity-Check (#hand-picked-list) */}
+      {/* Section 3: Single Unified 3-Tab Buyer Concierge (#fit-finder + #hand-picked-list) */}
       <section
-        style={{
-          padding: '72px 0 24px',
-          background: 'var(--alabaster)',
-          borderBottom: '1px solid var(--hairline)',
-        }}
-        aria-label="Pre-tour listing sanity check and custom MLS match pull"
+        id="fit-finder"
+        className="ed-forest-band"
+        style={{ scrollMarginTop: '88px' }}
+        aria-labelledby="fit-title"
       >
         <div className="ed-container" style={{ maxWidth: '1040px' }}>
-          <HandPickedListCard variant="relocation-custom" sourcePath="/buyers" />
+          <div style={{ maxWidth: '720px' }}>
+            <p className="ed-eyebrow ed-eyebrow-light">Your Logical Next Step</p>
+            <h2
+              id="fit-title"
+              style={{
+                fontSize: 'clamp(34px, 3.8vw, 52px)',
+                lineHeight: 1.06,
+                letterSpacing: '-0.032em',
+                marginTop: '12px',
+                color: '#FAF7F2',
+              }}
+            >
+              Look past the listing photos{' '}
+              <em style={{ fontStyle: 'italic', color: 'var(--bronze-light)' }}>
+                before you tour.
+              </em>
+            </h2>
+            <p
+              style={{
+                marginTop: '14px',
+                fontSize: '15.5px',
+                lineHeight: 1.72,
+                color: 'rgba(250,247,242,0.84)',
+              }}
+            >
+              Paste a Zillow link or builder spec sheet for a private MLS remarks &amp;
+              finished-cost check, pull a hidden-remarks shortlist, or match your top North Idaho
+              town in 60 seconds — zero call-center spam and zero agency lock-in.
+            </p>
+          </div>
+
+          <HandPickedListCard
+            variant="relocation-custom"
+            sourcePath="/buyers"
+            enableTownFitTab
+          />
         </div>
       </section>
 
-      {/* Quiet Hairline Buyer FAQs */}
-      <section style={{ padding: '96px 0', background: 'var(--alabaster)' }} id="faq" aria-labelledby="buyers-faq-title">
+      {/* Section 4: Compact Buyer FAQs (#faq) */}
+      <section
+        style={{ padding: '88px 0', background: 'var(--alabaster)' }}
+        id="faq"
+        aria-labelledby="buyers-faq-title"
+      >
         <div className="ed-container ed-faq-layout">
           <div>
             <p className="ed-eyebrow">Common Questions</p>
-            <h2 id="buyers-faq-title" style={{ fontSize: 'clamp(34px, 3.4vw, 48px)', lineHeight: 1.08, letterSpacing: '-0.03em', marginTop: '14px', color: 'var(--pine)' }}>
+            <h2
+              id="buyers-faq-title"
+              style={{
+                fontSize: 'clamp(34px, 3.4vw, 48px)',
+                lineHeight: 1.08,
+                letterSpacing: '-0.03em',
+                marginTop: '14px',
+                color: 'var(--pine)',
+              }}
+            >
               Buyer questions, <em style={{ color: 'var(--bronze)' }}>answered clearly.</em>
             </h2>
-            <p style={{ margin: '18px 0 28px', fontSize: '15px', lineHeight: 1.75, color: 'var(--ink-muted)' }}>
-              Straightforward answers on representation, compensation, and how the North Idaho market really works.
+            <p
+              style={{
+                margin: '18px 0 28px',
+                fontSize: '15px',
+                lineHeight: 1.75,
+                color: 'var(--ink-muted)',
+              }}
+            >
+              Straightforward answers on representation, compensation, and how the North Idaho
+              market really works.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
               <Link className="ed-btn-outline-pine" href="/articles">
@@ -321,24 +302,51 @@ export default function BuyersPage() {
         </div>
       </section>
 
-      {/* Sunset Closing Band */}
+      {/* Section 5: Sunset Closing Band */}
       <section className="ed-closing-band" aria-labelledby="buyers-closing-title">
-        <Image className="ed-closing-photo" src="/images/field-guide/sunset-marina-clear-2048.webp" alt="Calm sunset reflection over Lake Coeur d'Alene" fill sizes="100vw" />
+        <Image
+          className="ed-closing-photo"
+          src="/images/field-guide/sunset-marina-clear-2048.webp"
+          alt="Calm sunset reflection over Lake Coeur d'Alene"
+          fill
+          sizes="100vw"
+        />
         <div className="ed-closing-scrim" aria-hidden="true" />
         <div className="ed-container">
           <div className="ed-closing-inner">
-            <p className="ed-eyebrow ed-eyebrow-light">Ready to Buy</p>
+            <p className="ed-eyebrow ed-eyebrow-light">Ready When You Are</p>
             <h2 id="buyers-closing-title">
               Let’s talk about <em>buying.</em>
             </h2>
-            <p style={{ marginTop: '18px', fontSize: '16px', lineHeight: 1.72, color: 'rgba(250,247,242,0.88)' }}>
-              Whether you have early questions about the market or you’re ready to start touring — reach out. No pressure, no pitch, just honest local guidance.
+            <p
+              style={{
+                marginTop: '18px',
+                fontSize: '16px',
+                lineHeight: 1.72,
+                color: 'rgba(250,247,242,0.88)',
+              }}
+            >
+              Whether you spotted a home you want sanity-checked today or you’re six months out from
+              a scouting trip — ask directly. No pressure, no pitch, just honest local guidance.
             </p>
-            <div style={{ marginTop: '32px', display: 'flex', alignItems: 'center', gap: '32px', flexWrap: 'wrap' }}>
-              <Link className="ed-btn-brass" href="/contact">
-                Start the Conversation <span aria-hidden="true">↗</span>
-              </Link>
-              <span className="ed-signature" aria-hidden="true">Shirin</span>
+            <div
+              style={{
+                marginTop: '32px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '24px 32px',
+                flexWrap: 'wrap',
+              }}
+            >
+              <a className="ed-btn-brass" href="#hand-picked-list">
+                Sanity-Check a Listing or Get Matched <span aria-hidden="true">↑</span>
+              </a>
+              <a className="ed-link-light" href={PHONE_HREF}>
+                Call / Text {PHONE_DISPLAY}
+              </a>
+              <span className="ed-signature" aria-hidden="true">
+                Shirin
+              </span>
             </div>
           </div>
         </div>

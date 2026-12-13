@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   AGENT_NAME,
@@ -12,7 +13,17 @@ import {
 } from '@/lib/business'
 import { parseHandPickedPrefill, type HandoffChannel } from '@/lib/agent-handoff'
 import {
-  BUYING_POSITION_OPTIONS,
+  BUYER_FIT_LIFESTYLE_OPTIONS,
+  BUYER_FIT_SPECIALTY_OPTIONS,
+  BUYER_FIT_WINTER_OPTIONS,
+  buildBuyerFitDossierPayload,
+  evaluateNorthIdahoBuyerFit,
+  toBuyerFitBudget,
+  type BuyerFitLifestyle,
+  type BuyerFitSpecialty,
+  type BuyerFitWinter,
+} from '@/lib/buyer-fit-scorecard'
+import {
   buildHandPickedInquiryPayload,
   HAND_PICKED_BUDGETS,
   HAND_PICKED_CONFIGS,
@@ -41,13 +52,7 @@ export interface HandPickedListCardProps {
   eyebrowOverride?: string
   headlineOverride?: string
   subheadOverride?: string
-}
-
-type ExtendedPrefillDetail = HandPickedPrefillDetail & {
-  listing?: string
-  intent?: ConciergeMode
-  timeline?: MoveTimeline
-  position?: BuyingPosition
+  enableTownFitTab?: boolean
 }
 
 export default function HandPickedListCard({
@@ -57,6 +62,7 @@ export default function HandPickedListCard({
   eyebrowOverride,
   headlineOverride,
   subheadOverride,
+  enableTownFitTab = false,
 }: HandPickedListCardProps) {
   const uid = useId()
   const config = HAND_PICKED_CONFIGS[variant]
@@ -89,13 +95,26 @@ export default function HandPickedListCard({
   const [emailEdit, setEmailEdit] = useState<string | null>(null)
   const [phoneEdit, setPhoneEdit] = useState<string | null>(null)
   const [noteEdit, setNoteEdit] = useState<string | null>(null)
+  const [optionalOpenEdit, setOptionalOpenEdit] = useState<boolean | null>(null)
   const [customChannel, setCustomChannel] = useState<HandoffChannel | null>(null)
   const [hasCardSelectionPrefill, setHasCardSelectionPrefill] = useState(false)
   const [website, setWebsite] = useState('')
 
-  const activeMode: ConciergeMode = isSeller
+  // 3rd tab ("Not Sure Which Town Fits?") state
+  const [fitLifestyle, setFitLifestyle] = useState<BuyerFitLifestyle>('lake-water')
+  const [fitSpecialty, setFitSpecialty] = useState<BuyerFitSpecialty>('new-construction')
+  const [fitWinter, setFitWinter] = useState<BuyerFitWinter>('low-snow-prairie')
+
+  const defaultMode: ConciergeMode = isSeller
     ? 'mls-match'
-    : (modeEdit ?? urlPrefill.intent ?? 'mls-match')
+    : enableTownFitTab
+      ? 'sanity-check'
+      : 'mls-match'
+  const candidateMode: ConciergeMode = isSeller
+    ? 'mls-match'
+    : (modeEdit ?? urlPrefill.intent ?? defaultMode)
+  const activeMode: ConciergeMode =
+    !enableTownFitTab && candidateMode === 'town-fit' ? 'mls-match' : candidateMode
 
   const defaultSanityChips = useMemo(
     () =>
@@ -120,12 +139,32 @@ export default function HandPickedListCard({
   const phone = phoneEdit ?? urlPrefill.phone
   const note = noteEdit ?? urlPrefill.note
   const viaChannel: HandoffChannel = customChannel ?? urlPrefill.via
+
+  const showOptionalDetails =
+    optionalOpenEdit ?? Boolean(urlPrefill.phone.trim() || urlPrefill.note.trim())
+
   const hasPrefillNotice =
     hasCardSelectionPrefill || urlPrefill.prefilledFields.length > 0
 
+  const townFitResult = useMemo(
+    () =>
+      evaluateNorthIdahoBuyerFit({
+        lifestyle: fitLifestyle,
+        specialty: fitSpecialty,
+        winter: fitWinter,
+        budget: toBuyerFitBudget(budget),
+        timeline,
+        position,
+      }),
+    [budget, fitLifestyle, fitSpecialty, fitWinter, position, timeline],
+  )
+
   const readinessTier = useMemo(
-    () => scoreReadinessTier(activeMode, timeline, position, targetListing),
-    [activeMode, timeline, position, targetListing],
+    () =>
+      activeMode === 'town-fit'
+        ? townFitResult.readinessTier
+        : scoreReadinessTier(activeMode, timeline, position, targetListing),
+    [activeMode, position, targetListing, timeline, townFitResult.readinessTier],
   )
 
   const [status, setStatus] = useState<'idle' | 'sending' | 'accepted'>('idle')
@@ -139,7 +178,7 @@ export default function HandPickedListCard({
 
   useEffect(() => {
     const onCardPrefill = (event: Event) => {
-      const detail = (event as CustomEvent<ExtendedPrefillDetail>).detail
+      const detail = (event as CustomEvent<HandPickedPrefillDetail>).detail
       if (!detail) return
       const params = new URLSearchParams()
       if (detail.intent) params.set('intent', detail.intent)
@@ -151,14 +190,23 @@ export default function HandPickedListCard({
       if (detail.position) params.set('position', detail.position)
       if (detail.note) params.set('note', detail.note)
       const parsed = parseHandPickedPrefill(params, variant)
-      if (!isSeller && (parsed.intent === 'sanity-check' || detail.community || detail.listing)) {
-        setModeEdit('sanity-check')
+      if (!isSeller) {
+        if (enableTownFitTab && parsed.intent === 'town-fit') {
+          setModeEdit('town-fit')
+        } else if (parsed.intent === 'sanity-check' || detail.community || detail.listing) {
+          setModeEdit('sanity-check')
+        } else if (parsed.intent === 'mls-match') {
+          setModeEdit('mls-match')
+        }
       }
       if (parsed.listing) setListingEdit(parsed.listing)
       if (parsed.timeline) setTimelineEdit(parsed.timeline)
       if (parsed.position) setPositionEdit(parsed.position)
       if (parsed.corridor) setCorridorEdit(parsed.corridor)
-      if (parsed.note) setNoteEdit(parsed.note)
+      if (parsed.note) {
+        setNoteEdit(parsed.note)
+        setOptionalOpenEdit(true)
+      }
       setHasCardSelectionPrefill(true)
       setError('')
       requestIdRef.current = null
@@ -167,13 +215,13 @@ export default function HandPickedListCard({
 
     window.addEventListener(HANDPICKED_PREFILL_EVENT, onCardPrefill)
     return () => window.removeEventListener(HANDPICKED_PREFILL_EVENT, onCardPrefill)
-  }, [isSeller, variant])
+  }, [enableTownFitTab, isSeller, variant])
 
   useEffect(() => {
     return registerWebMcpTools([
       {
         name: 'shirin_fill_mls_match_draft',
-        description: `Populate Shirin Abplanalp's visible 2-Tab Buyer's-Side Concierge / Pre-Tour Sanity-Check Dossier (${config.label}) as a human-reviewable draft without submitting. The client confirms their name/email and clicks submit.`,
+        description: `Populate Shirin Abplanalp's visible Buyer's-Side Concierge / Pre-Tour Sanity-Check Dossier (${config.label}) as a human-reviewable draft without submitting. The client confirms their name/email and clicks submit.`,
         annotations: {
           readOnlyHint: false,
           destructiveHint: false,
@@ -184,7 +232,9 @@ export default function HandPickedListCard({
           properties: {
             intent: {
               type: 'string',
-              enum: ['mls-match', 'sanity-check'],
+              enum: enableTownFitTab
+                ? ['sanity-check', 'mls-match', 'town-fit']
+                : ['mls-match', 'sanity-check'],
               description:
                 'Choose "sanity-check" to check a specific Zillow/Redfin listing, MLS #, street address, or builder community; choose "mls-match" for a personal hidden-remarks MLS shortlist.',
             },
@@ -201,7 +251,7 @@ export default function HandPickedListCard({
             position: {
               type: 'string',
               enum: ['cash-preapproved', 'selling-first', 'exploring'],
-              description: 'Client buying readiness position.',
+              description: 'Optional buying readiness position.',
             },
             corridor: {
               type: 'string',
@@ -260,7 +310,13 @@ export default function HandPickedListCard({
             }
           }
           const parsed = parseHandPickedPrefill(params, variant)
-          if (!isSeller && parsed.intent) setModeEdit(parsed.intent)
+          if (!isSeller && parsed.intent) {
+            setModeEdit(
+              !enableTownFitTab && parsed.intent === 'town-fit'
+                ? 'mls-match'
+                : parsed.intent,
+            )
+          }
           if (parsed.listing) setListingEdit(parsed.listing)
           if (parsed.selectedChips) setMlsChipsEdit(parsed.selectedChips)
           if (parsed.sanityChips) setSanityChipsEdit(parsed.sanityChips)
@@ -270,8 +326,14 @@ export default function HandPickedListCard({
           if (parsed.corridor) setCorridorEdit(parsed.corridor)
           if (parsed.name) setNameEdit(parsed.name)
           if (parsed.email) setEmailEdit(parsed.email)
-          if (parsed.phone) setPhoneEdit(parsed.phone)
-          if (parsed.note) setNoteEdit(parsed.note)
+          if (parsed.phone) {
+            setPhoneEdit(parsed.phone)
+            setOptionalOpenEdit(true)
+          }
+          if (parsed.note) {
+            setNoteEdit(parsed.note)
+            setOptionalOpenEdit(true)
+          }
           setCustomChannel('webmcp')
           setHasCardSelectionPrefill(true)
           setError('')
@@ -299,7 +361,7 @@ export default function HandPickedListCard({
         },
       },
     ])
-  }, [activeMode, config.label, email, isSeller, name, variant])
+  }, [activeMode, config.label, email, enableTownFitTab, isSeller, name, variant])
 
   const toggleChip = (chip: string) => {
     if (status === 'sending' || status === 'accepted') return
@@ -355,6 +417,7 @@ export default function HandPickedListCard({
       return
     }
     if (trimmedPhone && !isValidPhone(trimmedPhone)) {
+      setOptionalOpenEdit(true)
       setError(
         'Please check your phone number format (7–15 digits) or leave phone blank for email-only delivery.',
       )
@@ -374,24 +437,39 @@ export default function HandPickedListCard({
       requestIdRef.current ??= crypto.randomUUID()
       const currentRequestId = requestIdRef.current
 
-      const payload = buildHandPickedInquiryPayload({
-        variant,
-        sourcePath,
-        selectedChips: activeChips,
-        budget,
-        corridor,
-        name: trimmedName,
-        email: trimmedEmail,
-        phone: trimmedPhone,
-        note,
-        website,
-        requestId: currentRequestId,
-        mode: activeMode,
-        targetListing: trimmedListing,
-        timeline,
-        position,
-        via: viaChannel,
-      })
+      const payload =
+        activeMode === 'town-fit'
+          ? buildBuyerFitDossierPayload({
+              fit: townFitResult,
+              name: trimmedName,
+              email: trimmedEmail,
+              phone: trimmedPhone,
+              listingOrNote:
+                budget === 'Pooling Two Home Sales / Cash'
+                  ? `[Budget Note: Pooling Two Home Sales / Cash] ${note}`.trim()
+                  : note,
+              website,
+              requestId: currentRequestId,
+              sourcePath,
+            })
+          : buildHandPickedInquiryPayload({
+              variant,
+              sourcePath,
+              selectedChips: activeChips,
+              budget,
+              corridor,
+              name: trimmedName,
+              email: trimmedEmail,
+              phone: trimmedPhone,
+              note,
+              website,
+              requestId: currentRequestId,
+              mode: activeMode,
+              targetListing: trimmedListing,
+              timeline,
+              position,
+              via: viaChannel,
+            })
 
       const elapsedMs = mountedAtRef.current > 0 ? Date.now() - mountedAtRef.current : 0
       const response = await fetch('/api/contact', {
@@ -437,12 +515,55 @@ export default function HandPickedListCard({
   const chipPool = activeMode === 'sanity-check' ? SANITY_CHECK_FOCUS_CHIPS : config.chips
   const submitButtonLabel =
     status === 'sending'
-      ? 'Sending Dossier…'
+      ? 'Sending Request…'
       : isSeller
         ? 'Email Me Closed-Sale Comps ↗'
         : activeMode === 'sanity-check'
           ? 'Email Me the Pre-Tour Sanity Check ↗'
-          : 'Email Me the Matching Homes ↗'
+          : activeMode === 'town-fit'
+            ? 'Email Me My Matched Town & MLS Brief ↗'
+            : 'Email Me the Matching Homes ↗'
+
+  const tabItems: readonly {
+    mode: ConciergeMode
+    kicker: string
+    label: string
+    accent: string
+  }[] = enableTownFitTab
+    ? [
+        {
+          mode: 'sanity-check',
+          kicker: '01 · Pre-Tour Sanity Check',
+          label: 'Sanity-Check a Zillow Listing or Builder Sheet',
+          accent: '#C4842A',
+        },
+        {
+          mode: 'mls-match',
+          kicker: '02 · Custom MLS Search',
+          label: 'Pull My Hidden-Remarks MLS List',
+          accent: '#A45F4B',
+        },
+        {
+          mode: 'town-fit',
+          kicker: '03 · 60-Second Town Match',
+          label: 'Not Sure Which Town Fits?',
+          accent: '#C4842A',
+        },
+      ]
+    : [
+        {
+          mode: 'mls-match',
+          kicker: '01 · Custom MLS Search',
+          label: 'Pull My Hidden-Remarks MLS List',
+          accent: '#A45F4B',
+        },
+        {
+          mode: 'sanity-check',
+          kicker: '02 · Pre-Tour Sanity Check',
+          label: 'Sanity-Check a Zillow Listing or Builder Sheet',
+          accent: '#C4842A',
+        },
+      ]
 
   return (
     <aside
@@ -500,79 +621,79 @@ export default function HandPickedListCard({
 
       {/* Card Body */}
       <div className="p-5 sm:p-8">
-        {/* 2-Tab Buyer's-Side Concierge Switcher (Buyer Variants Only) */}
+        {/* Buyer's-Side Concierge Tab Bar (2 Tabs Site-Wide · 3 Tabs on /buyers) */}
         {!isSeller && status !== 'accepted' && (
           <div
             role="tablist"
             aria-label="Buyer's-side concierge mode"
-            className="grid grid-cols-1 sm:grid-cols-2 border border-[#D6CEC0] bg-[#F5EFE6] mb-6"
+            className={`grid grid-cols-1 ${
+              enableTownFitTab ? 'md:grid-cols-3' : 'sm:grid-cols-2'
+            } border border-[#D6CEC0] bg-[#F5EFE6] mb-6`}
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeMode === 'mls-match'}
-              onClick={() => {
-                setModeEdit('mls-match')
-                resetSubmissionKey()
-              }}
-              style={activeMode === 'mls-match' ? { color: '#FAF7F2' } : undefined}
-              className={`px-4 py-3.5 text-left font-dm-sans transition-colors cursor-pointer sm:border-r border-b sm:border-b-0 border-[#D6CEC0] ${
-                activeMode === 'mls-match'
-                  ? 'bg-[#151A1C] text-[#FAF7F2] shadow-[inset_0_3px_0_#A45F4B]'
-                  : 'bg-[#F5EFE6] text-[#3E3934] hover:bg-white'
-              }`}
-            >
-              <span
-                style={{ color: activeMode === 'mls-match' ? '#D6B384' : '#A45F4B' }}
-                className="block text-[10px] font-semibold uppercase tracking-[0.18em] mb-0.5"
-              >
-                01 · Custom MLS Search
-              </span>
-              <span className="block text-xs sm:text-[13.5px] font-semibold leading-snug">
-                Pull My Hidden-Remarks MLS List
-              </span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeMode === 'sanity-check'}
-              onClick={() => {
-                setModeEdit('sanity-check')
-                resetSubmissionKey()
-              }}
-              style={activeMode === 'sanity-check' ? { color: '#FAF7F2' } : undefined}
-              className={`px-4 py-3.5 text-left font-dm-sans transition-colors cursor-pointer ${
-                activeMode === 'sanity-check'
-                  ? 'bg-[#151A1C] text-[#FAF7F2] shadow-[inset_0_3px_0_#C4842A]'
-                  : 'bg-[#F5EFE6] text-[#3E3934] hover:bg-white'
-              }`}
-            >
-              <span
-                style={{ color: activeMode === 'sanity-check' ? '#D6B384' : '#A45F4B' }}
-                className="block text-[10px] font-semibold uppercase tracking-[0.18em] mb-0.5"
-              >
-                02 · Pre-Tour Sanity Check
-              </span>
-              <span className="block text-xs sm:text-[13.5px] font-semibold leading-snug">
-                Sanity-Check a Zillow Listing or Builder Sheet
-              </span>
-            </button>
+            {tabItems.map((tab, idx) => {
+              const isSelected = activeMode === tab.mode
+              const hasRightDivider = idx < tabItems.length - 1
+              return (
+                <button
+                  key={tab.mode}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => {
+                    setModeEdit(tab.mode)
+                    resetSubmissionKey()
+                  }}
+                  style={
+                    isSelected
+                      ? {
+                          color: '#FAF7F2',
+                          boxShadow: `inset 0 3px 0 ${tab.accent}`,
+                        }
+                      : undefined
+                  }
+                  className={`px-4 py-3.5 text-left font-dm-sans transition-colors cursor-pointer ${
+                    hasRightDivider
+                      ? `${enableTownFitTab ? 'md:border-r' : 'sm:border-r'} border-b ${
+                          enableTownFitTab ? 'md:border-b-0' : 'sm:border-b-0'
+                        } border-[#D6CEC0]`
+                      : ''
+                  } ${
+                    isSelected
+                      ? 'bg-[#151A1C] text-[#FAF7F2]'
+                      : 'bg-[#F5EFE6] text-[#3E3934] hover:bg-white'
+                  }`}
+                >
+                  <span
+                    style={{ color: isSelected ? '#D6B384' : '#A45F4B' }}
+                    className="block text-[10px] font-semibold uppercase tracking-[0.18em] mb-0.5"
+                  >
+                    {tab.kicker}
+                  </span>
+                  <span className="block text-xs sm:text-[13.5px] font-semibold leading-snug">
+                    {tab.label}
+                  </span>
+                </button>
+              )
+            })}
           </div>
         )}
 
         <h3
           id={`${uid}-heading`}
-          className="font-cormorant text-2xl sm:text-[34px] text-[#1E2426] font-normal tracking-[-0.025em] leading-[1.1] mb-2.5"
+          className="font-cormorant text-2xl sm:text-[32px] text-[#1E2426] font-normal tracking-[-0.025em] leading-[1.12] mb-2"
         >
           {activeMode === 'sanity-check'
             ? 'Want Shirin to Sanity-Check a Specific Listing or Builder Sheet Before You Tour?'
-            : (headlineOverride ?? config.headline)}
+            : activeMode === 'town-fit'
+              ? 'Not Sure Whether Post Falls, Coeur d’Alene, Hayden, Rathdrum, or Sandpoint Fits Best?'
+              : (headlineOverride ?? config.headline)}
         </h3>
-        <p className="font-dm-sans text-sm sm:text-[15px] text-[#585A56] leading-relaxed mb-6">
+        <p className="font-dm-sans text-sm sm:text-[15px] text-[#585A56] leading-relaxed mb-5">
           {activeMode === 'sanity-check'
             ? 'Spotted a home on Zillow/Redfin or a new-build flyer? Paste the link, address, MLS #, or community — Shirin will check private Coeur d’Alene MLS agent remarks, CCR/HOA/shop rules, snow/well/septic notes, or true finished builder cost (sod, fence, A/C) before you tour.'
-            : (subheadOverride ?? config.subhead)}
+            : activeMode === 'town-fit'
+              ? 'Tap three quick preferences below (plus your budget and move window) for an instant North Idaho corridor match — then have Shirin email active MLS listings matching your result.'
+              : (subheadOverride ?? config.subhead)}
         </p>
 
         {hasPrefillNotice && status !== 'accepted' && (
@@ -602,7 +723,9 @@ export default function HandPickedListCard({
                   ? 'Closed-Comp Valuation Queued · Confirmed'
                   : activeMode === 'sanity-check'
                     ? 'Pre-Tour Sanity Check Queued · Confirmed'
-                    : 'Personal MLS Dossier Queued · Confirmed'}
+                    : activeMode === 'town-fit'
+                      ? 'Matched Corridor Dossier Queued · Confirmed'
+                      : 'Personal MLS Dossier Queued · Confirmed'}
               </p>
               <span className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em] px-2.5 py-0.5 border border-[#C5A273]/45 text-[#D6B384]">
                 {readinessTier}
@@ -631,6 +754,14 @@ export default function HandPickedListCard({
                   </strong>{' '}
                   and will email her findings directly to{' '}
                   <strong className="text-[#FAF7F2]">{email.trim()}</strong> within 1 business day.
+                </>
+              ) : activeMode === 'town-fit' ? (
+                <>
+                  Shirin is pulling active Coeur d’Alene MLS matches for{' '}
+                  <strong className="text-[#FAF7F2]">{townFitResult.fitHeadline}</strong> in the{' '}
+                  <strong className="text-[#FAF7F2]">{budget}</strong> band and will email them
+                  directly to <strong className="text-[#FAF7F2]">{email.trim()}</strong> within 1
+                  business day.
                 </>
               ) : (
                 <>
@@ -677,7 +808,7 @@ export default function HandPickedListCard({
             onSubmit={handleSubmit}
             noValidate
             aria-busy={status === 'sending'}
-            className="space-y-5"
+            className="space-y-4"
           >
             {/* Off-Screen Honeypot */}
             <div
@@ -703,95 +834,199 @@ export default function HandPickedListCard({
               />
             </div>
 
-            {/* Target Listing / Builder Input (Tab 2 Sanity-Check or Optional Seller Property Address) */}
-            {(activeMode === 'sanity-check' || isSeller) && (
-              <div className="p-4 bg-[#F5EFE6] border border-[#D6CEC0]">
-                <label
-                  htmlFor={`${uid}-listing`}
-                  className="block font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#1C1A17] mb-1.5"
-                >
-                  {isSeller
-                    ? 'Property Street Address or Neighborhood (Optional)'
-                    : 'Listing URL, Street Address, MLS #, or Builder Community *'}
-                </label>
-                <input
-                  id={`${uid}-listing`}
-                  name="listing"
-                  type="text"
-                  maxLength={400}
-                  placeholder={
-                    isSeller
-                      ? 'e.g. 1234 N. Prairie Ave, Post Falls or Dalton Gardens acreage…'
-                      : 'Paste Zillow/Redfin link, street address, MLS #, or builder subdivision…'
-                  }
-                  value={targetListing}
-                  onChange={(e) => {
-                    setListingEdit(e.target.value)
-                    resetSubmissionKey()
-                  }}
-                  disabled={!ready || status === 'sending'}
-                  className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3.5 py-2.5 font-dm-sans text-sm text-[#1E2426] placeholder:text-[#8E8880]"
-                />
+            {activeMode === 'town-fit' ? (
+              /* Tab 3: Compact 3-Row North Idaho Town Fit Matcher */
+              <div className="space-y-4">
+                <div>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#1C1A17] mb-2">
+                    1. Daily Priority
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {BUYER_FIT_LIFESTYLE_OPTIONS.map((opt) => {
+                      const active = fitLifestyle === opt.value
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            setFitLifestyle(opt.value)
+                            resetSubmissionKey()
+                          }}
+                          disabled={!ready || status === 'sending'}
+                          style={active ? { color: '#FAF7F2' } : undefined}
+                          className={`font-dm-sans text-xs sm:text-[13px] px-3.5 py-2 border transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#151A1C] border-[#151A1C] text-[#FAF7F2] font-semibold shadow-[inset_0_2px_0_#C4842A]'
+                              : 'bg-white border-[#D6CEC0] text-[#1E2426] hover:border-[#A45F4B]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#1C1A17] mb-2">
+                    2. Home / Garage Specialty
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {BUYER_FIT_SPECIALTY_OPTIONS.map((opt) => {
+                      const active = fitSpecialty === opt.value
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            setFitSpecialty(opt.value)
+                            resetSubmissionKey()
+                          }}
+                          disabled={!ready || status === 'sending'}
+                          style={active ? { color: '#FAF7F2' } : undefined}
+                          className={`font-dm-sans text-xs sm:text-[13px] px-3.5 py-2 border transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#151A1C] border-[#151A1C] text-[#FAF7F2] font-semibold shadow-[inset_0_2px_0_#C4842A]'
+                              : 'bg-white border-[#D6CEC0] text-[#1E2426] hover:border-[#A45F4B]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#1C1A17] mb-2">
+                    3. Winter Snow Preference
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {BUYER_FIT_WINTER_OPTIONS.map((opt) => {
+                      const active = fitWinter === opt.value
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            setFitWinter(opt.value)
+                            resetSubmissionKey()
+                          }}
+                          disabled={!ready || status === 'sending'}
+                          style={active ? { color: '#FAF7F2' } : undefined}
+                          className={`font-dm-sans text-xs sm:text-[13px] px-3.5 py-2 border transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#151A1C] border-[#151A1C] text-[#FAF7F2] font-semibold shadow-[inset_0_2px_0_#C4842A]'
+                              : 'bg-white border-[#D6CEC0] text-[#1E2426] hover:border-[#A45F4B]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
               </div>
+            ) : (
+              <>
+                {/* Target Listing / Builder Input (Sanity-Check Tab or Optional Seller Property Address) */}
+                {(activeMode === 'sanity-check' || isSeller) && (
+                  <div className="p-4 bg-[#F5EFE6] border border-[#D6CEC0]">
+                    <label
+                      htmlFor={`${uid}-listing`}
+                      className="block font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#1C1A17] mb-1.5"
+                    >
+                      {isSeller
+                        ? 'Property Street Address or Neighborhood (Optional)'
+                        : 'Listing URL, Street Address, MLS #, or Builder Community *'}
+                    </label>
+                    <input
+                      id={`${uid}-listing`}
+                      name="listing"
+                      type="text"
+                      maxLength={400}
+                      placeholder={
+                        isSeller
+                          ? 'e.g. 1234 N. Prairie Ave, Post Falls or Dalton Gardens acreage…'
+                          : 'Paste Zillow/Redfin link, street address, MLS #, or builder subdivision…'
+                      }
+                      value={targetListing}
+                      onChange={(e) => {
+                        setListingEdit(e.target.value)
+                        resetSubmissionKey()
+                      }}
+                      disabled={!ready || status === 'sending'}
+                      className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3.5 py-2.5 font-dm-sans text-sm text-[#1E2426] placeholder:text-[#8E8880]"
+                    />
+                  </div>
+                )}
+
+                {/* 1-Tap Multi-Select Spec / Sanity-Check Focus Chips */}
+                <div>
+                  <p
+                    id={`${uid}-chips-label`}
+                    className="font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#1C1A17] mb-2"
+                  >
+                    {activeMode === 'sanity-check'
+                      ? 'Tap What Shirin Should Check Before You Tour'
+                      : isSeller
+                        ? 'Tap What You Want Included in Your Valuation Read'
+                        : 'Tap What Needs to Fit (Select Any That Apply)'}
+                  </p>
+                  <div
+                    role="group"
+                    aria-labelledby={`${uid}-chips-label`}
+                    className="flex flex-wrap gap-2"
+                  >
+                    {chipPool.map((chip) => {
+                      const active = activeChips.includes(chip)
+                      return (
+                        <button
+                          key={chip}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => toggleChip(chip)}
+                          disabled={!ready || status === 'sending'}
+                          style={active ? { color: '#FAF7F2' } : undefined}
+                          className={`font-dm-sans text-xs sm:text-[13px] leading-snug px-3.5 py-2 border text-left transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#151A1C] border-[#151A1C] text-[#FAF7F2] font-semibold shadow-[inset_0_2px_0_#A45F4B]'
+                              : 'bg-white border-[#D6CEC0] text-[#1E2426] hover:border-[#A45F4B]'
+                          }`}
+                        >
+                          <span
+                            aria-hidden="true"
+                            style={{ color: active ? '#D6B384' : '#A45F4B' }}
+                            className="mr-1.5 font-bold"
+                          >
+                            {active ? '✓' : '+'}
+                          </span>
+                          {chip}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              </>
             )}
 
-            {/* Step 1: 1-Tap Multi-Select Spec / Sanity-Check Focus Chips */}
-            <div>
-              <p
-                id={`${uid}-chips-label`}
-                className="font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#1C1A17] mb-2.5"
-              >
-                {activeMode === 'sanity-check'
-                  ? '1. Tap What Shirin Should Check Before You Tour'
-                  : isSeller
-                    ? '1. Tap What You Want Included in Your Valuation Read'
-                    : '1. Tap What Needs to Fit (Select Any That Apply)'}
-              </p>
-              <div
-                role="group"
-                aria-labelledby={`${uid}-chips-label`}
-                className="flex flex-wrap gap-2"
-              >
-                {chipPool.map((chip) => {
-                  const active = activeChips.includes(chip)
-                  return (
-                    <button
-                      key={chip}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggleChip(chip)}
-                      disabled={!ready || status === 'sending'}
-                      style={active ? { color: '#FAF7F2' } : undefined}
-                      className={`font-dm-sans text-xs sm:text-[13px] leading-snug px-3.5 py-2 border text-left transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-[#151A1C] border-[#151A1C] text-[#FAF7F2] font-semibold shadow-[inset_0_2px_0_#A45F4B]'
-                          : 'bg-white border-[#D6CEC0] text-[#1E2426] hover:border-[#A45F4B]'
-                      }`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        style={{ color: active ? '#D6B384' : '#A45F4B' }}
-                        className="mr-1.5 font-bold"
-                      >
-                        {active ? '✓' : '+'}
-                      </span>
-                      {chip}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Readiness Pills: Move Window + Buying Position */}
+            {/* Tight Shared Parameters Block: Move Window + Target Budget (+ Preferred Corridor outside town-fit) */}
             <div
-              className={`grid grid-cols-1 ${isSeller ? '' : 'md:grid-cols-2'} gap-3.5 pt-1`}
+              className={`grid grid-cols-1 ${
+                activeMode === 'town-fit'
+                  ? 'sm:grid-cols-2'
+                  : 'sm:grid-cols-2 lg:grid-cols-3'
+              } gap-3 pt-1`}
             >
-              <div>
+              <div className="min-w-0">
                 <p
                   id={`${uid}-timeline-label`}
                   className="font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#3E3934] mb-1.5"
                 >
-                  {isSeller ? 'Target Selling Window *' : 'Move Window *'}
+                  {isSeller ? 'Selling Window *' : 'Move Window *'}
                 </p>
                 <div
                   role="group"
@@ -811,7 +1046,7 @@ export default function HandPickedListCard({
                         }}
                         disabled={!ready || status === 'sending'}
                         style={active ? { color: '#FAF7F2' } : undefined}
-                        className={`font-dm-sans text-xs py-2 px-2 border text-center transition-colors cursor-pointer ${
+                        className={`font-dm-sans text-xs py-2.5 px-1.5 border text-center transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#151A1C] border-[#151A1C] text-[#FAF7F2] font-semibold shadow-[inset_0_2px_0_#C4842A]'
                             : 'bg-white border-[#D6CEC0] text-[#3E3934] hover:border-[#A45F4B]'
@@ -824,49 +1059,6 @@ export default function HandPickedListCard({
                 </div>
               </div>
 
-              {!isSeller && (
-                <div>
-                  <p
-                    id={`${uid}-position-label`}
-                    className="font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#3E3934] mb-1.5"
-                  >
-                    Buying Position
-                  </p>
-                  <div
-                    role="group"
-                    aria-labelledby={`${uid}-position-label`}
-                    className="grid grid-cols-3 gap-1.5"
-                  >
-                    {BUYING_POSITION_OPTIONS.map((opt) => {
-                      const active = position === opt.value
-                      return (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => {
-                            setPositionEdit(opt.value)
-                            resetSubmissionKey()
-                          }}
-                          disabled={!ready || status === 'sending'}
-                          style={active ? { color: '#FAF7F2' } : undefined}
-                          className={`font-dm-sans text-xs py-2 px-2 border text-center transition-colors cursor-pointer ${
-                            active
-                              ? 'bg-[#151A1C] border-[#151A1C] text-[#FAF7F2] font-semibold shadow-[inset_0_2px_0_#C4842A]'
-                              : 'bg-white border-[#D6CEC0] text-[#3E3934] hover:border-[#A45F4B]'
-                          }`}
-                        >
-                          {opt.shortLabel}
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Budget + Preferred Corridor Dropdowns */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div className="min-w-0">
                 <label
                   htmlFor={`${uid}-budget`}
@@ -893,44 +1085,81 @@ export default function HandPickedListCard({
                 </select>
               </div>
 
-              <div className="min-w-0">
-                <label
-                  htmlFor={`${uid}-corridor`}
-                  className="block font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#3E3934] mb-1.5"
-                >
-                  {isSeller ? 'Property Area / Corridor' : 'Preferred Corridor'}
-                </label>
-                <select
-                  id={`${uid}-corridor`}
-                  name="corridor"
-                  value={corridor}
-                  onChange={(e) => {
-                    setCorridorEdit(e.target.value)
-                    resetSubmissionKey()
-                  }}
-                  disabled={!ready || status === 'sending'}
-                  className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3.5 py-2.5 font-dm-sans text-sm text-[#1E2426]"
-                >
-                  {HAND_PICKED_CORRIDORS.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {activeMode !== 'town-fit' && (
+                <div className="min-w-0 sm:col-span-2 lg:col-span-1">
+                  <label
+                    htmlFor={`${uid}-corridor`}
+                    className="block font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#3E3934] mb-1.5"
+                  >
+                    {isSeller ? 'Property Area / Corridor' : 'Preferred Corridor'}
+                  </label>
+                  <select
+                    id={`${uid}-corridor`}
+                    name="corridor"
+                    value={corridor}
+                    onChange={(e) => {
+                      setCorridorEdit(e.target.value)
+                      resetSubmissionKey()
+                    }}
+                    disabled={!ready || status === 'sending'}
+                    className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3.5 py-2.5 font-dm-sans text-sm text-[#1E2426]"
+                  >
+                    {HAND_PICKED_CORRIDORS.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </div>
 
-            {/* Step 2: Simple Email-First Contact Row */}
-            <div className="pt-1 border-t border-[#E8DDD0]">
-              <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#1C1A17] mt-3 mb-2.5">
-                {isSeller
-                  ? '2. Where Should Shirin Email Your Closed-Sale Valuation?'
-                  : activeMode === 'sanity-check'
-                    ? '2. Where Should Shirin Email Your Pre-Tour Sanity Check?'
-                    : '2. Where Should Shirin Email Your Matching Listings?'}
-              </p>
+            {/* Matched North Idaho Corridor Result Box (Tab 3 Town-Fit Only) */}
+            {activeMode === 'town-fit' && (
+              <div
+                aria-live="polite"
+                style={{ borderLeft: '3px solid #C4842A' }}
+                className="p-4 sm:p-5 bg-[#F5EFE6] border border-[#D6CEC0]"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#98523E]">
+                    Matched North Idaho Corridors
+                  </span>
+                  <span className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.12em] px-2.5 py-0.5 bg-[#151A1C] text-[#D6B384]">
+                    {townFitResult.readinessTier}
+                  </span>
+                </div>
+                <p className="font-cormorant text-2xl sm:text-[28px] text-[#1E2426] leading-tight mb-2">
+                  {townFitResult.fitHeadline}
+                </p>
+                <p className="font-dm-sans text-xs sm:text-[13.5px] text-[#4E4A45] leading-relaxed mb-3">
+                  <strong>Band:</strong> {townFitResult.primaryCorridor.priceBand} ·{' '}
+                  <strong>Snow:</strong> {townFitResult.primaryCorridor.snowfallReality} ·{' '}
+                  <strong>GEG / Spokane:</strong> {townFitResult.primaryCorridor.spokaneDriveTime}
+                </p>
+                <p className="font-dm-sans text-xs sm:text-[13px] text-[#585A56] leading-relaxed mb-3">
+                  {townFitResult.recommendedDirectory.highlight}
+                </p>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-dm-sans font-semibold">
+                  <Link
+                    href={townFitResult.recommendedDirectory.href}
+                    className="text-[#98523E] underline hover:text-[#151A1C]"
+                  >
+                    {townFitResult.recommendedDirectory.label} →
+                  </Link>
+                  <Link
+                    href={townFitResult.primaryCorridor.guideHref}
+                    className="text-[#1E2426] underline hover:text-[#98523E]"
+                  >
+                    {townFitResult.primaryCorridor.guideLabel} →
+                  </Link>
+                </div>
+              </div>
+            )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {/* Minimal 2-Field Contact Row + 1-Click Progressive Optional Expander */}
+            <div className="pt-3 border-t border-[#E8DDD0]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="min-w-0">
                   <label
                     htmlFor={`${uid}-name`}
@@ -980,66 +1209,83 @@ export default function HandPickedListCard({
                     className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3 py-2.5 font-dm-sans text-sm text-[#1E2426] placeholder:text-[#9A9590]"
                   />
                 </div>
-
-                <div className="min-w-0">
-                  <label
-                    htmlFor={`${uid}-phone`}
-                    className="block font-dm-sans text-xs font-medium text-[#3E3934] mb-1"
-                  >
-                    Phone{' '}
-                    <span className="text-[#66605A] font-normal">
-                      (Optional — only if you prefer a text or call)
-                    </span>
-                  </label>
-                  <input
-                    id={`${uid}-phone`}
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    maxLength={40}
-                    placeholder="(208) 555-0199"
-                    value={phone}
-                    onChange={(e) => {
-                      setPhoneEdit(e.target.value)
-                      resetSubmissionKey()
-                    }}
-                    disabled={!ready || status === 'sending'}
-                    className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3 py-2.5 font-dm-sans text-sm text-[#1E2426] placeholder:text-[#9A9590]"
-                  />
-                </div>
               </div>
 
-              <div className="mt-3 min-w-0">
-                <label
-                  htmlFor={`${uid}-note`}
-                  className="block font-dm-sans text-xs font-medium text-[#3E3934] mb-1"
+              <div className="mt-2.5">
+                <button
+                  type="button"
+                  aria-expanded={showOptionalDetails}
+                  onClick={() => setOptionalOpenEdit(!showOptionalDetails)}
+                  className="font-dm-sans text-xs font-medium text-[#7A4A3A] hover:text-[#151A1C] underline underline-offset-4 cursor-pointer"
                 >
-                  {isSeller
-                    ? 'Upgrades, shop dimensions, or timing context '
-                    : activeMode === 'sanity-check'
-                      ? 'Specific question about this listing or builder '
-                      : 'Rig length, commute, or must-haves '}
-                  <span className="text-[#66605A] font-normal">(optional)</span>
-                </label>
-                <input
-                  id={`${uid}-note`}
-                  name="note"
-                  type="text"
-                  maxLength={800}
-                  placeholder={
-                    activeMode === 'sanity-check'
-                      ? 'e.g. Does the HOA allow a detached shop, or what does backyard sod/fencing add?'
-                      : config.notePlaceholder
-                  }
-                  value={note}
-                  onChange={(e) => {
-                    setNoteEdit(e.target.value)
-                    resetSubmissionKey()
-                  }}
-                  disabled={!ready || status === 'sending'}
-                  className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3 py-2.5 font-dm-sans text-sm text-[#1E2426] placeholder:text-[#9A9590]"
-                />
+                  {showOptionalDetails
+                    ? '− Hide optional phone & question'
+                    : '+ Add phone number or specific question (optional)'}
+                </button>
               </div>
+
+              {showOptionalDetails && (
+                <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="min-w-0">
+                    <label
+                      htmlFor={`${uid}-phone`}
+                      className="block font-dm-sans text-xs font-medium text-[#3E3934] mb-1"
+                    >
+                      Phone{' '}
+                      <span className="text-[#66605A] font-normal">
+                        (Optional — only if you prefer a text or call)
+                      </span>
+                    </label>
+                    <input
+                      id={`${uid}-phone`}
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      maxLength={40}
+                      placeholder="(208) 555-0199"
+                      value={phone}
+                      onChange={(e) => {
+                        setPhoneEdit(e.target.value)
+                        resetSubmissionKey()
+                      }}
+                      disabled={!ready || status === 'sending'}
+                      className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3 py-2.5 font-dm-sans text-sm text-[#1E2426] placeholder:text-[#9A9590]"
+                    />
+                  </div>
+
+                  <div className="min-w-0">
+                    <label
+                      htmlFor={`${uid}-note`}
+                      className="block font-dm-sans text-xs font-medium text-[#3E3934] mb-1"
+                    >
+                      {isSeller
+                        ? 'Upgrades, shop dimensions, or timing '
+                        : activeMode === 'sanity-check'
+                          ? 'Specific question about this listing '
+                          : 'Additional notes or must-haves '}
+                      <span className="text-[#66605A] font-normal">(optional)</span>
+                    </label>
+                    <input
+                      id={`${uid}-note`}
+                      name="note"
+                      type="text"
+                      maxLength={800}
+                      placeholder={
+                        activeMode === 'sanity-check'
+                          ? 'e.g. Does the HOA allow a shop, or what does sod/fence add?'
+                          : config.notePlaceholder
+                      }
+                      value={note}
+                      onChange={(e) => {
+                        setNoteEdit(e.target.value)
+                        resetSubmissionKey()
+                      }}
+                      disabled={!ready || status === 'sending'}
+                      className="w-full min-w-0 bg-white border border-[#D6CEC0] focus:border-[#A45F4B] focus:outline-none px-3 py-2.5 font-dm-sans text-sm text-[#1E2426] placeholder:text-[#9A9590]"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
 
             {error && (
