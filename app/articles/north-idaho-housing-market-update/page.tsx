@@ -26,8 +26,16 @@ description: "What are North Idaho home prices doing right now, city by city? On
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-25T00:00:00-07:00',
+modifiedTime: '2026-12-14T11:30:00-08:00',
 authors: ['Shirin Abplanalp'],
-    images: ['https://www.realestatewithshirin.com/images/shirin-headshot-professional.png'],
+    images: [
+      {
+        url: 'https://www.realestatewithshirin.com/images/share/lake-house-1604c7e6df.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'North Idaho Housing Market Update — Coeur d’Alene, Post Falls, Hayden, Rathdrum & Sandpoint',
+      },
+    ],
   },
 }
 const faqs = [
@@ -64,14 +72,14 @@ const articleSchema = {
   description: "What are North Idaho home prices doing right now, city by city? One source, one window, all five cities: median sale prices, average days on market, and months of supply, from a local REALTOR.",
   image: {
     '@type': 'ImageObject',
-    url: 'https://www.realestatewithshirin.com/images/shirin-headshot-professional.png',
-    width: 1122,
-    height: 1402,
+    url: 'https://www.realestatewithshirin.com/images/share/lake-house-1604c7e6df.jpg',
+    width: 1200,
+    height: 630,
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-10-25T00:00:00-07:00',
-  dateModified: '2026-10-25T00:00:00-07:00',
+  dateModified: '2026-12-14T11:30:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -247,6 +255,30 @@ width={40} height={40} sizes="40px" />
 <div className="max-w-5xl mx-auto px-6">
 <div className="lg:grid lg:grid-cols-3 lg:gap-12">
 <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
+<div className="mb-8 p-5 bg-[#F5EFE6] border-l-4 border-[#C4842A] rounded-sm">
+  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-1.5">
+    December 2026 Local Update
+  </p>
+  <p className="font-dm-sans text-sm text-[#1C1A17] leading-relaxed">
+    Looking for our latest December 2026 on-site field guides? Compare brand-new Coeur d&apos;Alene inventory in{' '}
+    <Link href="/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders" className="text-[#8B5416] font-semibold hover:underline">
+      New Construction Homes in Coeur d&apos;Alene ($449,995+ Pinewood &amp; Spokane River Grand Mill)
+    </Link>
+    , explore{' '}
+    <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] font-semibold hover:underline">
+      Post Falls new builds from $375,556+
+    </Link>
+    , or browse our{' '}
+    <Link href="/areas/coeur-dalene-idaho" className="text-[#8B5416] font-semibold hover:underline">
+      Coeur d&apos;Alene
+    </Link>{' '}
+    and{' '}
+    <Link href="/areas/post-falls-idaho" className="text-[#8B5416] font-semibold hover:underline">
+      Post Falls
+    </Link>{' '}
+    area hubs.
+  </p>
+</div>
 <p className="mb-6">
                 The median sale price across North Idaho&apos;s five cities runs from $520,000 in Rathdrum to $616,050 in Sandpoint over the last 12 months (Homes.com, checked October 25, 2026). In between sit Post Falls at $525,000, up 4% year-over-year, Coeur d&apos;Alene at $575,000, down 2%, and Hayden at $600,000, up 4%, all from the same Homes.com 12-month window. The headline is the split: the two most affordable cities and Hayden are still rising, Rathdrum fastest at up 11%, while the two highest priced readings include the only declines, Sandpoint down 9% and Coeur d&apos;Alene down 2%. Every figure in this update comes from that one source and one window, pulled on the same day, so the five cities can be compared directly.
 </p>

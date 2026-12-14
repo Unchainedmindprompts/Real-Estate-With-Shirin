@@ -16,6 +16,7 @@ description: "Buyer's or seller's market in Post Falls for 2026? Inventory, days
 url: 'https://www.realestatewithshirin.com/articles/post-falls-idaho-housing-market-2026',
 type: 'article',
 publishedTime: '2026-03-18T00:00:00-07:00',
+modifiedTime: '2026-12-14T11:30:00-08:00',
 authors: ['Shirin Abplanalp'],
     images: ['https://www.realestatewithshirin.com/images/north-idaho-neighborhood.png'],
   },
@@ -35,7 +36,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-03-18T00:00:00-07:00',
-  dateModified: '2026-07-07T00:00:00-07:00',
+  dateModified: '2026-12-14T11:30:00-08:00',
   mainEntityOfPage: 'https://www.realestatewithshirin.com/articles/post-falls-idaho-housing-market-2026',
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: 'https://www.realestatewithshirin.com/articles/post-falls-idaho-housing-market-2026',
@@ -231,6 +232,26 @@ width={40} height={40} sizes="40px" />
 <div className="lg:grid lg:grid-cols-3 lg:gap-12">
 {/* Article Body */}
 <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
+<div className="mb-8 p-5 bg-[#F5EFE6] border-l-4 border-[#C4842A] rounded-sm">
+  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-1.5">
+    December 2026 Local Context
+  </p>
+  <p className="font-dm-sans text-sm text-[#1C1A17] leading-relaxed">
+    Comparing resale homes against move-in-ready builder specs? Explore our December 2026{' '}
+    <Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] font-semibold hover:underline">
+      Post Falls New Construction Guide
+    </Link>{' '}
+    (37 live 2025+ builds starting at $375,556+), filter active builder inclusions in the{' '}
+    <Link href="/new-construction-directory" className="text-[#8B5416] font-semibold hover:underline">
+      North Idaho New Construction Directory
+    </Link>
+    , or visit our full{' '}
+    <Link href="/areas/post-falls-idaho" className="text-[#8B5416] font-semibold hover:underline">
+      Post Falls, Idaho area guide
+    </Link>
+    .
+  </p>
+</div>
 {/* Opening direct answer */}
 <p className="mb-6">
                 The Post Falls housing market in 2026 is balanced, measured, and meaningfully different from the frenzy of 2021 and 2022. Median home prices are up 7.5% year-over-year at $521,138 as of February 2026, but homes are taking longer to sell and most are closing under list price. For buyers and sellers who understand what&apos;s actually happening, this market offers real opportunities on both sides.

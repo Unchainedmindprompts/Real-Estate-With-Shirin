@@ -27,6 +27,7 @@ description: 'No promised discount. The negotiable ground in November 2026, with
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-06T00:00:00-08:00',
+modifiedTime: '2026-12-14T11:30:00-08:00',
 authors: ['Shirin Abplanalp'],
     images: ['https://www.realestatewithshirin.com/images/shirin-headshot-professional.png'],
   },
@@ -64,7 +65,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-11-06T00:00:00-08:00',
-  dateModified: '2026-11-06T00:00:00-08:00',
+  dateModified: '2026-12-14T11:30:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -209,6 +210,18 @@ width={40} height={40} sizes="40px" />
 <div className="max-w-5xl mx-auto px-6">
 <div className="lg:grid lg:grid-cols-3 lg:gap-12">
 <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
+<div className="mb-8 p-5 bg-[#F5EFE6] border-l-4 border-[#C4842A] rounded-sm">
+  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-1.5">
+    Winter 2026–2027 Builder &amp; Resale Note
+  </p>
+  <p className="font-dm-sans text-sm text-[#1C1A17] leading-relaxed">
+    Weighing a resale price negotiation against standing builder closing-cost or rate-buydown credits on completed quick-move-in specs? Compare verified winter 2026–2027 builder inclusions and incentives across 10 North Idaho builders in our{' '}
+    <Link href="/new-construction-directory" className="text-[#8B5416] font-semibold hover:underline">
+      North Idaho New Construction &amp; Builder Directory
+    </Link>
+    .
+  </p>
+</div>
 <p className="mb-6">
                 Start with the two facts that frame every November negotiation here. The first is national and October dated: homes under contract fell 10.5% year over year, new listings fell 7.5%, delistings stayed flat at 4.4% of active listings compared with 4.6% a year earlier, and about 43% of current active listings have had a price reduction at some point (Realtor.com, published November 4, 2026, checked November 6, 2026). Sellers nationally are pausing and trimming, not panicking. The second fact is local and September dated: closed sales and the closed median both rose year to date in Kootenai County (Coeur d’Alene Regional REALTORS). The October local snapshot had not been published in the sources checked for this guide at build time on November 6, 2026, so no local October figure is claimed here.
 </p>

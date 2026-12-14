@@ -3,9 +3,12 @@
 import { useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import type { ArticleEntry } from '@/lib/articles-index'
-
-const CATEGORIES = ['All', 'Relocation', 'Buyer Guides', 'Market Updates', 'Sellers', 'Senior Living'] as const
+import {
+  ARTICLE_HUB_CATEGORIES,
+  articleMatchesCategory,
+  getArticleCategories,
+  type ArticleEntry,
+} from '@/lib/articles-index'
 
 export default function ArticlesHubClient({ articles }: { articles: ArticleEntry[] }) {
   const [activeCategory, setActiveCategory] = useState<string>('All')
@@ -14,8 +17,9 @@ export default function ArticlesHubClient({ articles }: { articles: ArticleEntry
 
   const counts = useMemo(() => {
     const map: Record<string, number> = { All: articles.length }
-    for (const a of articles) {
-      map[a.category] = (map[a.category] || 0) + 1
+    for (const cat of ARTICLE_HUB_CATEGORIES) {
+      if (cat === 'All') continue
+      map[cat] = articles.filter((a) => articleMatchesCategory(a, cat)).length
     }
     return map
   }, [articles])
@@ -23,14 +27,16 @@ export default function ArticlesHubClient({ articles }: { articles: ArticleEntry
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     return articles.filter((item) => {
-      if (activeCategory !== 'All' && item.category !== activeCategory) return false
+      if (!articleMatchesCategory(item, activeCategory)) return false
       if (!q) return true
-      const hay = `${item.title} ${item.excerpt} ${item.category} ${item.rawCategory}`.toLowerCase()
+      const cats = getArticleCategories(item).join(' ')
+      const hay = `${item.title} ${item.excerpt} ${cats} ${item.rawCategory}`.toLowerCase()
       return hay.includes(q)
     })
   }, [articles, activeCategory, query])
 
   const showing = filtered.slice(0, visibleLimit)
+  const visibleHrefSet = useMemo(() => new Set(showing.map((item) => item.href)), [showing])
   const hasMore = filtered.length > showing.length
 
   const selectCategory = (cat: string) => {
@@ -53,11 +59,11 @@ export default function ArticlesHubClient({ articles }: { articles: ArticleEntry
               type="button"
               className="ed-link-underlined"
               onClick={() => {
-                selectCategory('Relocation')
+                selectCategory('Relocation & Towns')
                 document.getElementById('library')?.scrollIntoView({ behavior: 'smooth' })
               }}
             >
-              View all Relocation guides <span aria-hidden="true">→</span>
+              View all Relocation &amp; Towns guides <span aria-hidden="true">→</span>
             </button>
           </div>
 
@@ -91,7 +97,7 @@ export default function ArticlesHubClient({ articles }: { articles: ArticleEntry
                 <Image src="/images/skiing-action-4k.webp" alt="Winter alpine lifestyle in North Idaho" fill sizes="(max-width: 900px) 100vw, 33vw" />
               </div>
               <div className="ed-triptych-body">
-                <p className="ed-card-kicker">Buyer Guide · 18 min read</p>
+                <p className="ed-card-kicker">Relocation &amp; Towns · 18 min read</p>
                 <h3>When to Move to Coeur d’Alene: A Month-by-Month Honest Guide</h3>
                 <p>How each season shapes inventory, competition, and your first year settling into North Idaho.</p>
                 <span className="ed-card-cta">Read Guide <span aria-hidden="true">→</span></span>
@@ -118,8 +124,8 @@ export default function ArticlesHubClient({ articles }: { articles: ArticleEntry
           </div>
 
           <div className="ed-filter-bar">
-            <div className="ed-filter-tabs" role="tablist" aria-label="Filter articles by topic">
-              {CATEGORIES.map((cat) => (
+            <div className="ed-filter-tabs" role="tablist" aria-label="Filter articles by specialty topic">
+              {ARTICLE_HUB_CATEGORIES.map((cat) => (
                 <button
                   key={cat}
                   type="button"
@@ -147,7 +153,7 @@ export default function ArticlesHubClient({ articles }: { articles: ArticleEntry
                   setQuery(e.target.value)
                   setVisibleLimit(12)
                 }}
-                placeholder="Search cities, taxes, acreage, rates…"
+                placeholder="Search cities, RV shops, 55+, builders, taxes…"
                 autoComplete="off"
               />
               {query && (
@@ -166,11 +172,11 @@ export default function ArticlesHubClient({ articles }: { articles: ArticleEntry
             </div>
           </div>
 
-          {showing.length === 0 ? (
+          {showing.length === 0 && (
             <div style={{ textAlign: 'center', padding: '64px 24px', border: '1px solid var(--hairline)', background: 'var(--alabaster-card)' }}>
               <h3 style={{ fontSize: '30px', fontStyle: 'italic' }}>No articles match that search.</h3>
               <p style={{ margin: '12px auto 24px', color: 'var(--ink-muted)', maxWidth: '440px', fontSize: '15px' }}>
-                Try searching for “Coeur d’Alene,” “taxes,” “acreage,” “winter,” or reset your filters.
+                Try searching for “Coeur d’Alene,” “Trutina,” “RV shop,” “taxes,” or reset your filters.
               </p>
               <button
                 type="button"
@@ -184,12 +190,29 @@ export default function ArticlesHubClient({ articles }: { articles: ArticleEntry
                 Reset Filters
               </button>
             </div>
-          ) : (
-            <div className="ed-articles-grid">
-              {showing.map((item) => (
-                <Link key={item.href} href={item.href} className="ed-article-card">
+          )}
+
+          <div
+            className="ed-articles-grid"
+            hidden={showing.length === 0}
+            style={showing.length === 0 ? { display: 'none' } : undefined}
+          >
+            {articles.map((item) => {
+              const isVisible = visibleHrefSet.has(item.href)
+              const displayCategory =
+                activeCategory !== 'All' && articleMatchesCategory(item, activeCategory)
+                  ? activeCategory
+                  : item.category
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="ed-article-card"
+                  hidden={!isVisible}
+                  style={isVisible ? undefined : { display: 'none' }}
+                >
                   <div className="ed-article-meta">
-                    <span className="ed-article-cat">{item.category}</span>
+                    <span className="ed-article-cat">{displayCategory}</span>
                     <span className="ed-article-time">{item.readTime}</span>
                   </div>
                   {item.badge && <span className="ed-article-badge">{item.badge}</span>}
@@ -202,9 +225,9 @@ export default function ArticlesHubClient({ articles }: { articles: ArticleEntry
                     </span>
                   </div>
                 </Link>
-              ))}
-            </div>
-          )}
+              )
+            })}
+          </div>
 
           {hasMore && (
             <div className="ed-library-footer">

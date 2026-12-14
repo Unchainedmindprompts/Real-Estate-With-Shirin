@@ -23,7 +23,7 @@ import {
   YOUTUBE_HANDLE,
   YOUTUBE_URL,
 } from './business.ts'
-import { ARTICLES_INDEX } from './articles-index.ts'
+import { ARTICLE_HUB_CATEGORIES, ARTICLES_INDEX, articleMatchesCategory } from './articles-index.ts'
 import { ARTICLE_MARKDOWN_DATA } from './articles-markdown-data.ts'
 import { IDX_NEW_CONSTRUCTION_POST_FALLS, IDX_SEARCH_BY_AREA } from './idx-search.ts'
 import {
@@ -553,17 +553,26 @@ function renderVideosMarkdown(): string {
 }
 
 function renderArticlesIndexMarkdown(): string {
+  const specialtySections: string[] = []
+  for (const cat of ARTICLE_HUB_CATEGORIES) {
+    if (cat === 'All') continue
+    const matching = ARTICLES_INDEX.filter((a) => articleMatchesCategory(a, cat))
+    if (matching.length === 0) continue
+    specialtySections.push(`## ${cat} (${matching.length} Guides)`, '')
+    for (const a of matching) {
+      specialtySections.push(
+        `- [${a.title}](${BASE_URL}${a.href}) — *${a.rawCategory || a.category} · ${a.date}* — ${a.excerpt}`,
+      )
+    }
+    specialtySections.push('')
+  }
+
   const lines: string[] = [
     '# North Idaho Real Estate Articles & Buyer Research Library',
     '',
-    `Written by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & SRES® (${LICENSE_LABEL}) at ${BROKERAGE_NAME}. Primary-source guides covering North Idaho home prices, property taxes, snow microclimates, commutes, school districts, 55+ living, and out-of-state buying.`,
+    `Written by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & SRES® (${LICENSE_LABEL}) at ${BROKERAGE_NAME}. Primary-source guides organized into 6 North Idaho specialty clusters (${ARTICLES_INDEX.length} total guides): New Construction, RV/Shops & Acreage, 55+ & SRES®, Relocation & Towns, Prices/Taxes & Buying, and Sellers & Market.`,
     '',
-    '## Published North Idaho Guides',
-    '',
-    ...ARTICLES_INDEX.map(
-      (a) => `- [${a.title}](${BASE_URL}${a.href}) — *${a.rawCategory || a.category} · ${a.date}* — ${a.excerpt}`,
-    ),
-    '',
+    ...specialtySections,
     `Need help applying these numbers to a specific street or parcel? [Contact ${AGENT_NAME}](${BASE_URL}/contact) at ${PHONE_DISPLAY} or ${EMAIL}.`,
   ]
 
@@ -571,7 +580,7 @@ function renderArticlesIndexMarkdown(): string {
     {
       title: `North Idaho Real Estate Guides & Research | ${BRAND_NAME}`,
       description:
-        'Data-backed North Idaho real estate guides on Coeur d’Alene, Post Falls, Hayden, Rathdrum, and Sandpoint home prices, property taxes, commutes, snow zones, and relocation.',
+        'Data-backed North Idaho real estate guides on Coeur d’Alene, Post Falls, Hayden, Rathdrum, and Sandpoint new construction, RV/shop homes, 55+ communities, home prices, property taxes, and relocation.',
       canonical_url: `${BASE_URL}/articles`,
     },
     lines.join('\n'),

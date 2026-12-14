@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: 'https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison',
     type: 'article',
     publishedTime: '2026-05-20T00:00:00-07:00',
-    modifiedTime: '2026-12-08T12:00:00-08:00',
+    modifiedTime: '2026-12-14T11:30:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: ['https://www.realestatewithshirin.com/images/north-idaho-property-taxes.webp'],
   },
@@ -42,7 +42,7 @@ const articleSchema = {
   publisher: BRAND_PUBLISHER_STUB,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   datePublished: '2026-05-20T00:00:00-07:00',
-  dateModified: '2026-12-08T12:00:00-08:00',
+  dateModified: '2026-12-14T11:30:00-08:00',
   mainEntityOfPage: 'https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison',
   url: 'https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison',
   keywords: [
@@ -372,6 +372,23 @@ export default function PropertyTaxesArticlePage() {
 
             {/* Article */}
             <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
+
+              <div className="mb-8 p-5 bg-[#F5EFE6] border-l-4 border-[#C4842A] rounded-sm">
+                <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-1.5">
+                  2027 Program Update · Seniors, Veterans &amp; Homeowners
+                </p>
+                <p className="font-dm-sans text-sm text-[#1C1A17] leading-relaxed">
+                  Planning ahead for the 2027 filing window (January 1–April 15, 2027)? The Idaho Property Tax Reduction (Circuit Breaker) income threshold increased to <strong>$40,030</strong> (2026 income after medical deductions). See our verified 2027 figures in{' '}
+                  <Link href="/articles/idaho-property-tax-relief-circuit-breaker-exemptions" className="text-[#8B5416] font-semibold hover:underline">
+                    Idaho Property Tax Relief: Circuit Breaker &amp; Veterans Benefits
+                  </Link>{' '}
+                  and our flagship SRES® guide,{' '}
+                  <Link href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus" className="text-[#8B5416] font-semibold hover:underline">
+                    Retiring to North Idaho (2026–2027)
+                  </Link>
+                  .
+                </p>
+              </div>
 
               <p className="mb-6">
                 Property tax is one of the few hard numbers in a real estate decision that you can actually look up before closing — and one of the most consistently under-researched by out-of-state buyers. Comparing North Idaho&apos;s five panhandle counties shows meaningful differences: Bonner County&apos;s 0.398% overall rate and Shoshone County&apos;s 0.673% are separated by nearly 70%, and the urban-vs-rural gap within every county creates a second layer of variation that county averages alone don&apos;t capture.
