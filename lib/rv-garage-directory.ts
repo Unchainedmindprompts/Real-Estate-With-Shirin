@@ -635,16 +635,16 @@ export const RV_TOWN_CHEAT_SHEETS: readonly RvTownCheatSheet[] = [
 
 export const RV_DIRECTORY_FAQS = [
   {
-    q: 'How much interior garage depth do you lose compared to an MLS “20×30” or “22×36” shop description?',
-    a: 'Expect to lose between 12 inches and more than 3.5 feet to stem walls, 2×6 insulated framing, drywall, and interior door tracks. On December 1, 2026 in Hayden’s Wyoming Estates, the “22×36” shop at 11059 N. Armonia Way tape-measured 21 ft 0 in wide by 35 ft 0 in deep inside (fitting a 24 ft 2 in Sprinter with a rear e-bike carrier attached), whereas the “20×30” shop at 11033 N. Armonia Way measured 26 ft 5 in deep inside — fitting the bare van (~27 inches buffer) only after removing the hitch rack.',
+    q: 'Why is the real parking space inside a shop shorter than what the listing says?',
+    a: 'Most listing dimensions are measured from the outside of the building. Once you account for concrete walls, insulated framing, drywall, and the garage door tracks, you typically lose 1 to 3.5 feet of usable parking length inside. For example, one Hayden shop advertised as 30 feet deep actually measured 26.5 feet wall-to-door — enough for our Sprinter van by itself, only after taking the bike rack off the back. That’s why I always put a real tape measure inside the bay before you write an offer.',
   },
   {
-    q: 'Do I need a 12-foot or 14-foot overhead garage door for a Sprinter camper van, wakeboat, or fifth-wheel in North Idaho?',
-    a: 'A high-roof Mercedes-Benz Sprinter 170 EXT / 3500 with rooftop A/C stands ~10 ft 6 in to 11 ft 6 in tall, and a tower-up 22–25 ft wakeboat stands ~11 ft to 11 ft 10 in — both clear a true 12 ft 0 in (144") door paired with high-lift tracks and a side-mount opener. Fifth-wheels, Class A coaches, and toy haulers stand 12 ft 6 in to 13 ft 6 in tall and require a full 14 ft 0 in (168") commercial overhead door plus 45 to 52+ feet of clear depth.',
+    q: 'Do I need a 12-foot or 14-foot garage door for a camper van, wakeboat, or fifth-wheel?',
+    a: 'A high-roof Sprinter camper van (even with rooftop A/C) and most wakeboats with the tower up fit comfortably through a 12-foot door paired with high-lift tracks and a side-mount opener. Fifth-wheels, Class A motorhomes, and tall toy haulers need a full 14-foot door — plus enough interior length to walk comfortably around the hitch with the door closed.',
   },
   {
     q: 'Why can’t I just check “RV Parking” or “3+ Car Garage” on Zillow or public home-search sites to find these homes?',
-    a: 'Public home-search sites do not have dedicated checkboxes for 12-to-14-foot overhead door height, shop ceiling height, or 50-amp RV power. Checking “RV Access” or typing “RV Garage” into a basic keyword box either returns zero matches or dumps hundreds of standard 8-foot-door suburban homes onto the screen — which is why we search written Coeur d’Alene MLS agent descriptions directly for “12x14 door,” “14’ RV door,” “RV bay,” and “50 amp.”',
+    a: 'Public home-search sites do not have dedicated checkboxes for 12-to-14-foot overhead door height, shop ceiling height, or 50-amp RV power. Checking “RV Access” or typing “RV Garage” into a basic keyword box either returns zero matches or dumps hundreds of standard 8-foot-door suburban homes onto the screen — which is why I search written Coeur d’Alene MLS agent descriptions directly for “12x14 door,” “14’ RV door,” “RV bay,” and “50 amp.”',
   },
   {
     q: 'What should I verify before reserving a new-construction RV-garage lot in Post Falls, Rathdrum, or Hayden?',
@@ -655,8 +655,8 @@ export const RV_DIRECTORY_FAQS = [
     a: 'Dalton Gardens caps total parcel coverage at 40% (counting house, shop, patios, AND paved driveways), caps accessory height at 25 feet, and bars building over irrigation easements or septic reserve areas. Unincorporated Kootenai County requires full IRC snow-load building permits (stamped engineering above 70 psf) and 5-acre aquifer septic minimums. Unincorporated Bonner County issues a Building Location Permit (BLP) without county framing inspections, making State DOPL trade permits, gable-end doors, and an independent truss inspection essential.',
   },
   {
-    q: 'Can Shirin tape-measure an active North Idaho shop or RV bay on video before we fly in?',
-    a: 'Yes. Send Shirin your exact rig bumper-to-bumper length (including hitch racks or swim platforms), loaded roof height, and target towns — she pulls hidden Coeur d’Alene MLS remark matches and records unedited tape-measure walkthroughs of door headers, track clearance, subpanels, and approach grades before you book a flight.',
+    q: 'Can you measure an active North Idaho shop or RV bay on video before we fly in?',
+    a: 'Happily. Share your rig’s bumper-to-bumper length (including any hitch rack or swim platform), roof height, and preferred towns — I’ll pull active matches from the Coeur d’Alene MLS and walk any shop on unedited video with a tape measure so you can see the door clearance, bay depth, power panel, and driveway approach before booking a flight.',
   },
 ] as const
 
