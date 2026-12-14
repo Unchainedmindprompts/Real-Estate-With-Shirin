@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, AGENT_NAME, BASE_URL, BRAND_PUBLISHER_STUB, EMAIL, PHONE, PHONE_DISPLAY, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
+import { LICENSE_NUMBER } from '@/lib/business'
 const articleUrl = `${BASE_URL}/articles/spokane-vs-coeur-dalene-which-is-right-for-you`
 const title = "Spokane vs. Coeur d'Alene: Which Fits Your Move?"
 const description = "Compare Spokane, Coeur d'Alene, and Post Falls through actual homes, total ownership costs, commute routes, and the daily routine you want in the Inland Northwest."
@@ -236,7 +237,7 @@ export default function SpokaneVsCdaPage() {
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#96601A] mb-4">Your North Idaho guide</p>
                 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                <p className="font-dm-sans text-xs text-[#5C5650] mb-3">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                <p className="font-dm-sans text-xs text-[#5C5650] mb-3">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #{LICENSE_NUMBER}</p>
                 <p className="font-dm-sans text-sm text-[#5C5650] leading-relaxed mb-4">Considering Coeur d&apos;Alene or Post Falls? Bring your must-haves and regular destinations. We can use them to narrow the Idaho home search.</p>
                 <a href={`tel:${PHONE}`} className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-[#1C1A17] hover:text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">Call Shirin: {PHONE_DISPLAY}</a>
               </div>

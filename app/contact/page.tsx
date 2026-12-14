@@ -1,5 +1,17 @@
 import Image from 'next/image'
 import { heroMetadata, riverfrontCard } from '@/lib/hero-share'
+import {
+  AGENT_NAME,
+  BROKERAGE_CITY,
+  BROKERAGE_POSTAL_CODE,
+  BROKERAGE_SHORT_NAME,
+  BROKERAGE_STATE,
+  BROKERAGE_STREET,
+  EMAIL,
+  LICENSE_SHORT_LABEL,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+} from '@/lib/business'
 import { BASE_URL, WEBSITE_ID, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import EditorialContactForm from '@/components/editorial/EditorialContactForm'
 
@@ -65,8 +77,8 @@ export default function ContactPage() {
                 <Image src="/images/shirin-portrait-2026.png" alt="Shirin Abplanalp" width={68} height={68} sizes="68px" preload />
                 <div>
                   <p style={{ fontSize: '9px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze-light)' }}>Direct Line</p>
-                  <p style={{ fontFamily: 'var(--serif)', fontSize: '25px', color: '#FAF7F1', lineHeight: 1.15, marginTop: '2px' }}>Shirin Abplanalp</p>
-                  <p style={{ fontSize: '12px', color: 'rgba(247,244,238,0.7)', marginTop: '2px' }}>BHHS Jacklin Real Estate</p>
+                  <p style={{ fontFamily: 'var(--serif)', fontSize: '25px', color: '#FAF7F1', lineHeight: 1.15, marginTop: '2px' }}>{AGENT_NAME}</p>
+                  <p style={{ fontSize: '12px', color: 'rgba(247,244,238,0.7)', marginTop: '2px' }}>{BROKERAGE_SHORT_NAME}</p>
                 </div>
               </div>
 
@@ -74,26 +86,26 @@ export default function ContactPage() {
                 <div style={{ paddingBottom: '14px', borderBottom: '1px solid rgba(247,244,238,0.14)' }}>
                   <dt style={{ fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze-light)', marginBottom: '4px' }}>Phone</dt>
                   <dd style={{ fontSize: '15px', color: '#FAF7F1' }}>
-                    <a href="tel:+12086607468">(208) 660-7468</a>
+                    <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
                   </dd>
                 </div>
                 <div style={{ paddingBottom: '14px', borderBottom: '1px solid rgba(247,244,238,0.14)' }}>
                   <dt style={{ fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze-light)', marginBottom: '4px' }}>Email</dt>
                   <dd style={{ fontSize: '15px', color: '#FAF7F1' }}>
-                    <a href="mailto:dreamlifeinidaho@gmail.com">dreamlifeinidaho@gmail.com</a>
+                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
                   </dd>
                 </div>
                 <div style={{ paddingBottom: '14px', borderBottom: '1px solid rgba(247,244,238,0.14)' }}>
                   <dt style={{ fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze-light)', marginBottom: '4px' }}>Office Address</dt>
                   <dd style={{ fontSize: '15px', color: '#FAF7F1', lineHeight: 1.6 }}>
-                    1927 W. Riverstone Drive
+                    {BROKERAGE_STREET}
                     <br />
-                    Coeur d’Alene, ID 83814
+                    {BROKERAGE_CITY}, {BROKERAGE_STATE} {BROKERAGE_POSTAL_CODE}
                   </dd>
                 </div>
                 <div>
                   <dt style={{ fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--bronze-light)', marginBottom: '4px' }}>License</dt>
-                  <dd style={{ fontSize: '15px', color: '#FAF7F1' }}>Idaho RE License #1371861</dd>
+                  <dd style={{ fontSize: '15px', color: '#FAF7F1' }}>{LICENSE_SHORT_LABEL}</dd>
                 </div>
               </dl>
             </div>

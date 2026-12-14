@@ -90,6 +90,36 @@ const allowedPaths = new Set([
 
 const builtPages = discoverBuiltPages(BUILT_APP_DIR)
 
+// Pre-index visible HTML element id="..." attributes per route so both
+// same-page (#section) and cross-page (/route#section) fragment links are verified.
+const pageHtmlByRoute = new Map()
+const pageVisibleByRoute = new Map()
+const pageIdsByRoute = new Map()
+for (const page of builtPages) {
+  const html = readFile(page.file)
+  const visible = stripScripts(html)
+  const ids = new Set()
+  for (const m of visible.matchAll(/\sid=(?:"([^"]+)"|'([^']+)')/gi)) {
+    const rawId = decodeEntities(m[1] ?? m[2] ?? '').trim()
+    if (rawId) ids.add(rawId)
+  }
+  pageHtmlByRoute.set(page.route, html)
+  pageVisibleByRoute.set(page.route, visible)
+  pageIdsByRoute.set(page.route, ids)
+}
+
+function extractFragment(href) {
+  const idx = href.indexOf('#')
+  if (idx === -1) return null
+  const raw = href.slice(idx + 1).trim()
+  if (!raw || raw.toLowerCase() === 'top') return null
+  try {
+    return decodeURIComponent(raw)
+  } catch {
+    return raw
+  }
+}
+
 /** Decide whether a resolved local path needs to resolve to a route. */
 function skipReason(path) {
   if (path === null) return 'not-internal'
@@ -99,15 +129,16 @@ function skipReason(path) {
   return null
 }
 
-const broken = new Map() // target -> { target, sourceType, pages:Set, samples:Set }
+const broken = new Map() // target -> { target, sourceType, reason, pages:Set, samples:Set }
 let visibleChecked = 0
+let anchorsChecked = 0
 let schemaChecked = 0
 let schemaParseErrors = 0
 
-function record(target, sourceType, page, sampleHref) {
+function record(target, sourceType, page, sampleHref, reason) {
   const key = `${sourceType}::${target}`
   if (!broken.has(key)) {
-    broken.set(key, { target, sourceType, pages: new Set(), samples: new Set() })
+    broken.set(key, { target, sourceType, reason, pages: new Set(), samples: new Set() })
   }
   const e = broken.get(key)
   e.pages.add(page)
@@ -115,21 +146,56 @@ function record(target, sourceType, page, sampleHref) {
 }
 
 for (const page of builtPages) {
-  const html = readFile(page.file)
+  const html = pageHtmlByRoute.get(page.route)
 
   // ---------- visible HTML ----------
   // Scripts stripped first: Next embeds the RSC flight payload inline, where
   // `$undefined` sentinels and escaped href-like strings live. Scanning raw
   // HTML yields large volumes of phantom findings.
-  const visible = stripScripts(html)
+  const visible = pageVisibleByRoute.get(page.route)
   for (const m of visible.matchAll(/\shref="([^"]*)"/gi)) {
     const href = decodeEntities(m[1])
+    const trimmed = href.trim()
+    if (trimmed.startsWith('#')) {
+      const frag = extractFragment(trimmed)
+      if (frag) {
+        anchorsChecked++
+        const ids = pageIdsByRoute.get(page.route)
+        if (!ids || !ids.has(frag)) {
+          record(
+            `${page.route}#${frag}`,
+            'visible-anchor',
+            page.route,
+            href,
+            `no element with id="${frag}" in rendered HTML of ${page.route}`,
+          )
+        }
+      }
+      continue
+    }
     const local = toLocalPath(href)
-    if (local === null) continue // external, mailto:, tel:, sms:, hash-only, …
+    if (local === null) continue // external, mailto:, tel:, sms:, …
     const path = local.path
     if (skipReason(path)) continue
     visibleChecked++
-    if (!routeSet.has(path)) record(path, 'visible-html', page.route, href)
+    if (!routeSet.has(path)) {
+      record(path, 'visible-html', page.route, href)
+      continue
+    }
+    const frag = extractFragment(trimmed)
+    if (frag) {
+      anchorsChecked++
+      const ids = pageIdsByRoute.get(path)
+      if (!ids || !ids.has(frag)) {
+        record(
+          `${path}#${frag}`,
+          'visible-anchor',
+          page.route,
+          href,
+          `no element with id="${frag}" in rendered HTML of ${path}`,
+        )
+      }
+    }
   }
 
   // ---------- JSON-LD ----------
@@ -183,12 +249,15 @@ function sourceFiles() {
 
 function locate(target) {
   const hits = []
+  const hashIdx = target.indexOf('#')
+  const fragOnly = hashIdx !== -1 ? `#${target.slice(hashIdx + 1)}` : null
   // Every needle is quote-terminated. A bare `${BASE_URL}${target}` needle would
   // match by prefix — "/blog" would hit every line containing
   // "/blog/video-authority-layer-ai-discovery-2026" and bury the real location.
   const needles = [
     `"${target}"`, `'${target}'`, `\`${target}\``,
     `"${BASE_URL}${target}"`, `'${BASE_URL}${target}'`, `\`${BASE_URL}${target}\``,
+    ...(fragOnly ? [`"${fragOnly}"`, `'${fragOnly}'`, `${fragOnly}"`, `${fragOnly}'`, `${fragOnly}\``] : []),
   ]
   for (const file of sourceFiles()) {
     let text
@@ -207,12 +276,13 @@ function locate(target) {
 console.log('')
 console.log(`  built public pages scanned : ${builtPages.length}`)
 console.log(`  internal links checked     : ${visibleChecked}`)
+console.log(`  internal #anchors checked  : ${anchorsChecked}`)
 console.log(`  internal schema URLs checked: ${schemaChecked}`)
 if (schemaParseErrors) console.log(`  ⚠️  unparseable JSON-LD blocks: ${schemaParseErrors}`)
 
 if (broken.size === 0 && schemaParseErrors === 0) {
   console.log('')
-  console.log('  ✅ every internal link and schema URL resolves to a real route')
+  console.log('  ✅ every internal link, #anchor fragment, and schema URL resolves cleanly')
   console.log('')
   process.exit(0)
 }
@@ -223,11 +293,15 @@ for (const entry of [...broken.values()].sort((a, b) => a.target.localeCompare(b
   const where = pages.length > 3
     ? `${pages.slice(0, 3).join(', ')}  … and ${pages.length - 3} more (${pages.length} pages total)`
     : pages.join(', ')
-  console.log(`  🔴 BROKEN INTERNAL LINK`)
+  const heading = entry.sourceType === 'visible-anchor' ? 'BROKEN INTERNAL ANCHOR' : 'BROKEN INTERNAL LINK'
+  const reason =
+    entry.reason ||
+    `no route declared at app${entry.target === '/' ? '' : entry.target}/page.tsx, and not allowlisted`
+  console.log(`  🔴 ${heading}`)
   console.log(`       target      : ${entry.target}`)
   console.log(`       source type : ${entry.sourceType}`)
   console.log(`       on page(s)  : ${where}`)
-  console.log(`       reason      : no route declared at app${entry.target === '/' ? '' : entry.target}/page.tsx, and not allowlisted`)
+  console.log(`       reason      : ${reason}`)
   const samples = [...entry.samples].slice(0, 2)
   if (samples.length) console.log(`       as written  : ${samples.join(' | ')}`)
   const hits = locate(entry.target)

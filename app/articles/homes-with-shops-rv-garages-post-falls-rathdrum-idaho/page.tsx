@@ -9,6 +9,7 @@ import {
   IDX_SHOP_LOT_CANDIDATES_POST_FALLS,
   IDX_SHOP_LOT_CANDIDATES_RATHDRUM,
 } from '@/lib/idx-search'
+import { LICENSE_SHORT_LABEL } from '@/lib/business'
 
 const articleUrl = 'https://www.realestatewithshirin.com/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho'
 const ogImageUrl = 'https://www.realestatewithshirin.com/images/shirin-mercedes-sportsmobile-3500.jpg'
@@ -838,7 +839,7 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                   <div>
                     <p className="font-cormorant text-2xl text-[#F5EFE6] font-semibold mb-1">Shirin Abplanalp</p>
                     <p className="font-dm-sans text-sm text-[#9A9590]">
-                      Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · Idaho License #1371861
+                      Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · {LICENSE_SHORT_LABEL}
                     </p>
                   </div>
                 </div>

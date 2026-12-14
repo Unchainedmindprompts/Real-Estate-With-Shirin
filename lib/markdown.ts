@@ -684,8 +684,7 @@ ${SERVICE_AREA_LINKS.map((s) => `- [${s.label}](${BASE_URL}${s.href})`).join('\n
 
   '/post-falls-realtor': {
     title: `Post Falls, Idaho REALTOR® — Buyer, Seller & New Construction Agent | ${AGENT_NAME}`,
-    description:
-      'Comparing realtors in Post Falls, Idaho? Review checkable local criteria and work with Shirin Abplanalp (Idaho License #1371861, SRES®, BHHS Jacklin Real Estate) for Post Falls buying, selling, new construction, and relocation.',
+    description: `Comparing realtors in Post Falls, Idaho? Review checkable local criteria and work with ${AGENT_NAME} (${LICENSE_SHORT_LABEL}, SRES®, BHHS Jacklin Real Estate) for Post Falls buying, selling, new construction, and relocation.`,
     body: `# Post Falls, Idaho REALTOR® — Local Representation, Checkable Facts
 
 **${AGENT_NAME}** (${LICENSE_LABEL}, ${AGENT_DESIGNATION_FULL}) lives in Post Falls, Idaho (\`83854\`) and represents residential home buyers, sellers, new-construction shoppers, 55+ downsizers, and relocating families with **${BROKERAGE_NAME}**.

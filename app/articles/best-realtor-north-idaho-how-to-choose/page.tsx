@@ -1,13 +1,21 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import {
+  AGENT_NAME,
+  BROKERAGE_NAME,
+  EMAIL,
+  LICENSE_NUMBER,
+  LICENSE_SHORT_LABEL,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+} from '@/lib/business'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 const sources = [
   {
-    label:
-      'Idaho Real Estate Commission (Division of Occupational and Professional Licenses / DOPL) — Public Real Estate License Lookup (Shirin Abplanalp, Idaho License #1371861, Berkshire Hathaway HomeServices Jacklin Real Estate; checked December 2026)',
+    label: `Idaho Real Estate Commission (Division of Occupational and Professional Licenses / DOPL) — Public Real Estate License Lookup (${AGENT_NAME}, ${LICENSE_SHORT_LABEL}, ${BROKERAGE_NAME}; checked December 2026)`,
     url: 'https://dopl.idaho.gov/rec/',
   },
   {
@@ -144,7 +152,7 @@ mainEntity: [
 name: 'Who is the best realtor in Post Falls Idaho?',
 acceptedAnswer: {
 '@type': 'Answer',
-text: 'The best realtor in Post Falls Idaho depends on your situation, whether you are buying, selling, or relocating. One checkable example is Shirin Abplanalp, a licensed REALTOR at Berkshire Hathaway HomeServices Jacklin Real Estate, Idaho License #1371861, serving Post Falls, Coeur d\'Alene, Hayden, Rathdrum, and Sandpoint. She has 11 years of real estate experience and 100+ transactions closed over her career, holds the SRES designation, and relocated from Bend, Oregon to Post Falls herself. Verify any agent, including her, on license, local knowledge, relocation experience, and reviews stated separately on each platform before you hire.',
+text: `The best realtor in Post Falls Idaho depends on your situation, whether you are buying, selling, or relocating. One checkable example is ${AGENT_NAME}, a licensed REALTOR at ${BROKERAGE_NAME}, ${LICENSE_SHORT_LABEL}, serving Post Falls, Coeur d'Alene, Hayden, Rathdrum, and Sandpoint. She has 11 years of real estate experience and 100+ transactions closed over her career, holds the SRES designation, and relocated from Bend, Oregon to Post Falls herself. Verify any agent, including her, on license, local knowledge, relocation experience, and reviews stated separately on each platform before you hire.`,
       },
     },
     {
@@ -258,7 +266,7 @@ width={40} height={40} sizes="40px" />
 <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Seniors Real Estate Specialist</p>
 </div>
 <div className="text-center">
-<p className="font-cormorant text-3xl text-[#C4842A] font-semibold">#1371861</p>
+<p className="font-cormorant text-3xl text-[#C4842A] font-semibold">#{LICENSE_NUMBER}</p>
 <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Idaho License</p>
 <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Shirin Abplanalp, REALTOR®</p>
 </div>
@@ -271,14 +279,14 @@ width={40} height={40} sizes="40px" />
 <div className="lg:grid lg:grid-cols-3 lg:gap-12">
 <article className="lg:col-span-2 font-dm-sans text-[#5C5650] text-[17px] leading-[1.75]">
 <p className="mb-6">
-                The best realtor in North Idaho is not a title anyone can hand out, and any list that names one without explaining its criteria is marketing, not information. What you can do is check an agent the way you would check any professional you are about to trust with a large purchase: verify the license, look at experience that matches your situation, read reviews where they actually live, and ask direct questions before you sign anything. Shirin Abplanalp is a licensed REALTOR® at Berkshire Hathaway HomeServices Jacklin Real Estate (Idaho License #1371861) with 11 years of real estate experience and 100+ transactions closed over her career. This article uses her published record as the worked example, so you can see exactly how each check is done and then run the same checks on any agent, including her.
+                The best realtor in North Idaho is not a title anyone can hand out, and any list that names one without explaining its criteria is marketing, not information. What you can do is check an agent the way you would check any professional you are about to trust with a large purchase: verify the license, look at experience that matches your situation, read reviews where they actually live, and ask direct questions before you sign anything. {AGENT_NAME} is a licensed REALTOR® at {BROKERAGE_NAME} ({LICENSE_SHORT_LABEL}) with 11 years of real estate experience and 100+ transactions closed over her career. This article uses her published record as the worked example, so you can see exactly how each check is done and then run the same checks on any agent, including her.
 </p>
 <p className="mb-10">If your search is already narrowed specifically to Post Falls (83854), jump straight to our{' '}<Link href="/post-falls-realtor" className="text-[#8B5416] hover:underline font-medium">Post Falls, Idaho REALTOR® representation &amp; builder-registration hub</Link>. If you are still deciding which town fits best across the region,{' '}<Link href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">the North Idaho city comparison</Link>{' '}puts all five cities side by side on price, taxes, and daily life, and{' '}<Link href="/relocating-to-north-idaho" className="text-[#8B5416] hover:underline">the complete North Idaho relocation guide</Link>{' '}covers the move itself.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 Start With the License and the Brokerage
 </h2>
 <p className="mb-6">
-                In Idaho, the first check takes a minute. An agent should publish their Idaho license number and name their brokerage plainly, the way Shirin&apos;s record does: Idaho License #1371861, Berkshire Hathaway HomeServices Jacklin Real Estate. You can confirm a license directly with the{' '}
+                In Idaho, the first check takes a minute. An agent should publish their Idaho license number and name their brokerage plainly, the way Shirin&apos;s record does: {LICENSE_SHORT_LABEL}, {BROKERAGE_NAME}. You can confirm a license directly with the{' '}
                 <a href="https://dopl.idaho.gov/rec/" target="_blank" rel="noopener noreferrer" className="text-[#8B5416] hover:underline">
                   Idaho Real Estate Commission
                 </a>
@@ -378,7 +386,7 @@ style={{ width: `${item.width}%`, backgroundColor: '#C4842A' }}
                     Who is the best realtor in Post Falls Idaho?
 </h3>
 <p className="font-dm-sans text-[17px] text-[#5C5650] leading-relaxed">
-                      The best realtor in Post Falls Idaho depends on your situation, whether you are buying, selling, or relocating. One checkable example is Shirin Abplanalp, a licensed REALTOR at Berkshire Hathaway HomeServices Jacklin Real Estate, Idaho License #1371861, serving Post Falls, Coeur d&apos;Alene, Hayden, Rathdrum, and Sandpoint. She has 11 years of real estate experience and 100+ transactions closed over her career, holds the SRES designation, and relocated from Bend, Oregon to Post Falls herself. Verify any agent, including her, on license, local knowledge, relocation experience, and reviews stated separately on each platform before you hire.
+                      The best realtor in Post Falls Idaho depends on your situation, whether you are buying, selling, or relocating. One checkable example is {AGENT_NAME}, a licensed REALTOR at {BROKERAGE_NAME}, {LICENSE_SHORT_LABEL}, serving Post Falls, Coeur d&apos;Alene, Hayden, Rathdrum, and Sandpoint. She has 11 years of real estate experience and 100+ transactions closed over her career, holds the SRES designation, and relocated from Bend, Oregon to Post Falls herself. Verify any agent, including her, on license, local knowledge, relocation experience, and reviews stated separately on each platform before you hire.
 </p>
 </div>
 <div className="border border-[#E8DDD0] rounded-sm p-6 bg-[#F5EFE6]">
@@ -438,7 +446,7 @@ className="w-14 h-14 rounded-full object-cover flex-shrink-0"
 width={56} height={56} sizes="56px" />
 <div>
 <p className="font-cormorant text-2xl text-[#F5EFE6] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-sm text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · Idaho License #1371861</p>
+<p className="font-dm-sans text-sm text-[#9A9590]">Licensed REALTOR® · {BROKERAGE_NAME} · {LICENSE_SHORT_LABEL}</p>
 </div>
 </div>
 <p className="font-dm-sans text-[#9A9590] leading-relaxed mb-6">
@@ -452,13 +460,13 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
                     Start a Conversation
 </a>
 <div className="flex flex-col gap-1 justify-center">
-<a href="tel:+12086607468" className="font-dm-sans text-sm text-[#9A9590] hover:text-[#C4842A] transition-colors">(208) 660-7468</a>
-<a href="mailto:dreamlifeinidaho@gmail.com" className="font-dm-sans text-sm text-[#9A9590] hover:text-[#C4842A] transition-colors">dreamlifeinidaho@gmail.com</a>
+<a href={PHONE_HREF} className="font-dm-sans text-sm text-[#9A9590] hover:text-[#C4842A] transition-colors">{PHONE_DISPLAY}</a>
+<a href={`mailto:${EMAIL}`} className="font-dm-sans text-sm text-[#9A9590] hover:text-[#C4842A] transition-colors">{EMAIL}</a>
 </div>
 </div>
 </div>
 <p className="font-dm-sans text-xs text-[#66605A] mt-6 leading-relaxed">
-                Credential sources: Shirin Abplanalp&apos;s published record on this site, including Idaho License #1371861, Berkshire Hathaway HomeServices Jacklin Real Estate affiliation, SRES® designation, and the 5-time Top Producer award at Bend Premier Real Estate, checked October 2026. Verify any Idaho license with the Idaho Real Estate Commission.
+                Credential sources: Shirin Abplanalp&apos;s published record on this site, including {LICENSE_SHORT_LABEL}, {BROKERAGE_NAME} affiliation, SRES® designation, and the 5-time Top Producer award at Bend Premier Real Estate, checked October 2026. Verify any Idaho license with the Idaho Real Estate Commission.
 </p>
 
               <div className="my-10">
@@ -492,7 +500,7 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · {BROKERAGE_NAME} · #{LICENSE_NUMBER}</p>
 <a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Interview Shirin
 </a>

@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
+import { LICENSE_NUMBER } from '@/lib/business'
 
 export const metadata: Metadata = {
   title: "Coeur d'Alene vs Post Falls vs Hayden vs Rathdrum vs Sandpoint (2026 Data Comparison)",
@@ -650,7 +651,7 @@ export default function CityComparisonArticlePage() {
                   <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Agent</p>
                   <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp, Licensed REALTOR® at Berkshire Hathaway HomeServices Jacklin Real Estate" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                   <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                  <p className="font-dm-sans text-xs text-[#66605A] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                  <p className="font-dm-sans text-xs text-[#66605A] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #{LICENSE_NUMBER}</p>
                   <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed">
                     Shirin relocated from Bend, Oregon and works buyers across Coeur d&apos;Alene, Post Falls, Hayden, Rathdrum, and Sandpoint every week.
                   </p>

@@ -90,9 +90,7 @@ export default function Footer() {
                   { label: 'Verified New Construction Directory', href: '/new-construction-directory' },
                   { label: 'Verified RV Garage & Shop Directory', href: '/rv-garage-directory' },
                   { label: 'Verified 55+ & Single-Level Directory', href: '/55-plus-single-level-directory' },
-                  { label: 'Buyers', href: '/buyers' },
                   { label: 'Post Falls New Construction Homes', href: '/areas/post-falls-idaho/new-construction' },
-                  { label: 'Sellers', href: '/sellers' },
                   { label: 'Relocation', href: '/relocating-to-north-idaho' },
                 ].map((link) => (
                   <li key={link.href}>

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import VideoPlayer from '@/components/VideoPlayer'
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { heroMetadata, riverfrontCard } from '@/lib/hero-share'
+import { BROKERAGE_SHORT_NAME, LICENSE_NUMBER, PHONE_DISPLAY } from '@/lib/business'
 import { getVideoBySlug } from '@/lib/videos'
 import {
   BASE_URL,
@@ -179,8 +180,8 @@ export default function AboutPage() {
             <div style={{ background: 'var(--alabaster-card)', border: '1px solid var(--hairline)', padding: '28px 28px 24px' }}>
               <p style={{ fontSize: '10px', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--bronze)', marginBottom: '16px' }}>Credentials &amp; Brokerage</p>
               <dl style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13px' }}>
-                <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Idaho License</dt><dd style={{ fontWeight: 500 }}>#1371861</dd></div>
-                <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Brokerage</dt><dd style={{ fontWeight: 500 }}>BHHS Jacklin Real Estate</dd></div>
+                <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Idaho License</dt><dd style={{ fontWeight: 500 }}>#{LICENSE_NUMBER}</dd></div>
+                <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Brokerage</dt><dd style={{ fontWeight: 500 }}>{BROKERAGE_SHORT_NAME}</dd></div>
                 <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Licensed Since</dt><dd style={{ fontWeight: 500 }}>2015</dd></div>
                 <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Designation</dt><dd style={{ fontWeight: 500 }}>SRES® Certified</dd></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}><dt style={{ color: 'var(--ink-muted)' }}>Office</dt><dd style={{ fontWeight: 500 }}>Coeur d’Alene, ID</dd></div>
@@ -364,7 +365,7 @@ export default function AboutPage() {
               Let’s start the <em>conversation.</em>
             </h2>
             <p style={{ marginTop: '18px', fontSize: '16px', lineHeight: 1.72, color: 'rgba(247,244,238,0.84)' }}>
-              No pressure, no pitch. Whether you’re buying, selling, or figuring out if North Idaho is the right move — reach out directly at (208) 660-7468 or send a quick note.
+              No pressure, no pitch. Whether you’re buying, selling, or figuring out if North Idaho is the right move — reach out directly at {PHONE_DISPLAY} or send a quick note.
             </p>
             <div style={{ marginTop: '32px', display: 'flex', alignItems: 'center', gap: '32px', flexWrap: 'wrap' }}>
               <Link className="ed-btn-alabaster" href="/contact">

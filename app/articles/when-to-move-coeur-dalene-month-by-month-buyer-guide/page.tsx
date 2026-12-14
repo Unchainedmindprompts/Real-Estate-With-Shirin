@@ -1,6 +1,13 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import {
+  AGENT_NAME,
+  BROKERAGE_ADDRESS_LINE,
+  BROKERAGE_NAME,
+  BROKERAGE_PHONE_DISPLAY,
+  LICENSE_SHORT_LABEL,
+} from '@/lib/business'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
@@ -475,7 +482,7 @@ export default function WhenToMoveCdAPage() {
                 <p className="text-[15px]">
                   <strong className="text-[#1C1A17]">Idaho real estate transactions are governed by Idaho law and the{' '}
                     <a href="https://irec.idaho.gov" target="_blank" rel="noopener noreferrer" className={linkClass}>Idaho Real Estate Commission</a>.</strong>{' '}
-                  As a licensed Idaho REALTOR&reg; (License #SP-1371861) with Berkshire Hathaway HomeServices Jacklin Real Estate, I represent buyers and sellers within the scope of my licensure.
+                  As a licensed Idaho REALTOR&reg; ({LICENSE_SHORT_LABEL}) with {BROKERAGE_NAME}, I represent buyers and sellers within the scope of my licensure.
                 </p>
               </div>
 
@@ -496,7 +503,7 @@ export default function WhenToMoveCdAPage() {
                 If you&rsquo;re trying to figure out how to time your move &mdash; the school calendar, the real estate window, the season you want to arrive in &mdash; I&rsquo;d be glad to walk through it with you. I&rsquo;ll give you the honest version. If you&rsquo;re newer to the process, here&rsquo;s how the out-of-state{' '}<a href="/buyers" className={linkClass}>buying process</a>{' '}actually works.{' '}<a href="/contact" className={linkClass}>Schedule a call with Shirin &rarr;</a>
               </p>
               <p className="mb-2 text-[15px] text-[#66605A]">
-                Shirin Abplanalp is a licensed Idaho REALTOR&reg; (IREC License #SP-1371861) and SRES (Seniors Real Estate Specialist) with Berkshire Hathaway HomeServices Jacklin Real Estate, serving Coeur d&rsquo;Alene, Post Falls, Hayden, Rathdrum, and Sandpoint. Brokerage office: 1927 W. Riverstone Drive, Coeur d&rsquo;Alene, ID 83814 · (208) 758-7474.
+                {AGENT_NAME} is a licensed Idaho REALTOR&reg; ({LICENSE_SHORT_LABEL}) and SRES (Seniors Real Estate Specialist) with {BROKERAGE_NAME}, serving Coeur d&rsquo;Alene, Post Falls, Hayden, Rathdrum, and Sandpoint. Brokerage office: {BROKERAGE_ADDRESS_LINE} · {BROKERAGE_PHONE_DISPLAY}.
               </p>
 
               <div className="my-10">

@@ -9,6 +9,7 @@
 //   publisher     → #business (Real Estate With Shirin)
 //   isPartOf      → /videos#collection (the CollectionPage itself)
 
+import { AGENT_NAME, BROKERAGE_SHORT_NAME, LICENSE_SHORT_LABEL } from './business.ts'
 import { IDX_SEARCH_BY_AREA } from './idx-search.ts'
 
 export type Video = {
@@ -53,7 +54,7 @@ export const videos: Video[] = [
     transcript: [
       '[00:00–00:43] Full open-concept second-floor walkthrough of the 1,587 sq ft Sapphire Plan at D.R. Horton’s Pinewood in Coeur d’Alene, Idaho (1129 W. Pinewood Loop · MLS #26-10113 · $529,995 active spec; community starting at $449,995), panning across the sunlit living room, 6-seat dining area, white soft-close Shaker cabinetry, white quartz center island with deep drawer storage, walk-in pantry, and Whirlpool 5-burner stainless gas range on the Downtown & Midtown Coeur d’Alene border.',
       '[00:43–02:01] Upstairs third-floor bedroom tour showcasing the primary suite with slate-blue vertical shiplap accent wall, walk-in closet, and quartz en-suite bath with glass walk-in shower alongside two additional bright upstairs bedrooms and full hall bath (complementing the secluded ground-floor 4th bedroom / private home office and attached 2-car garage below).',
-      '[02:01–02:05] Pre-visit Coeur d’Alene new-construction buyer guidance with Shirin Abplanalp, REALTOR® | SRES® (Idaho License #1371861, BHHS Jacklin Real Estate) and statutory MLS courtesy credit: Built by D.R. Horton · Listing courtesy of Felix Oleynik & Dan Carpenter, Berkshire Hathaway HomeServices Jacklin Real Estate.',
+      `[02:01–02:05] Pre-visit Coeur d’Alene new-construction buyer guidance with ${AGENT_NAME}, REALTOR® | SRES® (${LICENSE_SHORT_LABEL}, ${BROKERAGE_SHORT_NAME}) and statutory MLS courtesy credit: Built by D.R. Horton · Listing courtesy of Felix Oleynik & Dan Carpenter, Berkshire Hathaway HomeServices Jacklin Real Estate.`,
     ].join('\n\n'),
   },
   {

@@ -2,9 +2,11 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import BudgetExplorerClient, { type BudgetBand } from './BudgetExplorerClient'
 
-const BANDS = {
-  entry: {
+const CDA_BANDS: BudgetBand[] = [
+  {
+    key: 'entry',
     range: '$450K – $500K',
     label: 'Entry Level',
     title: 'Entry-level single-family, move-in ready.',
@@ -13,7 +15,8 @@ const BANDS = {
     pace: 'Fastest-moving tier — well-priced homes can go pending in ~12 days',
     note: 'Compare against Post Falls ($521K median) if you want newer construction at this budget.',
   },
-  core: {
+  {
+    key: 'core',
     range: '$550K – $700K',
     label: 'Market Center',
     title: 'The working center of the Coeur d’Alene market.',
@@ -22,7 +25,8 @@ const BANDS = {
     pace: 'Balanced — ~2.6 months supply with room for inspection & credit negotiation',
     note: 'Sweet spot for relocating families prioritizing CdA School District #271.',
   },
-  upper: {
+  {
+    key: 'upper',
     range: '$700K – $900K',
     label: 'Upper & New Build',
     title: 'Larger homes, newer builds & lake-proximate lots.',
@@ -31,7 +35,8 @@ const BANDS = {
     pace: 'Selective — buyers expect turnkey condition or standout location',
     note: 'Strong long-term value retention in walkable and established pockets.',
   },
-  luxury: {
+  {
+    key: 'luxury',
     range: '$900K+',
     label: 'Lake & View Tier',
     title: 'Lakefront, deeded access & Blackwell Hill views.',
@@ -40,9 +45,7 @@ const BANDS = {
     pace: 'Thin inventory — private shoreline listings are rare and specialized',
     note: 'Define true frontage vs. deeded access vs. view early to avoid touring the wrong homes.',
   },
-} as const
-
-type BandKey = keyof typeof BANDS
+]
 
 const PEERS = {
   'post-falls': {
@@ -94,95 +97,18 @@ const PEERS = {
 type PeerKey = keyof typeof PEERS
 
 export default function CdaInteractiveClient({ idxUrl }: { idxUrl: string }) {
-  const [band, setBand] = useState<BandKey>('entry')
   const [peer, setPeer] = useState<PeerKey>('post-falls')
 
   return (
     <>
-      {/* Interactive Price Band Explorer */}
-      <section style={{ padding: '92px 0', background: 'var(--alabaster)', borderBottom: '1px solid var(--hairline)' }} id="budget">
-        <div className="ed-container">
-          <div className="ed-section-header">
-            <div>
-              <p className="ed-eyebrow">What Your Budget Buys</p>
-              <h2>
-                Coeur d’Alene homes <em>by price band.</em>
-              </h2>
-            </div>
-            <Link className="ed-link-underlined" href="/articles/how-much-do-homes-cost-coeur-dalene-idaho">
-              Read the Full 2026 Cost Guide <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-
-          <div className="ed-budget-explorer">
-            <div className="ed-budget-tabs" role="tablist" aria-label="Select price band">
-              {(Object.keys(BANDS) as BandKey[]).map((key) => {
-                const item = BANDS[key]
-                const active = band === key
-                return (
-                  <button
-                    key={key}
-                    id={`cda-band-tab-${key}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    aria-controls={`cda-band-panel-${key}`}
-                    className={`ed-budget-tab${active ? ' is-active' : ''}`}
-                    onClick={() => setBand(key)}
-                  >
-                    <span style={{ fontFamily: 'var(--serif)', fontSize: '26px', lineHeight: 1.15 }}>{item.range}</span>
-                    <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: active ? 'var(--bronze-light)' : 'var(--bronze)' }}>
-                      {item.label}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-
-            {(Object.keys(BANDS) as BandKey[]).map((key) => {
-              const b = BANDS[key]
-              const active = band === key
-              return (
-                <div
-                  key={key}
-                  id={`cda-band-panel-${key}`}
-                  role="tabpanel"
-                  aria-labelledby={`cda-band-tab-${key}`}
-                  hidden={!active}
-                  className="ed-budget-panel"
-                >
-                  <div>
-                    <h3 style={{ fontSize: 'clamp(28px, 2.6vw, 38px)', lineHeight: 1.15, color: 'var(--pine)' }}>{b.title}</h3>
-                    <p style={{ marginTop: '14px', fontSize: '16px', lineHeight: 1.78, color: 'var(--ink-muted)' }}>{b.desc}</p>
-                    <div style={{ marginTop: '26px', display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
-                      <a className="ed-btn-pine" href={idxUrl} target="_blank" rel="noopener noreferrer">
-                        See Live Listings <span aria-hidden="true">↗</span>
-                      </a>
-                      <Link className="ed-link-underlined" href="/contact">
-                        Ask Shirin what’s coming soon <span aria-hidden="true">→</span>
-                      </Link>
-                    </div>
-                  </div>
-                  <div className="ed-budget-highlights">
-                    <div>
-                      <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Typical Pockets</span>
-                      <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.pockets}</strong>
-                    </div>
-                    <div>
-                      <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Market Pace</span>
-                      <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.pace}</strong>
-                    </div>
-                    <div>
-                      <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Local Tip</span>
-                      <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.note}</strong>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
+      <BudgetExplorerClient
+        headingLead="Coeur d’Alene homes"
+        headingEm="by price band."
+        costGuideHref="/articles/how-much-do-homes-cost-coeur-dalene-idaho"
+        costGuideLabel="Read the Full 2026 Cost Guide"
+        bands={CDA_BANDS}
+        idxUrl={idxUrl}
+      />
 
       {/* Interactive North Idaho Town Comparison */}
       <section style={{ padding: '92px 0', background: 'var(--alabaster-warm)', borderBottom: '1px solid var(--hairline)' }} id="compare">

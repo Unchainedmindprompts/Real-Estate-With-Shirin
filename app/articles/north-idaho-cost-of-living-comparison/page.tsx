@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, AGENT_NAME, BASE_URL, BRAND_PUBLISHER_STUB, EMAIL, PHONE, PHONE_DISPLAY, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
+import { LICENSE_NUMBER } from '@/lib/business'
 const articleUrl = `${BASE_URL}/articles/north-idaho-cost-of-living-comparison`
 const title = 'North Idaho Cost of Living: Compare the Full Cost of a Home'
 const description = 'Compare North Idaho with Spokane and Seattle using a practical homeownership budget: mortgage, parcel taxes, insurance, utilities, commuting, and maintenance.'
@@ -253,7 +254,7 @@ export default function CostOfLivingArticlePage() {
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#96601A] mb-4">Your local agent</p>
                 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                 <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                <p className="font-dm-sans text-xs text-[#5C5650] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                <p className="font-dm-sans text-xs text-[#5C5650] mb-3">Licensed REALTOR® · SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #{LICENSE_NUMBER}</p>
                 <p className="font-dm-sans text-sm text-[#5C5650] leading-relaxed mb-4">Have a North Idaho home in mind? I can help you gather the property information and identify questions for your lender, insurer, and county assessor.</p>
                 <a href={`tel:${PHONE}`} className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-[#1C1A17] hover:text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">Call Shirin: {PHONE_DISPLAY}</a>
               </div>

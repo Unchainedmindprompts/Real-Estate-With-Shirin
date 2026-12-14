@@ -20,6 +20,7 @@ import {
   CAREER_YEARS_STAT,
   EMAIL,
   LICENSE_LABEL,
+  LICENSE_NUMBER,
   LICENSE_SHORT_LABEL,
   PHONE_DISPLAY,
   PHONE_HREF,
@@ -39,8 +40,7 @@ const PAGE_PATH = '/post-falls-realtor'
 const PAGE_URL = `${BASE_URL}${PAGE_PATH}`
 const PAGE_TITLE =
   'Post Falls, Idaho REALTOR® — Buyer, Seller & New Construction Agent | Shirin Abplanalp'
-const PAGE_DESCRIPTION =
-  'Comparing realtors in Post Falls, Idaho? Review checkable local criteria and work with Shirin Abplanalp (Idaho License #1371861, SRES®, BHHS Jacklin Real Estate) for Post Falls buying, selling, new construction, and relocation.'
+const PAGE_DESCRIPTION = `Comparing realtors in Post Falls, Idaho? Review checkable local criteria and work with ${AGENT_NAME} (${LICENSE_SHORT_LABEL}, SRES®, ${BROKERAGE_SHORT_NAME}) for Post Falls buying, selling, new construction, and relocation.`
 
 export const metadata = heroMetadata(PAGE_PATH, PAGE_TITLE, PAGE_DESCRIPTION, postFallsPrairieCard)
 
@@ -241,7 +241,7 @@ const VERIFIED_CLIENT_REVIEWS = [
 const FAQS = [
   {
     q: 'How do I choose between realtors in Post Falls, Idaho?',
-    a: 'Start by verifying an active Idaho Real Estate Commission license (#1371861 for Shirin Abplanalp) and Coeur d’Alene Association of REALTORS® MLS membership, then test local corridor fluency. A strong Post Falls REALTOR® should explain the practical tradeoffs between the Prairie Avenue new-build grid, Highway 41 commuter pockets, Spokane River neighborhoods, and unincorporated prairie parcels — including HOA shop/RV rules, builder first-visit registration policies, and how resale homes compete against builder rate buydowns.',
+    a: `Start by verifying an active Idaho Real Estate Commission license (#${LICENSE_NUMBER} for ${AGENT_NAME}) and Coeur d’Alene Association of REALTORS® MLS membership, then test local corridor fluency. A strong Post Falls REALTOR® should explain the practical tradeoffs between the Prairie Avenue new-build grid, Highway 41 commuter pockets, Spokane River neighborhoods, and unincorporated prairie parcels — including HOA shop/RV rules, builder first-visit registration policies, and how resale homes compete against builder rate buydowns.`,
   },
   {
     q: 'Do I need my own realtor when buying new construction in Post Falls?',
@@ -253,7 +253,7 @@ const FAQS = [
   },
   {
     q: "Where is Shirin Abplanalp's brokerage office located relative to Post Falls?",
-    a: 'Shirin is affiliated with Berkshire Hathaway HomeServices Jacklin Real Estate, whose Riverstone brokerage office is located 10 minutes east of Post Falls via I-90 at 1927 W. Riverstone Drive, Coeur d’Alene, ID 83814 (brokerage office: (208) 758-7474). Shirin lives in Post Falls and works on the ground across Post Falls subdivisions, Spokane River neighborhoods, and Rathdrum Prairie parcels every week, meeting clients at the Riverstone office, at properties, or by video consultation.',
+    a: `Shirin is affiliated with ${BROKERAGE_NAME}, whose Riverstone brokerage office is located 10 minutes east of Post Falls via I-90 at ${BROKERAGE_ADDRESS_LINE} (brokerage office: ${BROKERAGE_PHONE_DISPLAY}). Shirin lives in Post Falls and works on the ground across Post Falls subdivisions, Spokane River neighborhoods, and Rathdrum Prairie parcels every week, meeting clients at the Riverstone office, at properties, or by video consultation.`,
   },
   {
     q: 'How does Shirin help Post Falls home sellers compete with new construction?',

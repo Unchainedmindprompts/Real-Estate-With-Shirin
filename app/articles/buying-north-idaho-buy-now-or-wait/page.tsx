@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, BASE_URL, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
+import { EMAIL, LICENSE_NUMBER, LICENSE_SHORT_LABEL, PHONE_DISPLAY, PHONE_HREF } from '@/lib/business'
 const SLUG = 'buying-north-idaho-buy-now-or-wait'
 const PAGE_URL = `${BASE_URL}/articles/${SLUG}`
 const HERO_IMAGE = `${BASE_URL}/images/buying-north-idaho-buy-now-or-wait.png`
@@ -336,7 +337,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
             width={40} height={40} sizes="40px" />
             <div>
               <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · Idaho License #1371861</p>
+              <p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · {LICENSE_SHORT_LABEL}</p>
               <p className="font-dm-sans text-xs text-[#66605A] mt-0.5">Published August 19, 2026</p>
             </div>
           </div>
@@ -860,8 +861,8 @@ export default function BuyNowOrWaitNorthIdahoPage() {
                     Start a Conversation
                   </a>
                   <div className="flex flex-col gap-1 justify-center">
-                    <a href="tel:+12086607468" className="font-dm-sans text-sm text-[#9A9590] hover:text-[#C4842A] transition-colors">(208) 660-7468</a>
-                    <a href="mailto:dreamlifeinidaho@gmail.com" className="font-dm-sans text-sm text-[#9A9590] hover:text-[#C4842A] transition-colors">dreamlifeinidaho@gmail.com</a>
+                    <a href={PHONE_HREF} className="font-dm-sans text-sm text-[#9A9590] hover:text-[#C4842A] transition-colors">{PHONE_DISPLAY}</a>
+                    <a href={`mailto:${EMAIL}`} className="font-dm-sans text-sm text-[#9A9590] hover:text-[#C4842A] transition-colors">{EMAIL}</a>
                   </div>
                 </div>
               </div>
@@ -902,7 +903,7 @@ export default function BuyNowOrWaitNorthIdahoPage() {
                   <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
                   <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
                   <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-                  <p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #1371861</p>
+                  <p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #{LICENSE_NUMBER}</p>
                   <a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Run My Numbers
                   </a>

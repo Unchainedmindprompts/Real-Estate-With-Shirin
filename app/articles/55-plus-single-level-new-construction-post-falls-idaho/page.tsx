@@ -4,6 +4,7 @@ import Link from 'next/link'
 import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, placeStub, jsonLdGraph, serializeJsonLd } from '@/lib/schema-ids'
 import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
+import { LICENSE_SHORT_LABEL } from '@/lib/business'
 
 const articleUrl = 'https://www.realestatewithshirin.com/articles/55-plus-single-level-new-construction-post-falls-idaho'
 const ogImageUrl = 'https://www.realestatewithshirin.com/images/share/post-falls-prairie.jpg'
@@ -636,7 +637,7 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                   <div>
                     <p className="font-cormorant text-2xl text-[#F5EFE6] font-semibold mb-1">Shirin Abplanalp</p>
                     <p className="font-dm-sans text-sm text-[#9A9590]">
-                      Licensed REALTOR® &amp; SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · Idaho License #1371861
+                      Licensed REALTOR® &amp; SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · {LICENSE_SHORT_LABEL}
                     </p>
                   </div>
                 </div>

@@ -10,7 +10,15 @@ import {
   placeStub,
   serializeJsonLd,
 } from '@/lib/schema-ids'
-import { LICENSE_SHORT_LABEL, PHONE_DISPLAY, PHONE_HREF, YOUTUBE_HANDLE, YOUTUBE_URL } from '@/lib/business'
+import {
+  BROKERAGE_SHORT_NAME,
+  BROKERAGE_STREET,
+  LICENSE_SHORT_LABEL,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  YOUTUBE_HANDLE,
+  YOUTUBE_URL,
+} from '@/lib/business'
 import { videos } from '@/lib/videos'
 import {
   IDX_SHOP_LOT_CANDIDATES_COEUR_DALENE,
@@ -1394,7 +1402,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                       Shirin Abplanalp
                     </p>
                     <p className="font-dm-sans text-sm text-[#C4BDB4]">
-                      Licensed REALTOR® · BHHS Jacklin Real Estate (1927 W. Riverstone Dr, CdA) ·{' '}
+                      Licensed REALTOR® · {BROKERAGE_SHORT_NAME} ({BROKERAGE_STREET}, CdA) ·{' '}
                       {LICENSE_SHORT_LABEL}
                     </p>
                   </div>
