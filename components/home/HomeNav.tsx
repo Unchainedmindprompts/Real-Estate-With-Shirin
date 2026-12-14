@@ -10,6 +10,7 @@ const links = [
   ['Buy', '/buyers'],
   ['New Construction', '/new-construction-directory'],
   ['RV Directory', '/rv-garage-directory'],
+  ['55+ Directory', '/55-plus-single-level-directory'],
   ['Sell', '/sellers'],
   ['Communities', '/#communities'],
   ['Meet Shirin', '/#meet-shirin'],

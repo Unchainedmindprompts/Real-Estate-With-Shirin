@@ -30,8 +30,23 @@ description: 'The 2027 figures, checked November 12, 2026: Circuit Breaker $250 
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-12T00:00:00-08:00',
+modifiedTime: '2026-12-14T10:30:00-08:00',
 authors: ['Shirin Abplanalp'],
-    images: ['https://www.realestatewithshirin.com/images/shirin-headshot-professional.png'],
+    images: [
+      {
+        url: 'https://www.realestatewithshirin.com/images/share/post-falls-prairie.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Post Falls and Kootenai County residential neighborhoods and forested mountains',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Idaho Property Tax Relief: The Circuit Breaker, Exemptions & Senior/Veterans Programs',
+    description:
+      '2027 Idaho property tax relief math: $125,000 Homeowner’s Exemption, $250–$1,500 Circuit Breaker (<= $40,030 income), 100% Disabled Veterans benefit, and deferral.',
+    images: ['https://www.realestatewithshirin.com/images/share/post-falls-prairie.jpg'],
   },
 }
 const faqs = [
@@ -68,14 +83,14 @@ const articleSchema = {
   description: 'Idaho property tax relief for the 2027 program year: the homeowner\'s exemption lowers taxable value first, the Circuit Breaker (Property Tax Reduction) then pays $250 to $1,500 of the remaining tax for homeowners with 2026 income of $40,030 or less who apply January 1 to April 15, 2027, a veterans benefit pays up to $1,500 with no income limit at a 100 percent service-connected rating, and deferral postpones tax plus interest at a $63,400 income limit instead of reducing it.',
   image: {
     '@type': 'ImageObject',
-    url: 'https://www.realestatewithshirin.com/images/shirin-headshot-professional.png',
-    width: 1122,
-    height: 1402,
+    url: 'https://www.realestatewithshirin.com/images/share/post-falls-prairie.jpg',
+    width: 1200,
+    height: 630,
   },
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-11-12T00:00:00-08:00',
-  dateModified: '2026-11-12T00:00:00-08:00',
+  dateModified: '2026-12-14T10:30:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -178,8 +193,8 @@ alt="Shirin Abplanalp, licensed realtor at Berkshire Hathaway HomeServices Jackl
 className="w-10 h-10 rounded-full object-cover"
 width={40} height={40} sizes="40px" />
 <div>
-<p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · November 12, 2026</p>
+<p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp, SRES®</p>
+<p className="font-dm-sans text-xs text-[#66605A]">Licensed REALTOR® &amp; Seniors Real Estate Specialist® · Berkshire Hathaway HomeServices Jacklin Real Estate · Updated December 14, 2026</p>
 </div>
 </div>
 </div>
@@ -218,7 +233,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 Short answer: three different levers lower or delay an Idaho property tax bill, and they are not interchangeable. The homeowner&apos;s exemption reduces taxable value for every owner-occupant. The Property Tax Reduction program, called the Circuit Breaker, then reduces the tax that remains by $250 to $1,500 for homeowners who pass an income test and a status test and apply every year. The Property Tax Deferral program reduces nothing at all: it postpones the tax, with interest, as a debt owed to the state. A fourth benefit, for veterans with a 100 percent service-connected disability, pays up to $1,500 with no income limit. Every figure in this guide is the Idaho State Tax Commission&apos;s published 2027 program figure, rechecked November 12, 2026, because the 2026 application window closed on April 15, 2026 and its figures, including the $39,130 income limit still shown on many pages, are no longer current.
 </p>
-<p className="mb-10">This guide is the relief companion to{' '}<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#8B5416] hover:underline">the homestead exemption guide</a>,{' '}<a href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#8B5416] hover:underline">the North Idaho property taxes county comparison</a>, and{' '}<a href="/articles/appeal-property-tax-assessment-idaho-kootenai-bonner" className="text-[#8B5416] hover:underline">the property tax assessment appeal guide</a>. The exemption guide explains exemption mechanics in full. This one states only how the exemption interacts with the application programs, then covers each program on its own terms.</p>
+<p className="mb-10">This guide is the relief companion to{' '}<Link href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="text-[#8B5416] hover:underline">the homestead exemption guide</Link>,{' '}<Link href="/articles/north-idaho-property-taxes-county-comparison" className="text-[#8B5416] hover:underline">the North Idaho property taxes county comparison</Link>,{' '}<Link href="/articles/appeal-property-tax-assessment-idaho-kootenai-bonner" className="text-[#8B5416] hover:underline">the property tax assessment appeal guide</Link>, and my flagship{' '}<Link href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus" className="text-[#8B5416] hover:underline font-semibold">Retiring to North Idaho SRES® Guide</Link>{' '}(paired with our{' '}<Link href="/55-plus-single-level-directory" className="text-[#8B5416] hover:underline font-semibold">Verified 55+, Zero-Step &amp; Single-Level Directory</Link>). The exemption guide explains exemption mechanics in full. This one states only how the exemption interacts with the application programs, then covers each program on its own terms.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Levers, Side by Side
 </h2>
@@ -377,8 +392,8 @@ alt="Shirin Abplanalp"
 className="w-14 h-14 rounded-full object-cover flex-shrink-0"
 width={56} height={56} sizes="56px" />
 <div>
-<p className="font-cormorant text-2xl text-[#F5EFE6] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-sm text-[#9A9590]">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · {LICENSE_SHORT_LABEL}</p>
+<p className="font-cormorant text-2xl text-[#F5EFE6] font-semibold mb-1">Shirin Abplanalp, SRES®</p>
+<p className="font-dm-sans text-sm text-[#9A9590]">Licensed REALTOR® &amp; SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · {LICENSE_SHORT_LABEL}</p>
 </div>
 </div>
 <p className="font-dm-sans text-[#9A9590] leading-relaxed mb-6">
@@ -431,8 +446,8 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Your Local Advisor</p>
 <Image src="/images/shirin-headshot-studio.webp" alt="Shirin Abplanalp" className="w-16 h-16 rounded-full object-cover mb-3" width={64} height={64} sizes="64px" />
-<p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp</p>
-<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® · Berkshire Hathaway HomeServices Jacklin Real Estate · #{LICENSE_NUMBER}</p>
+<p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Shirin Abplanalp, SRES®</p>
+<p className="font-dm-sans text-xs text-[#66605A] mb-4">Licensed REALTOR® &amp; SRES® · Berkshire Hathaway HomeServices Jacklin Real Estate · #{LICENSE_NUMBER}</p>
 <a href="/contact" className="block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white font-dm-sans font-semibold text-sm py-3 px-4 transition-colors">
                     Talk Through Your Purchase
 </a>
@@ -440,10 +455,22 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Resources</p>
 <div className="space-y-4">
-<a href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="block group">
+<Link href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Retiring to North Idaho (2026–2027 SRES® Guide)</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">Idaho vs. Washington retirement taxes, hospitals, snow &amp; 55+ enclaves</p>
+</Link>
+<div className="border-t border-[#E8DDD0] pt-4">
+<Link href="/55-plus-single-level-directory" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Verified 55+, Zero-Step &amp; Single-Level Directory</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All 12 audited 55+ communities &amp; single-level pockets in North Idaho</p>
+</Link>
+</div>
+<div className="border-t border-[#E8DDD0] pt-4">
+<Link href="/articles/idaho-homestead-exemption-two-exemptions-explained" className="block group">
 <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Idaho&apos;s Homestead Exemption, Explained</p>
 <p className="font-dm-sans text-xs text-[#66605A] mt-1">The homeowner&apos;s exemption in full, and the creditor exemption it is not</p>
-</a>
+</Link>
+</div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/north-idaho-property-taxes-county-comparison" className="block group">
 <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho Property Taxes, by County</p>

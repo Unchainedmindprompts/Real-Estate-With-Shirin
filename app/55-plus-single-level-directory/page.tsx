@@ -44,7 +44,7 @@ const OG_IMAGE_URL = `${BASE_URL}/images/share/post-falls-prairie.jpg`
 const PAGE_TITLE =
   'North Idaho 55+, Zero-Step & Single-Level Homes Directory (2026 Trutina, HOA Snow & Rancher Specs)'
 const PAGE_DESCRIPTION =
-  'Compare verified North Idaho 55+ communities, zero-step cottages, HOA snow-removal rules, and all-ages single-level ranchers ($375,556 to $756,500 RV Super-Bay) across Post Falls, Coeur d’Alene, Hayden & Rathdrum with SRES® Shirin Abplanalp.'
+  'Compare 12 verified North Idaho 55+ communities, zero-step cottages, HOA snow-removal rules, and all-ages single-level ranchers (Trutina 55+, Delcardo Village, Meadow Ranch, Syringa Gardens, Golden Spike & 44-ft RV Super-Bay ranchers) across Post Falls, Coeur d’Alene, Hayden & Rathdrum with SRES® Shirin Abplanalp.'
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -364,7 +364,7 @@ export default function SeniorSingleLevelDirectoryPage() {
               className="text-sm md:text-base font-dm-sans max-w-3xl leading-relaxed"
               style={{ color: 'rgba(250, 247, 241, 0.88)' }}
             >
-              Zillow and Redfin have zero checkboxes for zero-step garage entries, HOA alley snow plowing, HOPA 55+ age rules vs. all-ages resale liquidity, or single-level ranchers with 44-foot RV Super-Bays. Filter every verified pocket below ($375,556 to $756,500).
+              Zillow and Redfin have zero checkboxes for zero-step garage entries, HOA alley snow plowing, HOPA 55+ age rules vs. all-ages resale liquidity, or single-level ranchers with 44-foot RV Super-Bays. Filter all 12 verified 55+ enclaves and single-level pockets across Post Falls, Coeur d’Alene, Hayden, and Rathdrum below.
             </p>
           </div>
         </div>
@@ -420,7 +420,19 @@ export default function SeniorSingleLevelDirectoryPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <Link
+                href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus"
+                className="p-4 rounded-sm bg-[#FAF7F1] border border-[#C4842A]/70 hover:border-[#8B5416] transition-colors group"
+              >
+                <p className="font-dm-sans text-[11px] font-semibold uppercase tracking-wider text-[#8B5416]">
+                  2026–2027 SRES® Pillar Guide
+                </p>
+                <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
+                  Retiring to North Idaho: ID vs. WA Taxes, Hospitals &amp; 55+ Living
+                </p>
+              </Link>
+
               <Link
                 href="/articles/55-plus-single-level-new-construction-post-falls-idaho"
                 className="p-4 rounded-sm bg-[#FAF7F1] border border-[#C4842A]/60 hover:border-[#8B5416] transition-colors group"
@@ -429,7 +441,7 @@ export default function SeniorSingleLevelDirectoryPage() {
                   55+ vs. All-Ages
                 </p>
                 <p className="font-cormorant text-xl font-semibold text-[#1C1A17] group-hover:text-[#8B5416] mt-1 leading-snug">
-                  Trutina 55+ Plan-by-Plan Guide
+                  Trutina 55+ Floor Plans, Buy vs. Rent &amp; HOA Rules
                 </p>
               </Link>
 

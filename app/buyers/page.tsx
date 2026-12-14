@@ -189,6 +189,12 @@ export default function BuyersPage() {
                     <Link className="ed-link-underlined" href="/relocating-to-north-idaho">
                       Out-of-State Relocation Guide <span aria-hidden="true">→</span>
                     </Link>
+                    <Link
+                      className="ed-link-underlined"
+                      href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus"
+                    >
+                      Retiring &amp; 55+ SRES® Guide <span aria-hidden="true">→</span>
+                    </Link>
                     <a className="ed-link-underlined" href={PHONE_HREF}>
                       {PHONE_DISPLAY}
                     </a>
@@ -292,9 +298,18 @@ export default function BuyersPage() {
               Straightforward answers on representation, compensation, and how the North Idaho
               market really works.
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px 18px', alignItems: 'center' }}>
               <Link className="ed-btn-outline-pine" href="/articles">
                 Browse All Buyer Guides <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="ed-link-underlined" href="/55-plus-single-level-directory">
+                55+ &amp; Single-Level Directory <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                className="ed-link-underlined"
+                href="/articles/55-plus-single-level-new-construction-post-falls-idaho"
+              >
+                Trutina 55+ Guide <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

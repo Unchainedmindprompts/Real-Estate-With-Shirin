@@ -532,13 +532,30 @@ export default function RelocatingToNorthIdahoPage() {
                 I hold the SRES&reg; (Seniors Real Estate Specialist) designation because real estate after 55 is genuinely different. The financial instruments are different, the timeline pressures are different, and the community considerations matter in ways they simply don&rsquo;t for a 35-year-old first-time buyer.
               </p>
               <p className="mb-6">
-                Greenstone recently opened Trutina at North Place &mdash; a 55+ community in Post Falls that&rsquo;s one of the more thoughtfully located senior developments I&rsquo;ve seen in North Idaho. Post Falls has the region&rsquo;s lowest average snowfall, a new hospital being built nearby, and freeway access. For buyers in that stage of life, it&rsquo;s worth a close look.
+                Greenstone recently opened{' '}
+                <Link href="/articles/55-plus-single-level-new-construction-post-falls-idaho" className={linkClass}>
+                  Trutina at North Place (55+) in Post Falls
+                </Link>{' '}
+                &mdash; alongside established North Idaho 55+ enclaves like Delcardo Village and Meadow Ranch in Coeur d&rsquo;Alene, The Village at Syringa Gardens in Post Falls, and Golden Spike Estates in Rathdrum. Post Falls has the region&rsquo;s lowest valley snowfall (~40 inches), physician-owned Northwest Specialty Hospital right in town, and fast flat I-90 freeway access.
               </p>
               <p className="mb-10">
-                What homes cost in Post Falls, where Trutina sits:{' '}
-                <a href="/articles/how-much-do-homes-cost-post-falls-idaho" className={linkClass}>How Much Do Homes Cost in Post Falls?</a>{' '}
-                What the SRES&reg; designation actually means and why it matters:{' '}
-                <a href="/about" className={linkClass}>About Shirin Abplanalp</a>.
+                Start with my flagship{' '}
+                <Link href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus" className={linkClass}>
+                  Retiring to North Idaho SRES&reg; Guide (2026&ndash;2027 Taxes, Healthcare, Winter Snow &amp; 55+ Communities)
+                </Link>
+                , filter all 12 audited communities in my{' '}
+                <Link href="/55-plus-single-level-directory" className={linkClass}>
+                  North Idaho Verified 55+, Zero-Step &amp; Single-Level Directory
+                </Link>
+                , check{' '}
+                <Link href="/articles/how-much-do-homes-cost-post-falls-idaho" className={linkClass}>
+                  How Much Do Homes Cost in Post Falls?
+                </Link>
+                , or read what the SRES&reg; designation means on{' '}
+                <Link href="/about" className={linkClass}>
+                  About Shirin Abplanalp
+                </Link>
+                .
               </p>
 
               {/* ==================== H2 5: WEATHER ==================== */}

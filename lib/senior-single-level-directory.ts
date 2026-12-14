@@ -113,13 +113,13 @@ export const SENIOR_FILTER_OPTIONS: readonly {
 }[] = [
   {
     key: 'all',
-    label: 'All 8 Verified Options',
-    sub: '$375.6K to $756.5K',
+    label: 'All 12 Verified Options',
+    sub: '55+ Enclaves to RV Ranchers',
   },
   {
     key: 'age-55-hoa',
-    label: 'Age-Qualified 55+ Resort',
-    sub: 'HOPA 55+ & Future Lodge',
+    label: 'Age-Qualified 55+ Communities',
+    sub: 'Trutina, CdA & Established 55+',
   },
   {
     key: 'zero-step-low-maint',
@@ -515,6 +515,174 @@ export const SENIOR_VERIFIED_ENTRIES: readonly SeniorDirectoryEntry[] = [
     secondaryGuideHref: '/areas/hayden-idaho',
     secondaryGuideLabel: 'Hayden Area & Video Hub',
   },
+  {
+    id: 'delcardo-village-55-plus-cda',
+    folio: '09',
+    title: 'Delcardo Village (55+) · Coeur d’Alene',
+    subtitle: 'Gated Age-Qualified 55+ Slab-on-Grade Single-Level Twin Homes in Northwest Coeur d’Alene',
+    city: "Coeur d'Alene",
+    placeKey: 'coeurDalene',
+    corridorAnchor: 'Northwest Coeur d’Alene · Near Atlas Rd & Prairie Ave Corridor',
+    postalCode: '83815',
+    builderOrStatus: 'Gated 55+ Active-Adult Community · Individually Owned Lots',
+    priceLabel: 'Mid-$500Ks – $600Ks+',
+    priceSub: '~1,500 – 1,880 sq ft · 2–3 bd / 2 ba',
+    verificationStamp: 'SRES® Verified: Dec 2026',
+    ageRuleStat: { value: '55+ Gated', sub: 'HOPA age-55+ qualified' },
+    entryStepStat: { value: 'Slab-on-Grade', sub: 'No crawlspace stair runs' },
+    hoaSnowLawnStat: { value: 'HOA Grounds', sub: 'Exterior/yard care + garden' },
+    medicalGarageStat: { value: '2-Car + ~8m', sub: 'Fast run to Kootenai Health' },
+    filters: ['age-55-hoa', 'zero-step-low-maint'],
+    sresBadges: [
+      { status: 'pass', label: '✓ Gated Coeur d’Alene 55+ enclave w/ slab-on-grade single-level twin homes' },
+      { status: 'pass', label: '✓ Individually owned fee-simple lots + HOA landscaping, walking paths & community garden' },
+      { status: 'info', label: '• Attached shared party wall & insulated 2-car garages (no oversized RV bays)' },
+    ],
+    oneLineTakeaway:
+      'For buyers who want a modern, gated 55+ lock-and-leave home inside Coeur d’Alene city limits: slab-on-grade single-level twin homes (~1,500–1,880 sq ft) eliminate crawlspace stairs while keeping Kootenai Health, Riverstone, and Prairie shopping under 10 minutes away.',
+    expandedDetails: [
+      {
+        label: 'Slab-on-Grade Single-Level Architecture',
+        text: 'Built on slab-on-grade foundations rather than raised crawlspaces, Delcardo Village’s single-level attached twin homes/duplexes (~1,500–1,880 sq ft, 2–3 bedrooms, 2 baths, insulated 2-car garages) sit on individually owned lots with Hardie siding, quartz kitchens, and private vinyl-fenced back patios.',
+      },
+      {
+        label: 'HOA Scope & SRES® Due Diligence',
+        text: 'Designed for lock-and-leave travel with gated entry, walking paths, a community garden, and HOA landscaping care. Before closing, I review the recorded party-wall maintenance covenant, exact HOA snow-clearing boundaries, and garage-to-interior threshold height on your specific unit.',
+      },
+    ],
+    idxHref: IDX_SEARCH_BY_AREA['coeur-dalene-idaho'],
+    idxLabel: 'Search Active Coeur d’Alene MLS Homes',
+    guideHref: '/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus',
+    guideLabel: 'Retiring to North Idaho SRES® Guide',
+    secondaryGuideHref: '/areas/coeur-dalene-idaho',
+    secondaryGuideLabel: 'Coeur d’Alene Area Hub',
+  },
+  {
+    id: 'meadow-ranch-55-plus-cda',
+    folio: '10',
+    title: 'Meadow Ranch (55+) · Coeur d’Alene',
+    subtitle: 'Established Gated 55+ Active-Adult Pocket Near Kootenai Health, Costco & Ironwood Medical',
+    city: "Coeur d'Alene",
+    placeKey: 'coeurDalene',
+    corridorAnchor: 'Central-North Coeur d’Alene · Meadow Ranch Ave (Near Howard St & Bosanko Ave)',
+    postalCode: '83815',
+    builderOrStatus: 'Established ~80-Home 55+ Community · Resale Market',
+    priceLabel: 'High-$400Ks – $650K+',
+    priceSub: 'Detached Cottages & Patio Homes',
+    verificationStamp: 'SRES® Verified: Dec 2026',
+    ageRuleStat: { value: '55+ Active', sub: 'Quiet established 55+ streets' },
+    entryStepStat: { value: '1-Story Plans', sub: 'Detached & attached patio' },
+    hoaSnowLawnStat: { value: 'HOA Lawn/Snow', sub: 'Front yard & common snow' },
+    medicalGarageStat: { value: '~5–7 Min Med', sub: 'Kootenai Health & Ironwood' },
+    filters: ['age-55-hoa', 'zero-step-low-maint'],
+    sresBadges: [
+      { status: 'pass', label: '✓ Established in-town CdA 55+ neighborhood w/ mature trees & preserved 1940s barn greenbelt' },
+      { status: 'pass', label: '✓ Minutes to Kootenai Health Level II Trauma, Ironwood clinics, Costco & Kroc Center' },
+      { status: 'info', label: '• Tight resale turnover (~80 homes built primarily 2010s) — watch active & coming-soon MLS' },
+    ],
+    oneLineTakeaway:
+      'Coeur d’Alene’s best-known established 55+ neighborhood: roughly 80 energy-efficient single-level detached cottages and patio homes surrounded by mature landscaping and neighbor-run social gatherings minutes from Kootenai Health.',
+    expandedDetails: [
+      {
+        label: 'Why Retirees Ask for Meadow Ranch by Name',
+        text: 'Developed primarily in the 2010s around a preserved historic dairy barn and vintage windmill greenbelt, Meadow Ranch pairs green-built single-level detached cottages and attached patio homes with quiet age-peer streets and effortless proximity to central Coeur d’Alene doctors, Riverstone dining, and the Kroc Community Center.',
+      },
+      {
+        label: 'Resale Scarcity & SRES® Inspection Focus',
+        text: 'Because Meadow Ranch is fully built out at roughly 80 homes, listings appear sporadically on the Coeur d’Alene MLS. When a resale opens, we verify current HOA front-lawn and snow-clearing rules, HOA reserve health, mechanical/radiant-heat service records, and step-free porch/garage thresholds.',
+      },
+    ],
+    idxHref: IDX_SEARCH_BY_AREA['coeur-dalene-idaho'],
+    idxLabel: 'Browse Coeur d’Alene Single-Level Resales',
+    guideHref: '/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus',
+    guideLabel: 'Retiring to North Idaho SRES® Guide',
+    secondaryGuideHref: '/articles/north-idaho-healthcare-kootenai-spokane',
+    secondaryGuideLabel: 'Kootenai Health & Medical Guide',
+  },
+  {
+    id: 'syringa-gardens-55-plus-post-falls',
+    folio: '11',
+    title: 'The Village at Syringa Gardens (55+) · Post Falls',
+    subtitle: 'Established Gated Post Falls 55+ Single-Level Pocket — Primary Resale Alternative to Brand-New Trutina',
+    city: 'Post Falls',
+    placeKey: 'postFalls',
+    corridorAnchor: 'Central Post Falls · N Syringa St & Poleline Ave Corridor',
+    postalCode: '83854',
+    builderOrStatus: 'Established Gated 55+ Section · Single-Family Resales',
+    priceLabel: 'Low-$400Ks – Mid-$500Ks',
+    priceSub: '~1,000 – 1,514+ sq ft · 1–3 bd',
+    verificationStamp: 'SRES® Verified: Dec 2026',
+    ageRuleStat: { value: '55+ Section', sub: 'Dedicated 55+ gated village' },
+    entryStepStat: { value: '1-Story Homes', sub: 'Verify porch/garage step count' },
+    hoaSnowLawnStat: { value: 'HOA Yard/Snow', sub: 'Low-upkeep gated grounds' },
+    medicalGarageStat: { value: '2-Car + ~5m', sub: 'Minutes to NW Specialty Hosp.' },
+    filters: ['age-55-hoa', 'zero-step-low-maint'],
+    sresBadges: [
+      { status: 'pass', label: '✓ Mature trees, finished yards/blinds & walking paths (zero active construction dust)' },
+      { status: 'pass', label: '✓ Post Falls’ top resale 55+ comparison when weighing brand-new Trutina cottages' },
+      { status: 'warn', label: '⚠ Verify exact parcel sits inside the age-55+ section vs. adjacent all-ages phase' },
+    ],
+    oneLineTakeaway:
+      'When Post Falls 55+ buyers want mature trees, already-installed window coverings and fencing, and a quiet gated setting without waiting on new-build phases, The Village at Syringa Gardens off Syringa & Poleline is the first resale pocket I compare against Trutina at North Place.',
+    expandedDetails: [
+      {
+        label: 'Syringa Gardens Resale vs. Brand-New Trutina 55+',
+        text: 'Originally built out around the 2010s with single-level detached homes (~1,000–1,514+ sq ft, attached 2-car garages, covered porches, and low-maintenance yards), Syringa Gardens trades brand-new builder warranties and Trutina’s planned Future Lodge for established shade trees and central Poleline/Centennial Trail proximity.',
+      },
+      {
+        label: 'Gate & Section Boundary Check',
+        text: 'The broader gated development pairs a dedicated 55+ active-adult village alongside a separate all-ages residential section. I verify the parcel’s recorded CC&R phase, HOPA 55+ occupancy status, roof/HVAC age, and current HOA yard and snow-removal scope before you offer.',
+      },
+    ],
+    idxHref: IDX_SEARCH_BY_AREA['post-falls-idaho'],
+    idxLabel: 'Search Post Falls Single-Level Homes',
+    guideHref: '/articles/55-plus-single-level-new-construction-post-falls-idaho',
+    guideLabel: 'Trutina vs. Established 55+ Guide',
+    secondaryGuideHref: '/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus',
+    secondaryGuideLabel: 'Retiring to North Idaho Guide',
+  },
+  {
+    id: 'golden-spike-estates-55-plus-rathdrum',
+    folio: '12',
+    title: 'Golden Spike Estates (55+) · Rathdrum',
+    subtitle: 'Active-Adult 55+ Clubhouse, Indoor Pool & Pickleball Community on the Flat Rathdrum Prairie',
+    city: 'Rathdrum',
+    placeKey: 'rathdrum',
+    corridorAnchor: 'South Rathdrum Prairie · Hwy 53 & Meyer Rd Corridor (Between Rathdrum & Post Falls)',
+    postalCode: '83858',
+    builderOrStatus: 'Active-Adult 55+ Clubhouse Community · Manufactured, Modular & Ranch Phases',
+    priceLabel: 'High-$100Ks – Low-$400Ks',
+    priceSub: 'Verify Leased-Lot vs. Deeded Terms',
+    verificationStamp: 'SRES® Verified: Dec 2026',
+    ageRuleStat: { value: '55+ Resort', sub: '12,000+ sq ft clubhouse' },
+    entryStepStat: { value: '1-Story Ranch', sub: 'Check entry ramp/step height' },
+    hoaSnowLawnStat: { value: 'Club + Grounds', sub: 'Indoor pool, gym & pickleball' },
+    medicalGarageStat: { value: '~10–12 Min', sub: 'NW Specialty & Post Falls retail' },
+    filters: ['age-55-hoa', 'zero-step-low-maint'],
+    sresBadges: [
+      { status: 'pass', label: '✓ Largest built-out 55+ social clubhouse in Kootenai County (indoor pool, gym & pickleball)' },
+      { status: 'pass', label: '✓ Accessible price points on flat prairie roads 10 minutes north of Post Falls' },
+      { status: 'warn', label: '⚠ SRES® Structure Check: Manufactured/leased-lot rules & loans differ from deeded subdivisions!' },
+    ],
+    oneLineTakeaway:
+      'Delivers North Idaho’s fullest built-out 55+ clubhouse, indoor warm-water pool, and pickleball social calendar at accessible price points — provided you compare leased-lot monthly fees and lending rules against fee-simple deeded subdivisions upfront.',
+    expandedDetails: [
+      {
+        label: 'SRES® Construction, Lot-Lease & Lending Note',
+        text: 'Unlike fee-simple stick-built subdivisions such as Trutina or Delcardo Village, Golden Spike Estates includes manufactured/modular sections and phases with monthly land-lease/community fees rather than individually deeded land. Financing (cash or chattel vs. conventional mortgage), resale appreciation, and park approval rules work differently — I walk through the exact lot structure and monthly carrying cost before you tour.',
+      },
+      {
+        label: 'Built-Out Clubhouse & Social Amenities',
+        text: 'Features an approximately 12,000 sq ft clubhouse with an indoor warm-water aerobics pool, spa/sauna, fitness center, craft and billiards rooms, pickleball courts, dog park, and active resident social clubs on the flat Rathdrum Prairie.',
+      },
+    ],
+    idxHref: IDX_SEARCH_BY_AREA['rathdrum-idaho'],
+    idxLabel: 'Search Rathdrum 55+ & Single-Level MLS',
+    guideHref: '/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus',
+    guideLabel: 'Retiring to North Idaho SRES® Guide',
+    secondaryGuideHref: '/articles/buying-manufactured-home-on-land-north-idaho',
+    secondaryGuideLabel: 'Manufactured Homes & Land Rules',
+  },
 ]
 
 export const SENIOR_TOWN_CHEAT_SHEETS: readonly SeniorTownCheatSheet[] = [
@@ -527,7 +695,7 @@ export const SENIOR_TOWN_CHEAT_SHEETS: readonly SeniorTownCheatSheet[] = [
     hospitalAccess:
       'In-town Northwest Specialty Hospital (Polston Ave · orthopedics, spine, open MRI) + ~15 min to Kootenai Health Level II Trauma (CdA) + ~25–30 min to Spokane tertiary centers & GEG.',
     singleLevelWhereToLook:
-      'Trutina at North Place (55+, $415K–$527K), North Place all-ages ($404K–$517K), Montrose ($450.6K–$558K), Wildflower Meadows twins ($375.6K), Crown Reserve Monogram/Hayden, Foxtail & The Parkllyn.',
+      'Trutina at North Place (55+, $415K–$527K), The Village at Syringa Gardens (55+ gated resales), North Place all-ages ($404K–$517K), Montrose ($450.6K–$558K), Wildflower Meadows twins ($375.6K), Crown Reserve Monogram/Hayden, Foxtail & The Parkllyn.',
     sresWatchOut:
       'Confirm zero-step garage threshold per lot, read Cottage HOA snow-depth triggers in writing, and file your $125,000 Idaho Homeowner’s Exemption after closing.',
     idxHref: IDX_NEW_CONSTRUCTION_POST_FALLS,
@@ -544,7 +712,7 @@ export const SENIOR_TOWN_CHEAT_SHEETS: readonly SeniorTownCheatSheet[] = [
     hospitalAccess:
       'Home campus of Kootenai Health (ACS-verified Level II Trauma Center, heart center & specialist clinics) right off Ironwood / US-95.',
     singleLevelWhereToLook:
-      'Coeur d’Alene Place (Greenstone cottages & ranchers), Sunshine Meadows, Midtown/Garden District single-level resales, and Riverstone elevator-served lock-and-leave condos.',
+      'Delcardo Village (55+ gated slab-on-grade twins), Meadow Ranch (55+ active-adult cottages & patio homes), Coeur d’Alene Place (Greenstone cottages & ranchers), Sunshine Meadows, Midtown/Garden District single-level resales, and Riverstone elevator-served lock-and-leave condos.',
     sresWatchOut:
       'Same Greenstone 1,586 sq ft Springfield Rancher priced ~$20K–$40K higher in CdA Place (~$537K checked Aug 2026) than Post Falls; check crawlspace steps on pre-1990 Midtown resales.',
     idxHref: IDX_SEARCH_BY_AREA['coeur-dalene-idaho'],
@@ -578,7 +746,7 @@ export const SENIOR_TOWN_CHEAT_SHEETS: readonly SeniorTownCheatSheet[] = [
     hospitalAccess:
       '~15–18 min south via Hwy 41 or US-95 to Northwest Specialty Hospital (Post Falls) and Kootenai Health (CdA).',
     singleLevelWhereToLook:
-      'Atlas @ Trossicks (on-site measured 2,100 sq ft single-level + 44’2" RV Super-Bay at $756,500), Thayer Farms North ($539,999+ shop lots), Radiant Lake, and Golden Spike single-level ranchers.',
+      'Atlas @ Trossicks (on-site measured 2,100 sq ft single-level + 44’2" RV Super-Bay at $756,500), Golden Spike Estates (55+ clubhouse community), Thayer Farms North ($539,999+ shop lots), and Radiant Lake single-level ranchers.',
     sresWatchOut:
       'On 1–5 acre unincorporated prairie parcels outside city sewer, verify shared well agreements, septic drainfield records, and private road snow-plow associations.',
     idxHref: IDX_SEARCH_BY_AREA['rathdrum-idaho'],

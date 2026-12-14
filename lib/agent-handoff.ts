@@ -35,11 +35,13 @@ export function searchVerifiedNorthIdahoDirectories(
   origin: string = BASE_URL,
 ) {
   const cleanOrigin = origin.replace(/\/+$/, '')
-  const cityQuery = (input.city ?? 'all').trim().toLowerCase()
+  const normCity = (v: string) => v.trim().toLowerCase().replace(/[\u2018\u2019]/g, "'")
+  const cityQuery = normCity(input.city ?? 'all')
   const matchesCity = (entryCity: string) => {
     if (!cityQuery || cityQuery === 'all') return true
-    if (cityQuery === 'cda') return entryCity.toLowerCase().includes('coeur')
-    return entryCity.toLowerCase().includes(cityQuery)
+    const normalizedEntry = normCity(entryCity)
+    if (cityQuery === 'cda') return normalizedEntry.includes('coeur')
+    return normalizedEntry.includes(cityQuery)
   }
 
   const focus: DirectoryFocus = input.focus ?? 'all'

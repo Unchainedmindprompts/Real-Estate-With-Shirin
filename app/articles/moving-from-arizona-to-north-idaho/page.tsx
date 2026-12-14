@@ -8,7 +8,7 @@ const guide = {
   title: 'Moving from Arizona to North Idaho: What to Check Before You Buy',
   description: 'A practical guide for Arizona buyers comparing North Idaho homes: winter access, heating and cooling, insurance, ownership costs, and a scouting trip that goes beyond the view.',
   datePublished: '2026-10-01T00:00:00-07:00',
-  dateModified: '2026-10-01T00:00:00-07:00',
+  dateModified: '2026-12-14T10:30:00-08:00',
   image: '/images/north-idaho-winter-homes.webp',
   imageAlt: 'Illustration comparing an in-town winter streetscape with a snow-covered wooded home',
 }
@@ -58,7 +58,7 @@ export default function ArizonaRelocationPage() {
       </div>
       <h2>Start with the amount of upkeep you want</h2>
       <p>A wooded lot, extra garage, or long driveway can be appealing on a viewing trip. Before making it a requirement, decide who will maintain it, what equipment or services you will need, and what that will cost. Compare an in-town home with a more rural property if you are unsure. The difference in day-to-day work may be more important than an extra room.</p>
-      <p>Use <Link href="/areas/post-falls-idaho">Post Falls</Link> and <Link href="/areas/coeur-dalene-idaho">Coeur d&apos;Alene</Link> as starting points if those locations fit your regular destinations. Include <Link href="/areas/hayden-idaho">Hayden</Link>, <Link href="/areas/rathdrum-idaho">Rathdrum</Link>, or <Link href="/areas/sandpoint-idaho">Sandpoint</Link> when their setting and actual routes suit your plans. Each home needs its own access, service, and maintenance check.</p>
+      <p>Use <Link href="/areas/post-falls-idaho">Post Falls</Link> and <Link href="/areas/coeur-dalene-idaho">Coeur d&apos;Alene</Link> as starting points if those locations fit your regular destinations. Include <Link href="/areas/hayden-idaho">Hayden</Link>, <Link href="/areas/rathdrum-idaho">Rathdrum</Link>, or <Link href="/areas/sandpoint-idaho">Sandpoint</Link> when their setting and actual routes suit your plans. If you are downsizing from an Arizona 55+ active-adult community and want HOA lawn/snow care or step-free living, compare all 12 audited neighborhoods in my <Link href="/55-plus-single-level-directory">North Idaho Verified 55+, Zero-Step &amp; Single-Level Directory</Link> — including <Link href="/articles/55-plus-single-level-new-construction-post-falls-idaho">Trutina at North Place (55+) in Post Falls</Link> alongside Coeur d&apos;Alene&apos;s Delcardo Village and Meadow Ranch.</p>
 
       <h2>Walk the property with winter questions in hand</h2>
       <ul>
@@ -85,7 +85,7 @@ export default function ArizonaRelocationPage() {
         <li><strong>Check the season you did not see.</strong> If you visit in summer, ask about winter access and costs. If you visit in winter, ask what the weather prevents you from inspecting and plan the appropriate follow-up.</li>
       </ol>
       <p>Renting first can be worth evaluating when you are still uncertain about the setting or daily routine. If you are ready to purchase, agree on financing, the sale of your Arizona home if needed, inspections, and remote-closing logistics before planning a moving truck. The <Link href="/articles/buying-north-idaho-home-from-out-of-state">out-of-state purchase guide</Link> covers those steps without assuming the two closing dates will line up.</p>
-      <p>For the broader overview of towns and the buying process, return to <Link href="/relocating-to-north-idaho">relocating to North Idaho</Link>. Bring Shirin the questions your scouting trip leaves unresolved, along with the property features you now know matter most.</p>
+      <p>For the broader overview of towns and the buying process, return to <Link href="/relocating-to-north-idaho">relocating to North Idaho</Link> — and if you are retiring here, read my flagship <Link href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus">Retiring to North Idaho SRES® Guide (2026–2027 Taxes, Healthcare, Winter Snow &amp; 55+ Communities)</Link>. Bring me the questions your scouting trip leaves unresolved, along with the property features you now know matter most.</p>
     </RelocationGuide>
   )
 }

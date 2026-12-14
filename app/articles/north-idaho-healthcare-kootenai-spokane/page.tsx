@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     url: 'https://www.realestatewithshirin.com/articles/north-idaho-healthcare-kootenai-spokane',
     type: 'article',
     publishedTime: '2026-05-23T00:00:00-07:00',
+    modifiedTime: '2026-12-14T10:30:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: ['https://www.realestatewithshirin.com/images/north-idaho-kootenai-health-helicopter.webp'],
   },
@@ -41,7 +42,7 @@ const articleSchema = {
   publisher: BRAND_PUBLISHER_STUB,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   datePublished: '2026-05-23T00:00:00-07:00',
-  dateModified: '2026-07-07T00:00:00-07:00',
+  dateModified: '2026-12-14T10:30:00-08:00',
   mainEntityOfPage: 'https://www.realestatewithshirin.com/articles/north-idaho-healthcare-kootenai-spokane',
   url: 'https://www.realestatewithshirin.com/articles/north-idaho-healthcare-kootenai-spokane',
   keywords: [
@@ -556,7 +557,28 @@ export default function NorthIdahoHealthcarePage() {
                 There are plenty of Realtors who&apos;ll show you homes without ever asking whether your health needs would be better served by being 15 minutes from Kootenai Health versus 45 minutes. For retirees and anyone with ongoing health conditions, that question should be near the top of the home search conversation — not an afterthought.
               </p>
               <p className="mb-10">
-                When I work with relocating retirees, the healthcare conversation happens early. I ask about current specialists, ongoing treatments, mobility considerations, and whether you anticipate needing a continuum of care. Then we look at homes through that lens. A beautiful 5-acre property 40 minutes from the nearest hospital is the right home for some clients and the wrong home for others — and that conversation needs to happen before the offer, not after.
+                When I work with relocating retirees, the healthcare conversation happens early. I ask about current specialists, ongoing treatments, mobility considerations, and whether you anticipate needing a continuum of care — then we pair that medical map with my{' '}
+                <Link
+                  href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Retiring to North Idaho SRES® Guide (Taxes, Snow &amp; 55+ Communities)
+                </Link>
+                , my{' '}
+                <Link
+                  href="/55-plus-single-level-directory"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Verified 55+, Zero-Step &amp; Single-Level Directory (12 Options)
+                </Link>
+                , and my plan-by-plan breakdown of{' '}
+                <Link
+                  href="/articles/55-plus-single-level-new-construction-post-falls-idaho"
+                  className="text-[#8B5416] hover:underline font-medium"
+                >
+                  Trutina at North Place (55+) &amp; Post Falls Single-Level Homes
+                </Link>
+                . A beautiful 5-acre property 40 minutes from the nearest hospital is the right home for some clients and the wrong home for others — and that conversation needs to happen before the offer, not after.
               </p>
 
               {/* FAQ */}
@@ -657,10 +679,40 @@ export default function NorthIdahoHealthcarePage() {
                 <div className="bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm p-6">
                   <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-4">Related Articles</p>
                   <div className="space-y-4">
-                    <a href="/articles/55-plus-single-level-new-construction-post-falls-idaho" className="block group">
-                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">55+ &amp; Single-Level New Construction in Post Falls</p>
-                      <p className="font-dm-sans text-xs text-[#66605A] mt-1">Trutina 55+ ($415K–$527K) vs. all-ages ranchers near NW Specialty</p>
-                    </a>
+                    <Link
+                      href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus"
+                      className="block group"
+                    >
+                      <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                        Retiring to North Idaho (2026–2027 SRES® Pillar Guide)
+                      </p>
+                      <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                        ID vs. WA retirement taxes, winter snow by town &amp; 55+ communities
+                      </p>
+                    </Link>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/55-plus-single-level-directory" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Verified 55+, Zero-Step &amp; Single-Level Directory
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          Compare all 12 audited 55+ enclaves &amp; single-level pockets near hospitals
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link
+                        href="/articles/55-plus-single-level-new-construction-post-falls-idaho"
+                        className="block group"
+                      >
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Trutina at North Place (55+) &amp; Post Falls Single-Level Homes
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          Trutina 55+ ($415K–$527K), buy vs. rent, HOA snow &amp; all-ages ranchers
+                        </p>
+                      </Link>
+                    </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/areas/post-falls-idaho/new-construction" className="block group">
                         <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">New Construction Homes for Sale in Post Falls</p>

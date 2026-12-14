@@ -420,9 +420,11 @@ function renderSeniorDirectoryMarkdown(): string {
     '',
     `Curated by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & ${AGENT_DESIGNATION_FULL} (${LICENSE_LABEL}) with ${BROKERAGE_NAME} (${BROKERAGE_ADDRESS_LINE} · Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}).`,
     '',
-    'Compare verified North Idaho age-qualified 55+ communities, zero-step cottages, HOA snow/lawn maintenance rules, and all-ages single-level ranchers ($375,556 to $756,500 RV Super-Bay) across Post Falls, Coeur d’Alene, Hayden, Rathdrum, and Sandpoint.',
+    'Compare 12 verified North Idaho age-qualified 55+ communities (Trutina at North Place, Delcardo Village, Meadow Ranch, The Village at Syringa Gardens, and Golden Spike Estates), zero-step cottages, HOA snow/lawn maintenance rules, and all-ages single-level ranchers ($375,556 twin homes to $756,500 44-ft RV Super-Bay ranchers) across Post Falls, Coeur d’Alene, Hayden, Rathdrum, and Sandpoint.',
     '',
-    '## Verified 55+, Zero-Step & Single-Level Communities and Measured Homes',
+    `- **Flagship SRES® Retirement Guide:** [Retiring to North Idaho (2026–2027): Idaho vs. Washington Taxes, Healthcare, Snow & 55+ Communities](${BASE_URL}/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus)`,
+    '',
+    '## Verified 55+, Zero-Step & Single-Level Communities and Measured Homes (12 Options)',
     '',
     '| Folio & Option | City | Price Band | Age Rule | Entry & Layout | HOA Snow / Lawn | Medical & Garage |',
     '| --- | --- | --- | --- | --- | --- | --- |',
@@ -494,7 +496,7 @@ function renderSeniorDirectoryMarkdown(): string {
       title:
         'North Idaho 55+, Zero-Step & Single-Level Homes Directory (2026 Trutina, HOA Snow & Rancher Specs) | Shirin Abplanalp',
       description:
-        'Compare verified North Idaho 55+ communities, zero-step cottages, HOA snow-removal rules, and all-ages single-level ranchers ($375,556 to $756,500 RV Super-Bay) across Post Falls, Coeur d’Alene, Hayden, Rathdrum, and Sandpoint.',
+        'Compare 12 verified North Idaho 55+ communities (Trutina 55+, Delcardo Village, Meadow Ranch, Syringa Gardens & Golden Spike), zero-step cottages, HOA snow-removal rules, and all-ages single-level ranchers across Post Falls, Coeur d’Alene, Hayden, Rathdrum, and Sandpoint.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },

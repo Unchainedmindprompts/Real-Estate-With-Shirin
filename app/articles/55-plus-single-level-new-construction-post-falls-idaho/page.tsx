@@ -50,23 +50,28 @@ const sources = [
       'Idaho State Tax Commission, Property Tax Reduction (Circuit Breaker) & Homeowner’s Exemption under Idaho Code § 63-602G (checked November 2026): Homeowner’s Exemption exempts 50% of assessed improvement + land value up to $125,000 on a primary residence; 2027 Circuit Breaker provides $250 to $1,500 on 2026 income of $40,030 or less for qualifying seniors 65+, widows/widowers, and disabled homeowners',
     url: 'https://tax.idaho.gov/taxes/property/homeowners/property-tax-reduction/',
   },
+  {
+    label:
+      'Trutina Active Adult Living (Greenstone), Trutina at North Place Post Falls apartment/rental & active-adult lifestyle portal (checked December 2026): distinguishes 55+ elevator-served rental apartment living from Greenstone Homes’ fee-simple single-level cottage and rancher ownership lots inside Trutina at North Place',
+    url: 'https://www.trutinalife.com/',
+  },
 ]
 
 export const metadata: Metadata = {
-  title: 'Trutina Post Falls & 55+ Single-Level New Homes ($415K–$527K vs. All-Ages Ranchers)',
+  title: 'Trutina at North Place (55+) & Post Falls Single-Level Homes: Floor Plans, Buy vs. Rent & HOA Rules',
   description:
-    'Every published Trutina at North Place 55+ floor plan in Post Falls ($415,000–$527,000) compared against 6 all-ages single-level rancher neighborhoods ($375,556+), zero-step entry fine print, and HOA snow removal.',
+    'Inside Trutina at North Place (55+) in Post Falls ($415,000–$527,000): every published floor plan, buying vs. renting at Trutina, Future Lodge & HOA snow rules, established 55+ resales (Syringa Gardens, Delcardo Village, Meadow Ranch), and 6 all-ages rancher alternatives.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
-    title: 'Trutina Post Falls & 55+ Single-Level New Construction ($415K–$527K vs. All-Ages Ranchers)',
+    title: 'Trutina at North Place (55+) & Post Falls Single-Level Homes: Floor Plans, HOA Rules & All-Ages Alternatives',
     description:
-      'Every published Trutina 55+ at North Place floor plan ($415K–$527K), how all-ages single-level ranchers next door compare by $10K–$11K per plan, zero-step and snow-removal fine print, and Post Falls medical access.',
+      'Compare Greenstone’s 8 Trutina 55+ ownership plans ($415K–$527K) vs. Trutina rental apartments, established North Idaho 55+ neighborhoods, and 6 all-ages single-level rancher pockets.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-23T00:00:00-08:00',
-    modifiedTime: '2026-12-08T12:00:00-08:00',
+    modifiedTime: '2026-12-14T10:30:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [ogImageUrl],
   },
@@ -143,13 +148,52 @@ const allAgesSingleLevelRows = [
   },
 ]
 
+const established55ComparisonRows = [
+  {
+    community: 'Trutina at North Place (55+)',
+    town: 'Post Falls',
+    priceBand: '$415,000 – $527,000 (buy) + separate rentals',
+    structure: 'Brand-new fee-simple single-level cottages & Springfield rancher (plus separate 55+ rental apartments)',
+    standout: 'Planned Future Lodge social hub, North Place parks/trails, Cottage HOA lawn & partial snow care, full builder warranty.',
+  },
+  {
+    community: 'The Village at Syringa Gardens (55+)',
+    town: 'Post Falls',
+    priceBand: 'Low-$400Ks – Mid-$500Ks',
+    structure: 'Established gated 55+ single-family resales (~1,000–1,514+ sq ft, 2-car garages)',
+    standout: 'Post Falls’ primary resale alternative to Trutina: mature shade trees, finished blinds/fencing & HOA yard/snow care.',
+  },
+  {
+    community: 'Delcardo Village (55+)',
+    town: 'Coeur d’Alene',
+    priceBand: 'Mid-$500Ks – $600Ks+',
+    structure: 'Gated slab-on-grade single-level attached twin homes (~1,500–1,880 sq ft) on individually owned lots',
+    standout: 'Zero crawlspace stairs, private vinyl-fenced patios, community garden, HOA grounds care & ~8 min to Kootenai Health.',
+  },
+  {
+    community: 'Meadow Ranch (55+)',
+    town: 'Coeur d’Alene',
+    priceBand: 'High-$400Ks – $650K+',
+    structure: 'Established ~80-home gated 55+ resale pocket (detached cottages & patio homes)',
+    standout: 'Green-built homes around a historic 1940s barn greenbelt, ~5–7 min to Kootenai Health, Ironwood clinics & Costco.',
+  },
+  {
+    community: 'Golden Spike Estates (55+)',
+    town: 'Rathdrum',
+    priceBand: 'High-$100Ks – Low-$400Ks',
+    structure: 'Active-adult 55+ clubhouse community (manufactured/modular & leased-lot phases — verify deeded vs. leased terms)',
+    standout: 'Built-out 12,000+ sq ft clubhouse, indoor warm-water pool, fitness & pickleball; different lending rules than stick-built lots.',
+  },
+]
+
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   '@id': `${articleUrl}#article`,
-  headline: 'Trutina Post Falls & 55+ Single-Level New Construction ($415K–$527K vs. All-Ages Ranchers)',
+  headline:
+    'Trutina at North Place (55+) & Post Falls Single-Level Homes: Floor Plans, HOA Rules & All-Ages Alternatives',
   description:
-    'Every published Trutina at North Place 55+ floor plan in Post Falls ($415,000–$527,000) compared side by side with all-ages single-level new builds in North Place, Montrose, Crown Reserve, Foxtail, The Parkllyn, and Wildflower Meadows ($375,556+).',
+    'Every published Trutina at North Place 55+ floor plan in Post Falls ($415,000–$527,000), buying vs. renting inside Trutina, Future Lodge and HOA snow rules, established North Idaho 55+ communities, and 6 all-ages single-level new builds ($375,556+).',
   image: {
     '@type': 'ImageObject',
     url: ogImageUrl,
@@ -159,7 +203,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-11-23T00:00:00-08:00',
-  dateModified: '2026-12-08T12:00:00-08:00',
+  dateModified: '2026-12-14T10:30:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -287,13 +331,13 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
               55+ &amp; Downsizing · SRES® Guide
             </span>
             <span className="text-[#66605A] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#66605A] font-dm-sans">12 min read</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">14 min read</span>
             <span className="text-[#66605A] text-xs font-dm-sans">·</span>
-            <span className="text-xs text-[#66605A] font-dm-sans">Verified November 23, 2026</span>
+            <span className="text-xs text-[#66605A] font-dm-sans">Updated December 14, 2026</span>
           </div>
 
-          <h1 className="font-cormorant text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
-            55+ &amp; Single-Level New Construction in Post Falls, Idaho: Trutina vs. All-Ages Ranchers
+          <h1 className="font-cormorant text-4xl sm:text-5xl md:text-6xl text-[#1C1A17] leading-tight mb-6 font-semibold">
+            Trutina at North Place (55+) &amp; Post Falls Single-Level Homes: Floor Plans, HOA Rules &amp; All-Ages Alternatives
           </h1>
 
           <p className="font-dm-sans text-lg text-[#5C5650] max-w-3xl mb-8 leading-relaxed">
@@ -372,10 +416,17 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 </Link>
                 , our{' '}
                 <Link
+                  href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Retiring to North Idaho (2026–2027 Taxes, Healthcare &amp; 55+ Pillar Guide)
+                </Link>
+                , our{' '}
+                <Link
                   href="/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide"
                   className="text-[#8B5416] hover:underline font-medium"
                 >
-                  Greenstone Homes Post Falls (Montrose vs. North Place vs. Trutina) guide
+                  Greenstone Homes Post Falls builder pricing guide
                 </Link>
                 , and SRES® downsizing representation on our{' '}
                 <Link href="/post-falls-realtor" className="text-[#8B5416] hover:underline font-medium">
@@ -437,6 +488,89 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 <p className="font-dm-sans text-xs text-[#66605A] px-5 py-3.5 bg-[#F5EFE6] border-t border-[#E8DDD0]">
                   Source: Greenstone Homes official Trutina 55+, North Place, Montrose, and Cottage Collection pages, checked November 23, 2026. Published base prices exclude lot premiums and Design Studio selections. Greenstone’s Cottage Home Promo offers $5,000 on Pre-Sale or $10,000 on completed Quick Move-In Cottage Collection homes toward closing costs or rate buydown (confirm current eligibility in writing before signing).
                 </p>
+              </div>
+
+              <h3 className="font-cormorant text-2xl sm:text-3xl text-[#1C1A17] mt-10 mb-4 font-semibold">
+                Buying vs. Renting Inside Trutina at North Place (&amp; How the Lodge and HOA Work)
+              </h3>
+              <p className="mb-5">
+                If you search <em>“Trutina Post Falls”</em> from out of state, it is easy to get tripped up because the Trutina name covers <strong>two completely different housing paths inside the same 55+ enclave</strong>:
+              </p>
+              <ul className="list-disc pl-6 space-y-3 mb-6">
+                <li>
+                  <strong className="text-[#1C1A17]">Fee-Simple Single-Level Home Ownership ($415,000–$527,000):</strong> Built and sold by Greenstone Homes on individually deeded lots — the seven rear-alley Cottage Collection plans ($415,000 Hamilton to $470,000 Monterey) and the front-entry 1,586 sq ft Springfield Rancher ($527,000). You own the land and home outright, build equity, qualify for Idaho’s $125,000 Homeowner’s Property Tax Exemption, and can customize finishes on pre-sale lots.
+                </li>
+                <li>
+                  <strong className="text-[#1C1A17]">55+ Elevator-Served Apartment &amp; Rental Living:</strong> Marketed separately through Greenstone’s{' '}
+                  <a
+                    href="https://www.trutinalife.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8B5416] hover:underline font-medium"
+                  >
+                    Trutina Active Adult Living portal (trutinalife.com)
+                  </a>
+                  , offering leased elevator-served apartment residences for 55+ households who want to test a North Idaho winter or travel full-time without purchasing real estate. (Also note: Trutina is an independent 55+ active-adult community — not an assisted-living or memory-care facility.)
+                </li>
+              </ul>
+              <p className="mb-8">
+                Around both options sit Haystack Park, Penrose Park, flat paved North Place walking paths near Prairie Falls Golf Club, and Trutina’s planned <strong>Future Lodge</strong> social club (modeled around neighbor gatherings, fitness, and pickleball/outdoor court connection). Whenever I help a buyer evaluate a Trutina ownership lot, I pull the <strong>recorded Trutina HOA maintenance matrix</strong> early so you can see in plain black and white: (1) the exact snow-depth trigger in inches before plows roll, (2) how rear-alley garage aprons vs. front courtyard sidewalks are cleared, (3) lawn mowing and underground sprinkler winterization scope, and (4) the current Lodge amenity construction timeline and monthly HOA dues split.
+              </p>
+
+              <h3 className="font-cormorant text-2xl sm:text-3xl text-[#1C1A17] mt-10 mb-4 font-semibold">
+                How Trutina 55+ Compares to Established North Idaho 55+ Communities
+              </h3>
+              <p className="mb-5">
+                Trutina is Post Falls’ flagship <em>new-construction</em> 55+ community, while buyers open to resale homes or neighboring Coeur d’Alene and Rathdrum often ask me to compare Trutina side by side against North Idaho’s established 55+ enclaves. You can filter all 12 communities and single-level pockets interactively in my{' '}
+                <Link
+                  href="/55-plus-single-level-directory"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  North Idaho Verified 55+, Zero-Step &amp; Single-Level Directory
+                </Link>{' '}
+                and compare state taxes and hospital networks in my{' '}
+                <Link
+                  href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Retiring to North Idaho SRES® Pillar Guide
+                </Link>
+                :
+              </p>
+
+              <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
+                <div className="bg-[#1C1A17] px-5 py-4">
+                  <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">
+                    Trutina 55+ vs. Established North Idaho 55+ Communities (SRES® Comparison)
+                  </p>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse min-w-[680px]">
+                    <thead>
+                      <tr className="bg-[#EDE6DA] border-b border-[#E8DDD0] text-xs uppercase tracking-wider text-[#1C1A17]">
+                        <th className="py-3 px-4 font-semibold">55+ Community</th>
+                        <th className="py-3 px-4 font-semibold">Town</th>
+                        <th className="py-3 px-4 font-semibold">Typical Price Band</th>
+                        <th className="py-3 px-4 font-semibold">Home &amp; Lot Structure</th>
+                        <th className="py-3 px-4 font-semibold">Lifestyle &amp; SRES® Note</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {established55ComparisonRows.map((row) => (
+                        <tr
+                          key={row.community}
+                          className="border-b border-[#E8DDD0] last:border-0 bg-[#F5EFE6] text-sm"
+                        >
+                          <td className="py-3 px-4 font-semibold text-[#1C1A17]">{row.community}</td>
+                          <td className="py-3 px-4 text-[#5C5650]">{row.town}</td>
+                          <td className="py-3 px-4 font-semibold text-[#96601A]">{row.priceBand}</td>
+                          <td className="py-3 px-4 text-[#5C5650]">{row.structure}</td>
+                          <td className="py-3 px-4 text-[#5C5650]">{row.standout}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
               <HandPickedListCard
@@ -697,12 +831,25 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                   <div className="space-y-4">
                     <Link href="/55-plus-single-level-directory" className="block group">
                       <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
-                        Verified 55+, Zero-Step &amp; Single-Level Directory
+                        Verified 55+, Zero-Step &amp; Single-Level Directory (12 Options)
                       </p>
                       <p className="font-dm-sans text-xs text-[#66605A] mt-1">
-                        Interactive filter for HOPA 55+, HOA snow care, ranchers &amp; RV Super-Bays
+                        Compare Trutina, Delcardo Village, Meadow Ranch, Syringa Gardens &amp; RV ranchers
                       </p>
                     </Link>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link
+                        href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus"
+                        className="block group"
+                      >
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Retiring to North Idaho: Taxes, Healthcare &amp; 55+ Pillar Guide
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          2026–2027 ID vs. WA retirement tax math, hospitals &amp; winter snow by town
+                        </p>
+                      </Link>
+                    </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link
                         href="/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide"

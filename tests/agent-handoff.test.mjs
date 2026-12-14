@@ -205,6 +205,15 @@ test('searchVerifiedNorthIdahoDirectories and compareNorthIdahoCities return det
     cdaEntryAlias.verifiedNewConstruction.some((e) => e.id === 'dr-horton-pinewood-opal-plan-cda'),
   )
 
+  const cda55Search = searchVerifiedNorthIdahoDirectories({
+    city: 'Coeur d’Alene',
+    focus: '55-plus-single-level',
+  })
+  assert.deepEqual(
+    cda55Search.verified55PlusAndSingleLevel.map((e) => e.id),
+    ['delcardo-village-55-plus-cda', 'meadow-ranch-55-plus-cda'],
+  )
+
   const cdaCardClick = parseHandPickedPrefill(
     "?community=D.R.%20Horton%20at%20Grand%20Mill&builder=D.R.%20Horton&corridor=Coeur%20d'Alene",
     'new-construction',

@@ -8,7 +8,7 @@ const guide = {
   title: 'Moving from Washington to North Idaho: A Home Buyer’s Planning Guide',
   description: 'Keeping a Spokane job or moving from western Washington? Compare work routes, taxes, home-sale timing, and the property details that matter before buying in North Idaho.',
   datePublished: '2026-10-01T00:00:00-07:00',
-  dateModified: '2026-10-01T00:00:00-07:00',
+  dateModified: '2026-12-14T10:30:00-08:00',
   image: '/images/north-idaho-lake-hero.webp',
   imageAlt: 'Illustrative lake-view home and wooded landscape used in the North Idaho relocation guide',
 }
@@ -73,7 +73,7 @@ export default function WashingtonRelocationPage() {
       <p>A lower asking price does not establish a lower cost of living. Compare the financed payment, mortgage insurance if applicable, parcel taxes, insurance, HOA charges, utilities, maintenance, and travel. Use the same down-payment and loan assumptions for each home. Our <Link href="/articles/north-idaho-cost-of-living-comparison">ownership-cost guide</Link> explains the documents to request.</p>
       <p><strong>Idaho income tax belongs in a Washington buyer&apos;s budget.</strong> The <a href="https://tax.idaho.gov/taxes/income-tax/individual-income/online-guide/">Idaho State Tax Commission</a> lists a 5.3% rate for 2025 Idaho taxable income and explains that residents are generally taxed on income from all sources, including outside Idaho. Working for a Washington employer does not by itself remove that obligation. Residency, part-year filing, and available credits require an individual review.</p>
       <p><strong>Washington&apos;s 2026 tax change is enacted, with a future start.</strong> SB 6346 was approved March 30, 2026. The law imposes a 9.9% tax beginning January 1, 2028 on Washington taxable income after applicable deductions. It includes a $1 million standard deduction for an individual, or a combined $1 million for spouses or state-registered domestic partners. Nonresident and part-year rules can adjust the deduction and address Washington-source income. It is not a current blanket wage tax, and moving your home to Idaho does not by itself settle every Washington tax question. Read the <a href="https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6346-S.SL.htm">enacted law</a> with your tax adviser rather than relying on a headline-rate comparison.</p>
-      <p>For property taxes, request the actual parcel bill and assessment history, then ask the county assessor about your intended ownership and occupancy. Idaho&apos;s homeowner exemption is an eligibility-based application, not a discount to assume from the seller&apos;s current bill. Start with the <a href="https://tax.idaho.gov/search-category/property-tax/homeowners/">state&apos;s homeowner guidance</a>.</p>
+      <p>For property taxes, request the actual parcel bill and assessment history, then ask the county assessor about your intended ownership and occupancy. Idaho&apos;s homeowner exemption is an eligibility-based application, not a discount to assume from the seller&apos;s current bill. Start with the <a href="https://tax.idaho.gov/search-category/property-tax/homeowners/">state&apos;s homeowner guidance</a>. If you are retiring across the Washington border, read my dedicated <Link href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus">Retiring to North Idaho SRES® Guide</Link> for a side-by-side table comparing Kootenai County, ID vs. Spokane County, WA retirement taxes (Social Security, 401(k)/IRA withdrawals, WA estate &amp; capital-gains excise taxes, and cross-border Medicare networks).</p>
 
       <h2>Choose the property details you want to live with</h2>
       <ul>
@@ -90,7 +90,7 @@ export default function WashingtonRelocationPage() {
         <li><strong>Tour with a purpose.</strong> Share your work destination and property requirements in advance. Reserve time for ordinary routes as well as houses.</li>
         <li><strong>Use the contract deadlines.</strong> Arrange inspections, document review, insurance, and financing work in time to make informed decisions. Ask the lender and title team which closing steps can be handled remotely.</li>
       </ol>
-      <p>The <Link href="/articles/buying-north-idaho-home-from-out-of-state">out-of-state buying guide</Link> covers the transaction sequence. If you are still choosing which side of the border to live on, read <Link href="/articles/spokane-vs-coeur-dalene-which-is-right-for-you">Spokane versus Coeur d&apos;Alene</Link> before narrowing to individual listings.</p>
+      <p>The <Link href="/articles/buying-north-idaho-home-from-out-of-state">out-of-state buying guide</Link> covers the transaction sequence. If you are looking for step-free living or an age-qualified 55+ neighborhood, explore all 12 communities in my <Link href="/55-plus-single-level-directory">North Idaho Verified 55+, Zero-Step &amp; Single-Level Directory</Link> and my plan-by-plan breakdown of <Link href="/articles/55-plus-single-level-new-construction-post-falls-idaho">Trutina at North Place (55+) &amp; Post Falls Single-Level Homes</Link> — or read <Link href="/articles/spokane-vs-coeur-dalene-which-is-right-for-you">Spokane versus Coeur d&apos;Alene</Link> if you are still weighing both sides of the state line.</p>
     </RelocationGuide>
   )
 }

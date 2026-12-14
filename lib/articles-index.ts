@@ -11,6 +11,16 @@ export interface ArticleEntry {
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    "href": "/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus",
+    "title": "Retiring to North Idaho (2026\u20132027): An Honest SRES\u00ae Guide to Taxes, Healthcare, Winter Snow & 55+ Communities",
+    "excerpt": "Side-by-side 2026\u20132027 SRES\u00ae retirement guide across Post Falls, Coeur d\u2019Alene, Hayden, Rathdrum & Sandpoint: Idaho vs. Washington retirement tax math (0% Social Security & $0 estate tax vs. 5.3% 401k), Kootenai Health & Medicare networks, valley snow by town, and all 12 verified 55+ & single-level options.",
+    "category": "Relocation",
+    "rawCategory": "Retiring & Downsizing \u00b7 SRES\u00ae",
+    "readTime": "15 min read",
+    "date": "December 14, 2026",
+    "badge": "New \u2014 December 2026"
+  },
+  {
     "href": "/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders",
     "title": "New Construction Homes in Coeur d\u2019Alene, Idaho (2026): From $449,995 In-Town Pinewood to Spokane River Grand Mill & Custom Builders",
     "excerpt": "On-site Dec 2026 Coeur d\u2019Alene new construction guide (57 live 2025+ builds, 35 Nikon Z 8 photos & 1080p 60fps video): comparing D.R. Horton Pinewood ($449,995+ Downtown/Midtown border) vs. Grand Mill ($639,995\u2013$799,995 Spokane River beach & Centennial Trail), Architerra, Greenstone & custom builders.",
@@ -132,12 +142,12 @@ export const ARTICLES_INDEX: ArticleEntry[] = [
   },
   {
     "href": "/articles/55-plus-single-level-new-construction-post-falls-idaho",
-    "title": "Trutina Post Falls & 55+ Single-Level New Homes ($415K\u2013$527K vs. All-Ages Ranchers)",
-    "excerpt": "Every published Trutina at North Place 55+ floor plan ($415,000\u2013$527,000) compared against six all-ages single-level new-build pockets in Post Falls ($375,556+), plus zero-step, snow-removal, and medical access checks.",
+    "title": "Trutina at North Place (55+) & Post Falls Single-Level Homes: Floor Plans, HOA Rules & All-Ages Alternatives",
+    "excerpt": "Inside Trutina at North Place (55+) in Post Falls ($415,000\u2013$527,000): every published floor plan, buying vs. renting at Trutina, Future Lodge & HOA snow rules, established North Idaho 55+ communities (Syringa Gardens, Delcardo Village, Meadow Ranch, Golden Spike), and six all-ages rancher alternatives.",
     "category": "Senior Living",
     "rawCategory": "55+ & Downsizing \u00b7 SRES\u00ae",
-    "readTime": "12 min read",
-    "date": "December 8, 2026",
+    "readTime": "14 min read",
+    "date": "December 14, 2026",
     "badge": "Updated \u2014 December 2026"
   },
   {

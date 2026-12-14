@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-08T13:30:00-08:00',
-    modifiedTime: '2026-12-08T13:30:00-08:00',
+    modifiedTime: '2026-12-14T10:30:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [
       {
@@ -246,7 +246,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-12-08T13:30:00-08:00',
-  dateModified: '2026-12-08T13:30:00-08:00',
+  dateModified: '2026-12-14T10:30:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -395,7 +395,7 @@ export default function GreenstoneHomesPostFallsBuyerGuidePage() {
               sizes="40px"
             />
             <div>
-              <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp</p>
+              <p className="font-dm-sans font-semibold text-sm text-[#1C1A17]">Shirin Abplanalp, SRES®</p>
               <p className="font-dm-sans text-xs text-[#66605A]">
                 Licensed REALTOR® &amp; SRES® · Lives in Post Falls · BHHS Jacklin Real Estate · {LICENSE_SHORT_LABEL}
               </p>
@@ -449,20 +449,38 @@ export default function GreenstoneHomesPostFallsBuyerGuidePage() {
                 </Link>
                 , Greenstone Homes occupies a distinct lane between entry-level national tract production and custom infill. Rather than dropping isolated cul-de-sacs onto raw prairie gravel, Greenstone designs cohesive master-planned streetscapes — pairing front-porch pedestrian greenbelts, neighborhood parks, and paved trail networks across Post Falls and Coeur d’Alene.
               </p>
-              <p className="mb-10">
+              <p className="mb-6">
                 Because I live right here in Post Falls and represent buyers across every local builder (see how independent representation works on our{' '}
                 <Link href="/post-falls-realtor" className="text-[#8B5416] hover:underline font-medium">
                   Post Falls, Idaho REALTOR® hub
                 </Link>{' '}
-                and filter every single-level pocket in our{' '}
+                and filter all 12 verified 55+ and single-level pockets in our{' '}
                 <Link
                   href="/55-plus-single-level-directory"
                   className="text-[#8B5416] hover:underline font-medium"
                 >
                   North Idaho 55+, Zero-Step &amp; Single-Level Directory
                 </Link>
-                ), here is the independent, buyer-side breakdown of all three Greenstone Post Falls communities verified against Greenstone’s published schedules and the Coeur d’Alene MLS.
+                ), this builder guide focuses specifically on <strong>Greenstone Homes’ blueprint pricing math across Montrose, North Place, and Trutina</strong>.
               </p>
+              <div className="bg-[#F5EFE6] border-l-4 border-[#C4842A] p-5 mb-10 text-sm text-[#4A443E] leading-relaxed">
+                <strong className="text-[#1C1A17]">Looking specifically for 55+ lifestyle, Trutina buy-vs-rent rules, or established 55+ resales?</strong>{' '}
+                Read my dedicated{' '}
+                <Link
+                  href="/articles/55-plus-single-level-new-construction-post-falls-idaho"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Trutina at North Place (55+) Floor Plans, Lodge, Buy-vs-Rent &amp; Established 55+ Comparison Guide
+                </Link>{' '}
+                alongside my flagship{' '}
+                <Link
+                  href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus"
+                  className="text-[#8B5416] hover:underline font-semibold"
+                >
+                  Retiring to North Idaho SRES® Guide (2026–2027 Idaho vs. Washington Taxes, Hospitals &amp; Winter Snow)
+                </Link>
+                .
+              </div>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-10 mb-5 font-semibold">
                 1. All Three Greenstone Post Falls Communities Side by Side
@@ -845,7 +863,15 @@ export default function GreenstoneHomesPostFallsBuyerGuidePage() {
                         href="/articles/55-plus-single-level-new-construction-post-falls-idaho"
                         className="text-[#5C5650] hover:text-[#8B5416]"
                       >
-                        Trutina 55+ vs. All-Ages Ranchers Deep Dive →
+                        Trutina 55+ Buy vs. Rent, Lodge &amp; Established 55+ Resales →
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus"
+                        className="text-[#5C5650] hover:text-[#8B5416]"
+                      >
+                        Retiring to North Idaho: Taxes, Healthcare &amp; 55+ Living →
                       </Link>
                     </li>
                     <li>
