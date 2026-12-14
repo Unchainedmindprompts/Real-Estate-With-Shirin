@@ -214,6 +214,10 @@ export default function PostFallsAreaPage() {
           marketLinks: [
             { label: 'Work With a Post Falls, Idaho REALTOR®', href: '/post-falls-realtor' },
             {
+              label: 'Best Neighborhoods in Post Falls (2026 Guide)',
+              href: '/articles/best-neighborhoods-post-falls-idaho-buyer-guide',
+            },
+            {
               label: 'North Idaho Verified New Construction Directory',
               href: '/new-construction-directory',
             },

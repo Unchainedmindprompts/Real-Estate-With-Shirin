@@ -1306,8 +1306,8 @@ export const NEW_BUILD_TOWN_CHEAT_SHEETS: readonly NewBuildTownCheatSheet[] = [
       'Confirm city sewer vs. 10-acre Rathdrum Prairie Aquifer septic rules and Lakeland #272 school parcel boundaries',
     idxHref: IDX_NEW_CONSTRUCTION_RATHDRUM,
     idxLabel: 'Browse Rathdrum 2025+ New Builds',
-    guideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
-    guideLabel: 'Rathdrum Shop & Super-Bay Guide',
+    guideHref: '/articles/new-construction-homes-rathdrum-idaho-builders-rv-bays-buyer-guide',
+    guideLabel: 'Rathdrum New Construction & RV-Bay Guide',
   },
   {
     id: 'hayden-new-build-corridor',

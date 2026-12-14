@@ -965,6 +965,14 @@ export default function RetiringToNorthIdahoPillarPage() {
                     </li>
                     <li>
                       <Link
+                        href="/articles/moving-from-oregon-to-north-idaho-taxes-cost-of-living-buyer-guide"
+                        className="text-[#5C5650] hover:text-[#8B5416]"
+                      >
+                        Moving From Oregon ($1M Estate Tax vs. Idaho $0) →
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
                         href="/rv-garage-directory"
                         className="text-[#5C5650] hover:text-[#8B5416]"
                       >

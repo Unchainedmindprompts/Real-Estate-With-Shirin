@@ -291,6 +291,9 @@ export default function CoeurDaleneAreaPage() {
               At <strong>2.6 months of supply</strong>, CdA also has more inventory than Post Falls (1.4) or Hayden (2.1), which is the closest thing to buyer leverage in this county. Demand is driven heavily by out-of-state buyers from California, Washington, and Oregon.
             </p>
             <div style={{ marginTop: '32px', display: 'flex', flexWrap: 'wrap', gap: '28px' }}>
+              <Link className="ed-link-underlined" href="/articles/best-neighborhoods-coeur-dalene-idaho-buyer-guide">
+                Coeur d’Alene Neighborhoods Buyer’s Guide <span aria-hidden="true">→</span>
+              </Link>
               <Link className="ed-link-underlined" href="/new-construction-directory">
                 Verified New Construction Directory <span aria-hidden="true">→</span>
               </Link>

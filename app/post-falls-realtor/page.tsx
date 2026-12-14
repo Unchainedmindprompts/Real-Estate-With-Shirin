@@ -184,6 +184,14 @@ const GOAL_MATRIX = [
     links: [
       { label: 'Post Falls Neighborhood & Living Guide', href: '/areas/post-falls-idaho' },
       {
+        label: 'Best Neighborhoods in Post Falls (2026 Buyer’s Guide)',
+        href: '/articles/best-neighborhoods-post-falls-idaho-buyer-guide',
+      },
+      {
+        label: 'Moving From Oregon to North Idaho Guide',
+        href: '/articles/moving-from-oregon-to-north-idaho-taxes-cost-of-living-buyer-guide',
+      },
+      {
         label: 'Post Falls vs. Rathdrum Comparison',
         href: '/articles/post-falls-vs-rathdrum-which-is-right-for-you',
       },
@@ -212,6 +220,10 @@ const GOAL_MATRIX = [
       {
         label: 'New Construction vs. Resale Value in North Idaho',
         href: '/articles/new-construction-vs-resale-north-idaho-better-value',
+      },
+      {
+        label: 'Selling a Home With a Shop, RV Garage, or Acreage',
+        href: '/articles/selling-home-with-shop-rv-garage-acreage-north-idaho',
       },
     ],
   },

@@ -169,6 +169,10 @@ export default function RathdrumAreaPage() {
           ],
           marketLinks: [
             {
+              label: 'Rathdrum New Construction & RV-Bay Builders Guide',
+              href: '/articles/new-construction-homes-rathdrum-idaho-builders-rv-bays-buyer-guide',
+            },
+            {
               label: 'Verified RV Garage & Shop Directory',
               href: '/rv-garage-directory',
             },

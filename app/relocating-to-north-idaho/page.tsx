@@ -641,6 +641,9 @@ export default function RelocatingToNorthIdahoPage() {
               <h3 className="font-cormorant text-2xl text-[#1C1A17] mt-10 mb-3 font-semibold">Moving from Arizona</h3>
               <p className="mb-10">If you are coming from Phoenix, Scottsdale, or another Arizona community, compare the upkeep of each home as closely as its asking price. Winter access, heating and cooling, drainage, insurance, and a realistic scouting trip deserve attention before an offer. The <a href="/articles/moving-from-arizona-to-north-idaho" className={linkClass}>Arizona-to-North-Idaho buyer guide</a> helps you organize those checks around the home and routines you are leaving.</p>
 
+              <h3 className="font-cormorant text-2xl text-[#1C1A17] mt-10 mb-3 font-semibold">Moving from Oregon</h3>
+              <p className="mb-10">Having relocated my own family from Bend, Oregon to Post Falls, I work closely with buyers moving from the Portland metro, the Willamette Valley, Southern Oregon, and Central Oregon. Compare Oregon&rsquo;s up-to-9.9% personal income tax and $1,000,000 state estate-tax threshold against Idaho&rsquo;s 5.3% flat income tax, $0 state estate tax, 6% sales tax, and town-by-town climate match in our <a href="/articles/moving-from-oregon-to-north-idaho-taxes-cost-of-living-buyer-guide" className={linkClass}>Oregon-to-North-Idaho relocation guide</a>.</p>
+
               <h3 className="font-cormorant text-2xl text-[#1C1A17] mt-10 mb-3 font-semibold">Should you rent before buying?</h3>
               <p className="mb-10">
                 Most out-of-state buyers I work with who&rsquo;ve been here for 3+ years say the same thing: they wish they&rsquo;d rented for a season before buying. Not everyone &mdash; some people know exactly where they want to be and make the right call on the first purchase. But for buyers who&rsquo;ve never spent a winter here, renting first buys you something that research can&rsquo;t: lived knowledge of which neighborhood you actually want to be in, which commute route you actually hate, and whether the snow bothers you or becomes one of your favorite things.
@@ -768,7 +771,7 @@ export default function RelocatingToNorthIdahoPage() {
                     <li>Schools, healthcare, families</li>
                     <li>Winters and the weather</li>
                     <li>Commutes and remote work</li>
-                    <li>From California, Washington, or Arizona</li>
+                    <li>From California, Washington, Oregon, or Arizona</li>
                     <li>The out-of-state buying process</li>
                     <li>Frequently asked questions</li>
                   </ul>

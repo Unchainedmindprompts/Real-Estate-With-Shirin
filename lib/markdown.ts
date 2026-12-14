@@ -820,6 +820,9 @@ Overpriced listings sit in today's balanced North Idaho market, and stale days-o
 
 ## Request a Local Home Valuation
 
+- **Specialty Shop, RV-Bay & Acreage Seller Guide:** [Selling a Home With a Shop, RV Garage, or Acreage in North Idaho](${BASE_URL}/articles/selling-home-with-shop-rv-garage-acreage-north-idaho)
+- **2026 Valuation Baseline:** [Selling a Home in North Idaho: What Your Home Is Worth](${BASE_URL}/articles/selling-a-home-north-idaho-what-your-home-is-worth)
+
 Submit your property address or neighborhood, name, and phone number or email on [${BASE_URL}/sellers#valuation](${BASE_URL}/sellers#valuation) or [${BASE_URL}/contact](${BASE_URL}/contact), or call ${PHONE_DISPLAY}.`,
   },
 
@@ -840,6 +843,8 @@ Written by [${AGENT_NAME}](${BASE_URL}/about), a licensed Idaho REALTOR® (${LIC
 ## Essential Relocation Deep Dives
 
 - [Coeur d'Alene vs. Post Falls vs. Hayden vs. Rathdrum vs. Sandpoint](${BASE_URL}/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint)
+- [Moving From Oregon to North Idaho: 9.9% vs. 5.3% Taxes, $1M Estate Tax & Town Match](${BASE_URL}/articles/moving-from-oregon-to-north-idaho-taxes-cost-of-living-buyer-guide)
+- [Retiring to North Idaho (2026–2027 SRES® Guide): Taxes, Healthcare, Snow & 55+ Communities](${BASE_URL}/articles/retiring-to-north-idaho-coeur-dalene-post-falls-taxes-healthcare-55-plus)
 - [Buying a Home in North Idaho From Out of State](${BASE_URL}/articles/buying-north-idaho-home-from-out-of-state)
 - [North Idaho Property Taxes: County-by-County Comparison](${BASE_URL}/articles/north-idaho-property-taxes-county-comparison)
 - [North Idaho School Districts, Open Enrollment & Charters](${BASE_URL}/articles/north-idaho-school-districts-open-enrollment-charters)
@@ -893,6 +898,7 @@ Post Falls sits along the Spokane River on the western edge of Coeur d'Alene in 
 
 ## Verified Directories & Post Falls Deep Dives
 
+- [Best Neighborhoods in Post Falls, Idaho (2026 Buyer’s Guide)](${BASE_URL}/articles/best-neighborhoods-post-falls-idaho-buyer-guide)
 - [Post Falls, Idaho REALTOR® — Buyer, Seller & New Construction Representation](${BASE_URL}/post-falls-realtor)
 - [New Construction Homes in Post Falls, Idaho (All 10 Subdivisions & 7 Builders)](${BASE_URL}/areas/post-falls-idaho/new-construction)
 - [North Idaho Verified New Construction & Builder Directory](${BASE_URL}/new-construction-directory)
@@ -925,6 +931,7 @@ Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootena
 
 ## Verified Directories & Coeur d'Alene Deep Dives
 
+- [Best Neighborhoods in Coeur d'Alene, Idaho (2026 Buyer’s Guide)](${BASE_URL}/articles/best-neighborhoods-coeur-dalene-idaho-buyer-guide)
 - [New Construction Homes in Coeur d'Alene, Idaho ($449,995 Pinewood vs. Spokane River Grand Mill & All CdA Builders)](${BASE_URL}/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders)
 - [North Idaho Verified New Construction & Builder Directory](${BASE_URL}/new-construction-directory)
 - [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory)
@@ -973,7 +980,7 @@ Set on the northern edge of the Rathdrum Prairie against Rathdrum Mountain (~$52
 ## Key Buyer Considerations in Rathdrum
 
 - **Subdivisions & Lake Pockets:** Newer communities such as Atlas @ Trossicks, Radiant Lake, Golden Spike Estates, and Thayer Farms alongside established in-town neighborhoods and Twin Lakes properties.
-- **Shops, RV Garages & Barndominiums:** Compare [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory), [North Idaho Verified New Construction Directory](${BASE_URL}/new-construction-directory), [55+ & Zero-Step Single-Level Directory](${BASE_URL}/55-plus-single-level-directory), [Homes With Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho), and [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint).
+- **Shops, RV Garages & Barndominiums:** Compare [New Construction Homes in Rathdrum, Idaho (Atlas @ Trossicks 44’2" RV Super-Bay & Thayer Farms North)](${BASE_URL}/articles/new-construction-homes-rathdrum-idaho-builders-rv-bays-buyer-guide), [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory), [North Idaho Verified New Construction Directory](${BASE_URL}/new-construction-directory), [55+ & Zero-Step Single-Level Directory](${BASE_URL}/55-plus-single-level-directory), [Homes With Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho), and [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint).
 - **Utilities Check:** In-town subdivisions connect to city water and sewer, whereas surrounding prairie parcels rely on private/shared wells and Panhandle Health District aquifer septic permits.
 
 Next step: [Request a Hand-Picked Rathdrum RV-Shop or Acreage List](${BASE_URL}/areas/rathdrum-idaho#hand-picked-list) · [Contact Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,

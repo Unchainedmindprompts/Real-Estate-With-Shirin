@@ -626,6 +626,12 @@ export default function RvGarageDirectoryPage() {
                   <Link className="ed-btn-brass" href="/contact">
                     Start the Conversation <span aria-hidden="true">↗</span>
                   </Link>
+                  <Link
+                    className="ed-link-light"
+                    href="/articles/selling-home-with-shop-rv-garage-acreage-north-idaho"
+                  >
+                    Selling a Shop or RV-Bay Home? Read Seller Guide <span aria-hidden="true">→</span>
+                  </Link>
                   <span className="ed-signature" aria-hidden="true">
                     Shirin
                   </span>

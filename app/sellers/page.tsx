@@ -178,6 +178,9 @@ export default function SellersPage() {
                     <Link className="ed-link-underlined" href="/articles/selling-a-home-north-idaho-what-your-home-is-worth">
                       2026 Home Value Guide <span aria-hidden="true">→</span>
                     </Link>
+                    <Link className="ed-link-underlined" href="/articles/selling-home-with-shop-rv-garage-acreage-north-idaho">
+                      Selling a Shop, RV-Bay, or Acreage Home <span aria-hidden="true">→</span>
+                    </Link>
                     <Link className="ed-link-underlined" href="/post-falls-realtor">
                       Post Falls Seller Hub <span aria-hidden="true">→</span>
                     </Link>
