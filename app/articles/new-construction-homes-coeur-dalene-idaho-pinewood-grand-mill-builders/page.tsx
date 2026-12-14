@@ -792,9 +792,9 @@ export default function CoeurDaleneNewConstructionGuidePage() {
                   variant="new-construction"
                   sourcePath={`/articles/${SLUG}`}
                   defaultArea="Coeur d'Alene"
-                  eyebrowOverride="ZERO-LOCK-IN COEUR D'ALENE PRE-VISIT CHECK"
-                  headlineOverride="Touring Pinewood, Grand Mill, or Coeur d’Alene new builds soon?"
-                  subheadOverride="Asking a question here never locks you into an agency contract — Shirin will send current Coeur d’Alene quick-move-in spec sheets, HOA budgets, and DHI / Loan Peak rate-buydown comparisons before you sign in at a model desk."
+                  eyebrowOverride="FRIENDLY LOCAL GUIDANCE · COEUR D'ALENE NEW BUILDS"
+                  headlineOverride="Curious About Pinewood, Grand Mill, or Other Coeur d’Alene New Builds?"
+                  subheadOverride="Asking a question is always free with zero obligation — I’m happy to email current move-in-ready homes, HOA coverage details, and published builder rate incentives before you visit a model home."
                 />
               </div>
 

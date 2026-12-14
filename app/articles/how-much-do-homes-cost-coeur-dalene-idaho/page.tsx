@@ -533,9 +533,9 @@ backgroundColor: market.highlight ? '#C4842A' : '#6B7A8D',
     variant="relocation-custom"
     sourcePath="/articles/how-much-do-homes-cost-coeur-dalene-idaho"
     defaultArea="Coeur d'Alene In-Town"
-    eyebrowOverride="WHAT DOES YOUR BUDGET ACTUALLY BUY TODAY? · PERSONAL MLS PULL"
-    headlineOverride="Want Shirin’s Hand-Picked List of Active Coeur d’Alene, Hayden & Post Falls Homes in Your Price Band?"
-    subheadOverride="Portal medians hide huge street-by-street differences in HOA restrictions, RV/shop parking, and winter sun. Tap your must-haves and target budget — Shirin will personally pull and email the best active Coeur d’Alene MLS matches."
+    eyebrowOverride="WHAT YOUR BUDGET BUYS TODAY · PERSONAL SEARCH"
+    headlineOverride="Curious What Your Budget Actually Buys Right Now in Coeur d’Alene, Hayden & Post Falls?"
+    subheadOverride="Citywide averages don’t show street-by-street differences in HOA rules, shop parking, or winter sun. Tap your must-haves and budget below and I’ll personally email real active homes in your range."
   />
 </div>
 {/* H2: FAQ */}

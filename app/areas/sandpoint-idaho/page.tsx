@@ -237,8 +237,8 @@ export default function SandpointAreaPage() {
                     variant="relocation-custom"
                     sourcePath="/areas/sandpoint-idaho"
                     defaultArea="Sandpoint"
-                    headlineOverride="Want Shirin’s Hand-Picked Sandpoint, Dover Bay & Bonner Acreage Match List?"
-                    subheadOverride="Tell Shirin whether you want walkable South Sandpoint, Dover Bay marina access, Schweitzer ski proximity, or 5+ wooded acres with shop potential—she’ll check winter driveway grades and active MLS remarks personally."
+                    headlineOverride="Exploring Sandpoint or Lake Pend Oreille? Let Me Hand-Pick Homes That Fit."
+                    subheadOverride="Tell me whether you’re drawn to walkable South Sandpoint, Dover Bay marina access, Schweitzer ski proximity, or 5+ wooded acres — I’ll check winter driveway grades and full MLS notes personally."
                   />
                 </div>
               </div>

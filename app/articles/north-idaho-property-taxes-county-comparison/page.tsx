@@ -537,9 +537,9 @@ export default function PropertyTaxesArticlePage() {
                 <HandPickedListCard
                   variant="relocation-custom"
                   sourcePath="/articles/north-idaho-property-taxes-county-comparison"
-                  eyebrowOverride="COMPARE TOTAL MONTHLY CARRYING COST · PERSONAL MLS PULL"
-                  headlineOverride="Want Shirin’s Hand-Picked List of Tax-Efficient Kootenai & Bonner County Homes?"
-                  subheadOverride="Two homes five minutes apart can sit in different fire, school, or HOA districts and carry very different annual bills. Tap your priorities and budget — Shirin will personally pull active Coeur d’Alene MLS matches with real tax & HOA figures."
+                  eyebrowOverride="COMPARE REAL TAXES & HOA COSTS"
+                  headlineOverride="Want Active Kootenai or Bonner County Homes With Real Tax & HOA Figures?"
+                  subheadOverride="Two homes five minutes apart can sit in different levy or HOA districts with very different annual bills. Tap your priorities and budget below and I’ll personally email active matches with real tax details."
                 />
               </div>
 

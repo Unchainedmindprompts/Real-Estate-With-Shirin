@@ -1014,9 +1014,9 @@ export default function RvShopApproachPinchPointsGuidePage() {
                 <HandPickedListCard
                   variant="rv-shop"
                   sourcePath="/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho"
-                  eyebrowOverride="PRE-OFFER APPROACH & RIG-FIT CHECK · NORTH IDAHO"
-                  headlineOverride="Buying from out of state? Tell Shirin your exact boat, trailer, or van dimensions."
-                  subheadOverride="I check side-yard pinch points, roof eaves, turning room, and real door height in person before you write an offer."
+                  eyebrowOverride="ON-SITE DRIVEWAY & RIG-FIT CHECK · NORTH IDAHO"
+                  headlineOverride="Buying From Out of Town? Share Your Boat, Trailer, or Van Dimensions With Me."
+                  subheadOverride="I’m happy to check side-yard clearance, roof eaves, turning room, and real garage door height in person before you write an offer."
                 />
 
                 {/* Working kvCORE Search Buttons */}

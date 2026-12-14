@@ -164,7 +164,7 @@ test('HandPickedListCard payload passes validateInquiry across all 7 variants wi
     /^\[Pre-Tour Listing & Builder Sanity Check — TIER A \(Priority Ready · 0–90d\)\]/,
   )
   assert.ok(sanityPayload.message.includes('Target Listing / Builder Sheet: https://www.drhorton.com/'))
-  assert.ok(sanityPayload.message.includes('True Finished Builder Cost (Sod, Fence, A/C)'))
+  assert.ok(sanityPayload.message.includes('What’s Included in a New Build (Sod, Fence, A/C)'))
   assert.ok(sanityPayload.message.includes('Referral Channel: agent'))
   assert.ok(validateInquiry(sanityPayload) !== null)
   assert.equal(isSolicitationSpam(sanityPayload), false)
@@ -208,32 +208,50 @@ test('HandPickedListCard email-only submission, zero-chip fallback, CRLF strippi
   assert.equal(validateInquiry(botAttempt), null)
 })
 
-test('HandPickedListCard component uses useId(), emits 0 JSON-LD scripts, enforces 3-tab + progressive disclosure UX, and achieves 100% article coverage', () => {
+test('HandPickedListCard component uses useId(), emits 0 JSON-LD scripts, enforces warm first-person Shirin copy + zero cold jargon, and achieves 100% article coverage', () => {
   const componentSrc = fs.readFileSync('components/editorial/HandPickedListCard.tsx', 'utf8')
   const normalizedSrc = componentSrc.replace(/\s+/g, ' ')
   assert.ok(componentSrc.startsWith("'use client'"))
   assert.ok(componentSrc.includes('useId()'))
   assert.equal((componentSrc.match(/application\/ld\+json/g) || []).length, 0)
-  assert.match(normalizedSrc, /Pull My Hidden-Remarks MLS List/)
-  assert.match(normalizedSrc, /Sanity-Check a Zillow Listing or Builder Sheet/)
-  assert.match(normalizedSrc, /Not Sure Which Town Fits\?/)
+  assert.match(normalizedSrc, /Send Me a Hand-Picked List of Homes/)
+  assert.match(normalizedSrc, /Have a Home in Mind\? Let Me Look Into It/)
+  assert.match(normalizedSrc, /Not Sure Which Town Fits Best\?/)
+  assert.match(normalizedSrc, /Spotted a Home Online\? I’m Happy to Look Into the Details for You\./)
   assert.match(normalizedSrc, /\+ Add phone number or specific question \(optional\)/)
   assert.doesNotMatch(normalizedSrc, />Buying Position</)
-  assert.match(normalizedSrc, /Copy My Dossier Summary/)
+  assert.match(normalizedSrc, /Copy My Request/)
+  assert.match(normalizedSrc, /Thank you, \{firstName\} — I got your note!/)
   assert.match(normalizedSrc, /Optional — only if you prefer a text or call/)
   assert.match(
     normalizedSrc,
-    /never sold or routed to a call center, and asking a question never locks you into an agency contract/,
+    /Goes straight to my inbox at BHHS Jacklin Real Estate — never shared with a call center, and asking a question is always free with zero pressure or obligation\./,
   )
+
+  // Regression guard: zero visible "Sanity-Check", "Hidden-Remarks", or "received your dossier"
+  assert.doesNotMatch(componentSrc, /Sanity-Check/)
+  assert.doesNotMatch(componentSrc, /Hidden-Remarks/i)
+  assert.doesNotMatch(componentSrc, /received your dossier/i)
+  const strippedIdentifiers = componentSrc.replace(
+    /'sanity-check'|SANITY_CHECK_FOCUS_CHIPS/g,
+    '',
+  )
+  assert.doesNotMatch(strippedIdentifiers, /sanity[- ]check/i)
 
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   assert.deepEqual(Object.keys(pkg.dependencies).sort(), ['next', 'react', 'react-dom'])
 
-  // /buyers renders ONE unified 3-tab HandPickedListCard (enableTownFitTab) with zero stacked duplicate forms
+  // /buyers renders ONE unified 3-tab HandPickedListCard (enableTownFitTab) with warm copy & zero jargon
   const buyersSrc = fs.readFileSync('app/buyers/page.tsx', 'utf8')
   const gallerySrc = fs.readFileSync('components/editorial/BuyersSpecialtyGallery.tsx', 'utf8')
+  const ncClientSrc = fs.readFileSync(
+    'components/editorial/NewConstructionDirectoryClient.tsx',
+    'utf8',
+  )
   assert.equal((buyersSrc.match(/<HandPickedListCard\b/g) || []).length, 1)
   assert.match(buyersSrc, /enableTownFitTab/)
+  assert.match(buyersSrc, /Ask About a Home or Get Matched/)
+  assert.doesNotMatch(buyersSrc, /Sanity-Check|sanity-checked|Hidden-Remarks|hidden-remarks|received your dossier|dossier/i)
   assert.doesNotMatch(buyersSrc, /<BuyersFitClient\b/)
   assert.doesNotMatch(buyersSrc, /ed-process-grid/)
   assert.doesNotMatch(buyersSrc, /ed-scroll-window/)
@@ -242,6 +260,8 @@ test('HandPickedListCard component uses useId(), emits 0 JSON-LD scripts, enforc
   assert.match(buyersSrc, /href="#hand-picked-list"/)
   assert.match(buyersSrc, /href="#collections"/)
   assert.match(gallerySrc, /id="collections"/)
+  assert.match(ncClientSrc, /Builder-by-Builder Guide/)
+  assert.doesNotMatch(ncClientSrc, /Builder-by-Builder Dossier/)
 
   // 100% conversion coverage across /relocating-to-north-idaho and all 62 /articles/* routes
   assert.match(
@@ -348,7 +368,7 @@ test('HandPickedListCard payload achieves end-to-end 202 Accepted through handle
   )
   assert.ok(
     emailBody.text.includes(
-      'Private MLS Agent Remarks & Disclosures · HOA, CCR, Shop or STR Rules',
+      'Full MLS Notes & Seller Disclosures · HOA Rules, Shops & Short-Term Rentals',
     ),
   )
   assert.ok(emailBody.text.includes('Buyer Notes / Must-Haves: 24-ft Sprinter 170 EXT; moving June 2027'))

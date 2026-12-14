@@ -130,7 +130,7 @@ export default function BuyersPage() {
               </p>
               <div className="ed-photo-hero-actions">
                 <a className="ed-btn-brass" href="#hand-picked-list">
-                  Sanity-Check a Listing or Get Matched <span aria-hidden="true">↓</span>
+                  Ask About a Home or Get Matched <span aria-hidden="true">↓</span>
                 </a>
                 <a className="ed-link-light" href="#collections">
                   Browse New Builds, RV Shops &amp; 55+ <span aria-hidden="true">↓</span>
@@ -213,7 +213,7 @@ export default function BuyersPage() {
         </div>
       </div>
 
-      {/* Section 3: Single Unified 3-Tab Buyer Concierge (#fit-finder + #hand-picked-list) */}
+      {/* Section 3: Single Unified 3-Tab Personal Home Search (#fit-finder + #hand-picked-list) */}
       <section
         id="fit-finder"
         className="ed-forest-band"
@@ -222,7 +222,7 @@ export default function BuyersPage() {
       >
         <div className="ed-container" style={{ maxWidth: '1040px' }}>
           <div style={{ maxWidth: '720px' }}>
-            <p className="ed-eyebrow ed-eyebrow-light">Your Logical Next Step</p>
+            <p className="ed-eyebrow ed-eyebrow-light">How Can I Help?</p>
             <h2
               id="fit-title"
               style={{
@@ -233,9 +233,9 @@ export default function BuyersPage() {
                 color: '#FAF7F2',
               }}
             >
-              Look past the listing photos{' '}
+              Have a home in mind —{' '}
               <em style={{ fontStyle: 'italic', color: 'var(--bronze-light)' }}>
-                before you tour.
+                or want a personal list?
               </em>
             </h2>
             <p
@@ -246,9 +246,9 @@ export default function BuyersPage() {
                 color: 'rgba(250,247,242,0.84)',
               }}
             >
-              Paste a Zillow link or builder spec sheet for a private MLS remarks &amp;
-              finished-cost check, pull a hidden-remarks shortlist, or match your top North Idaho
-              town in 60 seconds — zero call-center spam and zero agency lock-in.
+              Share any home link or new-build community and I’ll pull the full MLS notes, HOA
+              rules, and builder inclusions for you — or tell me what matters most and I’ll
+              hand-pick active North Idaho homes that fit.
             </p>
           </div>
 
@@ -326,8 +326,8 @@ export default function BuyersPage() {
                 color: 'rgba(250,247,242,0.88)',
               }}
             >
-              Whether you spotted a home you want sanity-checked today or you’re six months out from
-              a scouting trip — ask directly. No pressure, no pitch, just honest local guidance.
+              Whether you spotted a home online today or you’re six months out from a scouting trip
+              — reach out anytime. No pressure, no pitch, just friendly local guidance.
             </p>
             <div
               style={{
@@ -339,7 +339,7 @@ export default function BuyersPage() {
               }}
             >
               <a className="ed-btn-brass" href="#hand-picked-list">
-                Sanity-Check a Listing or Get Matched <span aria-hidden="true">↑</span>
+                Ask About a Home or Get Matched <span aria-hidden="true">↑</span>
               </a>
               <a className="ed-link-light" href={PHONE_HREF}>
                 Call / Text {PHONE_DISPLAY}

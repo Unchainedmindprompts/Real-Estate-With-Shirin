@@ -439,9 +439,9 @@ export default function MovingToNorthIdahoArticlePage() {
                 <HandPickedListCard
                   variant="relocation-custom"
                   sourcePath="/articles/moving-to-north-idaho-cheapest-places-migration-best-small-towns"
-                  eyebrowOverride="RELOCATING TO NORTH IDAHO · HONEST MLS SHORTLIST"
-                  headlineOverride="Want Shirin’s Hand-Picked List of Active North Idaho Homes in Your Real Budget?"
-                  subheadOverride="Instead of scrolling 400 unfiltered portal listings, tap your budget, preferred town corridor, and must-haves below — Shirin will personally pull active Coeur d’Alene MLS matches and flag HOA, snow, or septic catches up front."
+                  eyebrowOverride="RELOCATING TO NORTH IDAHO · PERSONAL HOME SEARCH"
+                  headlineOverride="Relocating to North Idaho? I’d Love to Pull Active Homes in Your Budget."
+                  subheadOverride="Instead of sorting through hundreds of unfiltered listings, tap your budget, preferred area, and must-haves below — I’ll personally email active matches and flag helpful HOA, snow, or utility details up front."
                 />
               </div>
 

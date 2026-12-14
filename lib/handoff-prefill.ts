@@ -308,9 +308,21 @@ export function parseHandPickedPrefill(
     })
     if (matched.length > 0) selectedChips = matched
 
-    const matchedSanity = SANITY_CHECK_FOCUS_CHIPS.filter((chip) => {
+    const sanityKeywordMap: readonly (readonly string[])[] = [
+      ['remarks', 'remark', 'notes', 'disclosure'],
+      ['hoa', 'ccr', 'cc&r', 'str', 'shop', 'rental'],
+      ['sod', 'fence', 'a/c', 'ac', 'included', 'finished', 'builder'],
+      ['snow', 'winter', 'driveway', 'well', 'septic'],
+      ['comps', 'comp', 'sold', 'prices', 'offer'],
+    ]
+    const matchedSanity = SANITY_CHECK_FOCUS_CHIPS.filter((chip, idx) => {
       const lowerChip = chip.toLowerCase()
-      return tokens.some((tok) => lowerChip.includes(tok))
+      const aliases = sanityKeywordMap[idx] ?? []
+      return tokens.some(
+        (tok) =>
+          lowerChip.includes(tok) ||
+          aliases.some((alias) => alias.includes(tok) || tok.includes(alias)),
+      )
     })
     if (matchedSanity.length > 0) sanityChips = matchedSanity
   }
@@ -335,10 +347,12 @@ export function parseHandPickedPrefill(
         ? 'town-fit'
         : intentRaw === 'sanity-check' ||
             intentRaw === 'sanity' ||
+            intentRaw === 'listing-details' ||
+            intentRaw === 'ask-home' ||
             Boolean(rawListing) ||
             Boolean(community)
           ? 'sanity-check'
-          : intentRaw === 'mls-match'
+          : intentRaw === 'mls-match' || intentRaw === 'home-list'
             ? 'mls-match'
             : null
 

@@ -518,9 +518,9 @@ export default function HaydenAreaPage() {
                     variant="relocation-custom"
                     sourcePath="/areas/hayden-idaho"
                     defaultArea="Hayden, Dalton Gardens & CdA"
-                    eyebrowOverride="Custom Hayden & Hayden Lake MLS Pull"
-                    headlineOverride="Want Shirin’s hand-picked Hayden list — including RV shops, golf streets & new builds?"
-                    subheadOverride="Tell me your budget band and must-haves (single-level, Avondale golf corridor, Honeysuckle Glade $579K new construction, heated detached shop, or Hayden Lake frontage) and I’ll pull the exact Hayden & Dalton Gardens matches."
+                    eyebrowOverride="PERSONAL SEARCH · HAYDEN & HAYDEN LAKE"
+                    headlineOverride="Looking in Hayden or Dalton Gardens? Let Me Send Over Homes That Fit."
+                    subheadOverride="Share your budget and must-haves (single-level, Avondale golf streets, Honeysuckle Glade $579K new builds, heated detached shop, or Hayden Lake access) and I’ll pull matching Hayden and Dalton Gardens homes for you."
                   />
                 </div>
               </div>

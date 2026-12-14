@@ -360,8 +360,8 @@ export default function KootenaiCountyAreaPage() {
                     variant="barndominium"
                     sourcePath="/areas/kootenai-county"
                     defaultArea="Open Across North Idaho"
-                    headlineOverride="Want Shirin’s Hand-Picked Kootenai County City, Shop-Home or Acreage Shortlist?"
-                    subheadOverride="Not sure whether Coeur d’Alene, Hayden, Post Falls, or Rathdrum fits your budget and shop/lot goals best? Tap your setup below and Shirin will email active MLS matches across Kootenai County’s four core submarkets."
+                    headlineOverride="Comparing Kootenai County Towns or Acreage? Let Me Pull a Personal List for You."
+                    subheadOverride="Not sure whether Coeur d’Alene, Hayden, Post Falls, or Rathdrum fits your budget and shop or lot goals best? Tap what you have in mind below and I’ll email active homes across Kootenai County."
                   />
                 </div>
               </div>

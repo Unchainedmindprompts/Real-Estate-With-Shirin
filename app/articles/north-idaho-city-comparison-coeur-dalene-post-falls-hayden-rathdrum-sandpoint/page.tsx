@@ -415,9 +415,9 @@ export default function CityComparisonArticlePage() {
                 <HandPickedListCard
                   variant="relocation-custom"
                   sourcePath="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint"
-                  eyebrowOverride="COMPARE ACTIVE HOMES SIDE BY SIDE · PERSONAL MLS PULL"
-                  headlineOverride="Torn Between Two North Idaho Towns? Get Shirin’s Side-by-Side MLS Comparison"
-                  subheadOverride="Seeing what $600K or $850K actually buys today in Post Falls vs. Hayden vs. Coeur d’Alene settles the town debate fast. Tap your priorities below and Shirin will email real active matches across your top two towns."
+                  eyebrowOverride="COMPARE TOWNS SIDE BY SIDE · PERSONAL SEARCH"
+                  headlineOverride="Torn Between Two North Idaho Towns? Let Me Send Real Homes From Both."
+                  subheadOverride="Seeing what your budget actually buys today in Post Falls vs. Hayden vs. Coeur d’Alene settles the town question fast. Tap your priorities below and I’ll email active examples side by side."
                 />
               </div>
 

@@ -350,9 +350,9 @@ export default function NewConstructionDirectoryPage() {
                   variant="new-construction"
                   sourcePath="/new-construction-directory"
                   defaultArea="Post Falls & Rathdrum"
-                  eyebrowOverride="ZERO-LOCK-IN BUYER COURTESY · TRUE FINISHED-COST CHECK"
-                  headlineOverride="Touring a model home soon? Get the true finished-cost breakdown first."
-                  subheadOverride="Asking a question here never locks you into an agency contract — Shirin will send active spec availability, true out-the-door costs (sod, sprinklers, fencing), and explain how to keep your builder-paid representation options open before you sign an iPad at a model home."
+                  eyebrowOverride="FRIENDLY LOCAL GUIDANCE · NEW CONSTRUCTION"
+                  headlineOverride="Touring a Model Home Soon? Let Me Share What’s Actually Included First."
+                  subheadOverride="Asking a question is always free with zero obligation — I’ll email current move-in-ready homes, what’s actually included (like sod, sprinklers, fencing, and A/C), and how to keep your buyer-representation options open before signing in at a model home."
                 />
               </div>
 

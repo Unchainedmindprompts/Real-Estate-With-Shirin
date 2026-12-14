@@ -404,9 +404,9 @@ export default function RvGarageDirectoryPage() {
                 <HandPickedListCard
                   variant="rv-shop"
                   sourcePath="/rv-garage-directory"
-                  eyebrowOverride="CUSTOM RV-BAY & SHOP SHORTLIST"
-                  headlineOverride="Want newly listed RV-bay homes sent to you as soon as I measure them?"
-                  subheadOverride="Select your rig requirements below and Shirin will send matching Coeur d’Alene MLS homes and verify real door and bay dimensions on video."
+                  eyebrowOverride="PERSONAL NORTH IDAHO SEARCH · RV & SHOP HOMES"
+                  headlineOverride="Want Newly Listed RV-Bay & Shop Homes Sent Over as Soon as They Hit?"
+                  subheadOverride="Tap your rig requirements below and I’ll personally pull matching North Idaho homes — and I’m always happy to verify real door heights and bay depths with a tape measure or video walkthrough."
                 />
               </div>
 

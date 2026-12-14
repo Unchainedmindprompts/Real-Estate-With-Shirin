@@ -389,9 +389,9 @@ style={{ width: `${item.width}%`, backgroundColor: '#C4842A' }}
   <HandPickedListCard
     variant="relocation-custom"
     sourcePath="/articles/best-places-to-live-in-north-idaho-2026-guide"
-    eyebrowOverride="SHORTLIST THE RIGHT NORTH IDAHO TOWN · PERSONAL MLS PULL"
-    headlineOverride="Want Shirin’s Hand-Picked List of Active Homes Matching Your Lifestyle & Budget?"
-    subheadOverride="Tap your top priorities — low-snow Prairie vs. mountain town, single-level living, non-HOA freedom, or a real shop/RV bay — and Shirin will personally pull and email active Coeur d’Alene MLS matches."
+    eyebrowOverride="PERSONAL NORTH IDAHO HOME SEARCH"
+    headlineOverride="Tell Me What Matters Most — I’ll Hand-Pick Active North Idaho Homes That Fit."
+    subheadOverride="Tap your top priorities below — lighter Prairie snow vs. mountain scenery, step-free single-level living, non-HOA flexibility, or a real shop/RV bay — and I’ll personally email active homes to compare."
   />
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

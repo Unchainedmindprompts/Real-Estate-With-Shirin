@@ -449,9 +449,9 @@ export default function RathdrumAreaPage() {
                     variant="rv-shop"
                     sourcePath="/areas/rathdrum-idaho"
                     defaultArea="Post Falls & Rathdrum"
-                    eyebrowOverride="CUSTOM RATHDRUM RV-BAY, ACREAGE & NEW-BUILD PULL"
-                    headlineOverride="Want Shirin’s hand-picked Rathdrum list — RV Super-Bays, shop acreage & new builds?"
-                    subheadOverride="Tap what needs to fit below (14-ft RV door, heated shop, 1–5+ no-HOA acres, or single-level new construction) and Shirin will personally pull active Rathdrum & Prairie MLS matches."
+                    eyebrowOverride="PERSONAL HOME SEARCH · RATHDRUM & PRAIRIE"
+                    headlineOverride="Looking in Rathdrum? Let Me Pull RV-Bay Homes, Shop Acreage, or New Builds for You."
+                    subheadOverride="Tap what needs to fit below (14-ft RV door, heated shop, 1–5+ non-HOA acres, or single-level new construction) and I’ll personally email active Rathdrum and Prairie matches."
                   />
                 </div>
               </div>

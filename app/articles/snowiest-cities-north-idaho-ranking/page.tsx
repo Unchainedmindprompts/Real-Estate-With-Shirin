@@ -492,9 +492,9 @@ export default function SnowestCitiesArticlePage() {
                   variant="relocation-custom"
                   sourcePath="/articles/snowiest-cities-north-idaho-ranking"
                   defaultArea="Post Falls & Rathdrum"
-                  eyebrowOverride="MATCH YOUR WINTER TOLERANCE TO THE RIGHT NEIGHBORHOOD"
-                  headlineOverride="Want Shirin’s Hand-Picked List of Low-Snow Prairie, HOA-Plowed, or Heated-Shop Homes?"
-                  subheadOverride="Portals don’t show whether a driveway faces north into February ice, sits on an unplowed private easement, or includes HOA snow removal. Tap what matters below — Shirin will personally pull active Coeur d’Alene MLS matches in the right snow zone."
+                  eyebrowOverride="MATCH YOUR WINTER PREFERENCE TO THE RIGHT STREET"
+                  headlineOverride="Looking for Lighter Prairie Snow, HOA Plowing, or a Heated Shop? Let Me Pull Options."
+                  subheadOverride="Online listings don’t show whether a driveway faces north into February shade, sits on a private road, or includes HOA snow removal. Tap what matters below and I’ll personally email active homes in the right snow zone."
                 />
               </div>
 

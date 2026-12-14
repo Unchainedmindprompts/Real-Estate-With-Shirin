@@ -488,9 +488,9 @@ export default function NARSettlementPage() {
               <HandPickedListCard
                 variant="new-construction"
                 sourcePath="/articles/buying-home-without-agent-nar-settlement-north-idaho"
-                eyebrowOverride="ZERO-LOCK-IN REPRESENTATION · VISIT #1 BUILDER PROTECTION"
-                headlineOverride="Want Active MLS & Builder-Credit Matches With Zero Long-Term Lock-In?"
-                subheadOverride="Shirin offers single-day or property-specific tour agreements and negotiates seller-paid representation & builder rate-buydown credits up front. Tap what you’re shopping for and she’ll email an honest list first — zero paperwork required to read your matches."
+                eyebrowOverride="ZERO-PRESSURE GUIDANCE · FLEXIBLE TOUR OPTIONS"
+                headlineOverride="Have Questions or Want to See Active Homes With Zero Long-Term Lock-In?"
+                subheadOverride="Asking a question or receiving a hand-picked home list never requires signing a contract — and when you’re ready to tour, I’m happy to offer single-day or home-specific tour agreements. Tap what you’re looking for and I’ll email matches right over."
               />
             </div>
 

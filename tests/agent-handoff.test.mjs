@@ -59,9 +59,18 @@ test('parseHandPickedPrefill matches variant chips, normalizes budgets/corridors
   assert.equal(sanity.position, 'cash-preapproved')
   assert.equal(sanity.budget, '$700K–$1M')
   assert.equal(sanity.corridor, 'Post Falls & Rathdrum')
-  assert.ok(sanity.sanityChips?.includes('Private MLS Agent Remarks & Disclosures'))
-  assert.ok(sanity.sanityChips?.includes('True Finished Builder Cost (Sod, Fence, A/C)'))
+  assert.ok(sanity.sanityChips?.includes('Full MLS Notes & Seller Disclosures'))
+  assert.ok(sanity.sanityChips?.includes('What’s Included in a New Build (Sod, Fence, A/C)'))
   assert.equal(sanity.via, 'agent')
+
+  const friendlyAliases = parseHandPickedPrefill(
+    '?intent=listing-details&chips=hoa,snow,comps&via=agent',
+    'relocation-custom',
+  )
+  assert.equal(friendlyAliases.intent, 'sanity-check')
+  assert.ok(friendlyAliases.sanityChips?.includes('HOA Rules, Shops & Short-Term Rentals'))
+  assert.ok(friendlyAliases.sanityChips?.includes('Winter Snow, Driveway, Well & Septic'))
+  assert.ok(friendlyAliases.sanityChips?.includes('Recent Sold Prices Nearby'))
 
   const rv = parseHandPickedPrefill(
     '?chips=sprinter,5th-wheel&budget=850k&city=Rathdrum&note=42ft%20fifth%20wheel&via=agent',

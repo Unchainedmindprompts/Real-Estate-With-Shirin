@@ -393,9 +393,9 @@ export default function SeniorSingleLevelDirectoryPage() {
             variant="senior-single-level"
             sourcePath="/55-plus-single-level-directory"
             defaultArea="Post Falls & Rathdrum"
-            eyebrowOverride="CERTIFIED SRES® SHORTLIST · VIDEO STEP-COUNT & HOA SNOW AUDIT"
-            headlineOverride="Want Shirin to pull single-level & 55+ homes and check threshold steps on video?"
-            subheadOverride="Tap your priorities below (zero-step garage entry, HOA snow/lawn care, Trutina 55+ vs. all-ages rancher, or single-level + RV bay) — Shirin will register your Visit #1 builder protection and send active Coeur d’Alene MLS matches."
+            eyebrowOverride="SRES® PERSONAL SEARCH · SINGLE-LEVEL & 55+ HOMES"
+            headlineOverride="Looking for a True Step-Free or 55+ Home? I’m Happy to Check Entry Steps on Video for You."
+            subheadOverride="Tap what matters most below (zero-step garage entry, HOA snow and lawn care, Trutina 55+ vs. all-ages rancher, or single-level with an RV bay) and I’ll email active matches — or switch tabs if you already have a home you’d like me to look into."
           />
 
           {/* Companion Deep-Dive Research Strip */}

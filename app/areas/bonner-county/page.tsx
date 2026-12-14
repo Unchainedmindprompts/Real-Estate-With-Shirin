@@ -239,8 +239,8 @@ export default function BonnerCountyAreaPage() {
                     variant="relocation-custom"
                     sourcePath="/areas/bonner-county"
                     defaultArea="Sandpoint"
-                    headlineOverride="Want Shirin’s Hand-Picked Bonner County Acreage, Lake or Small-Town Match List?"
-                    subheadOverride="Comparing Sandpoint, Sagle timbered shop lots, Priest River affordability, or Lake Pend Oreille / Priest Lake shoreline? Tap your priorities below and Shirin will check easements, winter plowing, and active MLS remarks for you."
+                    headlineOverride="Exploring Bonner County? Let Me Hand-Pick Acreage, Lake, or Small-Town Homes for You."
+                    subheadOverride="Comparing Sandpoint, Sagle timbered shop lots, Priest River value, or Lake Pend Oreille and Priest Lake shoreline? Tap what matters below and I’ll check road easements, winter plowing, and full MLS notes for you."
                   />
                 </div>
               </div>

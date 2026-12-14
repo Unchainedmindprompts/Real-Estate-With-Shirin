@@ -356,9 +356,9 @@ width={40} height={40} sizes="40px" />
   <HandPickedListCard
     variant="relocation-custom"
     sourcePath="/articles/short-term-rental-rules-north-idaho-cities"
-    eyebrowOverride="CC&R-SCREENED · NON-HOA & GUEST-HOUSE MLS PULL"
-    headlineOverride="Want Shirin’s Hand-Picked List of Non-HOA & STR-Eligible North Idaho Homes?"
-    subheadOverride="HB 583 ended city STR permits, which means private HOA CC&Rs are now the #1 trap that kills rental plans after closing. Tap your criteria below — Shirin will personally pull active non-HOA homes, lake retreats, and detached-casita properties."
+    eyebrowOverride="PERSONAL SEARCH · NON-HOA & FLEXIBLE HOMES"
+    headlineOverride="Looking for Non-HOA or Short-Term-Rental-Friendly Homes in North Idaho?"
+    subheadOverride="Because private HOA rules are usually the biggest hurdle for short-term rentals, tap what you’re looking for below and I’ll personally email active non-HOA homes, lake properties, and guest-house setups."
   />
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

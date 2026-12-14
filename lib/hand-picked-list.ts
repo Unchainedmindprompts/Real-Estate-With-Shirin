@@ -66,11 +66,11 @@ export const BUYING_POSITION_OPTIONS: readonly {
 ] as const
 
 export const SANITY_CHECK_FOCUS_CHIPS = [
-  'Private MLS Agent Remarks & Disclosures',
-  'HOA, CCR, Shop or STR Rules',
-  'True Finished Builder Cost (Sod, Fence, A/C)',
-  'Snow Zone, Winter Access, Well & Septic',
-  'Closed Comps & Fair Offer Range',
+  'Full MLS Notes & Seller Disclosures',
+  'HOA Rules, Shops & Short-Term Rentals',
+  'What’s Included in a New Build (Sod, Fence, A/C)',
+  'Winter Snow, Driveway, Well & Septic',
+  'Recent Sold Prices Nearby',
 ] as const
 
 export const HAND_PICKED_BUDGETS = [
@@ -103,10 +103,11 @@ export interface HandPickedVariantConfig {
 export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantConfig> = {
   'rv-shop': {
     label: 'RV-Garage & Shop Homes',
-    eyebrow: 'SKIP BROKEN PORTAL FILTERS · PERSONAL MLS PULL',
-    headline: 'Want Shirin’s Hand-Picked List of True 12–14 Ft Door RV-Shop Homes?',
+    eyebrow: 'PERSONAL NORTH IDAHO HOME SEARCH · RV & SHOP HOMES',
+    headline:
+      'Looking for a Home With a Real 12–14 Ft RV or Shop Door? Let Me Hand-Pick a List for You.',
     subhead:
-      'Because Zillow and public MLS checkboxes miss unmarked shops and misstate interior bay depth, tap what needs to fit below — or paste a specific listing on Tab 2 for an on-the-ground door, driveway-pinch, and CCR sanity check.',
+      'Because Zillow checkboxes miss unmarked shops and often misstate interior bay depth, tap what needs to fit below and I’ll personally pull active North Idaho homes that clear your rig — or switch to the second tab if you already have a specific home you’d like me to look into.',
     chips: [
       "High-Roof Sprinter / Class B (12'+ Door)",
       "Class A / 5th-Wheel (14' Door · 40'+ Deep)",
@@ -119,10 +120,11 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
   },
   'adu-multigen': {
     label: 'ADU, Guest-House & Multi-Generational Homes',
-    eyebrow: 'HIDDEN MLS REMARKS SEARCH · SRES® MULTI-GEN',
-    headline: 'Want Shirin’s Hand-Picked List of Active ADU, Guest-House & In-Law Homes?',
+    eyebrow: 'PERSONAL HOME SEARCH · GUEST HOUSES & MULTI-GEN',
+    headline:
+      'Looking for an ADU, Guest House, or In-Law Setup? I’d Love to Pull Active Matches for You.',
     subhead:
-      'Public portals have no ADU checkbox—hiding 80% of carriage houses, casitas, and shop apartments inside private agent remarks. Tap your household setup below or paste a Zillow link on Tab 2 to verify zoning and septic rules before you tour.',
+      'Public search portals don’t have a reliable ADU filter, so most carriage houses, casitas, and shop apartments stay tucked inside full MLS notes. Tap what fits your household below — or share a specific home on the second tab and I’ll check its zoning and septic details for you.',
     chips: [
       'Zero-Step Ground-Floor Casita / Suite',
       'Detached Guest House (City Sewer)',
@@ -135,10 +137,11 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
   },
   'new-construction': {
     label: 'New Construction & True Finished-Cost Audit',
-    eyebrow: 'ZERO-LOCK-IN BUYER COURTESY · TRUE FINISHED-COST CHECK',
-    headline: 'Want Shirin’s Unbiased Move-In-Ready & True Finished-Cost Breakdown?',
+    eyebrow: 'FRIENDLY LOCAL GUIDANCE · NEW CONSTRUCTION',
+    headline:
+      'Comparing New Builds? I’m Happy to Share Move-In-Ready Homes & What’s Actually Included.',
     subhead:
-      'Asking a question here never locks you into an agency contract — tell Shirin your floor-plan and budget goals (or paste a builder spec sheet on Tab 2) and she’ll email true sod/fence/A-C inclusions and Visit #1 options.',
+      'Asking a question is always free with zero obligation — tap what you’re looking for below (or share a builder community on the second tab) and I’ll email current move-in-ready homes, what’s actually included like sod, fencing, and A/C, and how to keep your buyer-representation options open before visiting a model home.',
     chips: [
       'Single-Level Rancher',
       'Main-Floor Primary + Upstairs Guest Rooms',
@@ -151,10 +154,11 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
   },
   'senior-single-level': {
     label: '55+ & True Single-Level Homes (SRES®)',
-    eyebrow: 'SRES® SCREENED · STEP-FREE & LOW-MAINTENANCE',
-    headline: 'Want Shirin’s Hand-Picked List of True Single-Level & 55+ Homes?',
+    eyebrow: 'SRES® PERSONAL SEARCH · SINGLE-LEVEL & 55+ HOMES',
+    headline:
+      'Looking for a True Step-Free Single-Level or 55+ Home? Let Me Send Over the Best Matches.',
     subhead:
-      'Public “Master on Main” checkboxes break on North Idaho portals. Tap what matters most — or paste a listing on Tab 2 so Shirin can verify entry thresholds, HOA snow-removal triggers, and hospital drive times.',
+      'Online “single-level” filters often include homes with sunken rooms or garage stairs. Tap what matters most below and I’ll personally pull step-free ranchers and 55+ cottages — or share a specific home on the second tab so I can check entry steps and HOA snow care for you.',
     chips: [
       '55+ Community (Trutina / Cottages)',
       'All-Ages Single-Level Rancher',
@@ -167,11 +171,11 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
   },
   barndominium: {
     label: 'Barndominiums, Shouses & Barndo-Ready Acreage',
-    eyebrow: 'ZERO-RESULT PORTAL FIX · PRIVATE MLS REMARKS PULL',
+    eyebrow: 'PERSONAL HOME SEARCH · BARNDOMINIUMS & ACREAGE',
     headline:
-      'Want Shirin’s Hand-Picked List of Permitted North Idaho Barndominiums, Shouses & Barndo-Ready Land?',
+      'Looking for a Permitted North Idaho Barndominium, Shouse, or Acreage to Build?',
     subhead:
-      'Selecting “Barndominium” or “Shouse” on public portals returns 0 Idaho results because Coeur d’Alene MLS hides shop-homes inside agent remarks. Tap what you want below or sanity-check a rural listing’s permit and loan ratio on Tab 2.',
+      'Typing “barndominium” or “shouse” into big real-estate portals usually turns up zero results because local listings describe shop-homes inside the full MLS notes. Tap what you have in mind below — or share a rural property on the second tab and I’ll look into its permits and loan details for you.',
     chips: [
       'Move-In-Ready Permitted Barndo / Shouse',
       'Integrated 12–14 Ft RV / Boat / Shop Bay',
@@ -185,10 +189,10 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
   },
   'relocation-custom': {
     label: 'Relocation, Snow-Zone & Custom Neighborhood Match',
-    eyebrow: 'SKIP GENERIC PORTAL GRIDS · PERSONAL MLS PULL',
-    headline: 'Want Shirin’s Hand-Picked List of North Idaho Homes Matching Your Priorities?',
+    eyebrow: 'PERSONAL NORTH IDAHO HOME SEARCH',
+    headline: 'Tell Me How You Want to Live — I’ll Hand-Pick North Idaho Homes That Actually Fit.',
     subhead:
-      'Public portals can’t filter by snow belt, HOA plowing, non-HOA short-term rental eligibility, or real shop/RV clearance. Tap your must-haves below — or switch to Tab 2 to sanity-check any Zillow/Redfin link before booking a tour.',
+      'National portals can’t filter by snow belt, HOA plowing, non-HOA flexibility, or real shop and RV clearance. Tap what matters to you below and I’ll email active matches — or switch tabs if you already spotted a home you’d like me to look into.',
     chips: [
       'Low-Snow Prairie / HOA Plowed',
       'True Single-Level / 55+ Cottage',
@@ -201,10 +205,10 @@ export const HAND_PICKED_CONFIGS: Record<HandPickedVariant, HandPickedVariantCon
   },
   'seller-valuation': {
     label: 'North Idaho Home Valuation & Closed-Comp Review',
-    eyebrow: 'CLOSED-SALE MLS COMPS · ZERO-PRESSURE SELLER READ',
-    headline: 'Want Shirin’s Closed-Sale Valuation & Timing Breakdown for Your North Idaho Home?',
+    eyebrow: 'HONEST LOCAL READ · RECENT SOLD HOMES',
+    headline: 'Curious What Your North Idaho Home Would Actually Sell For Today?',
     subhead:
-      'Automated portal Zestimates miss detached heated shops, RV bays, finished landscaping, view corridors, and competing builder rate buydowns. Tap what you want analyzed below — Shirin will personally pull closed Coeur d’Alene MLS comps and email an honest read.',
+      'Automated online estimates miss heated shops, RV bays, finished landscaping, view corridors, and competing new-build incentives. Tap what would be most helpful below — I’ll personally pull recent closed sales nearby and email you a straightforward, zero-pressure read.',
     chips: [
       'Closed-Sale Comps (Not Portal Zestimates)',
       'Shop / RV Bay / Acreage Valuation',

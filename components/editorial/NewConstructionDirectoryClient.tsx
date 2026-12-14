@@ -835,7 +835,7 @@ export default function NewConstructionDirectoryClient({
       <section aria-labelledby="builder-matrix-heading" className="ed-container space-y-10">
         <div className="ed-section-header" style={{ marginBottom: 0 }}>
           <div>
-            <p className="ed-eyebrow">Builder-by-Builder Dossier</p>
+            <p className="ed-eyebrow">Builder-by-Builder Guide</p>
             <h2 id="builder-matrix-heading">
               {builderMatrix.length} North Idaho Home Builders, <em>compared side by side.</em>
             </h2>

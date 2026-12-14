@@ -482,9 +482,9 @@ style={{ width: `${bar.width}%`, backgroundColor: '#C4842A' }}
   <HandPickedListCard
     variant="barndominium"
     sourcePath="/articles/buying-land-north-idaho-cost-per-acre-perc-power-access"
-    eyebrowOverride="BUILDABLE ACREAGE & TURNKEY SHOP-HOMES · PERSONAL MLS PULL"
-    headlineOverride="Want Shirin’s Hand-Picked List of Vetted North Idaho 1–20 Acre Parcels (or Turnkey Shop-Homes)?"
-    subheadOverride="Public land feeds mix landlocked timber, un-perc’d steep slopes, and HOA-restricted lots together. Tap whether you want unrestricted raw acreage or an already-built barndominium/shop property and Shirin will email active vetted matches."
+    eyebrowOverride="PERSONAL SEARCH · ACREAGE & SHOP-HOMES"
+    headlineOverride="Looking for Buildable 1–20 Acre Land (or an Already-Built Shop-Home)?"
+    subheadOverride="Online land searches mix landlocked parcels, steep un-perc’d slopes, and HOA-restricted lots together. Tap whether you want buildable acreage or a move-in-ready shop-home and I’ll email vetted options."
   />
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

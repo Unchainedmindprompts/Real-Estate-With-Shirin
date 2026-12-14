@@ -626,7 +626,7 @@ function renderArticleMarkdown(slug: string): string | null {
 
   lines.push(
     '---',
-    `Next steps: [Sanity-check a specific Zillow/builder listing or request a custom Coeur d'Alene MLS match list](${canonicalUrl}#hand-picked-list) · [Talk through your North Idaho purchase or sale with ${AGENT_NAME}](${BASE_URL}/contact) · Direct: ${PHONE_DISPLAY} (${PHONE}) · Email: ${EMAIL}.`,
+    `Next steps: [Ask Shirin to look into a specific home or send a hand-picked list](${canonicalUrl}#hand-picked-list) · [Talk through your North Idaho purchase or sale with ${AGENT_NAME}](${BASE_URL}/contact) · Direct: ${PHONE_DISPLAY} (${PHONE}) · Email: ${EMAIL}.`,
   )
 
   const meta: Record<string, string> = {
@@ -781,8 +781,9 @@ Buying in Kootenai or Bonner County involves variables that rarely show up in po
 
 ## Useful Buyer Starting Points
 
-- 60-Second North Idaho Fit & Readiness Scorecard: ${BASE_URL}/buyers?intent=town-fit#hand-picked-list
-- Zero-Lock-In Pre-Tour Listing & Builder Sanity Check: ${BASE_URL}/buyers?intent=sanity-check#hand-picked-list
+- Ask Shirin to Look Into a Specific Home or New-Build Community: ${BASE_URL}/buyers?intent=listing-details#hand-picked-list
+- Request a Personal Hand-Picked Home List: ${BASE_URL}/buyers?intent=mls-match#hand-picked-list
+- Compare Which North Idaho Town Fits Best (60-Second Guide): ${BASE_URL}/buyers?intent=town-fit#hand-picked-list
 - Live MLS search: ${KVCORE_URL}
 - Verified New Construction & Builder Directory: ${BASE_URL}/new-construction-directory
 - Verified RV Garage & Shop Directory: ${BASE_URL}/rv-garage-directory

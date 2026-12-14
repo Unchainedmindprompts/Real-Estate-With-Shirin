@@ -398,9 +398,9 @@ width={40} height={40} sizes="40px" />
     variant="new-construction"
     sourcePath="/articles/new-construction-north-idaho-builders-costs-process"
     defaultArea="Post Falls & Rathdrum"
-    eyebrowOverride="CUSTOM BUILD VS. COMPLETED SPEC · ZERO-LOCK-IN CHECK"
-    headlineOverride="Comparing an on-your-land build against completed 2026 spec homes?"
-    subheadOverride="Tell Shirin your target town and budget — she will send active move-in-ready spec sheets alongside buildable parcel comps and true finished-cost estimates before you sign a builder contract."
+    eyebrowOverride="CUSTOM BUILD VS. MOVE-IN-READY HOMES"
+    headlineOverride="Weighing Building on Your Own Land Against Move-In-Ready New Homes?"
+    subheadOverride="Share your target area and budget below — I’ll email active move-in-ready new builds alongside buildable land examples so you can compare real numbers side by side."
   />
 </div>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

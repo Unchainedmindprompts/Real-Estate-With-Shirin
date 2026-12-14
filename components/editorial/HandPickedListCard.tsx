@@ -16,7 +16,7 @@ import {
   BUYER_FIT_LIFESTYLE_OPTIONS,
   BUYER_FIT_SPECIALTY_OPTIONS,
   BUYER_FIT_WINTER_OPTIONS,
-  buildBuyerFitDossierPayload,
+  buildBuyerFitDossierPayload as buildTownFitPayload,
   evaluateNorthIdahoBuyerFit,
   toBuyerFitBudget,
   type BuyerFitLifestyle,
@@ -31,7 +31,6 @@ import {
   MOVE_TIMELINE_OPTIONS,
   normalizeCorridor,
   SANITY_CHECK_FOCUS_CHIPS,
-  scoreReadinessTier,
   type BuyingPosition,
   type ConciergeMode,
   type HandPickedVariant,
@@ -100,7 +99,7 @@ export default function HandPickedListCard({
   const [hasCardSelectionPrefill, setHasCardSelectionPrefill] = useState(false)
   const [website, setWebsite] = useState('')
 
-  // 3rd tab ("Not Sure Which Town Fits?") state
+  // 3rd tab ("Not Sure Which Town Fits Best?") state
   const [fitLifestyle, setFitLifestyle] = useState<BuyerFitLifestyle>('lake-water')
   const [fitSpecialty, setFitSpecialty] = useState<BuyerFitSpecialty>('new-construction')
   const [fitWinter, setFitWinter] = useState<BuyerFitWinter>('low-snow-prairie')
@@ -159,18 +158,10 @@ export default function HandPickedListCard({
     [budget, fitLifestyle, fitSpecialty, fitWinter, position, timeline],
   )
 
-  const readinessTier = useMemo(
-    () =>
-      activeMode === 'town-fit'
-        ? townFitResult.readinessTier
-        : scoreReadinessTier(activeMode, timeline, position, targetListing),
-    [activeMode, position, targetListing, timeline, townFitResult.readinessTier],
-  )
-
   const [status, setStatus] = useState<'idle' | 'sending' | 'accepted'>('idle')
   const [error, setError] = useState('')
   const [reference, setReference] = useState('')
-  const [submittedDossier, setSubmittedDossier] = useState('')
+  const [submittedRequestText, setSubmittedRequestText] = useState('')
   const [copiedReceipt, setCopiedReceipt] = useState(false)
 
   const requestIdRef = useRef<string | null>(null)
@@ -225,7 +216,7 @@ export default function HandPickedListCard({
     return registerWebMcpTools([
       {
         name: 'shirin_fill_mls_match_draft',
-        description: `Populate Shirin Abplanalp's visible Buyer's-Side Concierge / Pre-Tour Sanity-Check Dossier (${config.label}) as a human-reviewable draft without submitting. The client confirms their name/email and clicks submit.`,
+        description: `Populate Shirin Abplanalp's visible personal home search or home-details inquiry form (${config.label}) as a human-reviewable draft without submitting. The client confirms their name/email and clicks submit.`,
         annotations: {
           readOnlyHint: false,
           destructiveHint: false,
@@ -240,12 +231,12 @@ export default function HandPickedListCard({
                 ? ['sanity-check', 'mls-match', 'town-fit']
                 : ['mls-match', 'sanity-check'],
               description:
-                'Choose "sanity-check" to check a specific Zillow/Redfin listing, MLS #, street address, or builder community; choose "mls-match" for a personal hidden-remarks MLS shortlist.',
+                'Use the ask-about-a-home mode to ask about a specific Zillow/Redfin listing, MLS #, address, or builder community; choose "mls-match" for a hand-picked list of homes.',
             },
             listing: {
               type: 'string',
               description:
-                'Zillow/Redfin URL, street address, MLS #, or builder subdivision to sanity-check before touring.',
+                'Zillow/Redfin URL, street address, MLS #, or builder subdivision to look into before touring.',
             },
             timeline: {
               type: 'string',
@@ -267,12 +258,12 @@ export default function HandPickedListCard({
             },
             chips: {
               type: 'string',
-              description: 'Comma-separated must-have or sanity-check focus keywords to toggle on.',
+              description: 'Comma-separated home feature keywords to toggle on.',
             },
             community: {
               type: 'string',
               description:
-                'Optional subdivision or property to check before a first model-home visit.',
+                'Optional subdivision or property to ask about before a first model-home visit.',
             },
             builder: {
               type: 'string',
@@ -393,9 +384,9 @@ export default function HandPickedListCard({
   }
 
   const handleCopyReceipt = async () => {
-    if (!submittedDossier) return
+    if (!submittedRequestText) return
     try {
-      await navigator.clipboard.writeText(submittedDossier)
+      await navigator.clipboard.writeText(submittedRequestText)
       setCopiedReceipt(true)
       window.setTimeout(() => setCopiedReceipt(false), 3000)
     } catch {
@@ -414,23 +405,23 @@ export default function HandPickedListCard({
     const trimmedListing = targetListing.trim()
 
     if (!trimmedName) {
-      setError('Please enter your name so Shirin knows who to address your dossier to.')
+      setError('Please share your name so I know who I’m writing back to.')
       return
     }
     if (!trimmedEmail || !isValidEmail(trimmedEmail)) {
-      setError('Please enter a valid email address where Shirin can send your personal response.')
+      setError('Please enter a valid email address where I can send your details.')
       return
     }
     if (trimmedPhone && !isValidPhone(trimmedPhone)) {
       setOptionalOpenEdit(true)
       setError(
-        'Please check your phone number format (7–15 digits) or leave phone blank for email-only delivery.',
+        'Please check your phone number format (7–15 digits) or leave phone blank if you prefer email only.',
       )
       return
     }
     if (activeMode === 'sanity-check' && !trimmedListing && !note.trim()) {
       setError(
-        'Please paste the Zillow/Redfin link, street address, MLS #, or builder subdivision you want Shirin to sanity-check.',
+        'Please paste the link, street address, MLS #, or neighborhood you’d like me to look into.',
       )
       return
     }
@@ -444,7 +435,7 @@ export default function HandPickedListCard({
 
       const payload =
         activeMode === 'town-fit'
-          ? buildBuyerFitDossierPayload({
+          ? buildTownFitPayload({
               fit: townFitResult,
               name: trimmedName,
               email: trimmedEmail,
@@ -497,18 +488,18 @@ export default function HandPickedListCard({
         setError(
           typeof result?.error === 'string'
             ? result.error.slice(0, 400)
-            : `We could not confirm delivery right now. Please try again or text/call Shirin directly at ${PHONE_DISPLAY}.`,
+            : `I couldn’t confirm delivery just now — please try once more or text/call me directly at ${PHONE_DISPLAY}.`,
         )
         setStatus('idle')
         return
       }
 
-      setSubmittedDossier(payload.message)
+      setSubmittedRequestText(payload.message)
       setReference(result.reference)
       setStatus('accepted')
     } catch {
       setError(
-        `We could not confirm delivery right now. Please try again or text/call Shirin directly at ${PHONE_DISPLAY}.`,
+        `I couldn’t confirm delivery just now — please try once more or text/call me directly at ${PHONE_DISPLAY}.`,
       )
       setStatus('idle')
     } finally {
@@ -520,14 +511,14 @@ export default function HandPickedListCard({
   const chipPool = activeMode === 'sanity-check' ? SANITY_CHECK_FOCUS_CHIPS : config.chips
   const submitButtonLabel =
     status === 'sending'
-      ? 'Sending Request…'
+      ? 'Sending Note…'
       : isSeller
-        ? 'Email Me Closed-Sale Comps ↗'
+        ? 'Send My Recent Sold Comps →'
         : activeMode === 'sanity-check'
-          ? 'Email Me the Pre-Tour Sanity Check ↗'
+          ? 'Send Me the Details on This Home →'
           : activeMode === 'town-fit'
-            ? 'Email Me My Matched Town & MLS Brief ↗'
-            : 'Email Me the Matching Homes ↗'
+            ? 'Send Homes in My Matched Towns →'
+            : 'Send My Hand-Picked Home List →'
 
   const tabItems: readonly {
     mode: ConciergeMode
@@ -538,34 +529,34 @@ export default function HandPickedListCard({
     ? [
         {
           mode: 'sanity-check',
-          kicker: '01 · Pre-Tour Sanity Check',
-          label: 'Sanity-Check a Zillow Listing or Builder Sheet',
+          kicker: '01 · Ask About a Home',
+          label: 'Have a Home in Mind? Let Me Look Into It',
           accent: '#C4842A',
         },
         {
           mode: 'mls-match',
-          kicker: '02 · Custom MLS Search',
-          label: 'Pull My Hidden-Remarks MLS List',
+          kicker: '02 · Personal Home Search',
+          label: 'Send Me a Hand-Picked List of Homes',
           accent: '#A45F4B',
         },
         {
           mode: 'town-fit',
-          kicker: '03 · 60-Second Town Match',
-          label: 'Not Sure Which Town Fits?',
+          kicker: '03 · Compare Our Towns',
+          label: 'Not Sure Which Town Fits Best?',
           accent: '#C4842A',
         },
       ]
     : [
         {
           mode: 'mls-match',
-          kicker: '01 · Custom MLS Search',
-          label: 'Pull My Hidden-Remarks MLS List',
+          kicker: '01 · Personal Home Search',
+          label: 'Send Me a Hand-Picked List of Homes',
           accent: '#A45F4B',
         },
         {
           mode: 'sanity-check',
-          kicker: '02 · Pre-Tour Sanity Check',
-          label: 'Sanity-Check a Zillow Listing or Builder Sheet',
+          kicker: '02 · Ask About a Home',
+          label: 'Have a Home in Mind? Let Me Look Into It',
           accent: '#C4842A',
         },
       ]
@@ -626,11 +617,11 @@ export default function HandPickedListCard({
 
       {/* Card Body */}
       <div className="p-5 sm:p-8">
-        {/* Buyer's-Side Concierge Tab Bar (2 Tabs Site-Wide · 3 Tabs on /buyers) */}
+        {/* Personal Home Search Tab Bar (2 Tabs Site-Wide · 3 Tabs on /buyers) */}
         {!isSeller && status !== 'accepted' && (
           <div
             role="tablist"
-            aria-label="Buyer's-side concierge mode"
+            aria-label="How can I help with your home search"
             className={`grid grid-cols-1 ${
               enableTownFitTab ? 'md:grid-cols-3' : 'sm:grid-cols-2'
             } border border-[#D6CEC0] bg-[#F5EFE6] mb-6`}
@@ -688,16 +679,16 @@ export default function HandPickedListCard({
           className="font-cormorant text-2xl sm:text-[32px] text-[#1E2426] font-normal tracking-[-0.025em] leading-[1.12] mb-2"
         >
           {activeMode === 'sanity-check'
-            ? 'Want Shirin to Sanity-Check a Specific Listing or Builder Sheet Before You Tour?'
+            ? 'Spotted a Home Online? I’m Happy to Look Into the Details for You.'
             : activeMode === 'town-fit'
               ? 'Not Sure Whether Post Falls, Coeur d’Alene, Hayden, Rathdrum, or Sandpoint Fits Best?'
               : (headlineOverride ?? config.headline)}
         </h3>
         <p className="font-dm-sans text-sm sm:text-[15px] text-[#585A56] leading-relaxed mb-5">
           {activeMode === 'sanity-check'
-            ? 'Spotted a home on Zillow/Redfin or a new-build flyer? Paste the link, address, MLS #, or community — Shirin will check private Coeur d’Alene MLS agent remarks, CCR/HOA/shop rules, snow/well/septic notes, or true finished builder cost (sod, fence, A/C) before you tour.'
+            ? 'Found a place on Zillow or Redfin, or curious about a new-construction community? Share the link, address, or neighborhood below — I’ll personally pull the full MLS notes, HOA and shop rules, winter access details, or what’s actually included in a builder’s price (like sod, fencing, and A/C) and email them right over.'
             : activeMode === 'town-fit'
-              ? 'Tap three quick preferences below (plus your budget and move window) for an instant North Idaho corridor match — then have Shirin email active MLS listings matching your result.'
+              ? 'Tap three quick preferences below (plus your budget and move window) to see which North Idaho areas fit your day-to-day life — and if you’d like, I’ll email you a few active homes in your matched towns.'
               : (subheadOverride ?? config.subhead)}
         </p>
 
@@ -707,8 +698,8 @@ export default function HandPickedListCard({
             style={{ borderLeft: '3px solid #A45F4B' }}
             className="mb-5 pl-3.5 py-1.5 font-dm-sans text-xs sm:text-[13px] text-[#1E2426] bg-white/85 leading-relaxed"
           >
-            Draft pre-filled for your review — asking a question never locks you into an agency
-            contract. Confirm your name and email below so Shirin can send your personal notes.
+            I filled in a starting draft below to save you a step — asking a question is always free
+            with zero obligation. Just confirm your name and email so I know where to send my notes.
           </p>
         )}
 
@@ -725,62 +716,61 @@ export default function HandPickedListCard({
                 className="font-dm-sans text-xs font-semibold uppercase tracking-[0.16em]"
               >
                 {isSeller
-                  ? 'Closed-Comp Valuation Queued · Confirmed'
+                  ? 'Home Value Request Received'
                   : activeMode === 'sanity-check'
-                    ? 'Pre-Tour Sanity Check Queued · Confirmed'
+                    ? 'Home Details Request Received'
                     : activeMode === 'town-fit'
-                      ? 'Matched Corridor Dossier Queued · Confirmed'
-                      : 'Personal MLS Dossier Queued · Confirmed'}
+                      ? 'Town Match Request Received'
+                      : 'Personal Home List Request Received'}
               </p>
               <span className="font-dm-sans text-[11px] font-semibold uppercase tracking-[0.12em] px-2.5 py-0.5 border border-[#C5A273]/45 text-[#D6B384]">
-                {readinessTier}
+                Personal Reply Within 1 Business Day
               </span>
             </div>
             <p
               style={{ color: '#FAF7F2' }}
               className="font-cormorant text-2xl sm:text-3xl font-normal mb-2"
             >
-              Thank you, {firstName} — Shirin received your dossier.
+              Thank you, {firstName} — I got your note!
             </p>
             <p className="font-dm-sans text-sm text-[#D6D0C7] leading-relaxed mb-4">
               {isSeller ? (
                 <>
-                  Shirin is pulling closed Coeur d’Alene MLS sales and competing neighborhood
-                  absorption for <strong className="text-[#FAF7F2]">{corridor}</strong> and will
-                  email your valuation read directly to{' '}
-                  <strong className="text-[#FAF7F2]">{email.trim()}</strong> within 1 business day.
+                  I’m pulling recent closed sales and neighborhood trends in{' '}
+                  <strong className="text-[#FAF7F2]">{corridor}</strong> and will email you
+                  personally at <strong className="text-[#FAF7F2]">{email.trim()}</strong> within
+                  one business day.
                 </>
               ) : activeMode === 'sanity-check' ? (
                 <>
-                  Shirin is checking private Coeur d’Alene MLS agent remarks, CCR/HOA disclosures,
-                  and true finished-cost details for{' '}
+                  I’m looking into the full MLS notes, HOA rules, and details for{' '}
                   <strong className="text-[#FAF7F2]">
                     {targetListing.trim() || corridor}
                   </strong>{' '}
-                  and will email her findings directly to{' '}
-                  <strong className="text-[#FAF7F2]">{email.trim()}</strong> within 1 business day.
+                  and will email you personally at{' '}
+                  <strong className="text-[#FAF7F2]">{email.trim()}</strong> within one business
+                  day.
                 </>
               ) : activeMode === 'town-fit' ? (
                 <>
-                  Shirin is pulling active Coeur d’Alene MLS matches for{' '}
-                  <strong className="text-[#FAF7F2]">{townFitResult.fitHeadline}</strong> in the{' '}
-                  <strong className="text-[#FAF7F2]">{budget}</strong> band and will email them
-                  directly to <strong className="text-[#FAF7F2]">{email.trim()}</strong> within 1
-                  business day.
+                  I’m pulling active homes in{' '}
+                  <strong className="text-[#FAF7F2]">{townFitResult.fitHeadline}</strong> around the{' '}
+                  <strong className="text-[#FAF7F2]">{budget}</strong> range and will email you
+                  personally at <strong className="text-[#FAF7F2]">{email.trim()}</strong> within
+                  one business day.
                 </>
               ) : (
                 <>
-                  Shirin is personally pulling the active Coeur d’Alene MLS sheets (including
-                  untagged remark matches and current builder addenda) for{' '}
-                  <strong className="text-[#FAF7F2]">{corridor}</strong> in the{' '}
-                  <strong className="text-[#FAF7F2]">{budget}</strong> range and will email them
-                  directly to <strong className="text-[#FAF7F2]">{email.trim()}</strong> within 1
-                  business day.
+                  I’m pulling active homes in{' '}
+                  <strong className="text-[#FAF7F2]">{corridor}</strong> around the{' '}
+                  <strong className="text-[#FAF7F2]">{budget}</strong> range and will email you
+                  personally at <strong className="text-[#FAF7F2]">{email.trim()}</strong> within
+                  one business day.
                 </>
               )}
             </p>
 
-            {submittedDossier && (
+            {submittedRequestText && (
               <div className="mb-4 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
@@ -788,10 +778,10 @@ export default function HandPickedListCard({
                   style={{ color: '#151A1C' }}
                   className="inline-flex items-center gap-2 bg-[#D6B384] hover:bg-[#E4C79E] font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] px-4 py-2.5 transition-colors cursor-pointer"
                 >
-                  {copiedReceipt ? '✓ Dossier Summary Copied' : 'Copy My Dossier Summary'}
+                  {copiedReceipt ? '✓ Request Copied' : 'Copy My Request'}
                 </button>
                 <span className="font-dm-sans text-xs text-[#A6ABA9]">
-                  Keep a 1-page copy of the exact criteria sent to Shirin.
+                  Save a quick copy of what you sent over.
                 </span>
               </div>
             )}
@@ -799,7 +789,7 @@ export default function HandPickedListCard({
             <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs font-dm-sans text-[#A6ABA9]">
               <span>Confirmation Ref: {reference}</span>
               <span>
-                Urgent showing question? Text{' '}
+                Urgent tour question? Call or text me at{' '}
                 <a href={PHONE_HREF} style={{ color: '#D6B384' }} className="underline">
                   {PHONE_DISPLAY}
                 </a>
@@ -937,7 +927,7 @@ export default function HandPickedListCard({
               </div>
             ) : (
               <>
-                {/* Target Listing / Builder Input (Sanity-Check Tab or Optional Seller Property Address) */}
+                {/* Target Home / Neighborhood Input */}
                 {(activeMode === 'sanity-check' || isSeller) && (
                   <div className="p-4 bg-[#F5EFE6] border border-[#D6CEC0]">
                     <label
@@ -945,8 +935,8 @@ export default function HandPickedListCard({
                       className="block font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#1C1A17] mb-1.5"
                     >
                       {isSeller
-                        ? 'Property Street Address or Neighborhood (Optional)'
-                        : 'Listing URL, Street Address, MLS #, or Builder Community *'}
+                        ? 'Your Street Address or Neighborhood (Optional)'
+                        : 'Home Link, Street Address, or Neighborhood *'}
                     </label>
                     <input
                       id={`${uid}-listing`}
@@ -956,7 +946,7 @@ export default function HandPickedListCard({
                       placeholder={
                         isSeller
                           ? 'e.g. 1234 N. Prairie Ave, Post Falls or Dalton Gardens acreage…'
-                          : 'Paste Zillow/Redfin link, street address, MLS #, or builder subdivision…'
+                          : 'Paste a Zillow or Redfin link, address, MLS #, or new-build community…'
                       }
                       value={targetListing}
                       onChange={(e) => {
@@ -969,17 +959,17 @@ export default function HandPickedListCard({
                   </div>
                 )}
 
-                {/* 1-Tap Multi-Select Spec / Sanity-Check Focus Chips */}
+                {/* 1-Tap Topic / Feature Chips */}
                 <div>
                   <p
                     id={`${uid}-chips-label`}
                     className="font-dm-sans text-xs font-semibold uppercase tracking-[0.13em] text-[#1C1A17] mb-2"
                   >
                     {activeMode === 'sanity-check'
-                      ? 'Tap What Shirin Should Check Before You Tour'
+                      ? 'What Would Be Most Helpful for Me to Check?'
                       : isSeller
-                        ? 'Tap What You Want Included in Your Valuation Read'
-                        : 'Tap What Needs to Fit (Select Any That Apply)'}
+                        ? 'What Would Be Most Helpful to Include in Your Home Value Review?'
+                        : 'What Matters Most in Your Next Home? (Tap Any That Fit)'}
                   </p>
                   <div
                     role="group"
@@ -1069,7 +1059,7 @@ export default function HandPickedListCard({
                   htmlFor={`${uid}-budget`}
                   className="block font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#3E3934] mb-1.5"
                 >
-                  {isSeller ? 'Estimated Value Band' : 'Target Budget'}
+                  {isSeller ? 'Estimated Value Range' : 'Target Budget'}
                 </label>
                 <select
                   id={`${uid}-budget`}
@@ -1096,7 +1086,7 @@ export default function HandPickedListCard({
                     htmlFor={`${uid}-corridor`}
                     className="block font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#3E3934] mb-1.5"
                   >
-                    {isSeller ? 'Property Area / Corridor' : 'Preferred Corridor'}
+                    {isSeller ? 'Your Area / Town' : 'Preferred Area'}
                   </label>
                   <select
                     id={`${uid}-corridor`}
@@ -1119,7 +1109,7 @@ export default function HandPickedListCard({
               )}
             </div>
 
-            {/* Matched North Idaho Corridor Result Box (Tab 3 Town-Fit Only) */}
+            {/* Matched North Idaho Town Result Box (Tab 3 Town-Fit Only) */}
             {activeMode === 'town-fit' && (
               <div
                 aria-live="polite"
@@ -1128,19 +1118,16 @@ export default function HandPickedListCard({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <span className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#98523E]">
-                    Matched North Idaho Corridors
-                  </span>
-                  <span className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.12em] px-2.5 py-0.5 bg-[#151A1C] text-[#D6B384]">
-                    {townFitResult.readinessTier}
+                    Your Best-Fit North Idaho Areas
                   </span>
                 </div>
                 <p className="font-cormorant text-2xl sm:text-[28px] text-[#1E2426] leading-tight mb-2">
                   {townFitResult.fitHeadline}
                 </p>
                 <p className="font-dm-sans text-xs sm:text-[13.5px] text-[#4E4A45] leading-relaxed mb-3">
-                  <strong>Band:</strong> {townFitResult.primaryCorridor.priceBand} ·{' '}
-                  <strong>Snow:</strong> {townFitResult.primaryCorridor.snowfallReality} ·{' '}
-                  <strong>GEG / Spokane:</strong> {townFitResult.primaryCorridor.spokaneDriveTime}
+                  <strong>Typical Prices:</strong> {townFitResult.primaryCorridor.priceBand} ·{' '}
+                  <strong>Winter Snow:</strong> {townFitResult.primaryCorridor.snowfallReality} ·{' '}
+                  <strong>Spokane / GEG:</strong> {townFitResult.primaryCorridor.spokaneDriveTime}
                 </p>
                 <p className="font-dm-sans text-xs sm:text-[13px] text-[#585A56] leading-relaxed mb-3">
                   {townFitResult.recommendedDirectory.highlight}
@@ -1266,8 +1253,8 @@ export default function HandPickedListCard({
                       {isSeller
                         ? 'Upgrades, shop dimensions, or timing '
                         : activeMode === 'sanity-check'
-                          ? 'Specific question about this listing '
-                          : 'Additional notes or must-haves '}
+                          ? 'Specific question about this home '
+                          : 'Anything else helpful to know '}
                       <span className="text-[#66605A] font-normal">(optional)</span>
                     </label>
                     <input
@@ -1277,7 +1264,7 @@ export default function HandPickedListCard({
                       maxLength={800}
                       placeholder={
                         activeMode === 'sanity-check'
-                          ? 'e.g. Does the HOA allow a shop, or what does sod/fence add?'
+                          ? 'e.g. Does the HOA allow a shop, or what does backyard sod/fencing add?'
                           : config.notePlaceholder
                       }
                       value={note}
@@ -1302,7 +1289,7 @@ export default function HandPickedListCard({
               </p>
             )}
 
-            {/* Submit CTA & Zero-Lock-In / Zero Call-Center Spam Guarantee */}
+            {/* Submit CTA & Warm Personal Inbox Reassurance */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-1">
               <button
                 type="submit"
@@ -1313,8 +1300,8 @@ export default function HandPickedListCard({
                 {submitButtonLabel}
               </button>
               <p className="font-dm-sans text-xs text-[#585A56] leading-relaxed">
-                Sent directly to Shirin Abplanalp (BHHS Jacklin Real Estate) — never sold or routed
-                to a call center, and asking a question never locks you into an agency contract.
+                Goes straight to my inbox at BHHS Jacklin Real Estate — never shared with a call
+                center, and asking a question is always free with zero pressure or obligation.
                 Prefer direct email?{' '}
                 <a href={`mailto:${EMAIL}`} className="text-[#98523E] underline">
                   {EMAIL}

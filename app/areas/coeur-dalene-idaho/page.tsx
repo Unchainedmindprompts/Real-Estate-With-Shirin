@@ -651,8 +651,8 @@ export default function CoeurDaleneAreaPage() {
               variant="relocation-custom"
               sourcePath="/areas/coeur-dalene-idaho"
               defaultArea="Coeur d'Alene In-Town"
-              headlineOverride="Want Shirin’s Hand-Picked Coeur d’Alene Neighborhood & Waterfront Match List?"
-              subheadOverride="Whether you are comparing walkable Fort Grounds & Midtown resales, Riverstone low-maintenance living, Dalton Gardens shop lots, or Lake Coeur d’Alene access tiers, tap what matters below and Shirin will email the active MLS matches."
+              headlineOverride="Looking Around Coeur d’Alene? I’d Love to Pull Homes That Fit Your Routine."
+              subheadOverride="Whether you’re comparing walkable Fort Grounds and Midtown blocks, Riverstone & Spokane River living, Dalton Gardens shop lots, or Lake Coeur d’Alene access, tap what matters below and I’ll email active matches."
             />
           </div>
         </div>

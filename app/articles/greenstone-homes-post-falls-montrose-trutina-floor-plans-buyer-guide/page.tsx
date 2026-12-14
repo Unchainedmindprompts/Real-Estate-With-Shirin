@@ -605,9 +605,9 @@ export default function GreenstoneHomesPostFallsBuyerGuidePage() {
                 variant="new-construction"
                 sourcePath="/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide"
                 defaultArea="Post Falls & Rathdrum"
-                eyebrowOverride="GREENSTONE STANDING INVENTORY & VISIT #1 REGISTRATION"
-                headlineOverride="Want today’s quick-move-in spec sheet across Montrose, North Place & Trutina 55+?"
-                subheadOverride="Tap your floor-plan priorities below — Shirin will pull active & unreleased Greenstone and Viking specs, compare finished lot + Design Studio costs, and register your independent representation before Visit #1."
+                eyebrowOverride="FRIENDLY LOCAL GUIDANCE · GREENSTONE POST FALLS"
+                headlineOverride="Comparing Montrose, North Place, or Trutina 55+? I’m Happy to Share Current Move-In Homes."
+                subheadOverride="Tap your floor-plan priorities below and I’ll email active move-in-ready homes, compare lot and finish inclusions across communities, and help keep your buyer-representation options open before your first model visit."
               />
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

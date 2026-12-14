@@ -431,9 +431,9 @@ export default function MicroClimatesArticlePage() {
                   variant="relocation-custom"
                   sourcePath="/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow"
                   defaultArea="Post Falls & Rathdrum"
-                  eyebrowOverride="PRAIRIE VS. SANDPOINT SNOW BELT · PERSONAL MLS PULL"
-                  headlineOverride="Want Shirin’s Hand-Picked List of Homes in Your Preferred North Idaho Micro-Climate?"
-                  subheadOverride="Whether you want mild 40-inch Prairie winters on city streets, HOA snow-plowed single-level living, or a heavy-snow Sandpoint mountain retreat with a gable-entry shop, tap your priorities below."
+                  eyebrowOverride="MATCH YOUR COMFORTABLE WINTER ZONE"
+                  headlineOverride="Looking for Homes in a Specific North Idaho Snow Zone? Let Me Pull a List for You."
+                  subheadOverride="Whether you prefer lighter 40-inch Prairie winters on city streets, HOA-plowed single-level living, or a four-season Sandpoint retreat, tap your priorities below and I’ll email matching homes."
                 />
               </div>
 

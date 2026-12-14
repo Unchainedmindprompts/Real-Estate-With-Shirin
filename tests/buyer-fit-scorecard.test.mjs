@@ -114,11 +114,16 @@ test('buildBuyerFitDossierPayload produces 7-key ContactInquiry and elevates pas
   assert.equal(isSolicitationSpam(linkPayload), false)
 })
 
-test('unified 3-tab concierge supports town-fit URL prefill, shared budget mapping, and zero-lock-in transparent language', () => {
+test('unified 3-tab concierge supports town-fit + friendly URL aliases, shared budget mapping, and warm first-person language', () => {
   const prefill = parseHandPickedPrefill('?intent=town-fit&budget=650k&timeline=3-6-months', 'relocation-custom')
   assert.equal(prefill.intent, 'town-fit')
   assert.equal(prefill.budget, '$500K–$700K')
   assert.equal(prefill.timeline, '3-6-months')
+
+  const listingAlias = parseHandPickedPrefill('?intent=listing-details&listing=11530+Woolridge', 'relocation-custom')
+  assert.equal(listingAlias.intent, 'sanity-check')
+  const askHomeAlias = parseHandPickedPrefill('?intent=ask-home', 'relocation-custom')
+  assert.equal(askHomeAlias.intent, 'sanity-check')
 
   assert.equal(toBuyerFitBudget('Pooling Two Home Sales / Cash'), '$1M–$1.5M')
   assert.equal(toBuyerFitBudget('Under $500K'), 'Under $500K')
@@ -132,10 +137,10 @@ test('unified 3-tab concierge supports town-fit URL prefill, shared budget mappi
     .replace(/\s+/g, ' ')
   assert.ok(conciergeSrc.startsWith("'use client'"))
   assert.equal((conciergeSrc.match(/application\/ld\+json/g) || []).length, 0)
-  assert.match(conciergeSrc, /Not Sure Which Town Fits\?/)
+  assert.match(conciergeSrc, /Not Sure Which Town Fits Best\?/)
   assert.match(
     conciergeSrc,
-    /never sold or routed to a call center, and asking a question never locks you into an agency contract/,
+    /Goes straight to my inbox at BHHS Jacklin Real Estate — never shared with a call center, and asking a question is always free with zero pressure or obligation\./,
   )
   assert.match(conciergeSrc, /Optional — only if you prefer a text or call/)
 })

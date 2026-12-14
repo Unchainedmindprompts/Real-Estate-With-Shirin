@@ -40,7 +40,7 @@ function DirectoryEntryCard({ entry }: { entry: SeniorDirectoryEntry }) {
       id={entry.id}
       className="scroll-mt-28 rounded-sm border border-[#DCD2C2] bg-[#FAF7F1] shadow-[0_8px_24px_rgba(28,26,23,0.05)] overflow-hidden"
     >
-      {/* 1. Sculpted Architectural Dossier Header */}
+      {/* 1. Sculpted Architectural Card Header */}
       <div className="px-5 sm:px-7 py-5 bg-white border-b border-[#E5DCCB]">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div className="flex flex-wrap items-center gap-2.5">
