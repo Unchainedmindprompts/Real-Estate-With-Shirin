@@ -37,7 +37,7 @@ const sources = [
   },
   {
     label:
-      'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX — Coeur d’Alene Year Built 2025+ Active & Coming Soon inventory (57 total live Coeur d’Alene new builds, including 24 live 2025+ condominiums from $449,995 to $799,995+; checked Dec 11, 2026)',
+      'Coeur d’Alene MLS via BHHS Jacklin Real Estate — Coeur d’Alene Year Built 2025+ Active & Coming Soon inventory (57 total live Coeur d’Alene new builds, including 24 live 2025+ condominiums from $449,995 to $799,995+; checked Dec 11, 2026)',
     url: IDX_NEW_CONSTRUCTION_COEUR_DALENE,
   },
   {
@@ -109,8 +109,8 @@ const faqs = [
     a: 'Both are platted as low-maintenance residential condominiums in Coeur d’Alene (ZIP 83814) with attached 2-car garages and snow-removal HOAs, but they serve two distinct price bands and lifestyles. Pinewood ($449,995–$574,995 · Tradition Series™ · 1,529–1,587 sq ft · 3–4 beds) sits off Northwest Boulevard and Emma Avenue bordering Downtown and Midtown CdA (<2 miles to Sherman Avenue and Lake Coeur d’Alene). Grand Mill ($639,995–$799,995 · Emerald Series® · 1,953–2,166 sq ft · 4 beds / 3.5 baths + office & covered deck) sits directly along the Spokane River and paved River Mill / Centennial Trail with private neighborhood sandy river beach and park access flowing straight into Lake Coeur d’Alene.',
   },
   {
-    q: 'Why does the “New Construction” filter on public real estate portals miss active Coeur d’Alene new homes?',
-    a: 'Tested live on Coeur d’Alene MLS IDX feeds, checking the optional boolean “New Construction” flag frequently returns zero or incomplete listings because listing agents do not uniformly check that optional field on new spec entries. Filtering instead by numeric Year Built 2025+ across Active and Coming Soon statuses immediately surfaces 57 live Coeur d’Alene new builds (including 24 new condominiums and townhome-style residences) as of December 11, 2026.',
+    q: 'Why does checking “New Construction” on home-search sites miss active Coeur d’Alene new homes?',
+    a: 'On most public home-search sites, clicking the optional “New Construction” checkbox returns zero or incomplete listings because local listing agents often leave that optional box unchecked when entering a new home into the Coeur d’Alene MLS. Searching instead for homes built in 2025 or newer across Active and Coming Soon listings immediately uncovers 57 live Coeur d’Alene new builds (including 24 brand-new condominiums and townhome-style residences) as of December 11, 2026.',
   },
   {
     q: 'Which builders are constructing detached single-family and custom homes in Coeur d’Alene?',
@@ -520,7 +520,7 @@ export default function CoeurDaleneNewConstructionGuidePage() {
               </h2>
 
               <p>
-                Here is the first search trap every buyer runs into on national real estate portals: if you check the generic boolean <em>“New Construction”</em> filter on a Coeur d’Alene MLS feed, it routinely drops active new-build listings because Coeur d’Alene MLS agents do not consistently toggle that optional checkbox. When you query instead by numeric <strong>Year Built 2025+</strong> across Active and Coming Soon statuses, the Coeur d’Alene inventory jumps immediately to{' '}
+                Here is the first search trap every buyer runs into on public home-search sites: if you click the optional <em>“New Construction”</em> checkbox, it routinely hides active new-build listings because local agents do not consistently check that optional box in the Coeur d’Alene MLS. When you search instead for <strong>homes built in 2025 or newer</strong> across Active and Coming Soon listings, the Coeur d’Alene inventory jumps immediately to{' '}
                 <a
                   href={IDX_NEW_CONSTRUCTION_COEUR_DALENE}
                   target="_blank"

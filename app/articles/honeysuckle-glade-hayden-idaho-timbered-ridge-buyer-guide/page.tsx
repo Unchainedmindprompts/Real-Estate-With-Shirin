@@ -36,7 +36,7 @@ const KVCORE_8758_AVALANCHE_CONDO_URL =
 const idxCitations = [
   {
     label:
-      'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX (checked December 2, 2026): 23 Active and Coming Soon Hayden listings with Year Built 2025+, starting at $549,000',
+      'Coeur d’Alene MLS via BHHS Jacklin Real Estate (checked December 2, 2026): 23 Active and Coming Soon Hayden listings with Year Built 2025+, starting at $549,000',
     url: IDX_NEW_CONSTRUCTION_HAYDEN,
   },
   {
@@ -638,7 +638,7 @@ export default function HoneysuckleGladeHaydenBuyerGuidePage() {
                     </table>
                   </div>
 
-                  {/* Direct Verified BHHS Jacklin kvCORE Property Links + Explicit MLS Brokerage Credits */}
+                  {/* Direct Verified BHHS Jacklin MLS Property Links + Explicit MLS Brokerage Credits */}
                   <div className="p-4 bg-[#F5EFE6] border-t border-[#E8DDD0] space-y-3">
                     <div className="flex flex-wrap gap-4 text-xs font-dm-sans font-semibold text-[#8B5416]">
                       <a
@@ -647,7 +647,7 @@ export default function HoneysuckleGladeHaydenBuyerGuidePage() {
                         rel="noopener noreferrer"
                         className="hover:underline"
                       >
-                        View 8517 Avalanche Ln ($579K) on IDX ↗
+                        View 8517 Avalanche Ln ($579K) on MLS ↗
                       </a>
                       <a
                         href={KVCORE_8429_SNOWFLAKE_URL}
@@ -655,7 +655,7 @@ export default function HoneysuckleGladeHaydenBuyerGuidePage() {
                         rel="noopener noreferrer"
                         className="hover:underline"
                       >
-                        View 8429 Snowflake Ln ($579K) on IDX ↗
+                        View 8429 Snowflake Ln ($579K) on MLS ↗
                       </a>
                       <a
                         href={KVCORE_8758_AVALANCHE_CONDO_URL}
@@ -668,9 +668,9 @@ export default function HoneysuckleGladeHaydenBuyerGuidePage() {
                     </div>
                     <div className="text-xs font-dm-sans text-[#66605A] leading-relaxed border-t border-[#E8DDD0] pt-2.5">
                       <strong className="text-[#1C1A17]">
-                        Coeur d’Alene Association of REALTORS® MLS / IDX Attribution:
+                        Coeur d’Alene Association of REALTORS® MLS Attribution:
                       </strong>{' '}
-                      Listing data verified December 2, 2026 via BHHS Jacklin Real Estate IDX.{' '}
+                      Listing data verified December 2, 2026 via Coeur d’Alene MLS / BHHS Jacklin Real Estate.{' '}
                       <strong>8517 Avalanche Ln (MLS #26-5886):</strong>{' '}
                       <em>Listing courtesy of Nicole Tripp, Windermere/Coeur d’Alene Realty Inc.</em>{' '}
                       · <strong>8429 Snowflake Ln (MLS #26-9250):</strong>{' '}
@@ -755,7 +755,7 @@ export default function HoneysuckleGladeHaydenBuyerGuidePage() {
                 </strong>{' '}
                 Working with downsizing and 55+ buyers as a certified{' '}
                 <strong>Seniors Real Estate Specialist® (SRES®)</strong>, I constantly watch buyers
-                check <em>“Single-Story / 1-Story Only”</em> on Zillow or public IDX portals — which
+                check <em>“Single-Story / 1-Story Only”</em> on Zillow or public home-search sites — which
                 automatically hides both the <strong>Fernwood</strong> and{' '}
                 <strong>Fernwood II</strong>. Yet look at how these two plans actually live day to
                 day: your <strong>primary bedroom suite, walk-in shower, kitchen, great room, laundry, and main-floor home office</strong>{' '}

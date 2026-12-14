@@ -37,7 +37,7 @@ const sources = [
   },
   {
     label:
-      'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX (checked November 23, 2026): 37 Active and Coming Soon 2025+ Post Falls new construction listings sorted lowest price first ($375,556+)',
+      'Coeur d’Alene MLS via BHHS Jacklin Real Estate (checked November 23, 2026): 37 Active and Coming Soon 2025+ Post Falls new construction listings sorted lowest price first ($375,556+)',
     url: IDX_NEW_CONSTRUCTION_POST_FALLS,
     ownIdx: true,
   },

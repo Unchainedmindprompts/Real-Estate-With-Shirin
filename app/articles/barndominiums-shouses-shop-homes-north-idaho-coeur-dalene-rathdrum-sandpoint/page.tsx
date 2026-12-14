@@ -95,7 +95,7 @@ const sources = [
   },
   {
     label:
-      'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX live filter audit (checked December 3, 2026): Architectural Style=Barndominium and Shouse return 0 results in Kootenai & Bonner Counties, while Other Structures=Workshop returns 113 Kootenai SFH ($399K+) & 57 Bonner SFH ($468K+) alongside 444 active 1–20 acre land parcels',
+      'Coeur d’Alene MLS via BHHS Jacklin Real Estate live search check (checked December 3, 2026): Barndominium and Shouse style filters return 0 results in Kootenai & Bonner Counties, while Workshop-tagged homes return 113 Kootenai SFH ($399K+) & 57 Bonner SFH ($468K+) alongside 444 active 1–20 acre land parcels',
     url: 'https://shirinabplanalp.jacklinrealestate.com/index.php?advanced=1&min=0&max=100000000&beds=0&baths=0&types%5B%5D=1&statuses%5B%5D=0&statuses%5B%5D=57&minfootage=0&maxfootage=30000&minacres=0&maxacres=0&yearbuilt=0&maxyearbuilt=0&walkscore=0&sortby=listings.price+ASC&rtype=grid&keywords=Other%20Structures%3DWorkshop&display=Kootenai&pak=county%3Ag40_c2mp0qu7',
   },
 ]
@@ -128,7 +128,7 @@ const portalAuditRows = [
     kootenaiResult: '728 SFH (100% unfiltered — keyword silently ignored!)',
     bonnerResult: 'All active Bonner SFH dumped unfiltered',
     whyItHappens:
-      'Public kvCORE free-text keyword search ignores non-tokenized words and returns every active listing in the county.',
+      'Basic keyword search boxes on public home-search sites ignore words like “barndominium” and return every active listing in the county.',
   },
   {
     queryTested: 'Dropdown: Architectural Style = Barndominium or Shouse',
@@ -138,7 +138,7 @@ const portalAuditRows = [
       'Only Spokane WA MLS (84- prefix: 8 WA barndos, 21 WA shouses) populates those style tags; Coeur d’Alene MLS (263- Idaho) agents classify shouses under Ranch, Contemporary, or Custom.',
   },
   {
-    queryTested: 'Working Token: Other Structures = Workshop (SFH)',
+    queryTested: 'Working Filter: Homes Tagged With a Workshop',
     kootenaiResult: '113 active SFH ($399,000+)',
     bonnerResult: '57 active SFH ($468,000+)',
     whyItHappens:
@@ -152,7 +152,7 @@ const portalAuditRows = [
       'Surfaces rural resales where “barndominium,” “shouse,” or “40×60 shop w/ living quarters” appears only in agent remarks.',
   },
   {
-    queryTested: 'Working Filter: 1–20 Acre Residential Land (types[]=5)',
+    queryTested: 'Working Filter: 1–20 Acre Residential Land',
     kootenaiResult: '199 active parcels ($69K – $4.25M)',
     bonnerResult: '245 active parcels ($111K – $8.50M)',
     whyItHappens:
@@ -228,8 +228,8 @@ const lendingComparisonRows = [
 
 const faqs = [
   {
-    q: 'Why do Zillow, Redfin, and North Idaho MLS portals show zero barndominiums for sale in Coeur d’Alene, Rathdrum, or Sandpoint?',
-    a: 'On our December 3, 2026 live audit of the BHHS Jacklin kvCORE IDX feed, selecting “Architectural Style = Barndominium” or “Architectural Style = Shouse” returned 0 active listings in Kootenai County and 0 in Bonner County — and typing “Barndominium” into the plain keyword box was ignored, dumping all 728 Kootenai single-family listings unfiltered. That happens because only neighboring Spokane WA MLS (84- prefix) routinely uses those two style checkboxes, while Coeur d’Alene MLS (263- Idaho) agents list post-frame homes and shouses under standard Ranch, Contemporary, or Custom single-family styles and write “barndominium,” “shouse,” or “post-frame shop home” inside agent remarks. Using structured “Other Structures = Workshop” filters (113 Kootenai and 57 Bonner homes) plus a custom backend MLS remarks search uncovers the real inventory.',
+    q: 'Why do Zillow, Redfin, and public home-search sites show zero barndominiums for sale in Coeur d’Alene, Rathdrum, or Sandpoint?',
+    a: 'When we tested public home-search filters connected to the Coeur d’Alene MLS on December 3, 2026, selecting the “Barndominium” or “Shouse” home-style option returned 0 active listings in Kootenai County and 0 in Bonner County — and typing “Barndominium” into the basic keyword box was ignored, dumping all 728 Kootenai single-family listings onto the screen unfiltered. That happens because only neighboring Spokane, Washington listings routinely use those two style tags, while North Idaho listing agents enter post-frame homes and shouses under standard Ranch, Contemporary, or Custom styles and write “barndominium,” “shouse,” or “post-frame shop home” inside their written description. Browsing workshop-tagged homes (113 in Kootenai and 57 in Bonner) alongside a direct search of written Coeur d’Alene MLS agent notes uncovers the real inventory.',
   },
   {
     q: 'Are barndominiums and shop-homes (“shouses”) legal to build in Kootenai County and Bonner County, Idaho?',
@@ -615,13 +615,13 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                   Live MLS Filter Audit · Checked December 3, 2026
                 </p>
                 <h2 className="font-cormorant text-3xl sm:text-4xl text-[#1C1A17] mb-5 font-semibold leading-tight">
-                  1. Why Zillow &amp; Public IDX Return Zero Results for North Idaho Barndominiums
+                  1. Why Zillow &amp; Public Home-Search Sites Return Zero Results for North Idaho Barndominiums
                   &amp; Shouses
                 </h2>
 
                 <p className="mb-6">
-                  On <strong>December 3, 2026</strong>, we audited every public search filter on our
-                  BHHS Jacklin kvCORE IDX feed across{' '}
+                  On <strong>December 3, 2026</strong>, we tested every public home-search filter connected to
+                  the Coeur d’Alene MLS across{' '}
                   <Link
                     href="/areas/kootenai-county"
                     className="text-[#8B5416] hover:underline font-medium"
@@ -677,10 +677,10 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                 <ul className="space-y-3 mb-6 pl-5 list-disc">
                   <li>
                     <strong className="text-[#1C1A17]">
-                      Plain keyword boxes silently fail:
+                      Basic keyword boxes silently fail:
                     </strong>{' '}
-                    Typing <code>Barndominium</code> or <code>Shouse</code> into a public IDX
-                    keyword bar is ignored by the tokenizer — dumping all{' '}
+                    Typing <code>Barndominium</code> or <code>Shouse</code> into a basic keyword
+                    search box is ignored — dumping all{' '}
                     <strong>728 active Kootenai County single-family homes</strong> onto your screen
                     completely unfiltered.
                   </li>
@@ -705,7 +705,7 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                 <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
                   <div className="bg-[#1C1A17] px-5 py-4">
                     <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">
-                      Live North Idaho IDX Filter Audit: Broken Style Tags vs. Working Feeds (Dec 3,
+                      Live North Idaho MLS Filter Check: Broken Style Checkboxes vs. Working Searches (Dec 3,
                       2026)
                     </p>
                   </div>
@@ -742,13 +742,13 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                   </div>
                 </div>
 
-                {/* 6 Verified Working IDX Search Buttons */}
+                {/* 6 Verified Working MLS Search Buttons */}
                 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
                   <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-2">
-                    6 Verified Working Live MLS Feeds (Bypass Broken Style Checkboxes)
+                    6 Verified Working Live MLS Searches (Skip Broken Style Checkboxes)
                   </p>
                   <p className="font-dm-sans text-sm text-[#5C5650] mb-4 leading-relaxed">
-                    Use these six verified kvCORE URLs to browse active North Idaho workshop homes,
+                    Use these six BHHS Jacklin MLS search links to browse active North Idaho workshop homes,
                     1+ acre single-family resales, and 1–20 acre buildable barndominium homesites
                     right now:
                   </p>
@@ -1369,7 +1369,7 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
               {/* Bottom Dark CTA */}
               <div className="my-10 p-8 bg-[#1C1A17] rounded-sm">
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-3">
-                  Custom Backend MLS Remarks Sweep · Kootenai &amp; Bonner Counties
+                  Direct Coeur d’Alene MLS Search · Kootenai &amp; Bonner Counties
                 </p>
                 <h3 className="font-cormorant text-2xl md:text-3xl text-[#F5EFE6] font-semibold mb-3">
                   Get Every Permitted Shouse, Workshop Estate &amp; Barndo-Ready Parcel in One
@@ -1459,7 +1459,7 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                 Building Location Permits, State of Idaho DOPL trade permits, and Panhandle Health
                 District subsurface sewage rules) are provided for general buyer education only and
                 do not constitute legal, structural engineering, code-compliance, or mortgage
-                underwriting advice. Active MLS counts reflect BHHS Jacklin kvCORE IDX checks in
+                underwriting advice. Active MLS counts reflect Coeur d’Alene MLS checks via BHHS Jacklin Real Estate in
                 December 2026 and change daily. Always verify parcel-specific zoning, recorded
                 CC&amp;Rs, snow-load requirements, and permit finals directly with the governing
                 agencies prior to removing contingencies.

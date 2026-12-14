@@ -49,7 +49,7 @@ const sources = [
   },
   {
     label:
-      'Coeur d’Alene / Selkirk MLS via BHHS Jacklin kvCORE IDX live filter check (checked November 30, 2026): Active + Coming Soon single-family homes returned 221 results on 0.50+ acres in Bonner County ($225,000+), 7 results on 0.25+ acres in Sandpoint ($429,000–$4.75M), and 259 results on 0.50+ acres across Kootenai County',
+      'Coeur d’Alene & Selkirk MLS via BHHS Jacklin Real Estate live search check (checked November 30, 2026): Active + Coming Soon single-family homes returned 221 results on 0.50+ acres in Bonner County ($225,000+), 7 results on 0.25+ acres in Sandpoint ($429,000–$4.75M), and 259 results on 0.50+ acres across Kootenai County',
     url: IDX_SHOP_LOT_CANDIDATES_BONNER_HALF_ACRE,
   },
 ]

@@ -98,7 +98,7 @@ const PRIMARY_SOURCES = [
     url: 'https://www.millworx.community/listings/residential',
   },
   {
-    name: 'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX (checked Nov 23, 2026)',
+    name: 'Coeur d’Alene MLS via BHHS Jacklin Real Estate (checked Nov 23, 2026)',
     detail: '37 Active and Coming Soon Post Falls listings with Year Built 2025+, spanning $375,556 (1485 N Wilhelm Way) to $659,000 RV-garage build (2655 N Neptune St, Millsap Landing) to $2,589,000 custom waterfront (2792 E Ravine Dr, Estates at Waterstone).',
     url: IDX_NEW_CONSTRUCTION_POST_FALLS,
   },
@@ -914,7 +914,7 @@ export default function PostFallsNewConstructionPage() {
             <summary>Primary Sources, Verification Date &amp; Scope Notes (Checked November 23, 2026)</summary>
             <div className="ed-nc-sources-body">
               <p>
-                All community statuses, price bands, square-footage ranges, and promotional summaries on this page were checked directly against the builders’ official websites and Shirin Abplanalp’s Coeur d’Alene MLS IDX feed on <strong>November 23, 2026</strong>. Builder pricing, lot availability, lender rates, and incentives change without notice and are never guaranteed; confirm current terms in writing for the specific homesite before signing. Base starting prices reflect standard plans prior to lot premiums and design options and are never subtracted from city-wide resale medians to imply savings.
+                All community statuses, price bands, square-footage ranges, and promotional summaries on this page were checked directly against the builders’ official websites and the Coeur d’Alene MLS via BHHS Jacklin Real Estate on <strong>November 23, 2026</strong>. Builder pricing, lot availability, lender rates, and incentives change without notice and are never guaranteed; confirm current terms in writing for the specific homesite before signing. Base starting prices reflect standard plans prior to lot premiums and design options and are never subtracted from city-wide resale medians to imply savings.
               </p>
               <ul>
                 {PRIMARY_SOURCES.map((s) => {

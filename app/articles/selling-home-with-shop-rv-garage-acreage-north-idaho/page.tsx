@@ -129,7 +129,7 @@ const faqs = [
   },
   {
     q: 'Why do half of North Idaho RV-garage and shop listings get missed by buyers searching online?',
-    a: 'When we audited public IDX and portal filters across Coeur d’Alene, Hayden, Post Falls, Rathdrum, and Sandpoint, checking generic boxes like “RV Access” or “3+ Car Garage” hid dozens of active shop-homes because listing agents left optional structured fields blank or buried “36×48 shop w/ 14-ft door” in paragraph four of the narrative remarks. When I list a shop or RV-bay property, we populate every structured Coeur d’Alene MLS garage/outbuilding field, put exact tape-measured door height and bay depth in line one of public remarks, and feature the tour to buyers already searching our top-ranked North Idaho RV Garage & Shop Directory.',
+    a: 'When we tested public home-search filters across Coeur d’Alene, Hayden, Post Falls, Rathdrum, and Sandpoint, checking generic boxes like “RV Access” or “3+ Car Garage” hid dozens of active shop-homes because listing agents left optional MLS garage boxes blank or buried “36×48 shop w/ 14-ft door” in paragraph four of the description. When I list a shop or RV-bay property, we fill in every Coeur d’Alene MLS garage and outbuilding detail, put exact tape-measured door height and bay depth in line one of the listing description, and feature the tour to buyers already browsing our top-ranked North Idaho RV Garage & Shop Directory.',
   },
   {
     q: 'How does an appraiser value a detached shop or barndominium differently from main living square footage?',
@@ -458,7 +458,7 @@ export default function SellingHomeWithShopRvAcreagePage() {
                 2. How Shop Buyers Actually Search (and Why Untagged MLS Listings Disappear)
               </h2>
               <p className="mb-5">
-                When we tested public IDX checkboxes across North Idaho while building our RV directory, selecting generic portal flags like <em>“RV Access”</em> or <em>“3+ Car Garage”</em> routinely returned zero or incomplete matches — because agents had left optional Coeur d’Alene MLS fields unchecked or typed <em>“great shop!”</em> with zero dimensions.
+                When we tested public home-search checkboxes across North Idaho while building our RV directory, selecting generic filters like <em>“RV Access”</em> or <em>“3+ Car Garage”</em> routinely returned zero or incomplete matches — because agents had left optional Coeur d’Alene MLS boxes unchecked or typed <em>“great shop!”</em> with zero dimensions.
               </p>
               <p className="mb-6">
                 Look at the difference real measurements make on active benchmark listings we have filmed on site across Kootenai County:

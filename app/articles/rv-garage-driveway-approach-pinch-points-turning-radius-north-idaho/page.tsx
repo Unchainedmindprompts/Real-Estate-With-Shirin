@@ -1019,14 +1019,14 @@ export default function RvShopApproachPinchPointsGuidePage() {
                   subheadOverride="I’m happy to check side-yard clearance, roof eaves, turning room, and real garage door height in person before you write an offer."
                 />
 
-                {/* Working kvCORE Search Buttons */}
+                {/* Working BHHS Jacklin MLS Search Buttons */}
                 <div className="my-8 p-6 bg-[#F5EFE6] border border-[#E8DDD0] rounded-sm">
                   <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-2">
-                    Browse Active Quarter-Acre+ &amp; Half-Acre+ Shop-Lot Candidates (Live MLS Feeds)
+                    Browse Active Quarter-Acre+ &amp; Half-Acre+ Shop-Lot Candidates (Live MLS Searches)
                   </p>
                   <p className="font-dm-sans text-sm text-[#5C5650] mb-4 leading-relaxed">
-                    Use these verified BHHS Jacklin kvCORE searches to spot active North Idaho homes
-                    on 0.25-to-5+ acre lots, then send me any address you want measured on site:
+                    Use these BHHS Jacklin MLS search links to spot active North Idaho homes
+                    on 0.25-to-5+ acre lots, then send me any address you’d like measured on site:
                   </p>
                   <div className="grid sm:grid-cols-2 gap-3">
                     <a

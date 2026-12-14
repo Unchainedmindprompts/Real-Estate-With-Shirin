@@ -23,7 +23,7 @@ const sources = [
   },
   {
     label:
-      'Coeur d’Alene MLS / BHHS Jacklin kvCORE IDX live filter audit (checked November 23, 2026): checking public General Options "3+ Garage" or structured "Parking Features=RV Access" in Post Falls returned "No Matching Results," while free-text "keywords=RV garage" and "keywords=shop" returned all 119 Post Falls single-family listings unfiltered — even though active RV-garage listings such as 2655 N Neptune St ($659,000, Millsap Landing, attached 2-car + large RV garage on 0.20 ac) were verified live inside the same MLS feed',
+      'Coeur d’Alene MLS via BHHS Jacklin Real Estate live search check (checked November 23, 2026): checking public "3+ Garage" or "RV Access" boxes in Post Falls returned "No Matching Results," while typing "RV garage" or "shop" into a basic keyword box returned all 119 Post Falls single-family listings unfiltered — even though active RV-garage listings such as 2655 N Neptune St ($659,000, Millsap Landing, attached 2-car + large RV garage on 0.20 ac) were live in the Coeur d’Alene MLS that same day',
     url: IDX_SHOP_LOT_CANDIDATES_POST_FALLS,
   },
   {
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Homes with Shops & RV Garages in Post Falls & Rathdrum, Idaho (2026 Buyer’s Guide)',
     description:
-      'Public IDX checkboxes miss active RV-bay and shop homes in Kootenai County. Door height math (12 ft vs. 14 ft), verified Post Falls & Rathdrum shop pockets ($539,999+), septic reserve traps, and how to pull the real MLS list.',
+      'Public home-search checkboxes miss active RV-bay and shop homes in Kootenai County. Door height math (12 ft vs. 14 ft), verified Post Falls & Rathdrum shop pockets ($539,999+), septic reserve traps, and how to pull the real MLS list.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-23T00:00:00-08:00',
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'Why do Zillow and public MLS search sites miss so many shop and RV-garage homes in Post Falls and Rathdrum?',
-    a: 'Because Coeur d’Alene MLS listing agents do not enter shops and RV bays into one uniform checkbox. In our live IDX audit on November 23, 2026, shop and workshop data was splintered across more than 100 different comma-separated "Other Structures" and "Parking Features" field combinations, while many builders and listing agents only describe an "attached RV garage" or "30x40 heated shop" inside the written public remarks. Checking a public portal’s "3+ Garage" or "RV Access" filter routinely returns zero results — hiding active RV-garage homes sitting in the feed that same day. An agent-side MLS text-remarks and outbuilding-dimension search is the only way to catch every listing.',
+    a: 'Because Coeur d’Alene MLS listing agents do not enter shops and RV bays into one uniform checkbox. When we checked live public search filters on November 23, 2026, shop and workshop tags were split across more than 100 different outbuilding and parking label combinations, while many builders and listing agents only mention an "attached RV garage" or "30x40 heated shop" inside the written property description. Checking a public home-search site’s "3+ Garage" or "RV Access" box routinely returns zero results — hiding active RV-garage homes sitting on the market that very day. Searching written Coeur d’Alene MLS descriptions, outbuilding dimensions, and lot acreage directly is the only way to catch every home.',
   },
   {
     q: 'What garage door height do I actually need for a high-roof Sprinter van, wakeboat, or fifth-wheel?',
@@ -464,20 +464,20 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                   rel="noopener noreferrer"
                   className="text-[#8B5416] hover:underline font-medium"
                 >
-                  public IDX filters connected to the Coeur d’Alene MLS
+                  public home-search filters connected to the Coeur d’Alene MLS
                 </a>{' '}
                 to test what a buyer sees when searching for a shop or RV garage in Post Falls:
               </p>
               <ul className="list-disc pl-6 space-y-3 mb-6">
                 <li>
-                  <strong className="text-[#1C1A17]">Free-text keywords failed completely:</strong> Typing <code>shop</code> or <code>RV garage</code> into the public keyword box ignored listing descriptions and returned all 119 active Post Falls single-family homes unfiltered.
+                  <strong className="text-[#1C1A17]">Basic keyword boxes failed completely:</strong> Typing <code>shop</code> or <code>RV garage</code> into the basic keyword box ignored listing descriptions and returned all 119 active Post Falls single-family homes unfiltered.
                 </li>
                 <li>
-                  <strong className="text-[#1C1A17]">Public checkboxes returned zero homes:</strong> Checking <code>3+ Garage</code> or selecting structured parking tags like <code>Parking Features=RV Access</code> returned <em>“No Matching Results”</em> — even though an active 2026 new build at <strong>2655 N Neptune Street in Post Falls ($659,000, Millsap Landing)</strong> was sitting live in that exact MLS feed with an <em>“attached two car garage and large RV garage”</em> written plain as day in the remarks!
+                  <strong className="text-[#1C1A17]">Public checkboxes returned zero homes:</strong> Checking <code>3+ Garage</code> or <code>RV Access</code> returned <em>“No Matching Results”</em> — even though an active 2026 new build at <strong>2655 N Neptune Street in Post Falls ($659,000, Millsap Landing)</strong> was sitting live in the Coeur d’Alene MLS with an <em>“attached two car garage and large RV garage”</em> written plain as day in the description!
                 </li>
               </ul>
               <p className="mb-10">
-                Why does that happen? Because Coeur d’Alene MLS stores outbuildings across <strong>more than 100 fractured string combinations</strong> (for example, <code>Other Structures=Shed(s),Shop Size,Workshop,Storage,See Remarks</code> — plus a separate architectural style tag called <code>Shouse/Shome</code>), and busy listing agents frequently skip the sub-fields altogether and type <em>“30x40 heated shop w/ 12’ lean-to”</em> only inside the narrative paragraph. Inside our agent-side MLS terminal, we search raw public and private remarks, outbuilding square-footage fields, and parcel acreage simultaneously so nothing slips through.
+                Why does that happen? Because outbuildings in the Coeur d’Alene MLS get tagged under <strong>more than 100 inconsistent label combinations</strong> (Shed, Workshop, Storage, See Remarks, or a separate style tag called <code>Shouse/Shome</code>), and busy listing agents frequently skip those optional boxes altogether and write <em>“30x40 heated shop w/ 12’ lean-to”</em> only inside the written description. When I pull a list for you inside the Coeur d’Alene MLS, I search written public and agent notes, outbuilding square-footage details, and lot acreage simultaneously so nothing slips through.
               </p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

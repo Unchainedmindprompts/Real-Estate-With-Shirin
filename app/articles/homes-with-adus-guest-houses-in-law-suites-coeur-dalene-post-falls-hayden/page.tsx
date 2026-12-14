@@ -71,7 +71,7 @@ const sources = [
   },
   {
     label:
-      'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX (checked December 2, 2026): 27 active Kootenai County Single-Family homes tagged Other Structures=Guest House and 217 active 4+ bed / 3+ bath / 2,600+ sq ft multi-generational candidates',
+      'Coeur d’Alene MLS via BHHS Jacklin Real Estate (checked December 2, 2026): 27 active Kootenai County Single-Family homes tagged Guest House and 217 active 4+ bed / 3+ bath / 2,600+ sq ft multi-generational candidates',
     url: IDX_GUEST_HOUSE_TAGGED_KOOTENAI,
   },
 ]
@@ -200,8 +200,8 @@ const activeArchetypeRows = [
 
 const faqs = [
   {
-    q: 'Why can’t I filter for ADUs, casitas, or in-law suites on Zillow or North Idaho MLS portals?',
-    a: 'Public North Idaho IDX portals — including kvCORE’s 42 Advanced Search checkboxes — do not have a dedicated ADU, Casita, or Mother-in-Law checkbox, and typing “ADU” into a public keyword box fails to tokenize (returning all 726 active Kootenai County single-family listings unfiltered on our December 2, 2026 audit). Worse, the underlying Coeur d’Alene MLS sub-fields are split and under-used: “Other Structures = Guest House” surfaces 27 active homes across Kootenai County, while “Interior Amenities = In-Law Floorplan” catches just 1 listing. Roughly four out of five true multi-generational homes hide inside free-text agent remarks (“carriage house,” “shop with living quarters,” “second kitchen,” “separate entrance”), which requires a custom backend MLS remarks search.',
+    q: 'Why can’t I filter for ADUs, casitas, or in-law suites on Zillow or public home-search sites?',
+    a: 'Public home-search sites — even local brokerage search pages with 42 advanced checkboxes — do not have a dedicated ADU, Casita, or Mother-in-Law checkbox, and typing “ADU” into a basic search bar doesn’t actually filter the descriptions (returning all 726 active Kootenai County single-family listings unfiltered on our December 2, 2026 check). Even inside the Coeur d’Alene MLS, the optional tags are split and rarely checked: “Guest House” surfaces 27 active homes across Kootenai County, while “In-Law Floorplan” catches just 1 listing. Roughly four out of five true multi-generational homes hide inside written agent notes (“carriage house,” “shop with living quarters,” “second kitchen,” “separate entrance”), which is why I search those descriptions directly inside the Coeur d’Alene MLS for my clients.',
   },
   {
     q: 'How did Idaho Senate Bill 1354 (Idaho Code § 67-6541) change ADU rules in Coeur d’Alene, Post Falls, and Hayden?',
@@ -530,7 +530,7 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
               </p>
 
               <p className="mb-10">
-                Then they open Zillow, Redfin, or a standard brokerage IDX search — and hit a brick
+                Then they open Zillow, Redfin, or a public home-search site — and hit a brick
                 wall. Either the search returns three homes across the entire county, or it dumps 700+
                 ordinary split-levels with a wet bar in the basement into their inbox. Below is why
                 public portals miss roughly 80% of North Idaho’s real ADU inventory, how{' '}
@@ -544,8 +544,8 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
               </h2>
 
               <p className="mb-6">
-                On December 2, 2026, we audited every single filter inside the public Coeur d’Alene
-                MLS / kvCORE Advanced Search interface across all{' '}
+                On December 2, 2026, we tested every filter across public home-search sites connected to the Coeur d’Alene
+                MLS across all{' '}
                 <strong>726 active and coming-soon Single-Family listings in Kootenai County</strong>.
                 Here is what happens behind the scenes when you try to search on your own:
               </p>
@@ -555,42 +555,42 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
                   <strong className="text-[#1C1A17]">
                     Zero public ADU or Guest-House checkboxes:
                   </strong>{' '}
-                  Across all 42 public Advanced Search checkboxes, there is <strong>no</strong> box
+                  Across all 42 advanced search checkboxes on public home-search sites, there is <strong>no</strong> box
                   for <em>ADU</em>, <em>Guest House</em>, <em>Casita</em>, <em>Carriage House</em>,
                   or <em>Mother-in-Law Suite</em>.
                 </li>
                 <li>
                   <strong className="text-[#1C1A17]">
-                    Plain-text keyword “ADU” fails silently:
+                    Typing “ADU” into a basic search bar fails silently:
                   </strong>{' '}
-                  Typing <code>ADU</code> into a public kvCORE keyword box fails to tokenize and
-                  returns all <strong>726 Kootenai County homes completely unfiltered</strong>.
+                  Typing <code>ADU</code> into a basic search bar doesn’t actually filter the descriptions —
+                  returning all <strong>726 Kootenai County homes completely unfiltered</strong>.
                 </li>
                 <li>
                   <strong className="text-[#1C1A17]">
-                    Split, under-checked MLS sub-fields:
+                    Split, rarely checked MLS tags:
                   </strong>{' '}
-                  Using structured MLS token syntax,{' '}
-                  <code>Other Structures = Guest House</code> surfaces exactly{' '}
+                  Even when filtering by optional MLS property tags,{' '}
+                  <em>Guest House</em> surfaces{' '}
                   <strong>27 active Kootenai County homes</strong>, while{' '}
-                  <code>Interior Amenities = In-Law Floorplan</code> catches just{' '}
+                  <em>In-Law Floorplan</em> catches just{' '}
                   <strong>1 listing</strong>. Dozens of legitimate properties — walkout daylight
                   basements with full second kitchens, above-garage carriage suites, dual-primary
-                  wings, and heated shops with living quarters — sit hidden inside free-text public
-                  and private agent remarks because the listing agent never checked that obscure
-                  sub-field!
+                  wings, and heated shops with living quarters — sit hidden inside written public
+                  and private agent notes because the listing agent never checked that optional
+                  box!
                 </li>
               </ul>
 
               <div className="my-8 p-6 bg-[#1C1A17] rounded-sm">
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-2">
-                  Two Live Kootenai County Multi-Gen IDX Feeds (Verified Dec 2, 2026)
+                  Two Live Kootenai County Multi-Gen MLS Searches (Verified Dec 2, 2026)
                 </p>
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed mb-4">
-                  While I run custom backend Coeur d’Alene MLS remark sweeps for my clients catching
-                  every variation of <em>“casita,” “carriage house,” “second kitchen,” “living
-                  quarters,” “ADU,”</em> and <em>“mother-in-law,”</em> you can browse both of our
-                  verified live Kootenai County IDX feeds right now:
+                  While I search directly inside the Coeur d’Alene MLS for my clients to catch
+                  every mention of <em>“casita,” “carriage house,” “second kitchen,” “living
+                  quarters,” “ADU,”</em> and <em>“mother-in-law”</em> in written agent notes, you can browse both of our
+                  verified live Kootenai County MLS searches right now:
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <a
@@ -1029,7 +1029,7 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
                   </table>
                 </div>
 
-                {/* Direct BHHS Jacklin kvCORE Property Links + Explicit MLS Brokerage Attribution */}
+                {/* Direct BHHS Jacklin MLS Property Links + Explicit MLS Brokerage Attribution */}
                 <div className="p-4 bg-[#F5EFE6] border-t border-[#E8DDD0] space-y-3">
                   <div className="flex flex-wrap gap-4 text-xs font-dm-sans font-semibold text-[#8B5416]">
                     <a
@@ -1059,10 +1059,10 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
                   </div>
                   <div className="text-xs font-dm-sans text-[#66605A] leading-relaxed border-t border-[#E8DDD0] pt-2.5">
                     <strong className="text-[#1C1A17]">
-                      Coeur d’Alene Association of REALTORS® MLS / IDX Attribution:
+                      Coeur d’Alene Association of REALTORS® MLS Attribution:
                     </strong>{' '}
-                    Active listing details verified December 2, 2026 via BHHS Jacklin Real Estate
-                    IDX. <strong>3270 N Waterwood Ln, Coeur d’Alene (MLS #2610133):</strong>{' '}
+                    Active listing details verified December 2, 2026 via Coeur d’Alene MLS / BHHS Jacklin Real Estate.{' '}
+                    <strong>3270 N Waterwood Ln, Coeur d’Alene (MLS #2610133):</strong>{' '}
                     <em>Listing courtesy of Kelly Right Real Estate.</em> ·{' '}
                     <strong>3683 E Mullan Ave, Post Falls (MLS #267581):</strong>{' '}
                     <em>Listing courtesy of Keller Williams Realty Coeur d’Alene.</em> ·{' '}
@@ -1186,7 +1186,7 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
               {/* Custom Multi-Gen MLS Remarks Alert CTA */}
               <div className="my-10 p-8 bg-[#1C1A17] rounded-sm">
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-3">
-                  Custom Backend MLS Remarks Sweep · Certified SRES®
+                  Direct Coeur d’Alene MLS Search · Certified SRES®
                 </p>
                 <h3 className="font-cormorant text-2xl md:text-3xl text-[#F5EFE6] font-semibold mb-3">
                   Stop Missing Untagged Casitas, Shop Apartments &amp; In-Law Suites
@@ -1194,8 +1194,8 @@ export default function NorthIdahoAduGuestHouseInLawGuidePage() {
                 <p className="font-dm-sans text-sm text-[#C4BDB4] leading-relaxed mb-6">
                   Tell me who will be living in the second space (aging parents needing zero stairs,
                   an adult child, guests, or long-term rental offset), whether you also need an RV or
-                  boat shop, and your target budget. I will set up a custom agent-side Coeur d’Alene
-                  MLS remarks search that catches untagged carriage houses, dual-primary ranchers, and
+                  boat shop, and your target budget. I will search written agent notes directly inside
+                  the Coeur d’Alene MLS to catch untagged carriage houses, dual-primary ranchers, and
                   permitted shop apartments across Coeur d’Alene, Post Falls, Hayden, and northern
                   acreage — and verify every permit and septic record before you fly up.
                 </p>

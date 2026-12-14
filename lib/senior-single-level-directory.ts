@@ -575,7 +575,7 @@ export const SENIOR_VERIFIED_ENTRIES: readonly SeniorDirectoryEntry[] = [
     expandedDetails: [
       {
         label: 'Why “1-Story Only” Filters Hide This Option',
-        text: 'Checking “Single Story” on Zillow or public IDX hides two-story Craftsman plans whose primary suite, utility room, and den all sit on the main level — often pricing below sprawling wide-lot 1-story customs in Hayden.',
+        text: 'Checking “Single Story” on Zillow or public home-search sites hides two-story Craftsman plans whose primary suite, utility room, and den all sit on the main level — often pricing below sprawling wide-lot 1-story customs in Hayden.',
       },
       {
         label: 'HOA Distinction Check',
@@ -850,7 +850,7 @@ export const SENIOR_TOWN_CHEAT_SHEETS: readonly SeniorTownCheatSheet[] = [
 export const SENIOR_DIRECTORY_FAQS = [
   {
     q: 'Why can’t Zillow, Realtor.com, or Redfin filter for zero-step entry or HOA snow removal in North Idaho?',
-    a: 'Public portals only index standard Coeur d’Alene MLS syndication fields such as total stories (“1 Story”) and monthly HOA dues. The MLS has no required structured field for stem-wall step count from the garage into the kitchen, 36-inch doorway clearance, curbless primary shower pans, or whether an HOA plows your rear alley and front walkway at 2 inches versus 4 inches of snow. Worse, checking “1 Story Only” hides main-floor-living homes (like Hayden’s $579,000 Honeysuckle Glade) where 100% of daily life sits on the ground floor and guest bedrooms sit upstairs. This directory audits those physical and HOA details upfront.',
+    a: 'Public home-search sites only pull basic Coeur d’Alene MLS summary details such as total stories (“1 Story”) and monthly HOA dues. There is no required MLS checkbox for step count from the garage into the kitchen, 36-inch doorway width, walk-in zero-threshold showers, or whether an HOA plows your rear alley and front walkway at 2 inches versus 4 inches of snow. Worse, checking “1 Story Only” hides main-floor-living homes (like Hayden’s $579,000 Honeysuckle Glade) where 100% of daily life sits on the ground floor and guest bedrooms sit upstairs. This directory checks those physical and HOA details upfront.',
   },
   {
     q: 'What is the only dedicated age-restricted 55+ new construction community in Post Falls?',

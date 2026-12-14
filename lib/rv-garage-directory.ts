@@ -643,8 +643,8 @@ export const RV_DIRECTORY_FAQS = [
     a: 'A high-roof Mercedes-Benz Sprinter 170 EXT / 3500 with rooftop A/C stands ~10 ft 6 in to 11 ft 6 in tall, and a tower-up 22–25 ft wakeboat stands ~11 ft to 11 ft 10 in — both clear a true 12 ft 0 in (144") door paired with high-lift tracks and a side-mount opener. Fifth-wheels, Class A coaches, and toy haulers stand 12 ft 6 in to 13 ft 6 in tall and require a full 14 ft 0 in (168") commercial overhead door plus 45 to 52+ feet of clear depth.',
   },
   {
-    q: 'Why can’t I just check “RV Parking” or “3+ Car Garage” on Zillow or public IDX to find these homes?',
-    a: 'Coeur d’Alene MLS public syndication feeds do not map overhead door height, shop ceiling height, or 50-amp shore power to consumer checkboxes. Checking “RV Access” or typing “RV Garage” into a basic keyword box either returns zero matches or dumps hundreds of standard 8-foot-door suburban homes onto the screen — requiring an agent-side MLS remarks search for “12x14 door,” “14’ RV door,” “RV bay,” and “50 amp.”',
+    q: 'Why can’t I just check “RV Parking” or “3+ Car Garage” on Zillow or public home-search sites to find these homes?',
+    a: 'Public home-search sites do not have dedicated checkboxes for 12-to-14-foot overhead door height, shop ceiling height, or 50-amp RV power. Checking “RV Access” or typing “RV Garage” into a basic keyword box either returns zero matches or dumps hundreds of standard 8-foot-door suburban homes onto the screen — which is why we search written Coeur d’Alene MLS agent descriptions directly for “12x14 door,” “14’ RV door,” “RV bay,” and “50 amp.”',
   },
   {
     q: 'What should I verify before reserving a new-construction RV-garage lot in Post Falls, Rathdrum, or Hayden?',
@@ -713,7 +713,7 @@ export const RV_DIRECTORY_SOURCES = [
   },
   {
     label:
-      'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX — Live Dalton Gardens Single-Family Feed (6 active listings, $799,000–$1,500,000, verified December 5, 2026)',
+      'Coeur d’Alene MLS via BHHS Jacklin Real Estate — Live Dalton Gardens Single-Family Search (6 active listings, $799,000–$1,500,000, verified December 5, 2026)',
     url: IDX_SHOP_LOT_CANDIDATES_DALTON_GARDENS,
   },
 ] as const

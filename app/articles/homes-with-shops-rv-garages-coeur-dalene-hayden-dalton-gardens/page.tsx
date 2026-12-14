@@ -45,7 +45,7 @@ const sources = [
   },
   {
     label:
-      'Coeur d’Alene MLS via BHHS Jacklin kvCORE IDX live filter check (checked November 30 – December 1, 2026): Active + Coming Soon single-family homes on 0.25+ acres returned 28 results in Coeur d’Alene ($499,000+), 26 results in Hayden ($430,000+), and 259 results across Kootenai County on 0.50+ acres',
+      'Coeur d’Alene MLS via BHHS Jacklin Real Estate live search check (checked November 30 – December 1, 2026): Active + Coming Soon single-family homes on 0.25+ acres returned 28 results in Coeur d’Alene ($499,000+), 26 results in Hayden ($430,000+), and 259 results across Kootenai County on 0.50+ acres',
     url: IDX_SHOP_LOT_CANDIDATES_HAYDEN,
     ownIdx: true,
   },

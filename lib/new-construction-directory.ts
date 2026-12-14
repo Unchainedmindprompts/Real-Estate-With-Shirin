@@ -621,7 +621,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
         text: 'Instead of paying high in-town Coeur d’Alene rent or buying a 1970s resale needing roof and HVAC replacement, buyers lock in new James Hardie siding, new gas heat + central A/C, builder structural warranty, and immediate access to Northwest Blvd, I-90 Exit 11 (~33–38 min to Spokane/GEG), Kootenai Health, Midtown, and Downtown CdA.',
       },
       {
-        label: 'Active Quick-Move-In Units Verified on kvCORE (Dec 11, 2026)',
+        label: 'Active Quick-Move-In Units Verified on Coeur d’Alene MLS (Dec 11, 2026)',
         text: 'Active Opal specs start at $449,995 (1117 W. Pinewood Loop, MLS #26-10112 & 1123 W. Pinewood Loop, MLS #26-10114) up to $499,995 (1111 W. Pinewood Loop, MLS #26-10115). Reach out to Shirin before visiting the model desk to compare current DHI Mortgage rate buydowns and monthly HOA sheets.',
       },
     ],
@@ -1403,8 +1403,8 @@ export const NEW_BUILD_TOWN_CHEAT_SHEETS: readonly NewBuildTownCheatSheet[] = [
 
 export const NEW_CONSTRUCTION_FAQS: readonly { q: string; a: string }[] = [
   {
-    q: 'Why does the Coeur d’Alene MLS “New Construction” checkbox miss active new homes on public portals?',
-    a: 'Checked live on BHHS Jacklin’s kvCORE IDX portal, enabling the generic “New Construction” option flag returns zero listings because Coeur d’Alene MLS agents do not consistently populate that optional boolean checkbox. Filtering instead by numeric Year Built 2025+ across Active and Coming Soon statuses immediately surfaces 37 live new builds in Post Falls and 23 in Hayden — which is why every search button in this directory is pre-wired with the verified 2025+ numeric filter.',
+    q: 'Why does checking “New Construction” on home-search sites miss so many new homes in North Idaho?',
+    a: 'On most public home-search sites, clicking the “New Construction” checkbox brings back almost nothing — because local listing agents often leave that optional box unchecked when entering a brand-new home into the Coeur d’Alene MLS. Searching instead for homes built in 2025 or newer immediately uncovers 37 active new builds in Post Falls and 23 in Hayden. That’s why every search button in this directory is already set to 2025+ homes for you.',
   },
   {
     q: 'What do North Idaho builders leave out of their advertised base price?',
@@ -1445,7 +1445,7 @@ export const NEW_CONSTRUCTION_SOURCES: readonly { label: string; url: string }[]
   },
   {
     label:
-      'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX — Coeur d’Alene Year Built 2025+ Condominiums Active & Coming Soon inventory (24 live listings from $449,995 at Pinewood to $799,995+ at Grand Mill; checked Dec 11, 2026)',
+      'Coeur d’Alene MLS via BHHS Jacklin Real Estate — Coeur d’Alene Year Built 2025+ Condominiums Active & Coming Soon inventory (24 live listings from $449,995 at Pinewood to $799,995+ at Grand Mill; checked Dec 11, 2026)',
     url: IDX_NEW_CONSTRUCTION_CONDOS_COEUR_DALENE,
   },
   {
@@ -1460,12 +1460,12 @@ export const NEW_CONSTRUCTION_SOURCES: readonly { label: string; url: string }[]
   },
   {
     label:
-      'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX — Post Falls Year Built 2025+ Active & Coming Soon inventory (37 listings from $375,556 to $2,589,000; checked Nov 23, 2026)',
+      'Coeur d’Alene MLS via BHHS Jacklin Real Estate — Post Falls Year Built 2025+ Active & Coming Soon inventory (37 listings from $375,556 to $2,589,000; checked Nov 23, 2026)',
     url: IDX_NEW_CONSTRUCTION_POST_FALLS,
   },
   {
     label:
-      'Coeur d’Alene MLS via Shirin Abplanalp BHHS Jacklin kvCORE IDX — Hayden Year Built 2025+ Active & Coming Soon inventory (23 listings starting at $549,000, including Honeysuckle Glade MLS #26-5886 courtesy of Nicole Tripp, Windermere/Coeur d’Alene Realty Inc. & MLS #26-9250 courtesy of Chad Salsbury, Windermere/Hayden, LLC; checked Dec 2, 2026)',
+      'Coeur d’Alene MLS via BHHS Jacklin Real Estate — Hayden Year Built 2025+ Active & Coming Soon inventory (23 listings starting at $549,000, including Honeysuckle Glade MLS #26-5886 courtesy of Nicole Tripp, Windermere/Coeur d’Alene Realty Inc. & MLS #26-9250 courtesy of Chad Salsbury, Windermere/Hayden, LLC; checked Dec 2, 2026)',
     url: IDX_NEW_CONSTRUCTION_HAYDEN,
   },
   {
