@@ -67,7 +67,19 @@
       "shirin_build_handoff_url",
       "shirin_fill_mls_match_draft",
       "shirin_fill_contact_draft"
-    ]
+    ],
+    "webmcp_tool_scopes": {
+      "site_wide_read_only": [
+        "shirin_search_verified_directories",
+        "shirin_compare_north_idaho_cities",
+        "shirin_match_north_idaho_fit",
+        "shirin_build_handoff_url"
+      ],
+      "page_scoped_draft_tools": {
+        "shirin_fill_mls_match_draft": "Available on routes mounting the Buyer Concierge / Pre-Tour Sanity-Check card (/buyers, /new-construction-directory, /rv-garage-directory, /55-plus-single-level-directory, /post-falls-realtor, /about, /areas/*, and /articles/*). On other pages, call shirin_build_handoff_url and navigate first.",
+        "shirin_fill_contact_draft": "Available on /contact. On other pages, call shirin_build_handoff_url({ target: 'contact-or-call', ... }) and navigate to /contact first."
+      }
+    }
   },
   "services": [
     {

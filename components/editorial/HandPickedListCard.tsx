@@ -11,7 +11,7 @@ import {
   PHONE_DISPLAY,
   PHONE_HREF,
 } from '@/lib/business'
-import { parseHandPickedPrefill, type HandoffChannel } from '@/lib/agent-handoff'
+import { parseHandPickedPrefill, type HandoffChannel } from '@/lib/handoff-prefill'
 import {
   BUYER_FIT_LIFESTYLE_OPTIONS,
   BUYER_FIT_SPECIALTY_OPTIONS,
@@ -175,6 +175,10 @@ export default function HandPickedListCard({
 
   const requestIdRef = useRef<string | null>(null)
   const sendingRef = useRef(false)
+  const latestDraftRef = useRef({ activeMode, name, email })
+  useEffect(() => {
+    latestDraftRef.current = { activeMode, name, email }
+  })
 
   useEffect(() => {
     const onCardPrefill = (event: Event) => {
@@ -341,13 +345,14 @@ export default function HandPickedListCard({
 
           cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 
+          const currentDraft = latestDraftRef.current
           const missingRequiredFields: string[] = []
-          if (!parsed.name && !name) missingRequiredFields.push('name')
-          if (!parsed.email && !email) missingRequiredFields.push('email')
+          if (!parsed.name && !currentDraft.name) missingRequiredFields.push('name')
+          if (!parsed.email && !currentDraft.email) missingRequiredFields.push('email')
 
           const payload = {
             status: 'draft_ready_for_human_submit',
-            conciergeMode: parsed.intent ?? activeMode,
+            conciergeMode: parsed.intent ?? currentDraft.activeMode,
             populatedFields: parsed.prefilledFields,
             missingRequiredFields,
             requiresHumanSubmit: true,
@@ -361,7 +366,7 @@ export default function HandPickedListCard({
         },
       },
     ])
-  }, [activeMode, config.label, email, enableTownFitTab, isSeller, name, variant])
+  }, [config.label, enableTownFitTab, isSeller, variant])
 
   const toggleChip = (chip: string) => {
     if (status === 'sending' || status === 'accepted') return
@@ -492,7 +497,7 @@ export default function HandPickedListCard({
         setError(
           typeof result?.error === 'string'
             ? result.error.slice(0, 400)
-            : 'We could not confirm delivery right now. Please try again or text/call Shirin directly at (208) 660-7468.',
+            : `We could not confirm delivery right now. Please try again or text/call Shirin directly at ${PHONE_DISPLAY}.`,
         )
         setStatus('idle')
         return
@@ -503,7 +508,7 @@ export default function HandPickedListCard({
       setStatus('accepted')
     } catch {
       setError(
-        'We could not confirm delivery right now. Please try again or text/call Shirin directly at (208) 660-7468.',
+        `We could not confirm delivery right now. Please try again or text/call Shirin directly at ${PHONE_DISPLAY}.`,
       )
       setStatus('idle')
     } finally {

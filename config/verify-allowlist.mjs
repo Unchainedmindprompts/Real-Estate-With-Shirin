@@ -12,11 +12,7 @@
  * validate:routes will not report these as sitemap omissions.
  */
 export const sitemapExclusions = [
-  {
-    route: '/blog/video-authority-layer-ai-discovery-2026',
-    reason:
-      'Archived meta-SEO editorial note kept noindex so search crawlers focus on primary North Idaho buyer/seller guides and the live /videos tour catalog.',
-  },
+  // none in use today — all active app/**/page.tsx routes are indexable and listed in app/sitemap.ts
 ]
 
 /**

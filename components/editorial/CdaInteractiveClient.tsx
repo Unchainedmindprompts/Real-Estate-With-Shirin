@@ -97,9 +97,6 @@ export default function CdaInteractiveClient({ idxUrl }: { idxUrl: string }) {
   const [band, setBand] = useState<BandKey>('entry')
   const [peer, setPeer] = useState<PeerKey>('post-falls')
 
-  const b = BANDS[band]
-  const p = PEERS[peer]
-
   return (
     <>
       {/* Interactive Price Band Explorer */}
@@ -125,9 +122,11 @@ export default function CdaInteractiveClient({ idxUrl }: { idxUrl: string }) {
                 return (
                   <button
                     key={key}
+                    id={`cda-band-tab-${key}`}
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    aria-controls={`cda-band-panel-${key}`}
                     className={`ed-budget-tab${active ? ' is-active' : ''}`}
                     onClick={() => setBand(key)}
                   >
@@ -140,34 +139,47 @@ export default function CdaInteractiveClient({ idxUrl }: { idxUrl: string }) {
               })}
             </div>
 
-            <div className="ed-budget-panel" aria-live="polite">
-              <div>
-                <h3 style={{ fontSize: 'clamp(28px, 2.6vw, 38px)', lineHeight: 1.15, color: 'var(--pine)' }}>{b.title}</h3>
-                <p style={{ marginTop: '14px', fontSize: '16px', lineHeight: 1.78, color: 'var(--ink-muted)' }}>{b.desc}</p>
-                <div style={{ marginTop: '26px', display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
-                  <a className="ed-btn-pine" href={idxUrl} target="_blank" rel="noopener noreferrer">
-                    See Live Listings <span aria-hidden="true">↗</span>
-                  </a>
-                  <Link className="ed-link-underlined" href="/contact">
-                    Ask Shirin what’s coming soon <span aria-hidden="true">→</span>
-                  </Link>
+            {(Object.keys(BANDS) as BandKey[]).map((key) => {
+              const b = BANDS[key]
+              const active = band === key
+              return (
+                <div
+                  key={key}
+                  id={`cda-band-panel-${key}`}
+                  role="tabpanel"
+                  aria-labelledby={`cda-band-tab-${key}`}
+                  hidden={!active}
+                  className="ed-budget-panel"
+                >
+                  <div>
+                    <h3 style={{ fontSize: 'clamp(28px, 2.6vw, 38px)', lineHeight: 1.15, color: 'var(--pine)' }}>{b.title}</h3>
+                    <p style={{ marginTop: '14px', fontSize: '16px', lineHeight: 1.78, color: 'var(--ink-muted)' }}>{b.desc}</p>
+                    <div style={{ marginTop: '26px', display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
+                      <a className="ed-btn-pine" href={idxUrl} target="_blank" rel="noopener noreferrer">
+                        See Live Listings <span aria-hidden="true">↗</span>
+                      </a>
+                      <Link className="ed-link-underlined" href="/contact">
+                        Ask Shirin what’s coming soon <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  </div>
+                  <div className="ed-budget-highlights">
+                    <div>
+                      <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Typical Pockets</span>
+                      <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.pockets}</strong>
+                    </div>
+                    <div>
+                      <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Market Pace</span>
+                      <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.pace}</strong>
+                    </div>
+                    <div>
+                      <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Local Tip</span>
+                      <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.note}</strong>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div className="ed-budget-highlights">
-                <div>
-                  <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Typical Pockets</span>
-                  <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.pockets}</strong>
-                </div>
-                <div>
-                  <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Market Pace</span>
-                  <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.pace}</strong>
-                </div>
-                <div>
-                  <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Local Tip</span>
-                  <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.note}</strong>
-                </div>
-              </div>
-            </div>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -188,9 +200,11 @@ export default function CdaInteractiveClient({ idxUrl }: { idxUrl: string }) {
                 return (
                   <button
                     key={key}
+                    id={`cda-peer-tab-${key}`}
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    aria-controls={`cda-peer-panel-${key}`}
                     onClick={() => setPeer(key)}
                     style={{
                       padding: '10px 18px',
@@ -210,7 +224,7 @@ export default function CdaInteractiveClient({ idxUrl }: { idxUrl: string }) {
             </div>
           </div>
 
-          <div className="ed-compare-stage" aria-live="polite">
+          <div className="ed-compare-stage">
             <article className="ed-compare-col is-cda">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '16px', paddingBottom: '18px', borderBottom: '1px solid var(--hairline)' }}>
                 <h3 style={{ fontSize: '32px', lineHeight: 1.1 }}>Coeur d’Alene</h3>
@@ -227,26 +241,39 @@ export default function CdaInteractiveClient({ idxUrl }: { idxUrl: string }) {
               </p>
             </article>
 
-            <article className="ed-compare-col is-peer">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '16px', paddingBottom: '18px', borderBottom: '1px solid var(--hairline)' }}>
-                <h3 style={{ fontSize: '32px', lineHeight: 1.1 }}>{p.name}</h3>
-                <span style={{ fontFamily: 'var(--serif)', fontSize: '28px', color: 'var(--bronze)' }}>{p.median}</span>
-              </div>
-              <dl style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Months of Supply</dt><dd style={{ fontWeight: 500 }}>{p.supply}</dd></div>
-                <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Spokane Commute</dt><dd style={{ fontWeight: 500 }}>{p.spokane}</dd></div>
-                <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Average Snowfall</dt><dd style={{ fontWeight: 500 }}>{p.snow}</dd></div>
-                <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Lifestyle</dt><dd style={{ fontWeight: 500, textAlign: 'right' }}>{p.vibe}</dd></div>
-              </dl>
-              <p style={{ marginTop: '22px', fontSize: '14px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
-                <strong style={{ color: 'var(--pine)' }}>The tradeoff:</strong> {p.verdict}
-              </p>
-              <div style={{ marginTop: '20px' }}>
-                <Link className="ed-link-underlined" href={p.link}>
-                  Explore the {p.name} Guide <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </article>
+            {(Object.keys(PEERS) as PeerKey[]).map((key) => {
+              const p = PEERS[key]
+              const active = peer === key
+              return (
+                <article
+                  key={key}
+                  id={`cda-peer-panel-${key}`}
+                  role="tabpanel"
+                  aria-labelledby={`cda-peer-tab-${key}`}
+                  hidden={!active}
+                  className="ed-compare-col is-peer"
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '16px', paddingBottom: '18px', borderBottom: '1px solid var(--hairline)' }}>
+                    <h3 style={{ fontSize: '32px', lineHeight: 1.1 }}>{p.name}</h3>
+                    <span style={{ fontFamily: 'var(--serif)', fontSize: '28px', color: 'var(--bronze)' }}>{p.median}</span>
+                  </div>
+                  <dl style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                    <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Months of Supply</dt><dd style={{ fontWeight: 500 }}>{p.supply}</dd></div>
+                    <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Spokane Commute</dt><dd style={{ fontWeight: 500 }}>{p.spokane}</dd></div>
+                    <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Average Snowfall</dt><dd style={{ fontWeight: 500 }}>{p.snow}</dd></div>
+                    <div className="ed-compare-row"><dt style={{ color: 'var(--ink-muted)' }}>Lifestyle</dt><dd style={{ fontWeight: 500, textAlign: 'right' }}>{p.vibe}</dd></div>
+                  </dl>
+                  <p style={{ marginTop: '22px', fontSize: '14px', lineHeight: 1.72, color: 'var(--ink-muted)' }}>
+                    <strong style={{ color: 'var(--pine)' }}>The tradeoff:</strong> {p.verdict}
+                  </p>
+                  <div style={{ marginTop: '20px' }}>
+                    <Link className="ed-link-underlined" href={p.link}>
+                      Explore the {p.name} Guide <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </div>
       </section>

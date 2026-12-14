@@ -234,7 +234,6 @@ function MeasuredHomeCard({
                   src={currentPhoto.src}
                   alt={currentPhoto.alt}
                   fill
-                  unoptimized
                   sizes="(max-width: 1024px) 100vw, 560px"
                   className="object-cover"
                 />
@@ -273,7 +272,6 @@ function MeasuredHomeCard({
                           src={photo.src}
                           alt=""
                           fill
-                          unoptimized
                           sizes="68px"
                           className="object-cover"
                         />

@@ -849,7 +849,6 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                       alt="11059 N. Armonia Way in Hayden's Wyoming Estates showing the white and cedar new-construction home, 24-foot Sprinter 170 EXT in the driveway, and matching detached white RV shop behind a privacy gate"
                       width={2880}
                       height={1860}
-                      unoptimized
                       sizes="(max-width: 768px) 100vw, 340px"
                       className="w-full h-auto object-cover"
                     />
@@ -867,7 +866,6 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                       alt="11033 N. Armonia Way in Hayden, Idaho with the Sprinter 170 EXT backed through the double cedar side-yard RV gate onto the paved approach pad in front of the matching charcoal detached shop"
                       width={2880}
                       height={1820}
-                      unoptimized
                       sizes="(max-width: 768px) 100vw, 340px"
                       className="w-full h-auto object-cover"
                     />
@@ -888,7 +886,6 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                       alt="Shirin Abplanalp in front of the 24-foot-2-inch Sprinter 170 EXT parked inside the 26-foot-5-inch-deep detached charcoal RV shop at 11033 N. Armonia Way in Hayden"
                       width={2880}
                       height={1994}
-                      unoptimized
                       sizes="(max-width: 768px) 100vw, 340px"
                       className="w-full h-auto object-cover"
                     />
@@ -909,7 +906,6 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                       alt="Interior view of 11059 N. Armonia Way's 14-foot-3-inch shop ceiling showing high-lift overhead door tracks hugging the ceiling above the Sprinter 3500's rooftop air conditioner and side ladder"
                       width={2880}
                       height={1920}
-                      unoptimized
                       sizes="(max-width: 768px) 100vw, 340px"
                       className="w-full h-auto object-cover"
                     />
@@ -932,7 +928,6 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                       alt="Close-up of the 50-amp 125/250V NEMA 14-50R RV shore-power outlet installed on the finished drywall inside the Hayden detached RV shop"
                       width={2432}
                       height={1706}
-                      unoptimized
                       sizes="(max-width: 768px) 100vw, 340px"
                       className="w-full h-auto object-cover"
                     />
@@ -951,7 +946,6 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                       alt="Samsung WindFree Digital Inverter ductless mini-split heating and air conditioning unit mounted high on the finished shop wall in Wyoming Estates, Hayden"
                       width={2880}
                       height={1836}
-                      unoptimized
                       sizes="(max-width: 768px) 100vw, 340px"
                       className="w-full h-auto object-cover"
                     />

@@ -657,7 +657,6 @@ export default function RvShopApproachPinchPointsGuidePage() {
                       src="/images/rv-shop-approach-survey/half-blocked-rv-shop-door-roof-eave-overhang-closeup.webp"
                       alt="Telephoto field view straight down a narrow side-yard concrete strip between a vinyl fence and a single-story house corner, showing the projecting roof eave and roughly half of the tall backyard shop door blocked behind the rear wall of the house"
                       fill
-                      unoptimized
                       sizes="(max-width: 768px) 100vw, 720px"
                       className="object-cover"
                     />
@@ -748,7 +747,6 @@ export default function RvShopApproachPinchPointsGuidePage() {
                       src="/images/rv-shop-approach-survey/tight-house-to-shop-courtyard-turning-apron-gap.webp"
                       alt="Side-elevation North Idaho field photograph showing an approximately 18 to 22 foot concrete courtyard gap between the rear wall of the main house on the right and the tall overhead door of the detached backyard shop on the left"
                       fill
-                      unoptimized
                       sizes="(max-width: 768px) 100vw, 720px"
                       className="object-cover"
                     />
@@ -866,7 +864,6 @@ export default function RvShopApproachPinchPointsGuidePage() {
                         src="/images/hayden-rv-fit-test/11059-armonia-way-hayden-sprinter-curb-appeal.webp"
                         alt="11059 N. Armonia Way in Hayden showing a wide horizontal wood RV gate aligned directly with the paved side-yard run into the detached 35-foot heated RV shop"
                         fill
-                        unoptimized
                         sizes="(max-width: 640px) 100vw, 350px"
                         className="object-cover"
                       />
@@ -887,7 +884,6 @@ export default function RvShopApproachPinchPointsGuidePage() {
                         src="/images/dickens-barndo-fit-test/25817-dickens-outside-14x14-10x14-shop-doors.webp"
                         alt="25817 N. Dickens Rd in Bunco Ranch showing a wide sweeping paved acreage apron directly in front of the 14x14 and 10x14 insulated steel roll-up RV shop doors"
                         fill
-                        unoptimized
                         sizes="(max-width: 640px) 100vw, 350px"
                         className="object-cover"
                       />

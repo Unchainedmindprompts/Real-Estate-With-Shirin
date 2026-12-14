@@ -34,7 +34,7 @@ export default function TownAtlas() {
           />
           <Image src="/images/field-guide/sunset-marina-clear-2048.webp"
             alt="Sunset over the lake and mountains, with golden lights tracing the marina docks"
-            fill unoptimized loading="eager" fetchPriority="low" />
+            fill loading="lazy" fetchPriority="low" sizes="100vw" />
         </picture>
       </div>
       <div className={s.atlasScrim} aria-hidden="true" />

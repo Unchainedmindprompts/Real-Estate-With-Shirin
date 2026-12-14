@@ -23,6 +23,16 @@ test('parseContactPrefill normalizes URL params, Visit #1 community prefixes, an
   assert.doesNotMatch(parsed.message, /javascript:/i)
   assert.ok(parsed.prefilledFields.includes('name'))
   assert.ok(parsed.prefilledFields.includes('message'))
+
+  const cityBudgetListing = parseContactPrefill(
+    '?city=Post%20Falls&budget=600k&listing=https%3A%2F%2Fwww.zillow.com%2Fhomedetails%2F11530-Woolridge-Way-Rathdrum-ID%2F123456_zpid%2F&via=agent',
+  )
+  assert.match(cityBudgetListing.message, /Post Falls/)
+  assert.match(cityBudgetListing.message, /\$500K–\$700K/)
+  assert.match(
+    cityBudgetListing.message,
+    /https:\/\/www\.zillow\.com\/homedetails\/11530-Woolridge-Way-Rathdrum-ID\/123456_zpid\//,
+  )
 })
 
 test('parseHandPickedPrefill matches variant chips, normalizes budgets/corridors, and auto-activates sanity-check for listing or community URLs', () => {
@@ -121,6 +131,16 @@ test('buildShirinHandoffUrl generates canonical pre-filled human handoff URLs in
   assert.ok(cityHub.url.startsWith('https://www.realestatewithshirin.com/areas/post-falls-idaho?'))
   assert.ok(cityHub.url.endsWith('#hand-picked-list'))
   assert.deepEqual(cityHub.missingRequiredFields, [])
+
+  const townFit = buildShirinHandoffUrl({
+    target: 'mls-match-list',
+    intent: 'town-fit',
+    budget: '$650K',
+    timeline: '3-6-months',
+  })
+  assert.ok(townFit.url.startsWith('https://www.realestatewithshirin.com/buyers?'))
+  assert.match(townFit.url, /intent=town-fit/)
+  assert.ok(townFit.url.endsWith('#hand-picked-list'))
 
   const contact = buildShirinHandoffUrl({
     target: 'contact-or-call',

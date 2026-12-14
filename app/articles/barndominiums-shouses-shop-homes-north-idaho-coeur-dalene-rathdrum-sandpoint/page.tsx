@@ -873,7 +873,6 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                           src="/images/dickens-barndo-fit-test/25817-dickens-sprinter-inside-2300sqft-heated-shop.webp"
                           alt="24 ft 2 in high-roof Mercedes-Benz Sprinter 170 EXT parked diagonally inside the 2,300+ sq ft drywall-finished heated pull-through shop at 25817 N. Dickens Rd"
                           fill
-                          unoptimized
                           sizes="(max-width: 640px) 100vw, 360px"
                           className="object-cover"
                         />
@@ -891,7 +890,6 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                           src="/images/dickens-barndo-fit-test/25817-dickens-shirin-14ft-rv-door-sprinter-fit-test.webp"
                           alt="Shirin Abplanalp standing at the 14 ft by 14 ft insulated overhead RV door at 25817 N. Dickens Rd with the Sprinter 170 EXT parked inside"
                           fill
-                          unoptimized
                           sizes="(max-width: 640px) 100vw, 360px"
                           className="object-cover"
                         />
@@ -909,7 +907,6 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                           src="/images/dickens-barndo-fit-test/25817-dickens-modine-gas-unit-shop-heater.webp"
                           alt="Ceiling-hung Modine Hot Dawg gas unit heater inside the finished RV shop bay at 25817 N. Dickens Rd"
                           fill
-                          unoptimized
                           sizes="(max-width: 640px) 100vw, 360px"
                           className="object-cover"
                         />
@@ -927,7 +924,6 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                           src="/images/dickens-barndo-fit-test/25817-dickens-vaulted-living-loft-iron-railing.webp"
                           alt="Two-story vaulted residential living room, wood stove, and upper flex loft with custom iron railing inside 25817 N. Dickens Rd"
                           fill
-                          unoptimized
                           sizes="(max-width: 640px) 100vw, 360px"
                           className="object-cover"
                         />

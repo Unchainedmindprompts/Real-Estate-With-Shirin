@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { EMAIL, PHONE, PHONE_DISPLAY } from '@/lib/business'
-import { parseContactPrefill, type HandoffChannel } from '@/lib/agent-handoff'
+import { parseContactPrefill, type HandoffChannel } from '@/lib/handoff-prefill'
 import { hasValidContactMethod } from '@/lib/inquiry-validation'
 import { registerWebMcpTools, useUrlSearch } from '@/components/WebMcpBridge'
 
@@ -56,6 +56,10 @@ export default function EditorialContactForm() {
   }
   const viaChannel: HandoffChannel = webMcpActive ? 'webmcp' : urlPrefill.via
   const hasPrefillDraft = webMcpActive || urlPrefill.prefilledFields.length > 0
+  const latestFormRef = useRef(formData)
+  useEffect(() => {
+    latestFormRef.current = formData
+  })
 
   useEffect(() => {
     return registerWebMcpTools([
@@ -83,9 +87,21 @@ export default function EditorialContactForm() {
               type: 'string',
               enum: ['Buying', 'Selling', 'Relocating', 'Just Exploring'],
             },
+            city: {
+              type: 'string',
+              description: 'Optional target North Idaho city or corridor.',
+            },
+            budget: {
+              type: 'string',
+              description: 'Optional target budget band (e.g. $500K-$700K).',
+            },
+            listing: {
+              type: 'string',
+              description: 'Optional Zillow/Redfin URL, MLS #, or street address.',
+            },
             community: {
               type: 'string',
-              description: 'Optional subdivision or property for Visit #1 registration.',
+              description: 'Optional subdivision or property for Visit #1 pre-visit cost check.',
             },
             builder: { type: 'string', description: 'Optional builder name.' },
             message: {
@@ -103,6 +119,9 @@ export default function EditorialContactForm() {
             'email',
             'phone',
             'helpType',
+            'city',
+            'budget',
+            'listing',
             'community',
             'builder',
             'message',
@@ -131,14 +150,15 @@ export default function EditorialContactForm() {
 
           formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 
+          const currentForm = latestFormRef.current
           const missingRequiredFields: string[] = []
-          if (!parsed.name && !formData.name) missingRequiredFields.push('name')
-          if (!parsed.helpType && !formData.helpType) missingRequiredFields.push('helpType')
+          if (!parsed.name && !currentForm.name) missingRequiredFields.push('name')
+          if (!parsed.helpType && !currentForm.helpType) missingRequiredFields.push('helpType')
           if (
             !parsed.email &&
-            !formData.email &&
+            !currentForm.email &&
             !parsed.phone &&
-            !formData.phone
+            !currentForm.phone
           ) {
             missingRequiredFields.push('email_or_phone')
           }
@@ -158,7 +178,7 @@ export default function EditorialContactForm() {
         },
       },
     ])
-  }, [formData.email, formData.helpType, formData.name, formData.phone])
+  }, [])
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,

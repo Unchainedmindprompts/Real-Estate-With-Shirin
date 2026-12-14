@@ -217,7 +217,7 @@ export default function RathdrumAreaPage() {
               img: '/images/field-guide/townhome-walk.webp',
               alt: 'Newer Rathdrum residential street',
               desc: 'Modern single-level and two-story builds near Lakeland schools — highlighted by Atlas @ Trossicks’ 44 ft 2 in pull-through RV Super-Bay ranchers with 13 ft 11 in doors.',
-              href: '/new-construction-directory#rathdrum-woolridge-atlas-rv-super-bay',
+              href: '/new-construction-directory#atlas-trossicks-11530-woolridge-olympia-a',
               linkLabel: 'Inspect Atlas @ Trossicks Specs',
             },
             {
@@ -328,7 +328,7 @@ export default function RathdrumAreaPage() {
                     >
                       <Link
                         className="ed-link-underlined"
-                        href="/rv-garage-directory#woolridge-rathdrum-rv-super-bay"
+                        href="/rv-garage-directory#11530-woolridge-way-atlas-trossicks"
                       >
                         Full Tape-Measure Fit Ledger <span aria-hidden="true">→</span>
                       </Link>

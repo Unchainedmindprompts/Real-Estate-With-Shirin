@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PHONE_DISPLAY } from '@/lib/business'
 import { hasValidContactMethod } from '@/lib/inquiry-validation'
 
@@ -63,8 +63,11 @@ export default function SellersStrategyClient() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'accepted' | 'error'>('idle')
   const [msg, setMsg] = useState('')
   const reqId = useRef<string | null>(null)
+  const mountedAtRef = useRef<number>(0)
 
-  const s = STRATEGIES[active]
+  useEffect(() => {
+    mountedAtRef.current = Date.now()
+  }, [])
 
   async function handleValuationSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -83,9 +86,13 @@ export default function SellersStrategyClient() {
     setMsg('')
     try {
       reqId.current ??= crypto.randomUUID()
+      const elapsedMs = mountedAtRef.current > 0 ? Date.now() - mountedAtRef.current : 0
       const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Client-Elapsed-Ms': String(elapsedMs),
+        },
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
@@ -134,9 +141,11 @@ export default function SellersStrategyClient() {
               return (
                 <button
                   key={key}
+                  id={`seller-strategy-tab-${key}`}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  aria-controls={`seller-strategy-panel-${key}`}
                   className={`ed-strategy-tab${isSelected ? ' is-active' : ''}`}
                   onClick={() => setActive(key)}
                 >
@@ -149,21 +158,34 @@ export default function SellersStrategyClient() {
             })}
           </div>
 
-          <div className="ed-strategy-panel" aria-live="polite">
-            <div>
-              <span className="ed-accent-bar" style={{ marginBottom: '18px' }} aria-hidden="true" />
-              <h3 style={{ fontSize: 'clamp(30px, 3vw, 44px)', lineHeight: 1.08, letterSpacing: '-0.03em', color: 'var(--pine)' }}>{s.title}</h3>
-              <p style={{ marginTop: '16px', fontSize: '16px', lineHeight: 1.78, color: 'var(--ink-muted)' }}>{s.desc}</p>
-            </div>
-            <ul style={{ listStyle: 'none', padding: '0 0 0 28px', borderLeft: '1px solid var(--hairline)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              {s.points.map((pt) => (
-                <li key={pt} style={{ position: 'relative', paddingLeft: '20px', fontSize: '14.5px', lineHeight: 1.65, color: 'var(--pine)' }}>
-                  <span style={{ position: 'absolute', left: 0, color: 'var(--copper)', fontWeight: 700 }}>—</span>
-                  {pt}
-                </li>
-              ))}
-            </ul>
-          </div>
+          {(Object.keys(STRATEGIES) as StrategyKey[]).map((key) => {
+            const s = STRATEGIES[key]
+            const isSelected = active === key
+            return (
+              <div
+                key={key}
+                id={`seller-strategy-panel-${key}`}
+                role="tabpanel"
+                aria-labelledby={`seller-strategy-tab-${key}`}
+                hidden={!isSelected}
+                className="ed-strategy-panel"
+              >
+                <div>
+                  <span className="ed-accent-bar" style={{ marginBottom: '18px' }} aria-hidden="true" />
+                  <h3 style={{ fontSize: 'clamp(30px, 3vw, 44px)', lineHeight: 1.08, letterSpacing: '-0.03em', color: 'var(--pine)' }}>{s.title}</h3>
+                  <p style={{ marginTop: '16px', fontSize: '16px', lineHeight: 1.78, color: 'var(--ink-muted)' }}>{s.desc}</p>
+                </div>
+                <ul style={{ listStyle: 'none', padding: '0 0 0 28px', borderLeft: '1px solid var(--hairline)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  {s.points.map((pt) => (
+                    <li key={pt} style={{ position: 'relative', paddingLeft: '20px', fontSize: '14.5px', lineHeight: 1.65, color: 'var(--pine)' }}>
+                      <span style={{ position: 'absolute', left: 0, color: 'var(--copper)', fontWeight: 700 }}>—</span>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          })}
         </div>
       </section>
 

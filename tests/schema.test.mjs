@@ -19,7 +19,7 @@ import {
 import { EMAIL, LICENSE_NUMBER, PHONE, YOUTUBE_URL } from '../lib/business.ts'
 
 test('3-entity real estate graph cleanly separates #business, #agent, and #jacklin-real-estate', () => {
-  assert.equal(BUSINESS_BASE_NODE['@type'], 'RealEstateAgent')
+  assert.deepEqual(BUSINESS_BASE_NODE['@type'], ['RealEstateAgent', 'Organization'])
   assert.equal(BUSINESS_BASE_NODE['@id'], BUSINESS_ID)
   assert.equal(BUSINESS_BASE_NODE.founder['@id'], AGENT_ID)
   assert.equal(BUSINESS_BASE_NODE.memberOf['@id'], JACKLIN_ID)
@@ -54,6 +54,11 @@ test('3-entity real estate graph cleanly separates #business, #agent, and #jackl
   assert.equal(JACKLIN_NODE.contactPoint[0]['@type'], 'ContactPoint')
   assert.ok(JACKLIN_NODE.contactPoint[0].contactType.length > 0)
   assert.ok(JACKLIN_NODE.contactPoint[0].telephone.length > 0)
+  assert.equal(
+    JACKLIN_NODE.contactPoint[0].email,
+    undefined,
+    '#jacklin-real-estate office ContactPoint must omit Shirin personal email',
+  )
 })
 
 test('#business includes 512x512 square #brand-logo, PostalAddress, and ContactPoint', () => {
@@ -86,6 +91,16 @@ test('serializeJsonLd escapes < characters and jsonLdGraph resolves all Place re
   ])
   const ids = graph['@graph'].map((n) => n['@id']).filter(Boolean)
   assert.equal(ids.length, new Set(ids).size, 'jsonLdGraph must never emit duplicate @id definitions')
+
+  const overriddenGraph = jsonLdGraph([
+    { ...BUSINESS_BASE_NODE, description: 'Homepage override test' },
+    { '@type': 'WebPage', '@id': `${BASE_URL}/#webpage`, isPartOf: { '@id': WEBSITE_ID } },
+  ])
+  const overriddenIds = overriddenGraph['@graph'].map((n) => n['@id']).filter(Boolean)
+  assert.ok(
+    overriddenIds.indexOf(BUSINESS_ID) < overriddenIds.indexOf(JACKLIN_ID),
+    'jsonLdGraph must keep #business ahead of #jacklin-real-estate even when #business is overridden',
+  )
 
   const serialized = serializeJsonLd({ html: '</script><script>alert(1)</script>' })
   assert.ok(!serialized.includes('</script>'))

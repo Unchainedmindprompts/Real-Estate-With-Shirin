@@ -91,6 +91,13 @@ function normalizeQuotes(str) {
   return str.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase()
 }
 
+function significantWords(str) {
+  return normalizeQuotes(str)
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 4)
+}
+
 function findHtmlFiles(dir, acc = []) {
   if (!existsSync(dir)) return acc
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -300,16 +307,41 @@ for (const file of files) {
         }
       }
 
-      // Check FAQPage visible DOM parity
+      // Check FAQPage visible DOM parity (both question and answer text must exist in initial SSR HTML)
       if (types.includes('FAQPage')) {
         if (isHomepage) {
           fail('HIDDEN_HOMEPAGE_FAQ', `${rel} must not emit hidden FAQPage schema on homepage`)
         }
         const questions = Array.isArray(node.mainEntity) ? node.mainEntity : []
-        for (const q of questions) {
+        const visibleWordSet = new Set(significantWords(visibleText))
+        for (let qi = 0; qi < questions.length; qi++) {
+          const q = questions[qi]
           const qNorm = normalizeQuotes(q?.name || '')
           if (qNorm && !visibleText.includes(qNorm)) {
             fail('FAQ_DOM_PARITY', `${rel} FAQ question not visibly rendered in DOM: "${q.name}"`)
+            continue
+          }
+          const ansText = q?.acceptedAnswer?.text || ''
+          const ansWords = [...new Set(significantWords(ansText))]
+          if (ansWords.length >= 4) {
+            // Slice DOM between this question and the next FAQ question so answers cannot match elsewhere by accident
+            const qStart = qNorm ? visibleText.lastIndexOf(qNorm) : -1
+            const nextQNorm =
+              qi + 1 < questions.length ? normalizeQuotes(questions[qi + 1]?.name || '') : ''
+            const nextQStart =
+              qStart >= 0 && nextQNorm ? visibleText.indexOf(nextQNorm, qStart + qNorm.length) : -1
+            const localSpan =
+              qStart >= 0
+                ? visibleText.slice(qStart + qNorm.length, nextQStart > qStart ? nextQStart : qStart + qNorm.length + 4000)
+                : visibleText
+            const localWordSet = qStart >= 0 ? new Set(significantWords(localSpan)) : visibleWordSet
+            const matchedCount = ansWords.filter((w) => localWordSet.has(w)).length
+            if (matchedCount / ansWords.length < 0.45) {
+              fail(
+                'FAQ_ANSWER_DOM_PARITY',
+                `${rel} FAQ answer not rendered in initial SSR DOM (${matchedCount}/${ansWords.length} key terms) for: "${q.name}"`,
+              )
+            }
           }
         }
       }
@@ -409,8 +441,15 @@ if (brandDefs.length !== pageCount) {
   for (const { file, node: brand, isHomepage } of brandDefs) {
     if (brand.name !== BRAND_NAME) fail('BRAND_NAME', `${file} brand name is ${brand.name}`)
     const brandTypes = typesOf(brand)
-    if (brandTypes.length !== 1 || brandTypes[0] !== 'RealEstateAgent') {
-      fail('BRAND_TYPE', `${file} brand @type is ${JSON.stringify(brand['@type'])}; expected RealEstateAgent only`)
+    if (
+      brandTypes.length !== 2 ||
+      brandTypes[0] !== 'RealEstateAgent' ||
+      brandTypes[1] !== 'Organization'
+    ) {
+      fail(
+        'BRAND_TYPE',
+        `${file} brand @type is ${JSON.stringify(brand['@type'])}; expected ["RealEstateAgent", "Organization"]`,
+      )
     }
     if (brand.founder?.['@id'] !== AGENT_ID) fail('BRAND_FOUNDER', `${file} brand.founder must point at ${AGENT_ID}`)
     if (brand.memberOf?.['@id'] !== JACKLIN_ID) fail('BRAND_BROKERAGE_EDGE', `${file} brand.memberOf @id is ${brand.memberOf?.['@id']}`)

@@ -123,14 +123,15 @@ test('unified 3-tab concierge supports town-fit URL prefill, shared budget mappi
   assert.equal(toBuyerFitBudget('Pooling Two Home Sales / Cash'), '$1M–$1.5M')
   assert.equal(toBuyerFitBudget('Under $500K'), 'Under $500K')
 
-  const wrapperSrc = fs.readFileSync('components/editorial/BuyersFitClient.tsx', 'utf8')
-  assert.ok(wrapperSrc.startsWith("'use client'"))
-  assert.equal((wrapperSrc.match(/application\/ld\+json/g) || []).length, 0)
-  assert.match(wrapperSrc, /enableTownFitTab/)
+  const buyersPageSrc = fs.readFileSync('app/buyers/page.tsx', 'utf8')
+  assert.match(buyersPageSrc, /<HandPickedListCard[\s\S]*?enableTownFitTab/)
+  assert.equal(fs.existsSync('components/editorial/BuyersFitClient.tsx'), false)
 
   const conciergeSrc = fs
     .readFileSync('components/editorial/HandPickedListCard.tsx', 'utf8')
     .replace(/\s+/g, ' ')
+  assert.ok(conciergeSrc.startsWith("'use client'"))
+  assert.equal((conciergeSrc.match(/application\/ld\+json/g) || []).length, 0)
   assert.match(conciergeSrc, /Not Sure Which Town Fits\?/)
   assert.match(
     conciergeSrc,

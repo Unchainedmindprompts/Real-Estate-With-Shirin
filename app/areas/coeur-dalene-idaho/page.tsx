@@ -415,7 +415,6 @@ export default function CoeurDaleneAreaPage() {
                     src="/images/new-construction-directory/pinewood-unit-2/02-pinewood-opal-fluted-wood-living-espresso-quartz-kitchen.webp"
                     alt="Fluted natural wood-slat accent wall, espresso Shaker cabinetry, and white quartz center island inside D.R. Horton Pinewood in Coeur d’Alene"
                     fill
-                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 600px"
                     className="object-cover"
                   />
@@ -469,7 +468,6 @@ export default function CoeurDaleneAreaPage() {
                     src="/images/new-construction-directory/grand-mill-spokane-river/04-grand-mill-natural-oak-gourmet-kitchen-double-ovens-island.webp"
                     alt="Warm natural-oak gourmet kitchen with double wall ovens and oversized white quartz island at D.R. Horton Grand Mill along the Spokane River in Coeur d’Alene"
                     fill
-                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 600px"
                     className="object-cover"
                   />

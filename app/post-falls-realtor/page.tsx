@@ -862,7 +862,6 @@ export default function PostFallsRealtorPage() {
           src="/images/community-atlas/post-falls-idaho.webp"
           alt="Post Falls, Idaho residential boulevard with autumn maples and forested mountains"
           fill
-          unoptimized
           sizes="100vw"
         />
         <div className="ed-closing-scrim" aria-hidden="true" />

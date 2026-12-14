@@ -254,7 +254,7 @@ export const WEBSITE_NODE = {
 } as const
 
 export const BUSINESS_BASE_NODE = {
-  '@type': 'RealEstateAgent',
+  '@type': ['RealEstateAgent', 'Organization'],
   '@id': BUSINESS_ID,
   name: BRAND_NAME,
   description: `${BRAND_NAME} is the customer-facing practice of licensed REALTOR® ${AGENT_NAME}, helping buyers, sellers, and relocating families in Post Falls, Coeur d'Alene, Hayden, Rathdrum, Sandpoint, and the surrounding North Idaho market.`,
@@ -282,8 +282,15 @@ export const BUSINESS_BASE_NODE = {
   knowsAbout: [
     'Post Falls real estate',
     "Coeur d'Alene real estate",
+    'Hayden real estate',
+    'Rathdrum real estate',
+    'Sandpoint real estate',
     'Northern Idaho relocation',
     'Kootenai County homes',
+    'Bonner County homes',
+    'North Idaho new construction homes',
+    'RV garage and shop homes',
+    '55+ and single-level homes (SRES®)',
     'Buyer representation',
     'Seller representation',
     'Relocation',
@@ -361,7 +368,6 @@ export const JACKLIN_NODE = {
       '@type': 'ContactPoint',
       contactType: 'real estate brokerage office',
       telephone: BROKERAGE_PHONE,
-      email: EMAIL,
       url: `${BASE_URL}/contact`,
       availableLanguage: ['English'],
     },
@@ -487,9 +493,11 @@ function collectIds(value: unknown, acc: Set<string>) {
  */
 export function jsonLdGraph(pageNodes: Record<string, unknown>[]) {
   const cleaned = pageNodes.map(stripContext)
-  const definedIds = new Set<string>()
+  const overrideById = new Map<string, Record<string, unknown>>()
   for (const n of cleaned) {
-    if (typeof n['@id'] === 'string' && '@type' in n) definedIds.add(n['@id'])
+    if (typeof n['@id'] === 'string' && '@type' in n) {
+      overrideById.set(n['@id'], n)
+    }
   }
 
   const coreDefaults: Record<string, unknown>[] = [
@@ -500,16 +508,18 @@ export function jsonLdGraph(pageNodes: Record<string, unknown>[]) {
     BHHS_BRAND_NODE,
   ]
 
+  const definedIds = new Set<string>()
   const graph: Record<string, unknown>[] = []
   for (const core of coreDefaults) {
     const id = core['@id'] as string
-    if (!definedIds.has(id)) {
-      graph.push(core)
-      definedIds.add(id)
-    }
+    graph.push(overrideById.get(id) ?? core)
+    definedIds.add(id)
   }
   for (const node of cleaned) {
+    const id = typeof node['@id'] === 'string' ? node['@id'] : null
+    if (id && definedIds.has(id)) continue
     graph.push(node)
+    if (id && '@type' in node) definedIds.add(id)
   }
 
   // Resolve any referenced canonical PLACE @ids (including parent counties/state) once

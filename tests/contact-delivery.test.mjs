@@ -111,9 +111,15 @@ test('rejects untrusted or missing origin before contacting provider', async () 
   }
 })
 
-test('accepts exactly configured preview origin and rejects arbitrary previews', async () => {
-  const h = handler({ env: { VERCEL_URL: 'approved-preview.vercel.app' } })
+test('accepts exactly configured preview and branch origins and rejects arbitrary previews', async () => {
+  const h = handler({
+    env: {
+      VERCEL_URL: 'approved-preview.vercel.app',
+      VERCEL_BRANCH_URL: 'approved-branch.vercel.app',
+    },
+  })
   assert.equal((await h.run(request(good(), { origin: 'https://approved-preview.vercel.app' }))).status, 202)
+  assert.equal((await h.run(request(good(), { origin: 'https://approved-branch.vercel.app' }))).status, 202)
   assert.equal((await h.run(request(good(), { origin: 'https://other-preview.vercel.app' }))).status, 403)
 })
 
@@ -151,7 +157,15 @@ test('validates every field, rejects injection, missing contact channels, unknow
   ]
   for (const data of variants) {
     const h = handler()
-    assert.equal((await h.run(request(data))).status, 400)
+    const res = await h.run(request(data))
+    assert.equal(res.status, 400)
+    assert.match(res.headers.get('content-type') || '', /^application\/problem\+json/i)
+    const problem = await res.json()
+    assert.equal(problem.ok, false)
+    assert.equal(problem.status, 400)
+    assert.ok(typeof problem.type === 'string' && problem.type.startsWith('https://'))
+    assert.ok(typeof problem.title === 'string' && problem.title.length > 0)
+    assert.equal(problem.detail, problem.error)
     assert.equal(h.calls.length, 0)
   }
 })
@@ -256,14 +270,14 @@ test('silently shadow-drops B2B REALTOR cold-outreach spam and blocks cross-site
   assert.equal(csrfRes.status, 403)
   assert.equal(csrfHandler.calls.length, 0)
 
-  // Sub-1.2s robotic paste-and-submit gets polite 400 retry, then succeeds once human elapsed >= 1.2s
+  // Sub-800ms robotic paste-and-submit gets polite 400 retry, then succeeds once human elapsed >= 800ms
   const speedHandler = handler()
-  const tooFast = await speedHandler.run(request(good(), { 'x-client-elapsed-ms': '250' }))
+  const tooFast = await speedHandler.run(request(good(), { 'x-client-elapsed-ms': '750' }))
   assert.equal(tooFast.status, 400)
   assert.equal(speedHandler.calls.length, 0)
 
   const humanSpeed = await speedHandler.run(
-    request(good(), { 'x-client-elapsed-ms': '2400', 'sec-fetch-site': 'same-origin' }),
+    request(good(), { 'x-client-elapsed-ms': '850', 'sec-fetch-site': 'same-origin' }),
   )
   assert.equal(humanSpeed.status, 202)
   assert.equal(speedHandler.calls.length, 1)

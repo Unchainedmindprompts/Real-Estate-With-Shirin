@@ -115,7 +115,6 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
                     src={currentPhoto.src}
                     alt={currentPhoto.alt}
                     fill
-                    unoptimized
                     sizes={
                       currentPhoto && (entry.video || showLookbookMosaic)
                         ? '(max-width: 1024px) 100vw, 760px'
@@ -180,7 +179,6 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
                             src={p.src}
                             alt=""
                             fill
-                            unoptimized
                             sizes="68px"
                             className="object-cover"
                           />
@@ -223,7 +221,6 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
                           src={p.src}
                           alt=""
                           fill
-                          unoptimized
                           sizes="150px"
                           className="object-cover"
                         />

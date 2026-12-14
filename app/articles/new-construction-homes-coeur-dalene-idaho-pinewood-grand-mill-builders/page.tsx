@@ -453,7 +453,6 @@ export default function CoeurDaleneNewConstructionGuidePage() {
                   src="/images/new-construction-directory/pinewood-unit-2/02-pinewood-opal-fluted-wood-living-espresso-quartz-kitchen.webp"
                   alt="Fluted natural wood-slat accent wall, dark espresso Shaker cabinetry, and contrasting white quartz island inside the $449,995 Opal Plan at D.R. Horton Pinewood in Coeur d’Alene"
                   fill
-                  unoptimized
                   priority
                   sizes="(max-width: 768px) 100vw, 500px"
                   className="object-cover"
@@ -470,7 +469,6 @@ export default function CoeurDaleneNewConstructionGuidePage() {
                   src="/images/new-construction-directory/grand-mill-spokane-river/03-grand-mill-spokane-river-beach-park-water-access.webp"
                   alt="Neighborhood Spokane River sandy beach and park steps from D.R. Horton Grand Mill in Coeur d’Alene with navigable water access straight into Lake Coeur d’Alene"
                   fill
-                  unoptimized
                   priority
                   sizes="(max-width: 768px) 100vw, 500px"
                   className="object-cover"
@@ -666,7 +664,6 @@ export default function CoeurDaleneNewConstructionGuidePage() {
                       src="/images/new-construction-directory/pinewood-unit-1/01-pinewood-sapphire-exterior-board-and-batten-2car-garages.webp"
                       alt="White and charcoal three-story board-and-batten exterior architecture and private two-car garages at D.R. Horton Pinewood in Coeur d’Alene"
                       fill
-                      unoptimized
                       sizes="(max-width: 640px) 100vw, 360px"
                       className="object-cover"
                     />
@@ -681,7 +678,6 @@ export default function CoeurDaleneNewConstructionGuidePage() {
                       src="/images/new-construction-directory/pinewood-unit-1/08-pinewood-sapphire-slate-blue-shiplap-primary-suite.webp"
                       alt="Third-floor primary bedroom suite with slate-blue vertical shiplap feature wall inside the Pinewood Sapphire Plan"
                       fill
-                      unoptimized
                       sizes="(max-width: 640px) 100vw, 360px"
                       className="object-cover"
                     />
@@ -730,7 +726,6 @@ export default function CoeurDaleneNewConstructionGuidePage() {
                       src="/images/new-construction-directory/grand-mill-spokane-river/02-grand-mill-paved-centennial-river-mill-bike-trail-frontage.webp"
                       alt="Paved River Mill and Centennial bike and walking trail bordering the front lawns at D.R. Horton Grand Mill in Coeur d’Alene"
                       fill
-                      unoptimized
                       sizes="(max-width: 640px) 100vw, 360px"
                       className="object-cover"
                     />
@@ -745,7 +740,6 @@ export default function CoeurDaleneNewConstructionGuidePage() {
                       src="/images/new-construction-directory/grand-mill-spokane-river/05-grand-mill-three-sided-matte-black-glass-fireplace-living.webp"
                       alt="Ten-foot-ceiling main living and dining floor at Grand Mill anchored by a three-sided matte-black glass fireplace"
                       fill
-                      unoptimized
                       sizes="(max-width: 640px) 100vw, 360px"
                       className="object-cover"
                     />

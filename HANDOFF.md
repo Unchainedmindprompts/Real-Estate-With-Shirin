@@ -36,7 +36,7 @@ If public business facts change, also ensure `public/agent.json`, `public/llms.t
    - `app/layout.tsx` emits **zero** `<script type="application/ld+json">` tags.
    - Every indexable `page.tsx` emits **one** `<script type="application/ld+json">` built with `serializeJsonLd(jsonLdGraph([...]))`, escaping `<` as `\u003c`.
    - Three distinct real-world entities are never collapsed:
-     - `#business` (`RealEstateAgent`: Real Estate With Shirin, `512×512` `/logo.png`, `PostalAddress`, `ContactPoint`, `areaServed`).
+     - `#business` (`['RealEstateAgent', 'Organization']`: Real Estate With Shirin, placed before `#jacklin-real-estate` in `@graph`, `512×512` `/logo.png`, `PostalAddress`, `ContactPoint`, `areaServed`).
      - `#agent` (`Person`: Shirin Abplanalp, Idaho License `#1371861`, `SRES®`, `worksFor: #jacklin-real-estate`).
      - `#jacklin-real-estate` (`Organization`: locally controlled node pointing `url` to `https://www.jacklinrealestate.com/`, linked to `#bhhs-brand`).
 2. **Markdown Content Negotiation (`proxy.ts` + `lib/markdown.ts`):**
@@ -60,8 +60,9 @@ If public business facts change, also ensure `public/agent.json`, `public/llms.t
 Run before committing or deploying:
 
 ```bash
-npm test              # Node native tests: schema, 70-route markdown negotiation, inquiry validation
+npm run sync:markdown # Regenerate full-fidelity article Markdown tables & inline links after article edits
+npm test              # Node native tests: schema, 84-route markdown negotiation, inquiry validation
 npm run check         # tsc --noEmit + eslint + validate:source
-npm run build         # Next.js production build + postbuild audit:schema & audit:graph
-npm run verify:build  # Route-to-sitemap & rendered internal-link audits
+npm run build         # Next.js production build + postbuild audit:schema, audit:graph & audit:kodecite
+npm run verify:build  # Route-to-sitemap & rendered internal-link/#anchor audits
 ```

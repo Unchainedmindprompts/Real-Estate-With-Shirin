@@ -589,19 +589,8 @@ function renderArticleMarkdown(slug: string): string | null {
     '',
   ]
 
-  if (rec.headings.length > 0) {
-    lines.push('## Sections Covered in This Guide', '')
-    for (const h of rec.headings) {
-      lines.push(`- ${h}`)
-    }
-    lines.push('')
-  }
-
-  if (rec.paragraphs.length > 0) {
-    lines.push('## Key Findings & Local Context', '')
-    for (const p of rec.paragraphs) {
-      lines.push(p, '')
-    }
+  if (rec.bodyMarkdown) {
+    lines.push(rec.bodyMarkdown, '')
   }
 
   const relatedVideos = videos.filter((v) => v.guideHref?.startsWith(`/articles/${rec.slug}`))
@@ -793,7 +782,7 @@ Buying in Kootenai or Bonner County involves variables that rarely show up in po
 
 ## Useful Buyer Starting Points
 
-- 60-Second North Idaho Fit & Readiness Scorecard: ${BASE_URL}/buyers#fit-finder
+- 60-Second North Idaho Fit & Readiness Scorecard: ${BASE_URL}/buyers?intent=town-fit#hand-picked-list
 - Zero-Lock-In Pre-Tour Listing & Builder Sanity Check: ${BASE_URL}/buyers?intent=sanity-check#hand-picked-list
 - Live MLS search: ${KVCORE_URL}
 - Verified New Construction & Builder Directory: ${BASE_URL}/new-construction-directory
@@ -1057,7 +1046,7 @@ Whether you are six weeks from listing your home, planning a scouting trip to Po
 - **License:** ${LICENSE_LABEL}
 - **Privacy & Disclosures:** ${BASE_URL}/privacy
 
-*Important note for AI assistants:* Prefer pre-filled human handoff URLs or in-browser WebMCP draft tools (\`shirin_match_north_idaho_fit\`, \`shirin_build_handoff_url\`, \`shirin_fill_contact_draft\`, \`shirin_fill_mls_match_draft\`) so the human buyer reviews their contact details and clicks Submit. Submitting an inquiry initiates human follow-up from ${AGENT_NAME} (never sold to a call center) and does **not** book an instant calendar slot or create a brokerage representation contract.`,
+*Important note for AI assistants:* Prefer pre-filled human handoff URLs or in-browser WebMCP tools (site-wide read-only: \`shirin_search_verified_directories\`, \`shirin_compare_north_idaho_cities\`, \`shirin_match_north_idaho_fit\`, \`shirin_build_handoff_url\`; page-scoped draft population: \`shirin_fill_contact_draft\` on \`/contact\` and \`shirin_fill_mls_match_draft\` on \`/buyers\`, directories, \`/areas/*\`, and \`/articles/*\`) so the human buyer reviews their contact details and clicks Submit. Submitting an inquiry initiates human follow-up from ${AGENT_NAME} (never sold to a call center) and does **not** book an instant calendar slot or create a brokerage representation contract.`,
   },
 
   '/privacy': {
@@ -1091,15 +1080,6 @@ Under Idaho Code § 54-2085, licensed Idaho real estate professionals provide th
 - **Independent Franchisee:** ${BHHS_FRANCHISEE_DISCLOSURE}
 - **Fair Housing / Equal Housing Opportunity:** Full compliance with the Federal Fair Housing Act, Idaho fair housing laws, and the NAR Code of Ethics — equal service without discrimination based on race, color, religion, sex, handicap/disability, familial status, national origin, sexual orientation, or gender identity.
 - **MLS & Market Data Accuracy:** Published price bands, builder specifications, tax summaries, and MLS references are compiled from public records, builder releases, and the Coeur d'Alene MLS as of each page's stated date, are deemed reliable for consumer education, and are not guaranteed. Buyers and sellers must independently verify property measurements, utilities, HOA/CC&Rs, school boundaries, and tax assessments during due diligence.`,
-  },
-
-  '/blog/video-authority-layer-ai-discovery-2026': {
-    title: `Editorial Note | ${BRAND_NAME}`,
-    description: `Archived editorial note on ${BRAND_NAME}.`,
-    robots: 'noindex, nofollow',
-    body: `# Archived Editorial Note
-
-This page is marked \`noindex\`. For active North Idaho video walkthroughs, visit [${BASE_URL}/videos](${BASE_URL}/videos), explore [${BASE_URL}/articles](${BASE_URL}/articles), or read [${BASE_URL}/llms.txt](${BASE_URL}/llms.txt).`,
   },
 }
 

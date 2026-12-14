@@ -2,20 +2,9 @@
 @import "./editorial.css";
 
 @theme inline {
-  --color-bg-primary: #FAFAF8;
-  --color-bg-secondary: #F5EFE6;
-  --color-bg-dark: #1C1A17;
-  --color-text-primary: #1C1A17;
-  --color-text-secondary: #5C5650;
-  --color-text-light: #F5EFE6;
-  --color-accent-honey: #8B5416;
-  --color-accent-cognac: #8B4F2A;
-  --color-accent-slate: #4E5D70;
-  --color-border: #E8DDD0;
-  --color-mid-grey: #66605A;
-}
-
-:root {
+  --font-cormorant: var(--font-cormorant-garamond), 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-dm-sans: var(--font-dm-sans-var), 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-great-vibes: var(--font-great-vibes-var), 'Great Vibes', cursive;
   --color-bg-primary: #FAFAF8;
   --color-bg-secondary: #F5EFE6;
   --color-bg-dark: #1C1A17;
@@ -45,7 +34,7 @@
   body {
     background-color: #FAFAF8;
     color: #1C1A17;
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: var(--font-dm-sans);
     font-size: 17px;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
@@ -53,14 +42,14 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-cormorant);
     color: #1C1A17;
   }
 }
 
 /* Eyebrow label */
 .eyebrow {
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: var(--font-dm-sans);
   font-weight: 600;
   font-size: 12px;
   text-transform: uppercase;

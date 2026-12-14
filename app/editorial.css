@@ -15,9 +15,9 @@
   --ink-muted: #585A56;
   --hairline: rgba(30, 36, 38, 0.14);
   --hairline-dark: rgba(246, 242, 234, 0.16);
-  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --script: 'Great Vibes', cursive;
+  --serif: var(--font-cormorant-garamond), 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: var(--font-dm-sans-var), 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --script: var(--font-great-vibes-var), 'Great Vibes', cursive;
   background: var(--alabaster);
   color: var(--pine);
   font-family: var(--sans);
@@ -30,6 +30,7 @@
   :where(.ed-page) a { color: inherit; text-decoration: none; }
 }
 .ed-page :focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+.ed-page [hidden] { display: none !important; }
 
 .ed-container { width: min(100% - 48px, 1340px); margin: 0 auto; }
 
@@ -45,7 +46,6 @@
 .ed-accent-bar {
   display: block; width: 52px; height: 3px; background: var(--copper);
 }
-.ed-accent-bar.is-brass { background: var(--brass); }
 
 /* Crisp 0px Architectural Buttons & Hairline Links */
 .ed-page .ed-btn-pine {
@@ -883,21 +883,6 @@
   color: rgba(250, 247, 242, 0.8);
 }
 
-.ed-fit-layout { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 52px; align-items: start; }
-.ed-fit-chip {
-  padding: 11px 18px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase;
-  border: 1px solid rgba(250, 247, 242, 0.24); color: rgba(250, 247, 242, 0.86);
-  background: rgba(250, 247, 242, 0.03);
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-.ed-fit-chip:hover { border-color: var(--brass); color: #FAF7F2; }
-.ed-fit-chip.is-active { background: var(--brass); color: var(--forest-deep); border-color: var(--brass); }
-.ed-fit-result {
-  background: var(--alabaster-card); color: var(--pine); padding: 42px 40px;
-  border-top: 3px solid var(--copper);
-  box-shadow: 0 28px 64px rgba(8, 12, 14, 0.38);
-}
-
 .ed-strategy-tabs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--hairline); border-bottom: 0; background: var(--alabaster-card); }
 .ed-strategy-tab { padding: 24px 22px; text-align: left; border-right: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 6px; transition: background 0.2s, color 0.2s; }
 .ed-strategy-tab:last-child { border-right: 0; }
@@ -949,7 +934,7 @@
 
 @media (max-width: 1020px) {
   .ed-hero-grid, .ed-featured-split, .ed-triptych-grid, .ed-market-grid, .ed-hood-grid, .ed-tier-grid,
-  .ed-budget-panel, .ed-compare-stage, .ed-fit-layout, .ed-strategy-panel, .ed-faq-layout,
+  .ed-budget-panel, .ed-compare-stage, .ed-strategy-panel, .ed-faq-layout,
   .ed-story-grid, .ed-pillars-grid, .ed-contact-grid, .ed-human-split, .ed-monumental-grid { grid-template-columns: 1fr; }
   .ed-portrait-card { justify-self: start; max-width: 320px; }
   .ed-human-media { max-width: 520px; }
@@ -1066,12 +1051,6 @@
   display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
 }
 .ed-nc-actions .ed-card-cta { margin-top: 0; }
-.ed-nc-ext-links { display: flex; flex-wrap: wrap; gap: 12px; }
-.ed-nc-ext-link {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bronze);
-  transition: color 0.2s;
-}
-.ed-nc-ext-link:hover { color: var(--pine); text-decoration: underline; }
 
 .ed-nc-pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
 

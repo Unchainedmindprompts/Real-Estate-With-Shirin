@@ -141,4 +141,11 @@ test('videos library and /videos.md + Hayden RV-shop & Barndominium Markdown mir
   assert.match(haydenGuideMd.body, /2ye-tc9Ty-M/)
   assert.match(haydenGuideMd.body, /FQptYFsoqtY/)
   assert.match(haydenGuideMd.body, /## Primary Sources & Citations/)
+
+  const cdaNewBuildMd = renderMarkdownForPath(
+    '/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders.md',
+  )
+  assert.equal(cdaNewBuildMd.status, 200)
+  assert.match(cdaNewBuildMd.body, /\| --- \|/, 'table-bearing article Markdown must preserve GFM pipe tables')
+  assert.match(cdaNewBuildMd.body, /\]\(https:\/\/www\.realestatewithshirin\.com\//, 'article Markdown must preserve inline links')
 })

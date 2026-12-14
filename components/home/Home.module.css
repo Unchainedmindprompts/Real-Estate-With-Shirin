@@ -1,6 +1,6 @@
 .home, .nav {
   --paper: #f8f5ed; --ink: #20362f; --pine: #213d34; --warm: #b8845b; --line: #d0d0c2;
-  --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'DM Sans', Arial, sans-serif;
+  --serif: var(--font-cormorant-garamond), 'Cormorant Garamond', Georgia, serif; --sans: var(--font-dm-sans-var), 'DM Sans', Arial, sans-serif;
   --gutter: clamp(24px, 5.6vw, 108px); font-family: var(--sans);
 }
 .home { background: var(--paper); color: var(--ink); }
@@ -81,7 +81,7 @@
 .storyCopy h2 { margin: 23px 0; }
 .storyCopy>p:not(.kicker):not(.broker) { max-width: 46ch; font-size: 15px; line-height: 1.8; color: #48554d; }
 .storyCopy>p+p { margin-top: 14px; }
-.signature { margin: 14px 0 0; font-family: 'Great Vibes', 'Snell Roundhand', cursive; font-size: 45px; line-height: 1.4; color: #8d6448; }
+.signature { margin: 14px 0 0; font-family: var(--font-great-vibes-var), 'Great Vibes', 'Snell Roundhand', cursive; font-size: 45px; line-height: 1.4; color: #8d6448; }
 .storyCopy .broker { font-size: 10px; color: #626b61; margin: 16px 0 0; }
 .atlas {
   position: relative;

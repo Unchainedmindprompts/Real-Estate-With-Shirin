@@ -1,7 +1,8 @@
 {
-  "name": "nextapp",
+  "name": "real-estate-with-shirin",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "engines": {
     "node": "22.x"
   },
@@ -9,6 +10,7 @@
     "dev": "next dev",
     "build": "next build",
     "postbuild": "node scripts/audit-schema-ids.mjs && node scripts/audit-graph-invariants.mjs && node scripts/audit-kodecite-site.mjs",
+    "sync:markdown": "node scripts/generate-articles-markdown.mjs",
     "audit:schema": "node scripts/audit-schema-ids.mjs",
     "audit:graph": "node scripts/audit-graph-invariants.mjs",
     "audit:kodecite": "node scripts/audit-kodecite-site.mjs",

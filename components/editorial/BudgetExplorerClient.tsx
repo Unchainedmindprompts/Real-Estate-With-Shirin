@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import Link from 'next/link'
 
 export interface BudgetBand {
@@ -31,8 +31,8 @@ export default function BudgetExplorerClient({
   bands: BudgetBand[]
   idxUrl: string
 }) {
+  const uid = useId()
   const [selected, setSelected] = useState(0)
-  const b = bands[selected] || bands[0]
 
   return (
     <section style={{ padding: '92px 0', background: 'var(--alabaster)', borderBottom: '1px solid var(--hairline)' }} id="budget">
@@ -63,9 +63,11 @@ export default function BudgetExplorerClient({
               return (
                 <button
                   key={item.key}
+                  id={`${uid}-tab-${item.key}`}
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-controls={`${uid}-panel-${item.key}`}
                   className={`ed-budget-tab${active ? ' is-active' : ''}`}
                   onClick={() => setSelected(idx)}
                 >
@@ -78,34 +80,46 @@ export default function BudgetExplorerClient({
             })}
           </div>
 
-          <div className="ed-budget-panel" aria-live="polite">
-            <div>
-              <h3 style={{ fontSize: 'clamp(28px, 2.6vw, 38px)', lineHeight: 1.15, color: 'var(--pine)' }}>{b.title}</h3>
-              <p style={{ marginTop: '14px', fontSize: '16px', lineHeight: 1.78, color: 'var(--ink-muted)' }}>{b.desc}</p>
-              <div style={{ marginTop: '26px', display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
-                <a className="ed-btn-pine" href={idxUrl} target="_blank" rel="noopener noreferrer">
-                  See Live Listings <span aria-hidden="true">↗</span>
-                </a>
-                <Link className="ed-link-underlined" href="/contact">
-                  Ask Shirin what’s coming soon <span aria-hidden="true">→</span>
-                </Link>
+          {bands.map((b, idx) => {
+            const active = idx === selected
+            return (
+              <div
+                key={b.key}
+                id={`${uid}-panel-${b.key}`}
+                role="tabpanel"
+                aria-labelledby={`${uid}-tab-${b.key}`}
+                hidden={!active}
+                className="ed-budget-panel"
+              >
+                <div>
+                  <h3 style={{ fontSize: 'clamp(28px, 2.6vw, 38px)', lineHeight: 1.15, color: 'var(--pine)' }}>{b.title}</h3>
+                  <p style={{ marginTop: '14px', fontSize: '16px', lineHeight: 1.78, color: 'var(--ink-muted)' }}>{b.desc}</p>
+                  <div style={{ marginTop: '26px', display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
+                    <a className="ed-btn-pine" href={idxUrl} target="_blank" rel="noopener noreferrer">
+                      See Live Listings <span aria-hidden="true">↗</span>
+                    </a>
+                    <Link className="ed-link-underlined" href="/contact">
+                      Ask Shirin what’s coming soon <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+                <div className="ed-budget-highlights">
+                  <div>
+                    <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Typical Pockets</span>
+                    <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.pockets}</strong>
+                  </div>
+                  <div>
+                    <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Market Pace</span>
+                    <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.pace}</strong>
+                  </div>
+                  <div>
+                    <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Local Tip</span>
+                    <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.note}</strong>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="ed-budget-highlights">
-              <div>
-                <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Typical Pockets</span>
-                <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.pockets}</strong>
-              </div>
-              <div>
-                <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Market Pace</span>
-                <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.pace}</strong>
-              </div>
-              <div>
-                <span style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--bronze)', display: 'block' }}>Local Tip</span>
-                <strong style={{ fontSize: '15px', fontWeight: 500, color: 'var(--pine)' }}>{b.note}</strong>
-              </div>
-            </div>
-          </div>
+            )
+          })}
         </div>
       </div>
     </section>

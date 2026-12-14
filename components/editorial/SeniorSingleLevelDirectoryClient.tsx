@@ -98,7 +98,6 @@ function DirectoryEntryCard({ entry }: { entry: SeniorDirectoryEntry }) {
                     src={currentPhoto.src}
                     alt={currentPhoto.alt}
                     fill
-                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 540px"
                     className="object-cover"
                   />
