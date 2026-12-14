@@ -778,10 +778,16 @@ Next step: [Start a conversation with Shirin](${BASE_URL}/contact) or explore [R
 
   '/buyers': {
     title: `Buying a Home in North Idaho | Buyer Representation | ${BRAND_NAME}`,
-    description: `Buyer representation across Post Falls, Coeur d'Alene, Hayden, Rathdrum, and Sandpoint with ${AGENT_NAME}, REALTOR® & SRES® at ${BROKERAGE_NAME}.`,
+    description: `Friendly, honest local guidance across Post Falls, Coeur d'Alene, Hayden, Rathdrum, and Sandpoint with ${AGENT_NAME}, REALTOR® & SRES® at ${BROKERAGE_NAME}.`,
     body: `# Buying a Home in North Idaho — With ${AGENT_NAME}
 
-Buying in Kootenai or Bonner County involves variables that rarely show up in portal listing photos: snow-load and driveway grade in January, shared well agreements, septic drainfield permits, HOA shop/RV-height rules, and builder-contract addenda.
+Friendly, honest local guidance from your first question to closing day — helping you find the right North Idaho town, neighborhood, and home at your own pace.
+
+## Finding a Home That Actually Fits Your Life
+
+Buying a home is a big decision, and listing photos only tell half the story. You want to know what a neighborhood actually feels like, how the drive looks in winter, and whether a home really works for the way you live every day.
+
+Whether you already live right here in North Idaho or you’re relocating like Shirin’s own family did, we start with a simple, no-pressure conversation about what matters most to you — and when a home catches your eye, Shirin is there to walk through it with you, share honest feedback, and handle the details all the way to closing.
 
 ## What Buyer Representation Covers
 

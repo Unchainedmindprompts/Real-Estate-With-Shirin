@@ -125,8 +125,8 @@ export default function BuyersPage() {
                 Find your place <em>in North Idaho.</em>
               </h1>
               <p className="ed-hero-lead">
-                From your first Tuesday-morning lifestyle question to closing day — honest
-                neighborhood reads, private on-the-ground showings, and steady local advocacy.
+                Friendly, honest local guidance from your first question to closing day — helping
+                you find the right North Idaho town, neighborhood, and home at your own pace.
               </p>
               <div className="ed-photo-hero-actions">
                 <a className="ed-btn-brass" href="#hand-picked-list">
@@ -169,18 +169,19 @@ export default function BuyersPage() {
                 <div className="ed-human-copy">
                   <p className="ed-eyebrow">Working Together</p>
                   <h2 id="process-title">
-                    Look past the listing photos <em>before you make a move.</em>
+                    Finding a home that actually fits <em>your life.</em>
                   </h2>
                   <p>
-                    Listing photos never tell you how steep a driveway feels in January, whether an
-                    HOA quietly bans a detached shop, or why two streets a mile apart sit in
-                    completely different snow and commute zones.
+                    Buying a home is a big decision, and listing photos only tell half the story.
+                    You want to know what a neighborhood actually feels like, how the drive looks in
+                    winter, and whether a home really works for the way you live every day.
                   </p>
                   <p>
-                    Whether you already live ten minutes away in Kootenai County or you’re
-                    relocating here like my own family did, we start with how you actually live day
-                    to day — then verify every measurement, well log, builder addendum, and street
-                    sightline on the ground.
+                    Whether you already live right here in North Idaho or you’re relocating like my
+                    own family did, we start with a simple, no-pressure conversation about what
+                    matters most to you — and when a home catches your eye, I’m here to walk through
+                    it with you, share honest feedback, and handle the details all the way to
+                    closing.
                   </p>
                   <div className="ed-human-sig-row">
                     <span className="ed-human-sig" aria-hidden="true">
