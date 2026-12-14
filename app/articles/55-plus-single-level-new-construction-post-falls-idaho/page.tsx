@@ -7,7 +7,7 @@ import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
 import { LICENSE_SHORT_LABEL } from '@/lib/business'
 
 const articleUrl = 'https://www.realestatewithshirin.com/articles/55-plus-single-level-new-construction-post-falls-idaho'
-const ogImageUrl = 'https://www.realestatewithshirin.com/images/share/post-falls-prairie.jpg'
+const ogImageUrl = 'https://www.realestatewithshirin.com/images/share/trutina-55-plus-cottages-winter-post-falls.jpg'
 
 const sources = [
   {
@@ -71,8 +71,22 @@ export const metadata: Metadata = {
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-23T00:00:00-08:00',
-    modifiedTime: '2026-12-14T10:30:00-08:00',
+    modifiedTime: '2026-12-14T14:00:00-08:00',
     authors: ['Shirin Abplanalp'],
+    images: [
+      {
+        url: ogImageUrl,
+        width: 1200,
+        height: 630,
+        alt: 'Single-level Greenstone Cottage Collection homes at Trutina at North Place (55+) in Post Falls with white picket fences and a cleared winter sidewalk',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Trutina at North Place (55+) & Post Falls Single-Level Homes: Floor Plans & HOA Rules',
+    description:
+      'Photographed Dec 2026 on site: Greenstone’s 8 Trutina 55+ plans ($415K–$527K), Future Prairie Lodge, winter snow clearing, and 6 all-ages rancher alternatives.',
     images: [ogImageUrl],
   },
 }
@@ -84,7 +98,7 @@ const faqs = [
   },
   {
     q: 'How much more does Trutina 55+ cost than the same floor plan in all-ages North Place?',
-    a: 'On Greenstone’s own community pages checked November 23, 2026, the exact same floor plans carry a $10,000 to $11,000 higher base starting price inside Trutina 55+ than in the adjacent all-ages North Place neighborhood or Greenstone’s base Cottage schedule. For example, the 1,586 sq ft Springfield Rancher lists at $527,000 in Trutina 55+ versus $517,000 in all-ages North Place (and $497,000 in Montrose), while the 998 sq ft Hamilton Cottage starts at $415,000 in Trutina 55+ versus $404,000 on Greenstone’s base Cottage schedule. That price and HOA difference reflects Trutina’s dedicated 55+ resort programming and planned Future Lodge amenities.',
+    a: 'On Greenstone’s own community pages checked November 23, 2026, the exact same floor plans carry a $10,000 to $11,000 higher base starting price inside Trutina 55+ than in the adjacent all-ages North Place neighborhood or Greenstone’s base Cottage schedule. For example, the 1,586 sq ft Springfield Rancher lists at $527,000 in Trutina 55+ versus $517,000 in all-ages North Place (and $497,000 in Montrose), while the 998 sq ft Hamilton Cottage starts at $415,000 in Trutina 55+ versus $404,000 on Greenstone’s base Cottage schedule. That price and HOA difference reflects Trutina’s dedicated 55+ resort programming and the planned Future Prairie Lodge (posted on site for pool, gym, events, and community garden amenities).',
   },
   {
     q: 'Does a single-level floor plan automatically mean zero-step entry?',
@@ -154,7 +168,7 @@ const established55ComparisonRows = [
     town: 'Post Falls',
     priceBand: '$415,000 – $527,000 (buy) + separate rentals',
     structure: 'Brand-new fee-simple single-level cottages & Springfield rancher (plus separate 55+ rental apartments)',
-    standout: 'Planned Future Lodge social hub, North Place parks/trails, Cottage HOA lawn & partial snow care, full builder warranty.',
+    standout: 'Posted Future Prairie Lodge (pool, gym, events & garden), North Place trails, Cottage HOA lawn & partial snow care, full builder warranty.',
   },
   {
     community: 'The Village at Syringa Gardens (55+)',
@@ -203,7 +217,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-11-23T00:00:00-08:00',
-  dateModified: '2026-12-14T10:30:00-08:00',
+  dateModified: '2026-12-14T14:00:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -448,8 +462,53 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 >
                   Trutina 55+ at North Place
                 </a>{' '}
-                is Post Falls’ flagship age-restricted neighborhood. Unlike massive 5,000-home Sun Belt retirement cities, Trutina is scaled as an intimate enclave inside the broader North Place master plan — surrounded by Haystack Park, Penrose Park, paved prairie walking paths, a planned <strong>Future Lodge</strong> social hub, and both ownership and elevator-served apartment rental options.
+                is Post Falls’ flagship age-restricted neighborhood. Unlike massive 5,000-home Sun Belt retirement cities, Trutina is scaled as an intimate enclave inside the broader North Place master plan — surrounded by Haystack Park, Penrose Park, paved prairie walking paths, the planned <strong>Future Prairie Lodge (posted on site for pool, gym, events, and community garden amenities)</strong>, and both ownership and elevator-served apartment rental options.
               </p>
+
+              {/* On-Site December 14, 2026 Hero Figure + 2-Up Prairie Lodge & Model Home */}
+              <figure className="my-8 border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6]">
+                <Image
+                  src="/images/trutina-north-place-post-falls/trutina-55-plus-cottage-row-picket-fences-plowed-walkway.webp"
+                  alt="Row of four single-level Greenstone Cottage Collection homes at Trutina at North Place (55+) in Post Falls with white picket fences, covered porches, and a freshly cleared concrete walkway in December snow"
+                  width={2400}
+                  height={1350}
+                  sizes="(max-width: 1024px) 100vw, 680px"
+                  className="w-full h-auto block"
+                />
+                <figcaption className="px-4 py-3 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-relaxed">
+                  <strong className="text-[#1C1A17]">Photographed on site Dec 14, 2026:</strong> Single-level Cottage Collection row at Trutina at North Place (55+) in Post Falls — showing white picket courtyard fencing, covered Craftsman front porches, and a freshly cleared pedestrian sidewalk after December snowfall.
+                </figcaption>
+              </figure>
+
+              <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/trutina-future-prairie-lodge-pool-gym-garden-sign.webp"
+                    alt="On-site Trutina at North Place sign announcing the Future Site of Prairie Lodge with Pool, Gym, Events, Garden, and More in Post Falls"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">Future Prairie Lodge Site:</strong> On-site sign announcing Trutina’s planned Pool, Gym, Events, Community Garden &amp; More.
+                  </figcaption>
+                </figure>
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/trutina-greenstone-model-home-front-entry-rancher.webp"
+                    alt="Greenstone Homes Trutina 55+ front-entry rancher Model Home with stone-accented covered porch and two-car garage in Post Falls"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">Trutina 55+ Model Home:</strong> Front-entry rancher elevation (message me before Visit #1 so I can register your independent buyer representation).
+                  </figcaption>
+                </figure>
+              </div>
+
               <p className="mb-6">
                 On Greenstone’s Trutina page checked November 23, 2026, eight ownership floor plans are published — seven <strong>Cottage Collection</strong> homes with rear alley-entry garages (which keep garage doors off the front streetscape and create front-porch walkways) plus one <strong>Springfield Rancher</strong> with a traditional 2-car front-entry garage:
               </p>
@@ -513,9 +572,52 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                   , offering leased elevator-served apartment residences for 55+ households who want to test a North Idaho winter or travel full-time without purchasing real estate. (Also note: Trutina is an independent 55+ active-adult community — not an assisted-living or memory-care facility.)
                 </li>
               </ul>
-              <p className="mb-8">
-                Around both options sit Haystack Park, Penrose Park, flat paved North Place walking paths near Prairie Falls Golf Club, and Trutina’s planned <strong>Future Lodge</strong> social club (modeled around neighbor gatherings, fitness, and pickleball/outdoor court connection). Whenever I help a buyer evaluate a Trutina ownership lot, I pull the <strong>recorded Trutina HOA maintenance matrix</strong> early so you can see in plain black and white: (1) the exact snow-depth trigger in inches before plows roll, (2) how rear-alley garage aprons vs. front courtyard sidewalks are cleared, (3) lawn mowing and underground sprinkler winterization scope, and (4) the current Lodge amenity construction timeline and monthly HOA dues split.
+              <p className="mb-6">
+                Around both options sit Haystack Park, Penrose Park, flat paved North Place walking paths near Prairie Falls Golf Club, and Trutina’s planned <strong>Future Prairie Lodge</strong> social club (posted on site for a <strong>pool, gym, events space, and community garden</strong>). Whenever I help a buyer evaluate a Trutina ownership lot, I pull the <strong>recorded Trutina HOA maintenance matrix</strong> early so you can see in plain black and white: (1) the exact snow-depth trigger in inches before plows roll, (2) how rear-alley garage aprons vs. front courtyard sidewalks are cleared, (3) lawn mowing and underground sprinkler winterization scope, and (4) the current Prairie Lodge construction timeline and monthly HOA dues split.
               </p>
+
+              {/* 3-Photo Alley Cottage vs. Covered Patio Geometry Grid */}
+              <div className="my-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/trutina-rear-alley-garages-winter-plowed-aprons.webp"
+                    alt="Plowed rear asphalt alley and cleared concrete aprons leading to two-car rear-entry cottage garages at Trutina at North Place in December snow"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 225px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">Rear-Alley Plowing:</strong> Cleared asphalt alley &amp; 2-car cottage garage aprons in Dec snow.
+                  </figcaption>
+                </figure>
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/trutina-cottage-side-walkway-covered-patio-rear-garage.webp"
+                    alt="Full single-level cottage profile at Trutina at North Place showing cleared side walkway, covered patio, heat pump condenser, and rear-alley garage"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 225px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">Cottage Lot Profile:</strong> Side walkway linking front greenbelt, covered patio &amp; rear garage.
+                  </figcaption>
+                </figure>
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/trutina-cottage-covered-patio-outdoor-living.webp"
+                    alt="Covered concrete side patio with black architectural pergola sheltering outdoor seating and grill from winter snow beside a Trutina cottage"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 225px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">Covered Side Patio:</strong> Sheltered outdoor seating &amp; grill area dry through December snow.
+                  </figcaption>
+                </figure>
+              </div>
 
               <h3 className="font-cormorant text-2xl sm:text-3xl text-[#1C1A17] mt-10 mb-4 font-semibold">
                 How Trutina 55+ Compares to Established North Idaho 55+ Communities
@@ -656,6 +758,36 @@ export default function FiftyFivePlusPostFallsNewConstructionPage() {
                 </a>{' '}
                 client — whether in person or on a live video tour for an out-of-state buyer — we verify five physical and HOA items before writing an offer:
               </p>
+
+              {/* 2-Photo SRES Zero-Step Porch & 3-Car Rancher Comparison */}
+              <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/greenstone-zero-step-covered-front-porch-threshold.webp"
+                    alt="Close-up SRES accessibility view of flush zero-step concrete grading from the front walkway across the covered Craftsman porch to the entry door on a Greenstone home in Post Falls"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">Flush Zero-Step Porch Grading:</strong> Photographed Dec 14, 2026 — zero concrete risers from the sidewalk across the covered porch to the front threshold.
+                  </figcaption>
+                </figure>
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/north-place-single-level-rancher-three-car-garage.webp"
+                    alt="Charcoal single-level Greenstone rancher at North Place in Post Falls featuring a three-car front-entry garage and cleared concrete driveway in winter snow"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">All-Ages 3-Car Rancher Contrast:</strong> Flat North Place street-facing 3-car garage &amp; cleared driveway when you need extra bay width beyond Trutina’s 2-car cap.
+                  </figcaption>
+                </figure>
+              </div>
 
               <div className="my-8 p-6 bg-[#1C1A17] rounded-sm space-y-4">
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">

@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-14T10:30:00-08:00',
-    modifiedTime: '2026-12-14T10:30:00-08:00',
+    modifiedTime: '2026-12-14T14:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [
       {
@@ -197,7 +197,7 @@ const faqs = [
   },
   {
     q: 'What dedicated 55+ active-adult communities exist in Coeur d’Alene, Post Falls, and Rathdrum?',
-    a: 'Kootenai County offers five primary age-qualified 55+ communities spanning brand-new builds and established resales: (1) Trutina at North Place in Post Falls by Greenstone Homes ($415,000–$527,000 for 8 single-level cottage and rancher ownership plans, plus separate elevator-served rental apartments and a planned Future Lodge), (2) The Village at Syringa Gardens in Post Falls (established gated 55+ single-family resales with mature trees), (3) Delcardo Village in Coeur d’Alene (gated slab-on-grade single-level twin homes on individually owned lots), (4) Meadow Ranch in Coeur d’Alene (established ~80-home 55+ cottage and patio-home enclave near Kootenai Health), and (5) Golden Spike Estates in Rathdrum (a built-out 12,000+ sq ft clubhouse and indoor-pool community featuring manufactured, modular, and leased-lot phases).',
+    a: 'Kootenai County offers five primary age-qualified 55+ communities spanning brand-new builds and established resales: (1) Trutina at North Place in Post Falls by Greenstone Homes ($415,000–$527,000 for 8 single-level cottage and rancher ownership plans, plus separate elevator-served rental apartments and the planned Future Prairie Lodge posted on site for pool, gym, events, and community garden amenities), (2) The Village at Syringa Gardens in Post Falls (established gated 55+ single-family resales with mature trees), (3) Delcardo Village in Coeur d’Alene (gated slab-on-grade single-level twin homes on individually owned lots), (4) Meadow Ranch in Coeur d’Alene (established ~80-home 55+ cottage and patio-home enclave near Kootenai Health), and (5) Golden Spike Estates in Rathdrum (a built-out 12,000+ sq ft clubhouse and indoor-pool community featuring manufactured, modular, and leased-lot phases).',
   },
   {
     q: 'What property tax exemptions can seniors and veterans claim on a North Idaho home?',
@@ -226,7 +226,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-12-14T10:30:00-08:00',
-  dateModified: '2026-12-14T10:30:00-08:00',
+  dateModified: '2026-12-14T14:00:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -756,6 +756,37 @@ export default function RetiringToNorthIdahoPillarPage() {
                 </Link>
                 :
               </p>
+
+              {/* On-Site December Winter Reality Pair */}
+              <div className="my-7 grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose">
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/trutina-55-plus-cottage-row-picket-fences-plowed-walkway.webp"
+                    alt="Row of four single-level Greenstone Cottage Collection homes at Trutina at North Place 55+ in Post Falls with white picket fences, covered porches, and a freshly plowed December sidewalk"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">December Prairie Reality (Trutina 55+, Post Falls):</strong> Flat, freshly cleared pedestrian sidewalks fronting single-level Greenstone cottages — photographed Dec 14, 2026.
+                  </figcaption>
+                </figure>
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/trutina-future-prairie-lodge-pool-gym-garden-sign.webp"
+                    alt="On-site Trutina at North Place sign in Post Falls announcing the Future Site of Prairie Lodge featuring pool, gym, events, and community garden"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">On-Site Future Prairie Lodge Sign:</strong> Posted clubhouse site at Trutina 55+ slated for pool, gym, events, and community garden amenities.
+                  </figcaption>
+                </figure>
+              </div>
+
               <ul className="list-disc pl-6 space-y-3.5 mb-8">
                 <li>
                   <strong className="text-[#1C1A17]">Age-Qualified 55+ Active-Adult Communities (Federal HOPA):</strong> Under the{' '}
@@ -767,7 +798,7 @@ export default function RetiringToNorthIdahoPillarPage() {
                   >
                     Housing for Older Persons Act (42 U.S.C. § 3607)
                   </a>
-                  , you can choose brand-new single-level cottages or the Springfield Rancher at <strong>Trutina at North Place in Post Falls ($415,000–$527,000)</strong> — read my full{' '}
+                  , you can choose brand-new single-level cottages or the Springfield Rancher at <strong>Trutina at North Place in Post Falls ($415,000–$527,000, anchored by the planned Future Prairie Lodge posted on site for pool, gym, events &amp; garden)</strong> — read my full{' '}
                   <Link
                     href="/articles/55-plus-single-level-new-construction-post-falls-idaho"
                     className="text-[#8B5416] hover:underline font-semibold"

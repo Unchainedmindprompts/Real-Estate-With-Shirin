@@ -39,7 +39,7 @@ import { getVideoBySlug } from '@/lib/videos'
 
 const PAGE_PATH = '/55-plus-single-level-directory'
 const PAGE_URL = `${BASE_URL}${PAGE_PATH}`
-const OG_IMAGE_URL = `${BASE_URL}/images/share/post-falls-prairie.jpg`
+const OG_IMAGE_URL = `${BASE_URL}/images/share/trutina-55-plus-cottages-winter-post-falls.jpg`
 
 const PAGE_TITLE =
   'North Idaho 55+, Zero-Step & Single-Level Homes Directory (2026 Trutina, HOA Snow & Rancher Specs)'
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: 'image/jpeg',
-        alt: 'Post Falls and North Idaho single-level and 55+ residential corridor with forested mountain backdrop',
+        alt: 'Row of single-level Greenstone Cottage Collection homes at Trutina at North Place (55+) in Post Falls with white picket fences and a cleared winter sidewalk',
       },
     ],
   },

@@ -8,7 +8,7 @@ import { IDX_NEW_CONSTRUCTION_POST_FALLS } from '@/lib/idx-search'
 
 const articleUrl =
   'https://www.realestatewithshirin.com/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide'
-const ogImageUrl = 'https://www.realestatewithshirin.com/images/share/post-falls-prairie.jpg'
+const ogImageUrl = 'https://www.realestatewithshirin.com/images/share/greenstone-north-place-rancher-post-falls.jpg'
 
 const sources = [
   {
@@ -62,14 +62,14 @@ export const metadata: Metadata = {
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-08T13:30:00-08:00',
-    modifiedTime: '2026-12-14T10:30:00-08:00',
+    modifiedTime: '2026-12-14T14:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [
       {
         url: ogImageUrl,
         width: 1200,
         height: 630,
-        alt: 'Post Falls, Idaho new construction prairie neighborhood and mountain backdrop',
+        alt: 'Single-level charcoal Greenstone rancher at North Place in Post Falls with three-car front-entry garage and cleared winter driveway',
       },
     ],
   },
@@ -89,7 +89,7 @@ const faqs = [
   },
   {
     q: 'Why does the exact same Greenstone Springfield Rancher cost $497K in Montrose, $517K in North Place, and $527K in Trutina 55+?',
-    a: 'Greenstone builds its 1,586 sq ft, 3-bedroom, 2-bath front-entry Springfield Rancher across multiple Kootenai County neighborhoods, and the base-price spread reflects neighborhood land, HOA services, and amenity infrastructure rather than a different house frame. Checked November 23, 2026, the Springfield starts at $497,000 in Montrose (standard all-ages park/trail HOA), $517,000 in all-ages North Place, and $527,000 inside Trutina 55+ (which funds age-restricted 55+ resort programming and the planned Future Lodge social hub) — compared with roughly $537,000 for the same plan east in Coeur d’Alene Place (checked August 19, 2026).',
+    a: 'Greenstone builds its 1,586 sq ft, 3-bedroom, 2-bath front-entry Springfield Rancher across multiple Kootenai County neighborhoods, and the base-price spread reflects neighborhood land, HOA services, and amenity infrastructure rather than a different house frame. Checked November 23, 2026, the Springfield starts at $497,000 in Montrose (standard all-ages park/trail HOA), $517,000 in all-ages North Place, and $527,000 inside Trutina 55+ (which funds age-restricted 55+ resort programming and the planned Future Prairie Lodge posted on site for pool, gym, events, and community garden amenities) — compared with roughly $537,000 for the same plan east in Coeur d’Alene Place (checked August 19, 2026).',
   },
   {
     q: 'What is the difference between Greenstone’s Cottage Collection and Clearwater Series in Post Falls?',
@@ -149,7 +149,7 @@ const communityComparisonRows = [
   {
     feature: 'Parks, Lodge & HOA Maintenance',
     northPlace: 'Haystack/Penrose parks; Cottage lawn & partial snow',
-    trutina: 'Planned Future Lodge + 55+ club + Cottage lawn/snow',
+    trutina: 'Future Prairie Lodge (pool, gym, events & garden) + Cottage lawn/snow',
     montrose: '60 acres of finished parks & 5+ miles of paved trails',
   },
 ]
@@ -246,7 +246,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-12-08T13:30:00-08:00',
-  dateModified: '2026-12-14T10:30:00-08:00',
+  dateModified: '2026-12-14T14:00:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -563,7 +563,7 @@ export default function GreenstoneHomesPostFallsBuyerGuidePage() {
                   >
                     Housing for Older Persons Act (HOPA, 42 U.S.C. § 3607)
                   </a>
-                  , carrying a $10,000 premium over adjacent all-ages North Place (and $30,000 over Montrose) to fund dedicated 55+ resort programming and the planned Future Lodge social hub.
+                  , carrying a $10,000 premium over adjacent all-ages North Place (and $30,000 over Montrose) to fund dedicated 55+ resort programming and the posted <strong>Future Prairie Lodge (pool, gym, events &amp; community garden)</strong>.
                 </li>
                 <li>
                   <strong className="text-[#1C1A17]">~$537,000 in Coeur d’Alene Place (Coeur d’Alene):</strong> Checked August 19, 2026 on Greenstone’s{' '}
@@ -632,8 +632,64 @@ export default function GreenstoneHomesPostFallsBuyerGuidePage() {
                 3. Cottage Collection vs. Clearwater Series: 4 Physical Tradeoffs to Walk in Person
               </h2>
               <p className="mb-6">
-                On a smartphone screen, a 1,366-square-foot 3-bedroom Cottage in North Place ($444,000+ Astoria) and a 1,586-square-foot 3-bedroom Clearwater Rancher in Montrose ($497,000 Springfield) look almost interchangeable. On the ground in January and July, four structural differences separate them:
+                On a smartphone screen, a 1,366-square-foot 3-bedroom Cottage in North Place ($444,000+ Astoria) and a 1,586-square-foot 3-bedroom Clearwater Rancher in Montrose ($497,000 Springfield) look almost interchangeable. On the ground in December snow and July heat, four structural differences separate them — here is our December 14, 2026 on-site visual comparison contrasting Greenstone’s picket-fence rear-alley Cottage Collection against its street-facing single-level Ranchers:
               </p>
+
+              {/* 4-Photo Editorial Comparison Grid: Alley Cottages (2807, 2808, 2804) vs. Front-Entry Rancher (2815) */}
+              <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/trutina-board-and-batten-cottage-white-picket-fence.webp"
+                    alt="Single-level taupe and black board-and-batten Greenstone Cottage Collection home in Post Falls with white picket fence and cleared winter walkway"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">Cottage Collection Front Elevation:</strong> Board-and-batten single-level porch &amp; white picket fence fronting a cleared pedestrian walk (zero front garage door).
+                  </figcaption>
+                </figure>
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/trutina-charcoal-shingle-cottage-white-shutters.webp"
+                    alt="Charcoal lap and tan shingle-gable single-level Greenstone cottage with white shutters, covered porch, and white picket fence in Post Falls"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">Shingle-Gable Cottage Styling:</strong> Compact courtyard lawn maintained by the Cottage HOA across North Place and Trutina 55+.
+                  </figcaption>
+                </figure>
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/trutina-rear-alley-garages-winter-plowed-aprons.webp"
+                    alt="Plowed rear asphalt alley and cleared concrete driveway aprons across two-car rear-entry Greenstone cottage garages in December snow"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">Rear-Alley Cottage Garages:</strong> Photographed Dec 14, 2026 — plowed asphalt rear lane &amp; cleared 2-car concrete aprons.
+                  </figcaption>
+                </figure>
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/north-place-two-car-front-entry-single-level-rancher.webp"
+                    alt="Street-facing two-car single-level Greenstone rancher at North Place in Post Falls with covered Craftsman porch and cleared winter driveway"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">Street-Facing Single-Level Rancher:</strong> Traditional front-entry 2-car garage &amp; full concrete driveway for buyers preferring street access over an alley.
+                  </figcaption>
+                </figure>
+              </div>
               <div className="my-8 p-6 bg-[#1C1A17] rounded-sm space-y-4">
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">
                   What to Audit Before Picking a Greenstone Homesite

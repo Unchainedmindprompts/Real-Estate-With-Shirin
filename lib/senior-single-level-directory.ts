@@ -153,7 +153,7 @@ export const SENIOR_VERIFIED_ENTRIES: readonly SeniorDirectoryEntry[] = [
     builderOrStatus: 'Greenstone Homes · Actively Selling',
     priceLabel: '$415,000 – $527,000',
     priceSub: '8 Published Single-Level Plans',
-    verificationStamp: 'Verified Schedule: Nov 23, 2026',
+    verificationStamp: 'Photographed on Site: Dec 14, 2026',
     ageRuleStat: { value: '55+ HOPA', sub: '80% age-55+ qualified' },
     entryStepStat: { value: 'Zero-Step Opt.', sub: 'Verify per-lot slab grade' },
     hoaSnowLawnStat: { value: 'Lawn + Snow*', sub: 'Cottage lawn & partial snow' },
@@ -161,23 +161,67 @@ export const SENIOR_VERIFIED_ENTRIES: readonly SeniorDirectoryEntry[] = [
     filters: ['age-55-hoa', 'zero-step-low-maint'],
     sresBadges: [
       { status: 'pass', label: '✓ 8 true single-level plans (998–1,664 sq ft · 2–3 bd / 2 ba)' },
-      { status: 'pass', label: '✓ Planned Future Lodge + $5K presale / $10K QMI Cottage Promo' },
+      { status: 'pass', label: '✓ Future Prairie Lodge (pool, gym, events & garden) + $5K/$10K Cottage Promo' },
       { status: 'warn', label: '⚠ Max 2-car garage (no RV bays) & confirm HOA snow trigger depth' },
     ],
     oneLineTakeaway:
-      'Post Falls’ signature age-restricted 55+ neighborhood: 7 rear-alley Cottage plans ($415K–$470K) with HOA lawn/partial-snow care plus the front-entry 1,586 sq ft Springfield Rancher ($527K) and planned Future Lodge.',
+      'Post Falls’ signature age-restricted 55+ neighborhood: 7 rear-alley Cottage plans ($415K–$470K) with HOA lawn/partial-snow care plus the front-entry 1,586 sq ft Springfield Rancher ($527K) and the on-site posted Future Prairie Lodge (pool, gym, events & community garden).',
     expandedDetails: [
       {
         label: 'Published Plan Lineup',
         text: 'Hamilton ($415K, 998 sq ft, 2 bd, 1-car alley), Victoria ($430K, 1,248 sq ft, 2 bd, 1-car alley), Oak Harbor & Sonoma ($445K, 1,194 sq ft, 3 bd, 2-car alley), Astoria & Seaside ($455K, 1,366 sq ft, 2–3 bd, 2-car alley), Monterey ($470K, 1,664 sq ft, 3 bd, 2-car alley), and Springfield Rancher ($527K, 1,586 sq ft, 3 bd, 2-car front).',
       },
       {
-        label: 'SRES® Zero-Step & Snow Audit',
-        text: 'Greenstone highlights zero-step entry options and partial snow removal on its Cottage Collection. Before your contingency window closes, verify the specific lot’s garage-to-mudroom threshold step count and read the HOA snow maintenance matrix (trigger inches, rear-alley plowing vs. front walk).',
+        label: 'On-Site December 2026 Winter & Prairie Lodge Check',
+        text: 'Photographed on site Dec 14, 2026: Trutina’s posted Future Site of Prairie Lodge sign outlines planned pool, gym, events, and community garden amenities. December snow walk also confirmed freshly cleared front concrete pedestrian walkways, plowed rear asphalt alleys, and flush zero-step front porch grading on Cottage Collection lots — always verify your specific lot’s garage-to-mudroom threshold and the recorded HOA snow-trigger matrix.',
       },
       {
         label: 'Visit #1 Builder Rule',
         text: 'Register with Shirin prior to your first Trutina model-home visit or tablet sign-in so independent SRES® representation and CMG vs. local lender comparisons are protected.',
+      },
+    ],
+    photos: [
+      {
+        src: '/images/trutina-north-place-post-falls/trutina-55-plus-cottage-row-picket-fences-plowed-walkway.webp',
+        alt: 'Row of four single-level Greenstone Cottage Collection homes at Trutina at North Place 55+ in Post Falls with white picket fences, covered porches, and a freshly cleared sidewalk in December snow',
+        caption: 'Photographed Dec 14, 2026: Trutina 55+ Cottage Collection streetscape w/ white picket fences & cleared concrete pedestrian walkway',
+        width: 2400,
+        height: 1350,
+      },
+      {
+        src: '/images/trutina-north-place-post-falls/trutina-rear-alley-garages-winter-plowed-aprons.webp',
+        alt: 'Plowed rear asphalt alley and cleared concrete driveway aprons leading to two-car rear-entry cottage garages at Trutina at North Place in December snow',
+        caption: 'Rear-entry cottage garage lane in December snow showing plowed asphalt alley & cleared concrete aprons',
+        width: 2400,
+        height: 1350,
+      },
+      {
+        src: '/images/trutina-north-place-post-falls/greenstone-zero-step-covered-front-porch-threshold.webp',
+        alt: 'Close-up SRES accessibility view of flush zero-step concrete grading from the front sidewalk across a covered Craftsman porch to the entry door at North Place / Trutina in Post Falls',
+        caption: 'SRES® accessibility check: flush zero-step concrete grading from front walk across covered porch to entry threshold',
+        width: 2400,
+        height: 1350,
+      },
+      {
+        src: '/images/trutina-north-place-post-falls/trutina-future-prairie-lodge-pool-gym-garden-sign.webp',
+        alt: 'On-site Trutina at North Place sign announcing the Future Site of Prairie Lodge featuring Pool, Gym, Events, Garden, and More in Post Falls, Idaho',
+        caption: 'On-site Trutina sign posted for the Future Site of Prairie Lodge: Pool, Gym, Events, Community Garden & More',
+        width: 2400,
+        height: 1350,
+      },
+      {
+        src: '/images/trutina-north-place-post-falls/trutina-greenstone-model-home-front-entry-rancher.webp',
+        alt: 'Greenstone Homes Trutina 55+ front-entry rancher Model Home with stone-accented covered porch and two-car garage in Post Falls, Idaho',
+        caption: 'Greenstone Homes Trutina 55+ front-entry rancher Model Home — contact Shirin before Visit #1 to protect independent SRES® representation',
+        width: 2400,
+        height: 1350,
+      },
+      {
+        src: '/images/trutina-north-place-post-falls/trutina-cottage-covered-patio-outdoor-living.webp',
+        alt: 'Covered concrete side patio with black architectural pergola sheltering outdoor seating and a grill beside a Greenstone cottage in Post Falls winter snow',
+        caption: 'Covered concrete side patio & architectural pergola sheltering year-round outdoor seating and grilling from winter snow',
+        width: 2400,
+        height: 1350,
       },
     ],
     idxHref: IDX_NEW_CONSTRUCTION_POST_FALLS,
@@ -199,7 +243,7 @@ export const SENIOR_VERIFIED_ENTRIES: readonly SeniorDirectoryEntry[] = [
     builderOrStatus: 'Greenstone Homes · Actively Selling',
     priceLabel: '$404,000 – $517,000',
     priceSub: 'Cottages & Springfield Rancher',
-    verificationStamp: 'Verified Schedule: Nov 23, 2026',
+    verificationStamp: 'Photographed on Site: Dec 14, 2026',
     ageRuleStat: { value: 'All-Ages', sub: 'No HOPA age/guest caps' },
     entryStepStat: { value: 'Zero-Step Opt.', sub: 'Cottage Collection option' },
     hoaSnowLawnStat: { value: 'Cottage HOA', sub: 'Lawn & partial snow on cottages' },
@@ -208,10 +252,10 @@ export const SENIOR_VERIFIED_ENTRIES: readonly SeniorDirectoryEntry[] = [
     sresBadges: [
       { status: 'pass', label: '✓ $10,000–$11,000 lower base price than identical Trutina 55+ plan' },
       { status: 'pass', label: '✓ Adult children / younger household members allowed indefinitely' },
-      { status: 'info', label: '• Trades 55+ Future Lodge club for 100% all-ages resale liquidity' },
+      { status: 'info', label: '• Trades 55+ Future Prairie Lodge club for 100% all-ages resale liquidity' },
     ],
     oneLineTakeaway:
-      'Ideal when one spouse or an adult child is under 55 — or when you want Cottage HOA lawn care ($404K+ Hamilton) or the 1,586 sq ft Springfield Rancher ($517K) open to 100% of future resale buyers.',
+      'Ideal when one spouse or an adult child is under 55 — or when you want Cottage HOA lawn care ($404K+ Hamilton) or a front-entry single-level rancher ($517K Springfield) open to 100% of future resale buyers.',
     expandedDetails: [
       {
         label: 'Same-Blueprint Price Arbitrage',
@@ -220,6 +264,36 @@ export const SENIOR_VERIFIED_ENTRIES: readonly SeniorDirectoryEntry[] = [
       {
         label: 'Multi-Builder Master Plan Note',
         text: 'North Place East also includes larger two-story family specs by Viking Construction ($568,617 · 2,681 sq ft) and an upcoming Hayden Homes phase — register separately for each builder before touring.',
+      },
+    ],
+    photos: [
+      {
+        src: '/images/trutina-north-place-post-falls/trutina-board-and-batten-cottage-white-picket-fence.webp',
+        alt: 'Single-level taupe and black board-and-batten Greenstone cottage in Post Falls with white picket fence and cleared winter walkway',
+        caption: 'Single-level taupe & black board-and-batten Cottage Collection elevation w/ white picket fence & cleared front walk',
+        width: 2400,
+        height: 1350,
+      },
+      {
+        src: '/images/trutina-north-place-post-falls/trutina-charcoal-shingle-cottage-white-shutters.webp',
+        alt: 'Charcoal lap-siding and tan shingle-gable single-level Greenstone cottage with white shutters, covered porch, and white picket fence in Post Falls',
+        caption: 'Charcoal lap & shingle-gable single-level cottage elevation fronting pedestrian greenbelt paths',
+        width: 2400,
+        height: 1350,
+      },
+      {
+        src: '/images/trutina-north-place-post-falls/north-place-single-level-rancher-three-car-garage.webp',
+        alt: 'Charcoal single-level rancher at North Place in Post Falls featuring a three-car front-entry garage and cleared concrete driveway in December snow',
+        caption: 'Street-facing single-level North Place rancher featuring a 3-car front-entry garage & flat cleared prairie driveway',
+        width: 2400,
+        height: 1350,
+      },
+      {
+        src: '/images/trutina-north-place-post-falls/north-place-two-car-front-entry-single-level-rancher.webp',
+        alt: 'Front-entry two-car single-level Greenstone rancher at North Place in Post Falls with covered porch and cleared winter driveway',
+        caption: 'Front-entry 2-car single-level Greenstone rancher in North Place w/ covered Craftsman porch & cleared winter approach',
+        width: 2400,
+        height: 1350,
       },
     ],
     idxHref: IDX_NEW_CONSTRUCTION_POST_FALLS,

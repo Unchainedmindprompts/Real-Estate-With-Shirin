@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-14T12:00:00-08:00',
-    modifiedTime: '2026-12-14T12:00:00-08:00',
+    modifiedTime: '2026-12-14T14:00:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [
       {
@@ -174,7 +174,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-12-14T12:00:00-08:00',
-  dateModified: '2026-12-14T12:00:00-08:00',
+  dateModified: '2026-12-14T14:00:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -486,12 +486,42 @@ export default function BestNeighborhoodsPostFallsGuidePage() {
                   <strong>North Place (All-Ages · $404,000+):</strong> Single-level alley-load cottages (998 sq ft Hamilton up to 1,586 sq ft ranchers) plus larger 2-story homes in North Place East (Viking specs around $568,617) with no 55+ age restriction.
                 </li>
                 <li>
-                  <strong>Trutina at North Place (Age-Qualified 55+ · $415,000–$527,000):</strong> Gated fee-simple single-level cottages and ranchers with HOA lawn and snow-trigger maintenance, pickleball/trail access, and the planned Future Lodge social hub (distinct from Trutina’s separate elevator-served rental apartment building).
+                  <strong>Trutina at North Place (Age-Qualified 55+ · $415,000–$527,000):</strong> Gated fee-simple single-level cottages and ranchers with HOA lawn and snow-trigger maintenance, pickleball/trail access, and the planned <strong>Future Prairie Lodge (posted on site for pool, gym, events, and community garden amenities)</strong> — distinct from Trutina’s separate elevator-served rental apartment building.
                 </li>
                 <li>
                   <strong>The Village at Syringa Gardens (55+ Resales):</strong> Post Falls’ established gated 55+ single-family pocket for buyers who prefer mature trees and completed yards over active construction phases.
                 </li>
               </ul>
+
+              {/* 2-Photo North Place & Trutina 55+ Winter Figure */}
+              <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/trutina-charcoal-shingle-cottage-white-shutters.webp"
+                    alt="Charcoal lap and tan shingle-gable single-level Greenstone cottage with white shutters, covered porch, and white picket fence at Trutina / North Place in Post Falls"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">Rear-Alley Cottage Collection:</strong> Single-level picket-fence porch fronting cleared pedestrian greenbelts in North Place &amp; Trutina 55+.
+                  </figcaption>
+                </figure>
+                <figure className="border border-[#E2D8C8] rounded-sm overflow-hidden bg-[#F5EFE6] flex flex-col">
+                  <Image
+                    src="/images/trutina-north-place-post-falls/north-place-single-level-rancher-three-car-garage.webp"
+                    alt="Charcoal single-level Greenstone rancher at North Place in Post Falls featuring a three-car front-entry garage and cleared winter driveway"
+                    width={2400}
+                    height={1350}
+                    sizes="(max-width: 640px) 100vw, 330px"
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-[#5C5650] border-t border-[#E2D8C8] leading-snug">
+                    <strong className="text-[#1C1A17]">North Place Single-Level Rancher:</strong> Street-facing 3-car garage &amp; flat cleared prairie driveway photographed Dec 14, 2026.
+                  </figcaption>
+                </figure>
+              </div>
               <p className="mb-6">
                 Read our complete floor-plan and HOA comparison in{' '}
                 <Link

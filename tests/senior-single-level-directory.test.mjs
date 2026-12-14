@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import path from 'node:path'
 import {
   SENIOR_DIRECTORY_FAQS,
   SENIOR_DIRECTORY_SOURCES,
@@ -42,6 +43,48 @@ test('SENIOR_VERIFIED_ENTRIES (12 options) and SENIOR_TOWN_CHEAT_SHEETS (5 towns
         `${entry.id} active MLS listing must carry mandatory courtesy attribution`,
       )
     }
+
+    if (entry.photos) {
+      for (const photo of entry.photos) {
+        assert.ok(photo.width >= 1600, `${entry.id} photo ${photo.src} must be >= 1600px wide`)
+        assert.ok(photo.height >= 900, `${entry.id} photo ${photo.src} must be >= 900px tall`)
+        assert.ok(photo.alt.length >= 30, `${entry.id} photo ${photo.src} needs descriptive alt`)
+        assert.ok(
+          fs.existsSync(path.join('public', photo.src)),
+          `missing public photo asset ${photo.src} for ${entry.id}`,
+        )
+      }
+    }
+  }
+
+  const trutinaEntry = SENIOR_VERIFIED_ENTRIES.find((e) => e.id === 'trutina-at-north-place-55-plus')
+  assert.equal(trutinaEntry?.photos?.length, 6, 'Trutina 55+ entry must expose 6 on-site winter photos')
+  for (const photo of trutinaEntry.photos) {
+    assert.equal(photo.width, 2400)
+    assert.equal(photo.height, 1350)
+  }
+  assert.match(JSON.stringify(trutinaEntry), /Prairie Lodge/i)
+
+  const northPlaceEntry = SENIOR_VERIFIED_ENTRIES.find(
+    (e) => e.id === 'north-place-all-ages-cottages-ranchers',
+  )
+  assert.equal(
+    northPlaceEntry?.photos?.length,
+    4,
+    'North Place all-ages entry must expose 4 on-site winter photos',
+  )
+  for (const photo of northPlaceEntry.photos) {
+    assert.equal(photo.width, 2400)
+    assert.equal(photo.height, 1350)
+  }
+
+  for (const shareCard of [
+    'public/images/share/trutina-55-plus-cottages-winter-post-falls.jpg',
+    'public/images/share/greenstone-north-place-rancher-post-falls.jpg',
+  ]) {
+    assert.ok(fs.existsSync(shareCard), `missing dedicated 1200x630 share card ${shareCard}`)
+    const stat = fs.statSync(shareCard)
+    assert.ok(stat.size < 180 * 1024, `${shareCard} must stay under 180 KB (got ${stat.size} bytes)`)
   }
 
   for (const town of SENIOR_TOWN_CHEAT_SHEETS) {
@@ -125,4 +168,33 @@ test('/55-plus-single-level-directory and Greenstone Homes Post Falls guide retu
   assert.match(retiringMd.body, /Spokane County, WA/)
   assert.match(retiringMd.body, /Delcardo Village/)
   assert.match(retiringMd.body, /## Primary Sources & Citations/)
+})
+
+test('Trutina shoot enforces exterior-only privacy boundary (zero files or references to off-limits frames 2816-2821)', () => {
+  const walk = (dir) => {
+    const out = []
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name)
+      if (ent.isDirectory()) out.push(...walk(full))
+      else out.push(full)
+    }
+    return out
+  }
+
+  const publicFiles = walk('public/images')
+  for (const file of publicFiles) {
+    assert.doesNotMatch(file, /28(?:1[6-9]|2[01])/, `restricted frame filename leaked in ${file}`)
+  }
+
+  for (const dir of ['app', 'components', 'lib', 'scripts']) {
+    for (const file of walk(dir)) {
+      if (!/\.(?:ts|tsx|js|mjs|json|md)$/.test(file)) continue
+      const content = fs.readFileSync(file, 'utf8')
+      assert.doesNotMatch(
+        content,
+        /DSC_28(?:1[6-9]|2[01])\b/i,
+        `restricted frame reference leaked in ${file}`,
+      )
+    }
+  }
 })
