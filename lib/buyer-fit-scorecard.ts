@@ -381,8 +381,8 @@ function resolveRecommendedDirectory(
   if (input.specialty === 'new-construction') {
     const highlight =
       input.budget === 'Under $500K'
-        ? 'Sub-$500K new-build sweet spot: compare $375.6K Post Falls twin homes, $404K–$420K cottages/townhomes, and $449,995 in-town Coeur d’Alene Pinewood condos (with 2-car garages & HOA snow coverage).'
-        : 'Compare 11 audited 2026 spec & enclave options across 10 North Idaho builders—including rear-yard sod/fence gaps, Crew-Cab garage depths, and rate-buydown terms.'
+        ? 'Sub-$500K new-build sweet spot: compare $375.6K Post Falls twin homes, $404K–$420K cottages/townhomes, $414,990+ Crown Reserve detached single-family homes, and $449,995 in-town Coeur d’Alene Pinewood condos (with 2-car garages & HOA snow coverage).'
+        : 'Compare 12 audited 2026 spec & enclave options across 10 North Idaho builders—including rear-yard sod/fence gaps, Crew-Cab garage depths, and rate-buydown terms.'
     return {
       href: '/new-construction-directory',
       label: 'Explore Verified New Construction Directory',
@@ -425,7 +425,7 @@ function resolveRecommendedDirectory(
       href: '/new-construction-directory',
       label: 'Explore Sub-$500K Turnkey New Construction',
       highlight:
-        'See $375.6K Post Falls twin homes, $404K–$420K cottages/townhomes, and $449,995 in-town Coeur d’Alene Pinewood condos with 2-car garages and HOA exterior/snow coverage.',
+        'See $375.6K Post Falls twin homes, $404K–$420K cottages/townhomes, $414,990+ Crown Reserve detached single-family homes, and $449,995 in-town Coeur d’Alene Pinewood condos with 2-car garages and HOA exterior/snow coverage.',
     }
   }
 

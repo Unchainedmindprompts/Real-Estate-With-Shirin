@@ -13,8 +13,9 @@ import {
 import { AGENT_NODE, BUSINESS_BASE_NODE } from '../lib/schema-ids.ts'
 import { renderMarkdownForPath } from '../lib/markdown.ts'
 
-test('NEW_CONSTRUCTION_ENTRIES (11 options), NORTH_IDAHO_BUILDER_MATRIX (10 builders), and NEW_BUILD_TOWN_CHEAT_SHEETS (5 towns) enforce structure and MLS courtesy rules', () => {
-  assert.equal(NEW_CONSTRUCTION_ENTRIES.length, 11)
+test('NEW_CONSTRUCTION_ENTRIES (12 options), NORTH_IDAHO_BUILDER_MATRIX (10 builders), and NEW_BUILD_TOWN_CHEAT_SHEETS (5 towns) enforce structure and MLS courtesy rules', () => {
+  assert.equal(NEW_CONSTRUCTION_ENTRIES.length, 12)
+  assert.equal(NEW_BUILD_FILTER_OPTIONS[0].label, 'All 12 Audited Specs & Enclaves')
   assert.equal(NORTH_IDAHO_BUILDER_MATRIX.length, 10)
   assert.equal(NEW_BUILD_TOWN_CHEAT_SHEETS.length, 5)
   assert.equal(NEW_BUILD_CITIES.length, 5)
@@ -89,6 +90,25 @@ test('NEW_CONSTRUCTION_ENTRIES (11 options), NORTH_IDAHO_BUILDER_MATRIX (10 buil
   assert.ok(
     NORTH_IDAHO_BUILDER_MATRIX.some((b) => b.id === 'builder-dr-horton'),
     'NORTH_IDAHO_BUILDER_MATRIX must include D.R. Horton',
+  )
+
+  const haydenCrownEntry = NEW_CONSTRUCTION_ENTRIES.find(
+    (e) => e.id === 'hayden-homes-crown-reserve-post-falls',
+  )
+  assert.ok(haydenCrownEntry, 'expected dedicated Hayden Homes at Crown Reserve directory entry')
+  assert.equal(haydenCrownEntry.city, 'Post Falls')
+  assert.equal(haydenCrownEntry.priceLabel, 'From $414,990')
+  assert.equal(haydenCrownEntry.mlsNumber, undefined)
+  assert.equal(haydenCrownEntry.photos, undefined, 'omit stock photos ahead of on-site Nikon Z 8 shoot')
+  assert.deepEqual(haydenCrownEntry.filters, ['under-450k', 'single-level', 'family-4-5-bed'])
+  assert.equal(
+    haydenCrownEntry.guideHref,
+    '/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide',
+  )
+  const haydenBuilderRow = NORTH_IDAHO_BUILDER_MATRIX.find((b) => b.id === 'builder-hayden-homes')
+  assert.equal(
+    haydenBuilderRow?.guideHref,
+    '/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide',
   )
 
   for (const builder of NORTH_IDAHO_BUILDER_MATRIX) {

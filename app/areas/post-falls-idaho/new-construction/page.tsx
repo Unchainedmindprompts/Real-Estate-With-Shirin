@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: 'Why should I contact my own buyer’s agent before visiting a Post Falls model home?',
-    a: 'The sales representative sitting inside a model home works under contract for the builder to protect the builder’s price, terms, and timeline — not yours. Most Post Falls builders enforce a strict first-contact registration rule: if you walk into a model home or register on a builder’s tablet alone on visit one, the builder can refuse to recognize your independent buyer’s agent later. Reaching out before your first tour lets Shirin register you properly so you get independent pricing comps, contract review, and inspection advocacy without paying a separate fee out of pocket when builder cooperative compensation applies.',
+    a: 'Under Idaho Code § 54-2085, the on-site listing agents at a model home represent the builder (the seller), and most Post Falls builders use a first-visit registration policy requiring your buyer’s agent to introduce or accompany you on Visit #1. Reaching out to Shirin before signing in at a model office or builder website — including under Idaho Assigned Agency (Idaho Code § 54-2088) when BHHS Jacklin Real Estate represents the community — gives you a dedicated buyer’s agent assigned specifically to your side of the purchase for floor-plan comparisons, finished-cost math, lender APR review, and independent pre-closing and radon inspections.',
   },
   {
     q: 'Are there 55+ or single-level new construction communities in Post Falls?',
@@ -858,11 +858,21 @@ export default function PostFallsNewConstructionPage() {
                   <td>Prairie corridor cottages, ranchers &amp; 2-story plans</td>
                 </tr>
                 <tr>
-                  <td><strong>Crown Reserve</strong></td>
-                  <td>Hayden, Lennar &amp; Monogram</td>
+                  <td>
+                    <strong>Crown Reserve</strong>
+                  </td>
+                  <td>
+                    <Link
+                      className="ed-link-underlined"
+                      href="/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide"
+                    >
+                      Hayden
+                    </Link>
+                    , Lennar &amp; Monogram
+                  </td>
                   <td>From $414,990 (Hayden) · $420,950–$492,950 (Lennar) · $559,999+ (Monogram)</td>
                   <td>1,323 – 3,195</td>
-                  <td>Quick move-in inventory, park-enclave RV bays &amp; competing incentives</td>
+                  <td>Detached single-family value, 1-story ranchers, park-enclave RV bays &amp; rate promos</td>
                 </tr>
                 <tr>
                   <td><strong>Trutina at North Place</strong></td>

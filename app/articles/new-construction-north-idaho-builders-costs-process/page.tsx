@@ -272,7 +272,7 @@ width={40} height={40} sizes="40px" />
 <p className="mb-6">
                 New construction in North Idaho starts, on paper, below the median existing home. Checked across builder releases and the Coeur d’Alene MLS in late 2026, entry new construction spans $375,556 twin homes in Post Falls, $414,990–$492,950 detached single-family plans at Crown Reserve in Post Falls, $449,995 2-car-garage in-town residences at D.R. Horton’s Pinewood in Coeur d’Alene, and $539,999+ shop-capable lots at Thayer Farms North in Rathdrum (originally checked October 27, 2026 at $429,950–$509,950 for Lennar Crown Reserve and $459,900–$599,900 for Thayer Farms North on Homes.com). Against that, the median sale price for all homes sits around $521,000–$525,000 in Post Falls, $520,000 in Rathdrum, and ~$601,000 in Coeur d’Alene. The gap between a base starting price and a finished move-in total is the whole subject of this article: a starting price is a base plan on a standard lot, and the finished price is what you actually pay.
 </p>
-<p className="mb-10">Compare all 11 audited North Idaho spec pockets and 10 builders side by side in our{' '}<Link href="/new-construction-directory" className="text-[#8B5416] font-semibold hover:underline">North Idaho New Construction Homes &amp; Builder Directory</Link>, explore{' '}<Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">new construction homes for sale in Post Falls, Idaho</Link>, or compare all five cities in{' '}<Link href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">our flagship North Idaho city comparison</Link>.</p>
+<p className="mb-10">Compare all 12 audited North Idaho spec pockets and 10 builders side by side in our{' '}<Link href="/new-construction-directory" className="text-[#8B5416] font-semibold hover:underline">North Idaho New Construction Homes &amp; Builder Directory</Link>, explore{' '}<Link href="/areas/post-falls-idaho/new-construction" className="text-[#8B5416] hover:underline">new construction homes for sale in Post Falls, Idaho</Link>, or compare all five cities in{' '}<Link href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className="text-[#8B5416] hover:underline">our flagship North Idaho city comparison</Link>.</p>
 <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">
                 The Three Ways to Buy New in North Idaho
 </h2>
@@ -492,7 +492,7 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <div className="space-y-4">
 <Link href="/new-construction-directory" className="block group">
 <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho New Construction &amp; 10-Builder Directory →</p>
-<p className="font-dm-sans text-xs text-[#66605A] mt-1">All 11 audited spec pockets ($375.6K–$1.46M), sod/fence audits &amp; rate buydowns</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">All 12 audited spec pockets ($375.6K–$1.46M), sod/fence audits &amp; rate buydowns</p>
 </Link>
 <div className="border-t border-[#E8DDD0] pt-4">
 <Link href="/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders" className="block group">

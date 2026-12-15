@@ -194,6 +194,12 @@ const collectionPageSchema = {
       legislationIdentifier: 'Idaho Code § 54-2085',
       url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/',
     },
+    {
+      '@type': 'Legislation',
+      name: 'Idaho Code § 54-2088 — Assigned Agency Representation',
+      legislationIdentifier: 'Idaho Code § 54-2088',
+      url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2088/',
+    },
   ],
   citation: NEW_CONSTRUCTION_SOURCES.map((s) => ({
     '@type': 'WebPage',
@@ -208,7 +214,7 @@ const directoryServiceSchema = {
   name: 'North Idaho New Construction Buyer Representation & Spec Home Audits',
   serviceType: 'Independent New Construction Buyer Representation',
   description:
-    'Independent buyer representation across 10 North Idaho builders and 11 audited new construction communities and spec homes — including zero-lock-in pre-visit finished-cost checks, out-the-door sod/fence/HOA pricing audits, Crew-Cab garage measurements, and pre-closing inspection coordination.',
+    'Dedicated buyer representation across 10 North Idaho builders and 12 audited new construction communities and spec homes — including zero-lock-in pre-visit finished-cost checks, out-the-door sod/fence/HOA pricing audits, Crew-Cab garage measurements, and pre-closing inspection coordination.',
   provider: [{ '@id': BUSINESS_ID }, { '@id': AGENT_ID }],
   areaServed: MARKET_AREA_SERVED,
 }
@@ -326,7 +332,7 @@ export default function NewConstructionDirectoryPage() {
         <NewConstructionHeroReel />
 
         <div className="ed-reel-sheet">
-          {/* Command Bar + 11 Audited Cards + Lookbook Mosaic + 10 Builder Monoliths + 5 Photo Town Cards */}
+          {/* Command Bar + 12 Audited Cards + Lookbook Mosaic + 10 Builder Monoliths + 5 Photo Town Cards */}
           <section
             className="py-14 md:py-20 border-b border-[#1E2426]/12"
             style={{ background: 'var(--alabaster)' }}
@@ -397,9 +403,9 @@ export default function NewConstructionDirectoryPage() {
                     },
                     {
                       num: '04',
-                      tag: '3 Builders Compared',
-                      title: 'Crown Reserve: Hayden vs. Lennar vs. Monogram',
-                      href: '/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans',
+                      tag: '9 Plans · From $414,990',
+                      title: 'Hayden Homes at Crown Reserve: Single-Level Ranchers & 2-Story Plans',
+                      href: '/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide',
                     },
                     {
                       num: '05',
@@ -574,9 +580,9 @@ export default function NewConstructionDirectoryPage() {
                     color: 'rgba(250,247,242,0.88)',
                   }}
                 >
-                  Walking into a builder sales office unrepresented locks out your own buyer’s agent
-                  without saving a penny off the base price. Reach out first so we protect your lot
-                  selection, incentives, and third-party inspections from day one.
+                  Connecting before your first model-home stop puts a dedicated buyer’s agent in
+                  your corner — helping you compare floor plans, finished lot inclusions, lender
+                  rate buydowns, and independent inspections from day one.
                 </p>
                 <div
                   style={{

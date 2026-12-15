@@ -226,6 +226,10 @@ export default function PostFallsAreaPage() {
               href: '/areas/post-falls-idaho/new-construction',
             },
             {
+              label: 'Hayden Homes at Crown Reserve: All 9 Plans ($414,990+)',
+              href: '/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide',
+            },
+            {
               label: 'Verified RV Garage & Shop Directory',
               href: '/rv-garage-directory',
             },

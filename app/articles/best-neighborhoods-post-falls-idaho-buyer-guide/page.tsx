@@ -569,7 +569,14 @@ export default function BestNeighborhoodsPostFallsGuidePage() {
                     </a>{' '}
                     (From $414,990):
                   </strong>{' '}
-                  1,323–3,195 sq ft 1- and 2-story floor plans with frequent quick-move-in rate buydowns — always line-item rear sod, sprinklers, and fencing per lot.
+                  1,323–3,195 sq ft across 6 single-level ranchers and 3 two-story plans with frequent quick-move-in rate buydowns — review all 9 blueprints in my{' '}
+                  <Link
+                    href="/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide"
+                    className="text-[#8B5416] font-semibold hover:underline"
+                  >
+                    Hayden Homes at Crown Reserve Floor-Plan &amp; Buyer’s Guide
+                  </Link>{' '}
+                  and confirm rear sod, sprinklers, and fencing per lot.
                 </li>
                 <li>
                   <strong>Lennar ($420,950–$492,950):</strong> Five Cottage Collection plans (1,526–2,196 sq ft) — note that all five Lennar plans here are <strong>two-story</strong> layouts.

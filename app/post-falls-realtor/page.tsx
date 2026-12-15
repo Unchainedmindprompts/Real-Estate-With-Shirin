@@ -56,7 +56,7 @@ const COMPARISON_CRITERIA = [
   {
     criterion: '02 · Post Falls New-Construction Builder Registration Protocol',
     whyItMatters:
-      'Post Falls is Kootenai County’s primary building corridor, but the sales rep inside a model home works under contract for the builder to protect builder margins, addenda, and timelines — not the buyer.',
+      'Post Falls is Kootenai County’s primary building corridor. Under Idaho Code § 54-2085, on-site community listing agents represent the builder (the seller) — whereas connecting before Visit #1 puts a dedicated buyer’s agent specifically on your side (including Assigned Agency under Idaho Code § 54-2088 when BHHS Jacklin Real Estate represents the community).',
     whatToVerify:
       'Ask whether the agent registers or accompanies you prior to Visit #1 at Crown Reserve, Millsap Landing, Trutina 55+, Montrose, Foxtail, The Parkllyn, Wildflower Meadows, or Millworx, and audits finished cost vs. base price.',
     shirinStandard:
@@ -113,6 +113,10 @@ const GOAL_MATRIX = [
       {
         label: 'Post Falls New Construction Hub (All 10 Communities)',
         href: '/areas/post-falls-idaho/new-construction',
+      },
+      {
+        label: 'Hayden Homes at Crown Reserve: All 9 Floor Plans & Prices',
+        href: '/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide',
       },
       {
         label: 'Crown Reserve: Hayden vs. Lennar vs. Monogram',
@@ -257,7 +261,7 @@ const FAQS = [
   },
   {
     q: 'Do I need my own realtor when buying new construction in Post Falls?',
-    a: 'Yes. The sales representative sitting inside a Post Falls model home works under contract for the builder to represent the builder’s price, contract addenda, and closing schedule — not yours. Most builders in Crown Reserve, Montrose, North Place, Trutina 55+, Foxtail, The Parkllyn, Wildflower Meadows, and Millworx enforce a strict first-contact rule requiring your buyer’s agent to register or accompany you on your very first visit. Reaching out to Shirin before touring preserves your right to independent comparable-sale analysis, finished-cost math, and third-party pre-drywall and radon inspections.',
+    a: 'Yes. Under Idaho Code § 54-2085, the on-site listing agents at a Post Falls model home represent the builder (the seller). Most builders in Crown Reserve, Montrose, North Place, Trutina 55+, Foxtail, The Parkllyn, Wildflower Meadows, and Millworx use a first-visit registration policy requiring your buyer’s agent to introduce or accompany you on Visit #1. Reaching out to Shirin before touring — including through Assigned Agency under Idaho Code § 54-2088 when BHHS Jacklin Real Estate represents the community — puts a dedicated buyer’s agent exclusively in your corner for floor-plan fit, finished-cost math, lender rate-buydown comparisons, and independent pre-drywall and radon inspections.',
   },
   {
     q: "How does buyer's agent representation and compensation work in Post Falls, Idaho?",

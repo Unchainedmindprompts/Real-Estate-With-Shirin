@@ -38,6 +38,19 @@ export function articleMatchesCategory(entry: ArticleEntry, category: string): b
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    href: '/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide',
+    title:
+      'Hayden Homes at Crown Reserve Post Falls (2026–2027): All 9 Floor Plans, Prices ($414,990+) & Buyer’s Guide',
+    excerpt:
+      'Local Post Falls REALTOR® & SRES® guide to Hayden Homes at Crown Reserve ($414,990+): compare all 9 floor plans (6 single-level ranchers + 2-story plans up to 3,195 sq ft), alley vs. front-entry garages, backyard inclusions, and rate-buydown monthly payment math.',
+    category: 'New Construction',
+    categories: ['New Construction', 'Prices, Taxes & Buying', '55+ & SRES®', 'Relocation & Towns'],
+    rawCategory: 'Post Falls New Construction',
+    readTime: '13 min read',
+    date: 'December 14, 2026',
+    badge: 'New — December 2026',
+  },
+  {
     href: '/articles/best-neighborhoods-coeur-dalene-idaho-buyer-guide',
     title: 'Best Neighborhoods in Coeur d’Alene, Idaho (2026): An Honest Street-Level Buyer’s Guide',
     excerpt: 'Street-level 2026 Coeur d’Alene neighborhood comparison: Sanders Beach & Fort Grounds lake walkability, Midtown & Garden District character, Spokane River / Riverstone / Grand Mill & Pinewood ($449,995+), CdA Place greenbelts, Delcardo Village & Meadow Ranch 55+, and Dalton Gardens shop lots.',

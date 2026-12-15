@@ -35,6 +35,12 @@ const sources = [
     url: IDX_NEW_CONSTRUCTION_POST_FALLS,
     ownIdx: true,
   },
+  {
+    label:
+      'Idaho Legislature — Idaho Code § 54-2085 (Brokerage Representation) & § 54-2088 (Assigned Agency Representation)',
+    url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2088/',
+    ownIdx: false,
+  },
 ]
 
 export const metadata: Metadata = {
@@ -51,7 +57,7 @@ export const metadata: Metadata = {
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-29T00:00:00-08:00',
-    modifiedTime: '2026-11-29T00:00:00-08:00',
+    modifiedTime: '2026-12-14T19:30:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [ogImageUrl],
   },
@@ -79,8 +85,8 @@ const faqs = [
     a: 'Monogram Homes stands out in Crown Reserve by including front and rear sod, full underground irrigation, and white vinyl perimeter fencing in its standard park-enclave specification ($559,999+). Production base prices from national/regional tract builders often include front-yard landscaping only unless a specific quick-move-in spec sheet or promotional addendum adds rear sod and fencing. Always request the lot-specific inclusion addendum before comparing a $420K base price against a $560K turnkey package.',
   },
   {
-    q: 'Do I have to register my buyer’s agent separately with Hayden, Lennar, and Monogram at Crown Reserve?',
-    a: 'Yes. Even though Hayden Homes, Lennar, and Monogram Homes build inside the same named Post Falls subdivision, they are three separate corporate entities with separate sales offices, separate model homes, and separate first-visit registration tablets. Walking into any one of those three model homes unrepresented on Visit #1 can waive your right to independent buyer representation with that specific builder. Contact Shirin before touring so she can register you across all three builders in advance.',
+    q: 'How do I coordinate buyer representation across Hayden, Lennar, and Monogram at Crown Reserve?',
+    a: 'Even though Hayden Homes, Lennar, and Monogram Homes build inside the same Post Falls master plan, each builder operates its own separate sales office and Visit #1 registration list, where on-site listing agents represent the builder/seller under Idaho Code § 54-2085. Reach out to Shirin before signing in at a model home or builder website so she can coordinate your Visit #1 introduction across all three sections — including dedicated buyer-side Assigned Agency under Idaho Code § 54-2088 where BHHS Jacklin Real Estate represents Hayden Homes — giving you side-by-side floor-plan, finished-cost, and rate-buydown comparisons in one trip.',
   },
 ]
 
@@ -139,7 +145,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-11-29T00:00:00-08:00',
-  dateModified: '2026-11-29T00:00:00-08:00',
+  dateModified: '2026-12-14T19:30:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -287,9 +293,9 @@ export default function CrownReservePostFallsComparisonPage() {
               <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">19 lots · Sod/fence included · 32’ RV option</p>
             </div>
             <div className="text-center">
-              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">3 Builders</p>
-              <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">Separate Model Offices</p>
-              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Register before Visit #1 at each</p>
+              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">3 Sections</p>
+              <p className="font-dm-sans text-xs text-[#9A9590] mt-1 uppercase tracking-wide">1 Coordinated Visit</p>
+              <p className="font-dm-sans text-xs text-[#96A5B8] mt-0.5">Compare plans &amp; inclusions side by side</p>
             </div>
           </div>
         </div>
@@ -308,11 +314,11 @@ export default function CrownReservePostFallsComparisonPage() {
               </p>
 
               <p className="mb-10">
-                Because three builders compete across the street from one another, buyers have real leverage on lender rate buydowns, closing credits, and quick-move-in standing inventory — especially when an independent{' '}
+                Having three builders in one neighborhood gives you rare side-by-side choice across floor plans, preferred-lender rate buydowns, and quick-move-in timelines — and connecting with a dedicated{' '}
                 <Link href="/post-falls-realtor" className="text-[#8B5416] hover:underline font-medium">
                   Post Falls, Idaho REALTOR®
                 </Link>{' '}
-                registers you prior to Visit #1 at all three model offices. The catch is that each builder sells a very different product tier. Walking into Lennar expecting a single-level 3-car rancher — or comparing Hayden’s $414,990 base elevation directly against Monogram’s $559,999 fully landscaped and fenced park-enclave home without adjusting for backyard costs — leads to apples-to-oranges math.
+                before your first model-home visit lets us coordinate your introduction across all three sections smoothly (including dedicated buyer-side representation under Idaho Code § 54-2088 where BHHS Jacklin Real Estate represents Hayden Homes). Because each builder packages its homes differently, walking into Lennar expecting a single-level 3-car rancher — or comparing Hayden’s $414,990 base elevation directly against Monogram’s $559,999 fully landscaped and fenced park-enclave home without adjusting for backyard costs — leads to apples-to-oranges math.
               </p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-10 mb-5 font-semibold">
@@ -341,7 +347,7 @@ export default function CrownReservePostFallsComparisonPage() {
                   </tbody>
                 </table>
                 <p className="text-xs text-[#66605A] px-4 py-3 bg-[#F5EFE6] border-t border-[#E8DDD0]">
-                  Verified November 23–24, 2026 from each builder’s Crown Reserve release schedule. Prices, quick-move-in counts, and lender promotions shift weekly — confirm lot-specific addenda before signing.
+                  Verified November 23–24, 2026 from each builder’s Crown Reserve release schedule. Prices, quick-move-in counts, and lender promotions shift regularly — confirm lot-specific addenda before signing.
                 </p>
               </div>
 
@@ -375,7 +381,11 @@ export default function CrownReservePostFallsComparisonPage() {
                 ). Unlike Lennar’s section next door, Hayden builds <strong>both single-level ranchers and two-story family plans</strong>.
               </p>
               <p className="mb-8">
-                For buyers on a 30-to-60-day relocation clock, Hayden listed <strong>14 quick-move-in homes</strong> in Crown Reserve during our late-November audit, paired with its <em>Unwrap Your Savings</em> financing event (advertising a 3.99% first-year temporary FHA buydown converting to 5.99% permanent, or up to $20,000 toward select homes via its preferred lender). When evaluating a Hayden spec vs. presale, always check our{' '}
+                For buyers on a 30-to-60-day relocation clock, Hayden listed <strong>14 quick-move-in homes</strong> in Crown Reserve during our late-November audit, paired with its <em>Unwrap Your Savings</em> financing event (advertising a 3.99% first-year temporary FHA buydown converting to 5.99% permanent, or up to $20,000 toward select homes via its preferred lender). Explore all nine blueprints — including six single-level ranchers starting with the 1,323 sq ft Durham ($414,990) and 1,408 sq ft Edgewood ($444,990) — in my dedicated{' '}
+                <Link href="/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide" className="text-[#8B5416] hover:underline font-semibold">
+                  Hayden Homes at Crown Reserve Floor-Plan &amp; Price Guide
+                </Link>
+                , and pair it with our{' '}
                 <Link href="/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades" className="text-[#8B5416] hover:underline">
                   Post Falls builder base-price &amp; backyard cost checklist
                 </Link>{' '}
@@ -436,13 +446,13 @@ export default function CrownReservePostFallsComparisonPage() {
 
               <div className="my-10 p-7 bg-[#1C1A17] rounded-sm">
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-3">
-                  Live MLS Check + Visit #1 Rule
+                  Pre-Visit Coordination · Dedicated Buyer Representation
                 </p>
                 <h3 className="font-cormorant text-2xl md:text-3xl text-[#F5EFE6] font-semibold mb-3">
-                  Register Once With Shirin — Tour All Three Crown Reserve Builders Safely
+                  Touring Crown Reserve Soon? Let Me Coordinate All Three Sections for You
                 </h3>
                 <p className="font-dm-sans text-sm text-[#9A9590] leading-relaxed mb-5">
-                  Hayden, Lennar, and Monogram each operate independent sales offices inside Crown Reserve. Text or message me before walking into a model home so I can register your Visit #1 across all three builders and pull every active Crown Reserve spec on the Coeur d’Alene MLS side by side.
+                  Hayden Homes, Lennar, and Monogram Homes each run their own sales desk and Visit #1 introduction list inside Crown Reserve. Send me a quick note before stopping by so I can coordinate your first visit across all three builders, pull every active Crown Reserve spec sheet from the Coeur d’Alene MLS, and help you compare true finished costs side by side.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a
@@ -530,14 +540,24 @@ export default function CrownReservePostFallsComparisonPage() {
                     Connected Post Falls Guides
                   </p>
                   <div className="space-y-4">
-                    <Link href="/new-construction-directory" className="block group">
+                    <Link href="/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide" className="block group">
                       <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
-                        North Idaho New Construction &amp; 10-Builder Directory →
+                        Hayden Homes at Crown Reserve: All 9 Floor Plans →
                       </p>
                       <p className="font-dm-sans text-xs text-[#66605A] mt-1">
-                        Compare all 11 audited specs ($375.6K–$1.46M) across 5 towns
+                        6 single-level ranchers ($414,990+) &amp; 2-story plans up to 3,195 sq ft
                       </p>
                     </Link>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/new-construction-directory" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          North Idaho New Construction &amp; 10-Builder Directory →
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          Compare all 12 audited specs ($375.6K–$1.46M) across 5 towns
+                        </p>
+                      </Link>
+                    </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/areas/post-falls-idaho/new-construction" className="block group">
                         <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">

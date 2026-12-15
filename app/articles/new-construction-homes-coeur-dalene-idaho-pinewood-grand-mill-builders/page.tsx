@@ -428,7 +428,7 @@ export default function CoeurDaleneNewConstructionGuidePage() {
                 href="/new-construction-directory"
                 className="inline-flex items-center gap-2 bg-[#1C1A17] hover:bg-[#2C2A27] text-[#FAF7F1] font-dm-sans text-xs font-semibold uppercase tracking-wider px-4 py-2.5 transition-colors"
               >
-                Filter All 11 North Idaho New Builds →
+                Filter All 12 North Idaho New Builds →
               </Link>
               <a
                 href={IDX_NEW_CONSTRUCTION_COEUR_DALENE}

@@ -35,7 +35,7 @@ test('ARTICLES_INDEX (68+ guides) organizes every article into the 7 North Idaho
     diskSlugs.length,
     `ARTICLES_INDEX (${ARTICLES_INDEX.length}) must match app/articles/*/page.tsx count (${diskSlugs.length})`,
   )
-  assert.ok(ARTICLES_INDEX.length >= 68, `expected >= 68 guides, found ${ARTICLES_INDEX.length}`)
+  assert.ok(ARTICLES_INDEX.length >= 69, `expected >= 69 guides, found ${ARTICLES_INDEX.length}`)
 
   const seenHrefs = new Set()
   for (const entry of ARTICLES_INDEX) {

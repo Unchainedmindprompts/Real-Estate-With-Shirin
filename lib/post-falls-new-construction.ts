@@ -130,10 +130,10 @@ export const POST_FALLS_COMMUNITIES: PostFallsCommunity[] = [
       'One of Post Falls’ deepest single-family pockets because three builders build side by side. Hayden Homes spans 1,323 to 3,195 sq ft from $414,990 (14 quick move-ins listed), Lennar offers five 1,526–2,196 sq ft cottage plans ($420,950–$492,950), and Monogram Homes builds 19 park-enclave homesites from $559,999+ — including single-level Stratford (1,512 sq ft) and Lexington (1,761 sq ft, ~$629,999) plans with 3-car or 32-ft RV-garage options, front/back landscaping, sprinklers, and white vinyl fencing.',
     incentiveNote:
       'Checked Nov 23–24, 2026: Hayden advertises its Unwrap Your Savings event (3.99% 1-yr temporary FHA buydown to 5.99% permanent, or up to $20,000 on select homes); Monogram includes full front/back landscaping and fencing in its standard Crown Reserve spec. Confirm current Lennar and Monogram contract windows before touring.',
-    guideHref: '/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans',
-    guideLabel: 'Compare All 3 Crown Reserve Builders',
-    secondaryGuideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
-    secondaryGuideLabel: 'RV-Garage Guide',
+    guideHref: '/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide',
+    guideLabel: 'Hayden Homes Crown Reserve 9-Plan Guide',
+    secondaryGuideHref: '/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans',
+    secondaryGuideLabel: 'Compare All 3 Crown Reserve Builders',
     categories: ['single-family', '55-single-level', 'rv-custom'],
   },
   {

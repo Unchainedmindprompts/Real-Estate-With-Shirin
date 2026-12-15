@@ -139,13 +139,13 @@ export const NEW_BUILD_FILTER_OPTIONS: readonly {
 }[] = [
   {
     key: 'all',
-    label: 'All 11 Audited Specs & Enclaves',
+    label: 'All 12 Audited Specs & Enclaves',
     sub: '$375.6K to $1.46M',
   },
   {
     key: 'under-450k',
     label: 'Under $450K Entry & In-Town',
-    sub: 'Twins, CdA condos & cottages',
+    sub: 'Crown Reserve, twins & CdA condos',
   },
   {
     key: 'single-level',
@@ -715,8 +715,65 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
     secondaryGuideLabel: 'Stop-Renting & Financing Guide',
   },
   {
-    id: 'crown-reserve-three-builder-enclave',
+    id: 'hayden-homes-crown-reserve-post-falls',
     folio: '05',
+    listingStatus: 'active',
+    title: 'Hayden Homes at Crown Reserve · Post Falls',
+    subtitle:
+      'Post Falls’ Best-Value Detached Single-Family New Builds: 9 Floor Plans (6 Single-Level Ranchers + 2-Story Plans Up to 3,195 Sq Ft)',
+    city: 'Post Falls',
+    placeKey: 'postFalls',
+    corridorAnchor: 'North-Central Post Falls · Off N Spokane St & Poleline Ave (~6–8 Min to I-90)',
+    postalCode: '83854',
+    builderLabel: 'Hayden Homes · Represented Locally by BHHS Jacklin Real Estate',
+    priceLabel: 'From $414,990',
+    priceSub: '1,323–3,195 sq ft · 9 Floor Plans & Quick Move-Ins',
+    verificationStamp: 'Verified Floor-Plan Schedule: Dec 2026',
+    yardFenceStat: { value: 'Front Landscaping', sub: 'Verify rear sod/fence per spec' },
+    garageTruckStat: { value: '2- to 3-Car Bays', sub: 'Alley & front-entry layouts' },
+    floorplanLotStat: { value: '1,323–3,195 sf', sub: '3–5 beds · 6 single-level plans' },
+    incentiveStat: { value: '3.99% / $20K*', sub: 'Preferred-lender rate promos' },
+    filters: ['under-450k', 'single-level', 'family-4-5-bed'],
+    auditBadges: [
+      {
+        status: 'pass',
+        label: '✓ Lowest-priced detached 3-bed single-family new builds in Post Falls ($414,990 Durham · $434,990 Jackson · $444,990 Edgewood)',
+      },
+      {
+        status: 'pass',
+        label: '✓ 6 single-level rancher layouts (1,323–2,046 sq ft) plus 2-story family plans up to 5 beds / 3,195 sq ft (Waterbrook)',
+      },
+      {
+        status: 'info',
+        label: '• Compare alley-accessed vs. front-entry garage lots and confirm per-spec rear sod, sprinklers & fencing in writing',
+      },
+    ],
+    oneLineTakeaway:
+      'While $375.6K twin homes and $404K–$420K cottages or townhomes share walls or compact 2-bedroom footprints, Hayden Homes at Crown Reserve ($414,990+) is Post Falls’ best-value detached 3-to-5 bedroom single-family community — pairing six single-level rancher options and flat ~40-inch prairie snow streets with builder rate buydowns that frequently beat the monthly payment on an older $395K resale.',
+    expandedDetails: [
+      {
+        label: '9 Verified Floor Plans (6 Single-Level Ranchers + 2-Story Family Layouts)',
+        text: 'Six single-level plans — The Durham (1,323 sq ft, from $414,990), The Edgewood (1,408 sq ft, from $444,990), The Hudson (1,574 sq ft), The Jackson (1,609 sq ft, from $434,990), The Orchard (1,800–1,979 sq ft, 3–4 beds), and The Snowbrush (2,046 sq ft) — sit alongside The Orchard Encore (2,258 sq ft bonus suite), 2-story Jordan (1,621 sq ft), and 5-bedroom Waterbrook (3,195 sq ft, from $564,990).',
+      },
+      {
+        label: 'Alley-Load Streetscapes vs. Front-Entry Driveways',
+        text: 'Entry plans like the Durham, Jackson, and Jordan tuck 2-car garages onto rear alleys so front porches face quiet sidewalks, whereas the Edgewood, Hudson, Orchard, Snowbrush, and Waterbrook offer traditional front-entry driveways (with 3-car garage configurations available on select plans and homesites).',
+      },
+      {
+        label: 'Yard Inclusions & Dedicated Buyer Representation (Idaho Code § 54-2088)',
+        text: 'Base elevations typically include front-yard landscaping while individual quick-move-in spec sheets vary on rear sod, sprinklers, perimeter fencing, and A/C. Connect with Shirin before Visit #1 for dedicated buyer-side representation — including Assigned Agency under Idaho Code § 54-2088 through BHHS Jacklin Real Estate — to review lot-specific inclusions and compare lender rate-buydown math.',
+      },
+    ],
+    idxHref: IDX_NEW_CONSTRUCTION_POST_FALLS,
+    idxLabel: 'Browse Live Post Falls 2025+ MLS Builds',
+    guideHref: '/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide',
+    guideLabel: 'Hayden Homes Crown Reserve 9-Plan Guide',
+    secondaryGuideHref: '/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans',
+    secondaryGuideLabel: 'Compare Hayden vs. Lennar vs. Monogram',
+  },
+  {
+    id: 'crown-reserve-three-builder-enclave',
+    folio: '06',
     listingStatus: 'active',
     title: 'Crown Reserve (3-Builder Comparison) · Post Falls',
     subtitle:
@@ -782,7 +839,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'greenstone-post-falls-trio-montrose-north-place-trutina',
-    folio: '06',
+    folio: '07',
     listingStatus: 'active',
     title: 'Greenstone Homes Trio: North Place, Trutina 55+ & Montrose · Post Falls',
     subtitle:
@@ -883,7 +940,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'honeysuckle-glade-timbered-ridge-hayden',
-    folio: '07',
+    folio: '08',
     listingStatus: 'active',
     title: 'Honeysuckle Glade (Timbered Ridge Homes) · Hayden',
     subtitle:
@@ -949,7 +1006,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'sub-425k-post-falls-wildflower-and-millworx',
-    folio: '08',
+    folio: '09',
     listingStatus: 'active',
     title: 'Sub-$425K Entry Builds: Wildflower Twins & Millworx · Post Falls',
     subtitle:
@@ -1002,7 +1059,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'architerra-foxtail-parkllyn-and-cda-trails',
-    folio: '09',
+    folio: '10',
     listingStatus: 'active',
     title: 'Architerra Homes: Foxtail, The Parkllyn & CdA Enclaves · Post Falls & CdA',
     subtitle:
@@ -1059,7 +1116,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'thayer-farms-north-monogram-rathdrum',
-    folio: '10',
+    folio: '11',
     listingStatus: 'active',
     title: 'Thayer Farms North (Monogram Homes) · Rathdrum',
     subtitle:
@@ -1121,7 +1178,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
   },
   {
     id: 'wyoming-estates-west-cliff-luxury-hayden',
-    folio: '11',
+    folio: '12',
     listingStatus: 'active',
     title: 'Wyoming Estates (11059 & 11033 N. Armonia Way) · Hayden',
     subtitle:
@@ -1237,8 +1294,8 @@ export const NORTH_IDAHO_BUILDER_MATRIX: readonly NorthIdahoBuilderRow[] = [
     yardFenceAndGarageAudit:
       '14 quick-move-ins in Crown Reserve (3 to 5+ beds); verify rear sod/irrigation & perimeter fence per individual spec contract.',
     publishedIncentiveCheck: 'Unwrap Your Savings: 3.99%/5.99% FHA buydown or up to $20,000 on select homes',
-    guideHref: '/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans',
-    guideLabel: 'Crown Reserve Comparison',
+    guideHref: '/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide',
+    guideLabel: 'Hayden Homes Crown Reserve Guide',
   },
   {
     id: 'builder-lennar',
@@ -1415,8 +1472,8 @@ export const NEW_CONSTRUCTION_FAQS: readonly { q: string; a: string }[] = [
     a: 'Never assume it will without a tape measure. A standard short-bed Crew-Cab pickup (such as a 19 ft 4 in Chevy Silverado RST or Ford F-150) leaves almost zero walk-around clearance inside a 19.5- to 20-foot production garage once drywall and garage-door tracks are installed. When we tape-measured 11530 N. Woolridge Way in Rathdrum’s Atlas @ Trossicks on December 7, 2026, its 2-car side measured 22 ft 7 in deep (+3 ft 3 in to spare ahead of a Crew Cab) alongside a 44 ft 2 in RV Super-Bay. Shirin tape-measures actual drywall-to-door depth on any spec home you shortlist.',
   },
   {
-    q: 'Why must I register my buyer’s agent BEFORE walking into a North Idaho model home on Visit #1?',
-    a: 'The sales representative sitting inside a builder’s model home works under contract for the builder to represent the builder’s price and contract terms — not yours (Idaho Code § 54-2085). Most North Idaho builders enforce a strict first-contact policy: if you walk into a model home unescorted or type your name into a builder’s iPad/website before your agent registers you, the builder can refuse to recognize your buyer’s agent later. Calling or texting Shirin before Visit #1 protects your independent representation, pricing comps, and inspection advocacy.',
+    q: 'Why should I connect with a dedicated buyer’s agent before visiting a North Idaho model home on Visit #1?',
+    a: 'Under Idaho real estate agency law (Idaho Code § 54-2085), the on-site listing agents staffing a new-home community represent the builder (the seller). Most North Idaho builders also use a first-visit registration policy requiring your buyer’s agent to introduce or accompany you on Visit #1 before you sign in at a model desk or builder website. Connecting with Shirin first — including through Assigned Agency under Idaho Code § 54-2088 when Berkshire Hathaway HomeServices Jacklin Real Estate represents the community — puts a dedicated buyer’s agent exclusively in your corner for floor-plan and lot comparisons, finished-cost review, lender rate-buydown math, and independent pre-closing and radon inspections.',
   },
   {
     q: 'What is the lowest-priced new construction home in North Idaho right now?',
@@ -1475,7 +1532,12 @@ export const NEW_CONSTRUCTION_SOURCES: readonly { label: string; url: string }[]
   },
   {
     label:
-      'Hayden Homes — Post Falls Crown Reserve community pricing ($414,990+, 1,323–3,195 sq ft, 14 quick move-ins), upcoming North Place & Rosewater Place phases, and Unwrap Your Savings event (checked Nov 23, 2026)',
+      'Hayden Homes — Crown Reserve Post Falls 9 published floor plans ($414,990 Durham 1,323 sq ft to $564,990 Waterbrook 3,195 sq ft; 6 single-level ranchers + 2-story plans), quick-move-in inventory, and preferred-lender promotional terms (checked Nov–Dec 2026)',
+    url: 'https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls/crown-reserve',
+  },
+  {
+    label:
+      'Hayden Homes — Post Falls overview, upcoming North Place & Rosewater Place phases, and regional Simplicity On-Your-Land program (checked Nov 23, 2026)',
     url: 'https://www.hayden-homes.com/new-homes/idaho/north-idaho/post-falls',
   },
   {
@@ -1507,5 +1569,10 @@ export const NEW_CONSTRUCTION_SOURCES: readonly { label: string; url: string }[]
     label:
       'Idaho Code § 54-2053 (Real Estate Advertising & Listing Brokerage Attribution) and Idaho Code § 54-2085 (Brokerage Representation & Agency Disclosure Statute)',
     url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/',
+  },
+  {
+    label:
+      'Idaho Code § 54-2088 (Assigned Agency — Designating Separate Individual Licensees Within a Brokerage to Represent Buyer and Seller Respectively)',
+    url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2088/',
   },
 ] as const

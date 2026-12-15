@@ -451,9 +451,16 @@ export default function NewConstructionUnder425kPostFallsPage() {
                 — redeveloping the historic 50+ acre Idaho Veneer site near E Millworx Loop and E Railroad Avenue in central Post Falls — starts at <strong>$405,000</strong>, with active Garden Middle residence <strong>1227 E Millworx Loop listed at $420,000</strong> (1,364+ sq ft, 2.5 baths, plus a published $5,000 Limited Builder Incentive).
               </p>
               <p className="mb-8">
-                Meanwhile, buyers who need <strong>3 bedrooms, a 2-car garage, and a detached yard</strong> right under the $425K mark should compare entry plans at{' '}
+                Meanwhile, buyers who need <strong>3 bedrooms, a 2-car garage, and a detached yard</strong> right under the $425K mark should look closely at{' '}
+                <Link
+                  href="/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide"
+                  className="text-[#8B5416] font-semibold hover:underline"
+                >
+                  Hayden Homes’ $414,990 detached single-level Durham plan at Crown Reserve
+                </Link>{' '}
+                alongside our full{' '}
                 <Link href="/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans" className="text-[#8B5416] hover:underline">
-                  Crown Reserve ($414,990 Hayden Homes &amp; $420,950 Lennar)
+                  Crown Reserve 3-Builder Comparison ($414,990 Hayden &amp; $420,950 Lennar)
                 </Link>
                 , while keeping{' '}
                 <Link href="/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades" className="text-[#8B5416] hover:underline">
@@ -566,6 +573,16 @@ export default function NewConstructionUnder425kPostFallsPage() {
                         All 10 communities, 7 builders &amp; verified move-in specs
                       </p>
                     </Link>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Hayden Homes at Crown Reserve: All 9 Floor Plans ($414,990+)
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          6 single-level ranchers, 2-story plans &amp; rate-buydown payment math
+                        </p>
+                      </Link>
+                    </div>
                     <div className="border-t border-[#E8DDD0] pt-4">
                       <Link href="/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans" className="block group">
                         <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">

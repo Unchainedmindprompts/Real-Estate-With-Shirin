@@ -78,7 +78,7 @@ export default function FieldGuide({ reviews }: { reviews: { name:string; contex
           <div className={s.dispatchFeatureCopy}>
             <p className={s.dispatchTag}><span>Featured Hub</span>North Idaho · 2026 Builder &amp; Spec Directory</p>
             <h3>New construction homes<br/><i>across North Idaho.</i></h3>
-            <p>Compare 10 active North Idaho builders and 11 audited spec pockets across Coeur d’Alene, Post Falls, Hayden, Rathdrum, and Sandpoint — from $375,556 twin homes and $449,995 in-town Coeur d’Alene builds to Spokane River beach residences and 44-ft RV Super-Bay specs.</p>
+            <p>Compare 10 active North Idaho builders and 12 audited spec pockets across Coeur d’Alene, Post Falls, Hayden, Rathdrum, and Sandpoint — from $375,556 twin homes, $414,990+ Crown Reserve detached single-family builds, and $449,995 in-town Coeur d’Alene residences to Spokane River beach condos and 44-ft RV Super-Bay specs.</p>
           </div>
           <div className={s.dispatchFeatureActions}>
             <Link className={s.lightButton} href="/new-construction-directory">
