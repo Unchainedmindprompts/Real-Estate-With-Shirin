@@ -34,6 +34,7 @@ import {
   POST_FALLS_NEW_CONSTRUCTION_FAQS,
 } from './post-falls-new-construction.ts'
 import {
+  RV_DIRECTORY_ANSWER_CHUNK,
   RV_DIRECTORY_FAQS,
   RV_DIRECTORY_SOURCES,
   RV_MEASURED_HOMES,
@@ -243,7 +244,16 @@ function renderRvGarageDirectoryMarkdown(): string {
     '',
     `Curated by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & SRES® (${LICENSE_LABEL}) with ${BROKERAGE_NAME} (${BROKERAGE_ADDRESS_LINE} · Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}).`,
     '',
-    'Real drywall-to-door tape measurements on active RV-shop homes, plus a 6-town cheat sheet across Hayden, Dalton Gardens, Post Falls, Rathdrum, Coeur d’Alene, and Sandpoint.',
+    RV_DIRECTORY_ANSWER_CHUNK,
+    '',
+    '## Quick-Compare Snapshot: 6 North Idaho RV & Shop Corridors (2026)',
+    '',
+    '| North Idaho Corridor | Typical Bay & Lot Setup | Best Local Pockets | Zoning, Septic & HOA Watch-Out | Direct Guide |',
+    '| --- | --- | --- | --- | --- |',
+    ...RV_TOWN_CHEAT_SHEETS.map(
+      (t) =>
+        `| **${t.city}** (${t.verificationStamp}) | ${t.typicalSetup} | ${t.whereToLook} | ${t.watchOutFor} | [${t.guideLabel}](${BASE_URL}${t.guideHref}) |`,
+    ),
     '',
     '## Active On-Site Tape-Measured Homes',
     '',
@@ -304,8 +314,34 @@ function renderRvGarageDirectoryMarkdown(): string {
 
   lines.push('## Frequently Asked Questions', '')
   for (const faq of RV_DIRECTORY_FAQS) {
-    lines.push(`### ${faq.q}`, '', faq.a, '')
+    lines.push(`### ${faq.q}`, '', faq.a)
+    if (faq.linkHref && faq.linkLabel) {
+      lines.push('', `- [${faq.linkLabel}](${BASE_URL}${faq.linkHref})`)
+    }
+    lines.push('')
   }
+
+  lines.push(
+    '## Companion RV, Boat, Detached Shop & Acreage Deep Dives (All 16 Guides)',
+    '',
+    `- [Driveway Pinch Points, Roof Eaves & 47-Ft Turning Traps](${BASE_URL}/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho)`,
+    `- [Homes With Shops & RV Garages in Post Falls & Rathdrum](${BASE_URL}/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho)`,
+    `- [Homes With Shops & RV Garages in Coeur d’Alene, Dalton Gardens & Hayden](${BASE_URL}/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens)`,
+    `- [Homes With Shops & RV Garages Along Highway 95 North (Sandpoint & Bonner County)](${BASE_URL}/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho)`,
+    `- [Barndominiums & Shop-Homes (“Shouses”) in North Idaho](${BASE_URL}/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint)`,
+    `- [Cost to Build a Detached Shop or RV Garage in North Idaho vs. Buying Turnkey](${BASE_URL}/articles/cost-to-build-detached-shop-rv-garage-north-idaho-vs-buying-turnkey)`,
+    `- [RV, Camper Van & Boat Parking Rules in North Idaho Subdivisions & 10-Year Storage Math](${BASE_URL}/articles/rv-camper-van-boat-parking-hoa-rules-winter-storage-north-idaho)`,
+    `- [Inside a Winter-Ready North Idaho RV Garage: 50-Amp Power, Heating & Septic Rules](${BASE_URL}/articles/north-idaho-rv-garage-50-amp-power-heating-septic-dump-buyer-checklist)`,
+    `- [New Construction Homes in Rathdrum: Shop Subdivisions & 44’ 2" RV Super-Bays](${BASE_URL}/articles/new-construction-homes-rathdrum-idaho-builders-rv-bays-buyer-guide)`,
+    `- [Crown Reserve Post Falls: Hayden Homes, Lennar & Monogram 32-Ft RV Enclave](${BASE_URL}/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans)`,
+    `- [Homes With ADUs, Guest Houses & Shop Apartments (10-Acre Aquifer Septic Rule)](${BASE_URL}/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden)`,
+    `- [Buying Rathdrum Prairie Acreage: Wells, 100% Septic Reserves & Private Roads](${BASE_URL}/articles/buying-property-prairie-wells-septic-roads)`,
+    `- [Buying Land in North Idaho: Cost Per Acre, Perc Tests & 400A Power](${BASE_URL}/articles/buying-land-north-idaho-cost-per-acre-perc-power-access)`,
+    `- [Buying a Manufactured Home on Land in North Idaho](${BASE_URL}/articles/buying-manufactured-home-on-land-north-idaho)`,
+    `- [North Idaho Subdivision HOAs: Fees, Outbuilding Rules & What to Check](${BASE_URL}/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check)`,
+    `- [Selling a Home With a Shop, RV Garage, or Acreage in North Idaho](${BASE_URL}/articles/selling-home-with-shop-rv-garage-acreage-north-idaho)`,
+    '',
+  )
 
   lines.push('## Primary Sources & Statutory Citations', '')
   for (const s of RV_DIRECTORY_SOURCES) {

@@ -114,6 +114,16 @@ export interface RvTownCheatSheet {
   guideLabel: string
 }
 
+export interface RvDirectoryFaqItem {
+  q: string
+  a: string
+  linkHref?: string
+  linkLabel?: string
+}
+
+export const RV_DIRECTORY_ANSWER_CHUNK =
+  'When I tape-measure RV bays and detached shops across North Idaho, advertised 30-foot slabs routinely lose 2.5 to 3.5 feet inside to stem walls, framing, and door tracks. High-roof 24’ 2" Sprinter vans and wakeboats clear a 12’ 0" high-lift door easily, while fifth-wheels and Class A coaches need a 13’ 11" to 14’ 0" header and 44’ 2"+ clear bay depth — with HOA, lot-coverage, snow-load, and septic rules shifting sharply across all six corridors below.'
+
 export const DIRECTORY_CITIES: readonly DirectoryCity[] = [
   'Hayden',
   'Dalton Gardens',
@@ -442,7 +452,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
           status: 'pass',
         },
         {
-          label: '24’ 2" Sprinter 170 EXT (8’ 10" H)',
+          label: '24’ 2" Sprinter 170 EXT (8’ 10" bare roof · ~10’ 2" w/ A/C)',
           value:
             'RV Bay: +20’ 0" L, +8’ 3" W, +5’ 1" door spare · 2-Car Bay: FAILS (1’ 7" too long & too tall for door)',
           status: 'pass',
@@ -633,30 +643,66 @@ export const RV_TOWN_CHEAT_SHEETS: readonly RvTownCheatSheet[] = [
   },
 ] as const
 
-export const RV_DIRECTORY_FAQS = [
+export const RV_DIRECTORY_FAQS: readonly RvDirectoryFaqItem[] = [
   {
     q: 'Why is the real parking space inside a shop shorter than what the listing says?',
-    a: 'Most listing dimensions are measured from the outside of the building. Once you account for concrete walls, insulated framing, drywall, and the garage door tracks, you typically lose 1 to 3.5 feet of usable parking length inside. For example, one Hayden shop advertised as 30 feet deep actually measured 26.5 feet wall-to-door — enough for our Sprinter van by itself, only after taking the bike rack off the back. That’s why I always put a real tape measure inside the bay before you write an offer.',
+    a: 'Most listing dimensions are measured around the outside of the building. Once you account for concrete stem walls, insulated framing, drywall, and overhead door tracks, you lose 1 to 3.5 feet of usable interior length. One Hayden shop advertised as 30 feet deep tape-measured 26’ 5" wall-to-door — fitting our 24’ 2" Sprinter only after unpinning the rear bike rack, which is why I measure every bay before you offer.',
   },
   {
     q: 'Do I need a 12-foot or 14-foot garage door for a camper van, wakeboat, or fifth-wheel?',
-    a: 'A high-roof Sprinter camper van (even with rooftop A/C) and most wakeboats with the tower up fit comfortably through a 12-foot door paired with high-lift tracks and a side-mount opener. Fifth-wheels, Class A motorhomes, and tall toy haulers need a full 14-foot door — plus enough interior length to walk comfortably around the hitch with the door closed.',
+    a: 'A high-roof Sprinter camper van (around 10’ 2" to 11’ 5" with rooftop A/C or cargo pods) and most wakeboats with the tower up clear a 12-foot door paired with high-lift ceiling tracks and a side-mount jackshaft opener. Fifth-wheels, Class A coaches, and tall toy haulers need a 13’ 11" to 14-foot door plus 44+ feet of clear bay depth.',
+    linkHref: '/articles/north-idaho-rv-garage-50-amp-power-heating-septic-dump-buyer-checklist',
+    linkLabel: 'Read My 50-Amp, Shop Heating & High-Lift Door Checklist',
   },
   {
     q: 'Why can’t I just check “RV Parking” or “3+ Car Garage” on Zillow or public home-search sites to find these homes?',
-    a: 'Public home-search sites do not have dedicated checkboxes for 12-to-14-foot overhead door height, shop ceiling height, or 50-amp RV power. Checking “RV Access” or typing “RV Garage” into a basic keyword box either returns zero matches or dumps hundreds of standard 8-foot-door suburban homes onto the screen — which is why I search written Coeur d’Alene MLS agent descriptions directly for “12x14 door,” “14’ RV door,” “RV bay,” and “50 amp.”',
+    a: 'Public home-search sites have no dedicated checkboxes for 12-to-14-foot door headers, clear bay depth, or 50-amp RV power. Checking “RV Access” or typing “RV Garage” into a basic search bar either returns zero results or mixes in standard 8-foot suburban garages — so I search written Coeur d’Alene MLS agent descriptions directly for real door heights, shop dimensions, and acreage.',
   },
   {
     q: 'What should I verify before reserving a new-construction RV-garage lot in Post Falls, Rathdrum, or Hayden?',
-    a: 'Verify four items in writing before signing a lot reservation: (1) register your independent buyer’s agent prior to Visit #1 or submitting any builder web form; (2) confirm the actual clear door opening height and width (a “12-ft shop wall” routinely frames only a 10-ft door unless upgraded); (3) price high-lift tracks, side-mount openers, insulation, heat, and a 50A NEMA 14-50R outlet pre-drywall; and (4) check gate width and driveway turning radius.',
+    a: 'Before signing a builder lot reservation, connect with me prior to Visit #1 (preserving dedicated buyer representation under Idaho Code § 54-2085 and § 54-2088), confirm the true clear door framing height in writing (a “12-ft shop wall” often frames only a 10-ft door), price high-lift tracks, insulation, heat, and 50-amp power pre-drywall, and verify the driveway turning apron.',
+    linkHref: '/articles/new-construction-homes-rathdrum-idaho-builders-rv-bays-buyer-guide',
+    linkLabel: 'Compare Rathdrum & Post Falls New-Build RV Bays',
   },
   {
     q: 'How do Dalton Gardens, unincorporated Kootenai County, and Bonner County shop permit rules differ?',
-    a: 'Dalton Gardens caps total parcel coverage at 40% (counting house, shop, patios, AND paved driveways), caps accessory height at 25 feet, and bars building over irrigation easements or septic reserve areas. Unincorporated Kootenai County requires full IRC snow-load building permits (stamped engineering above 70 psf) and 5-acre aquifer septic minimums. Unincorporated Bonner County issues a Building Location Permit (BLP) without county framing inspections, making State DOPL trade permits, gable-end doors, and an independent truss inspection essential.',
+    a: 'Dalton Gardens caps total parcel coverage at 40% (counting house, shop, patios, and paved driveways) with a 25-foot accessory ridge cap. Unincorporated Kootenai County requires full engineered snow-load building permits over 200 sq ft (stamped engineering above 70 psf). Unincorporated Bonner County uses 400 and 1,080 sq ft Building Location Permit tiers without county framing inspections, making State DOPL trade permits and gable-end doors essential.',
+    linkHref: '/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho',
+    linkLabel: 'Compare Kootenai vs. Bonner County Heavy-Snow Shop Rules',
+  },
+  {
+    q: 'Is it cheaper to buy a North Idaho home that already has a heated shop or build a 30×40 to 40×60 shop after closing?',
+    a: 'Buying a turnkey shop home almost always wins on cash math. Once you pay for excavation, 24-inch frost footings, 70-to-90+ psf snow-load trusses, a 6-inch reinforced slab, 12-to-14-foot high-lift doors, and 200A/400A trenching, building a finished heated shop runs $95,000 to $185,000+ out of pocket — whereas resale and turnkey listings routinely price existing shops at 55% to 75% of replacement cost.',
+    linkHref: '/articles/cost-to-build-detached-shop-rv-garage-north-idaho-vs-buying-turnkey',
+    linkLabel: 'See 2026–2027 North Idaho Shop Build Costs vs. Turnkey Comps',
+  },
+  {
+    q: 'Can I park my Sprinter camper van, wakeboat, or travel trailer in my driveway or behind a side gate in Coeur d’Alene, Post Falls, or Hayden subdivisions?',
+    a: 'In most post-2005 master-planned subdivisions, recorded CC&Rs limit driveway RV or boat parking to 24-to-72-hour loading windows and require rigs to sit completely below a 6-foot side fence — which still leaves a 10’ 2" Sprinter roof or wakeboat tower exposed. If you keep your rig at home year-round, target an enclosed 12-to-14-foot bay, a shop-approved enclave, or a non-HOA pocket.',
+    linkHref: '/articles/rv-camper-van-boat-parking-hoa-rules-winter-storage-north-idaho',
+    linkLabel: 'Read Subdivision HOA Parking Clocks & 10-Year Storage Math',
+  },
+  {
+    q: 'What electrical, heating, and sewer hookups should I inspect inside a North Idaho RV garage?',
+    a: 'Confirm whether the outlet is a true 50-amp 125/250V NEMA 14-50R circuit or a 30-amp 120V TT-30R receptacle, match winter heating (cold-climate mini-split, ceiling gas Modine heater, or radiant slab) to -10°F January freezes, and never dump chemical-treated RV blackwater into a rural septic tank over the Rathdrum Prairie Aquifer — Panhandle Health rules protect septic bacteria from holding-tank biocides.',
+    linkHref: '/articles/north-idaho-rv-garage-50-amp-power-heating-septic-dump-buyer-checklist',
+    linkLabel: 'Open My 50-Amp Power, Heating & Septic RV-Bay Checklist',
+  },
+  {
+    q: 'Why can a backyard shop have a 12- or 14-foot door and still fail a boat or travel-trailer back-in test?',
+    a: 'A 2D plot plan hides roof eaves and jackknife geometry. Travel and boat trailers run up to 8’ 6" wide under Idaho Code § 49-1010, so a 16-to-24-inch house roof overhang pinching a narrow side yard — or an 18-to-22-foot courtyard gap ahead of an offset rear shop door — can physically block a 47-foot truck-and-trailer rig from lining up straight.',
+    linkHref: '/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho',
+    linkLabel: 'See Photographed Side-Yard Eave & Turning-Radius Traps',
+  },
+  {
+    q: 'How do appraisers and lenders treat large detached shops, shop guest quarters, and barndominiums in North Idaho?',
+    a: 'Appraisers value unfinished or detached workshops on a separate contributory line item rather than main-home price per square foot, and guest quarters inside a shop only count legally when permitted for habitation under Idaho Code § 39-4116 with approved septic capacity (including 10-acre aquifer ALU rules). For barndominiums, keeping finished living area at 50%+ of total footprint unlocks standard conventional financing.',
+    linkHref: '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint',
+    linkLabel: 'Read Barndominium Lending, Snow-Load & Permit Rules',
   },
   {
     q: 'Can you measure an active North Idaho shop or RV bay on video before we fly in?',
-    a: 'Happily. Share your rig’s bumper-to-bumper length (including any hitch rack or swim platform), roof height, and preferred towns — I’ll pull active matches from the Coeur d’Alene MLS and walk any shop on unedited video with a tape measure so you can see the door clearance, bay depth, power panel, and driveway approach before booking a flight.',
+    a: 'Happily. Share your rig’s bumper-to-bumper length (including any hitch rack or swim platform), roof height at its tallest accessory, and preferred towns — I’ll pull active matches from the Coeur d’Alene MLS and walk any shop on unedited video with a tape measure so you can see the door header, clear depth, power panel, and driveway approach before booking a flight.',
   },
 ] as const
 
@@ -683,8 +729,18 @@ export const RV_DIRECTORY_SOURCES = [
   },
   {
     label:
-      'Idaho Code § 54-2085 — Idaho Real Estate Brokerage Representation & Agency Disclosure Statute (checked December 2026)',
+      'Idaho Code § 54-2085 & § 54-2088 — Idaho Real Estate Brokerage Representation, Agency Disclosure & Assigned Agency Statutes (checked December 2026)',
     url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2085/',
+  },
+  {
+    label:
+      'Idaho Code § 54-2088 — Assigned Agency Representation Within a Brokerage (checked December 2026)',
+    url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2088/',
+  },
+  {
+    label:
+      'Idaho Code § 49-1010 — Size of Vehicles and Loads (8 ft 6 in / 102-inch legal width benchmark for travel & boat trailers; checked December 2026)',
+    url: 'https://legislature.idaho.gov/statutesrules/idstat/Title49/T49CH10/SECT49-1010/',
   },
   {
     label:

@@ -38,6 +38,45 @@ export function articleMatchesCategory(entry: ArticleEntry, category: string): b
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    href: '/articles/cost-to-build-detached-shop-rv-garage-north-idaho-vs-buying-turnkey',
+    title:
+      'Cost to Build a Detached Shop or RV Garage in North Idaho vs. Buying Turnkey (2026–2027 Guide)',
+    excerpt:
+      'Why adding a finished, snow-engineered, heated 30×40 or 40×60 RV shop after closing runs $95,000–$185,000+ in Kootenai & Bonner County — plus the 4 unbuildable-backyard traps (40% lot caps, 100% septic reserves) and turnkey resale math.',
+    category: 'RV, Shops & Acreage',
+    categories: ['RV, Shops & Acreage', 'Prices, Taxes & Buying', 'New Construction'],
+    rawCategory: 'RV & Detached Shops',
+    readTime: '12 min read',
+    date: 'December 16, 2026',
+    badge: 'New — December 2026',
+  },
+  {
+    href: '/articles/rv-camper-van-boat-parking-hoa-rules-winter-storage-north-idaho',
+    title:
+      'RV, Camper Van & Boat Parking Rules in North Idaho Subdivisions (2026–2027): HOA Clocks, Non-HOA Pockets & Storage Math',
+    excerpt:
+      'Why post-2005 Coeur d’Alene, Post Falls, Hayden & Rathdrum HOAs enforce 24–72 hour driveway clocks and 6-ft fence sightline rules that expose 10’2" Sprinters and wakeboats — plus non-HOA corridors and 10-year off-site storage vs. RV-bay equity math.',
+    category: 'RV, Shops & Acreage',
+    categories: ['RV, Shops & Acreage', 'Relocation & Towns', 'Prices, Taxes & Buying'],
+    rawCategory: 'RV & Boat HOA Rules',
+    readTime: '11 min read',
+    date: 'December 16, 2026',
+    badge: 'New — December 2026',
+  },
+  {
+    href: '/articles/north-idaho-rv-garage-50-amp-power-heating-septic-dump-buyer-checklist',
+    title:
+      'Inside a Winter-Ready North Idaho RV Garage: 50-Amp Power, Shop Heating, High-Lift Doors & the Septic RV-Dump Trap',
+    excerpt:
+      'On-site Nikon Z 8 technical checklist for winter-ready North Idaho RV bays: 50A NEMA 14-50R vs. 30A 120V TT-30R shore power, -10°F mini-split vs. Modine gas vs. radiant floor heating, high-lift jackshaft door tracks, and protecting Rathdrum Prairie Aquifer septic tanks.',
+    category: 'RV, Shops & Acreage',
+    categories: ['RV, Shops & Acreage', 'Prices, Taxes & Buying', 'New Construction'],
+    rawCategory: 'RV-Bay Technical Audit',
+    readTime: '11 min read',
+    date: 'December 16, 2026',
+    badge: 'New — December 2026',
+  },
+  {
     href: '/articles/architerra-homes-post-falls-coeur-dalene-foxtail-parkllyn-trails-buyer-guide',
     title:
       'Architerra Homes in Post Falls & Coeur d’Alene (2026–2027): Foxtail, The Parkllyn, The Trails & Buyer’s Guide',

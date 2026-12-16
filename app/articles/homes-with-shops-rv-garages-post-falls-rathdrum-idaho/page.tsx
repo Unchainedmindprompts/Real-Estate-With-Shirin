@@ -28,7 +28,7 @@ const sources = [
   },
   {
     label:
-      'Monogram Homes, Thayer Farms North community & builder site, Rathdrum (checked November 2026): plans start at $459,900 (Sheridan, 1,512 sq ft), with Thayer Farms North shop lots listed starting at $539,999 and published shop options featuring 24 ft × 32 ft × 12 ft structures with a 90-amp subpanel (sales office 13294 N International St, Rathdrum, ID 83858)',
+      'Monogram Homes, Thayer Farms North community & builder site, Rathdrum (checked December 2026): Thayer Farms North shop-lot packages start at $539,999+ across published single-level and two-story plans, with optional 24 ft × 32 ft × 12 ft matching detached shops including a 90-amp subpanel (sales office 13294 N International St, Rathdrum, ID 83858)',
     url: 'https://www.monogrambuilt.com/',
   },
   {
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-23T00:00:00-08:00',
-    modifiedTime: '2026-12-07T19:40:00-08:00',
+    modifiedTime: '2026-12-16T09:25:00-08:00',
     authors: ['Shirin Abplanalp'],
     images: [ogImageUrl],
   },
@@ -154,7 +154,7 @@ const shopPockets = [
   },
   {
     name: 'Thayer Farms North by Monogram Homes (Rathdrum)',
-    priceBand: 'Shop lots starting at $539,999+ (base plans from $459,900)',
+    priceBand: 'Shop-lot packages starting at $539,999+ (Dec 2026 verified schedule)',
     setup: 'Dedicated shop-ready lots · 24’ × 32’ × 12’ shop w/ 90-amp subpanel',
     notes:
       'One of the clearest production-builder answers on the Prairie: HOA rules are written around approved matching shops from day one instead of fighting architectural committees after closing.',
@@ -218,7 +218,7 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-11-23T00:00:00-08:00',
-  dateModified: '2026-12-07T19:40:00-08:00',
+  dateModified: '2026-12-16T09:25:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': 'https://www.realestatewithshirin.com/articles' },
   url: articleUrl,
@@ -977,6 +977,45 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                         </p>
                         <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                           RV driveway rules, outbuilding caps &amp; disclosure rights
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link
+                        href="/articles/cost-to-build-detached-shop-rv-garage-north-idaho-vs-buying-turnkey"
+                        className="block group"
+                      >
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Cost to Build a Shop vs. Buy Turnkey
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          2026–2027 30×40 &amp; 40×60 snow-load build math vs. resale
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link
+                        href="/articles/rv-camper-van-boat-parking-hoa-rules-winter-storage-north-idaho"
+                        className="block group"
+                      >
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          RV, Camper Van &amp; Boat HOA Parking Rules
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          24–72 hr driveway clocks, 6-ft fence traps &amp; 10-yr storage math
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link
+                        href="/articles/north-idaho-rv-garage-50-amp-power-heating-septic-dump-buyer-checklist"
+                        className="block group"
+                      >
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          50-Amp Power, Shop Heat &amp; Septic RV Checklist
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          NEMA 14-50R vs. TT-30R, -10°F heating &amp; aquifer septic rules
                         </p>
                       </Link>
                     </div>

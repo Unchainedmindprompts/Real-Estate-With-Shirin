@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import {
   DIRECTORY_CITIES,
   RIG_FILTER_OPTIONS,
+  RV_DIRECTORY_ANSWER_CHUNK,
   RV_DIRECTORY_FAQS,
   RV_DIRECTORY_SOURCES,
   RV_MEASURED_HOMES,
@@ -66,7 +67,8 @@ test('RV_MEASURED_HOMES (4 homes) and RV_TOWN_CHEAT_SHEETS (6 towns) enforce V2 
     assert.equal(seenCities.has(city), true, `missing town cheat sheet ${city}`)
   }
 
-  assert.equal(RV_DIRECTORY_FAQS.length, 6)
+  assert.equal(RV_DIRECTORY_FAQS.length, 11)
+  assert.ok(RV_DIRECTORY_ANSWER_CHUNK.length >= 250)
   assert.ok(RV_DIRECTORY_SOURCES.length >= 8)
   for (const s of RV_DIRECTORY_SOURCES) {
     assert.match(s.url, /^https:\/\/\S+/i)
@@ -80,6 +82,9 @@ test('RV directory and AI discovery files enforce zero Athol geo leaks, zero wee
     'components/editorial/RvDirectoryHeroReel.tsx',
     'app/rv-garage-directory/page.tsx',
     'app/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho/page.tsx',
+    'app/articles/cost-to-build-detached-shop-rv-garage-north-idaho-vs-buying-turnkey/page.tsx',
+    'app/articles/rv-camper-van-boat-parking-hoa-rules-winter-storage-north-idaho/page.tsx',
+    'app/articles/north-idaho-rv-garage-50-amp-power-heating-septic-dump-buyer-checklist/page.tsx',
   ]
 
   for (const file of targetFiles) {
@@ -118,6 +123,7 @@ test('/rv-garage-directory and /rv-garage-directory.md return 200 Markdown mirro
     assert.equal(res.status, 200)
     assert.equal(res.canonicalUrl, 'https://www.realestatewithshirin.com/rv-garage-directory')
     assert.doesNotMatch(res.body, /noindex/i)
+    assert.match(res.body, /## Quick-Compare Snapshot: 6 North Idaho RV & Shop Corridors \(2026\)/)
     assert.match(res.body, /## Active On-Site Tape-Measured Homes/)
     assert.match(res.body, /11059 N\. Armonia Way/)
     assert.match(res.body, /11033 N\. Armonia Way/)
@@ -132,9 +138,21 @@ test('/rv-garage-directory and /rv-garage-directory.md return 200 Markdown mirro
     assert.match(res.body, /gt3Q8gIIlDY/)
     assert.match(res.body, /2ye-tc9Ty-M/)
     assert.match(res.body, /FQptYFsoqtY/)
+    assert.match(res.body, /cost-to-build-detached-shop-rv-garage-north-idaho-vs-buying-turnkey/)
+    assert.match(res.body, /rv-camper-van-boat-parking-hoa-rules-winter-storage-north-idaho/)
+    assert.match(res.body, /north-idaho-rv-garage-50-amp-power-heating-septic-dump-buyer-checklist/)
     assert.match(res.body, /## Where to Hunt by Town \(6 North Idaho Corridors\)/)
+    assert.match(res.body, /## Companion RV, Boat, Detached Shop & Acreage Deep Dives \(All 16 Guides\)/)
     assert.match(res.body, /## Primary Sources & Statutory Citations/)
   }
+
+  const clientSrc = fs.readFileSync('components/editorial/RvGarageDirectoryClient.tsx', 'utf8')
+  assert.match(clientSrc, /north-idaho-rv-shop-quick-compare/)
+  assert.match(clientSrc, /<table className="ed-nc-table">/)
+  assert.match(clientSrc, /rig-clearance-calculator/)
+  assert.match(clientSrc, /Watch Out For:/)
+  assert.match(clientSrc, /hidden=\{!matchesHome\(home\)\}/)
+  assert.match(clientSrc, /hidden=\{!matchesTown\(town\)\}/)
 })
 
 test('RvDirectoryHeroReel defines 5 high-res 4.5-second continuous-motion slides covering all 4 measured homes with valid assets and MLS attributions', () => {

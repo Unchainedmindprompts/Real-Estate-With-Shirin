@@ -424,37 +424,103 @@ export default function RvGarageDirectoryPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {[
                     {
                       num: '01',
                       tag: 'Field Survey',
-                      title: 'Driveway Pinch Points, Eaves & Turning Traps',
+                      title: 'Driveway Pinch Points, Roof Eaves & 47-Ft Turning Traps',
                       href: '/articles/rv-garage-driveway-approach-pinch-points-turning-radius-north-idaho',
                     },
                     {
                       num: '02',
                       tag: 'Prairie Corridor',
-                      title: 'Post Falls & Rathdrum RV Garages & Shops',
+                      title: 'Post Falls & Rathdrum Homes With RV Garages & Shops',
                       href: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
                     },
                     {
                       num: '03',
                       tag: 'Central US-95',
-                      title: 'CdA, Dalton Gardens & Hayden Fit-Test Guide',
+                      title: 'Coeur d’Alene, Dalton Gardens & Hayden Sprinter Fit-Test Guide',
                       href: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens',
                     },
                     {
                       num: '04',
                       tag: 'Hwy 95 North',
-                      title: 'Sandpoint & Bonner Heavy-Snow Shop Homes',
+                      title: 'Sandpoint & Bonner County Heavy-Snow Shop Homes',
                       href: '/articles/homes-with-shops-rv-garages-athol-spirit-lake-sandpoint-idaho',
                     },
                     {
                       num: '05',
                       tag: 'Post-Frame & Acreage',
-                      title: 'Barndominiums & Shop-Homes (“Shouses”)',
+                      title: 'Barndominiums & Shop-Homes (“Shouses”) in North Idaho',
                       href: '/articles/barndominiums-shouses-shop-homes-north-idaho-coeur-dalene-rathdrum-sandpoint',
+                    },
+                    {
+                      num: '06',
+                      tag: 'Build vs. Buy Math',
+                      title: 'Cost to Build a Detached Shop or RV Garage vs. Buying Turnkey',
+                      href: '/articles/cost-to-build-detached-shop-rv-garage-north-idaho-vs-buying-turnkey',
+                    },
+                    {
+                      num: '07',
+                      tag: 'HOA Clocks & Storage',
+                      title: 'RV, Camper Van & Boat Parking Rules in North Idaho Subdivisions',
+                      href: '/articles/rv-camper-van-boat-parking-hoa-rules-winter-storage-north-idaho',
+                    },
+                    {
+                      num: '08',
+                      tag: '50A · Heat · Septic',
+                      title: 'Inside a Winter-Ready RV Garage: 50-Amp Power, Heating & Septic Rules',
+                      href: '/articles/north-idaho-rv-garage-50-amp-power-heating-septic-dump-buyer-checklist',
+                    },
+                    {
+                      num: '09',
+                      tag: '44’ 2" Super-Bay',
+                      title: 'Rathdrum New Construction: Shop Subdivisions & RV Super-Bays',
+                      href: '/articles/new-construction-homes-rathdrum-idaho-builders-rv-bays-buyer-guide',
+                    },
+                    {
+                      num: '10',
+                      tag: '32-Ft RV Option',
+                      title: 'Crown Reserve Post Falls: Hayden, Lennar & Monogram RV Enclave',
+                      href: '/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans',
+                    },
+                    {
+                      num: '11',
+                      tag: 'Shop Guest Suites',
+                      title: 'Homes With ADUs, Guest Houses & Shop Apartments (10-Ac Septic Rule)',
+                      href: '/articles/homes-with-adus-guest-houses-in-law-suites-coeur-dalene-post-falls-hayden',
+                    },
+                    {
+                      num: '12',
+                      tag: 'Wells & Drainfields',
+                      title: 'Buying Rathdrum Prairie Acreage: Wells, 100% Septic Reserves & Roads',
+                      href: '/articles/buying-property-prairie-wells-septic-roads',
+                    },
+                    {
+                      num: '13',
+                      tag: 'Raw Land & Power',
+                      title: 'Buying Land in North Idaho: Cost Per Acre, Perc Tests & 400A Power',
+                      href: '/articles/buying-land-north-idaho-cost-per-acre-perc-power-access',
+                    },
+                    {
+                      num: '14',
+                      tag: 'Modular & Acreage',
+                      title: 'Buying a Manufactured Home on Land in North Idaho: Foundations & Loans',
+                      href: '/articles/buying-manufactured-home-on-land-north-idaho',
+                    },
+                    {
+                      num: '15',
+                      tag: 'CC&R Red Flags',
+                      title: 'North Idaho Subdivision HOAs: Fees, Outbuilding Rules & What to Check',
+                      href: '/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check',
+                    },
+                    {
+                      num: '16',
+                      tag: 'For Shop Sellers',
+                      title: 'Selling a Home With a Shop or RV Garage: Capturing Full Appraisal Value',
+                      href: '/articles/selling-home-with-shop-rv-garage-acreage-north-idaho',
                     },
                   ].map((guide) => (
                     <Link

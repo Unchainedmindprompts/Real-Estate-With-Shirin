@@ -1,12 +1,14 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import VideoPlayer from '@/components/VideoPlayer'
+import { dispatchHandPickedPrefill } from '@/components/WebMcpBridge'
 import {
   DIRECTORY_CITIES,
   RIG_FILTER_OPTIONS,
+  RV_DIRECTORY_ANSWER_CHUNK,
   type DirectoryCity,
   type RigBadgeStatus,
   type RigFilterKey,
@@ -52,6 +54,111 @@ const TOWN_PHOTOS: Record<string, { src: string; alt: string }> = {
     src: '/images/community-atlas/sandpoint-idaho.webp',
     alt: 'Lake Pend Oreille and Schweitzer mountain backdrop in Sandpoint, Idaho',
   },
+}
+
+const RIG_CALCULATOR_PRESETS = [
+  {
+    id: 'sprinter-170-ext',
+    label: '24’ 2" Sprinter 170 EXT',
+    sub: 'Rooftop A/C ~10’ 2" H · Needs 12’ 0" Door',
+    lengthIn: 290,
+    heightIn: 122,
+    minDoorIn: 144,
+    isBoatOrTrailer: false,
+  },
+  {
+    id: 'wakeboat-tandem',
+    label: '23’ Wakeboat on Tandem Trailer',
+    sub: '27’ 0" Tongue-to-Swim-Deck · Tower ~9’ 10"–11’ 4"',
+    lengthIn: 324,
+    heightIn: 136,
+    minDoorIn: 144,
+    isBoatOrTrailer: true,
+  },
+  {
+    id: 'fifth-wheel-coach',
+    label: '38’ Fifth-Wheel / Class A Coach',
+    sub: '~13’ 2" Roof A/C Height · Needs 13’ 10"+ Door',
+    lengthIn: 456,
+    heightIn: 158,
+    minDoorIn: 166,
+    isBoatOrTrailer: false,
+  },
+  {
+    id: 'truck-toy-trailer',
+    label: '19’ 4" Crew-Cab + 18’ Toy Trailer',
+    sub: '23’ 0" Unhooked Trailer (~8’ 10" H · 10’+ Door)',
+    lengthIn: 276,
+    heightIn: 106,
+    minDoorIn: 120,
+    isBoatOrTrailer: true,
+  },
+] as const
+
+const BAY_SLAB_PRESETS = [
+  {
+    id: 'mls-20x30',
+    label: 'MLS “20×30” Detached Shop',
+    sub: '26’ 5" Clear Depth × 12’ 0" Door',
+    clearDepthIn: 317,
+    clearDoorIn: 144,
+    benchmark: '11033 N. Armonia Way · Hayden (−3’ 7" wall/track loss)',
+  },
+  {
+    id: 'mls-22x36',
+    label: 'MLS “22×36” Heated RV Shop',
+    sub: '35’ 0" Clear Depth × 12’ 0" Door',
+    clearDepthIn: 420,
+    clearDoorIn: 144,
+    benchmark: '11059 N. Armonia Way · Hayden (−1’ 0" wall/track loss)',
+  },
+  {
+    id: 'super-bay-44',
+    label: '44’ 2" Pull-Through RV Super-Bay',
+    sub: '44’ 2" Clear Depth × 13’ 11" Door',
+    clearDepthIn: 530,
+    clearDoorIn: 167,
+    benchmark: '11530 N. Woolridge Way · Rathdrum (measured door-to-door)',
+  },
+  {
+    id: 'acreage-40x50',
+    label: '40×50 Acreage Shop / Barndo',
+    sub: '~47’ 0" Clear Depth × 14’ 0" Door',
+    clearDepthIn: 564,
+    clearDoorIn: 168,
+    benchmark: '25817 N. Dickens Rd class (~3’ 0" framing/girt loss)',
+  },
+] as const
+
+const RIG_BUFFER_TOGGLES = [
+  {
+    id: 'hitch-rack',
+    label: 'Rear Hitch Bike Rack / Cargo Carrier (+3’ 0")',
+    deltaIn: 36,
+    note: 'Adds 36" behind the rear bumper so you never have to unpin bikes before closing the door.',
+    boatOnly: false,
+  },
+  {
+    id: 'workbench-buffer',
+    label: 'Rear Workbench & Walk-Around Buffer (+4’ 0")',
+    deltaIn: 48,
+    note: 'Reserves 48" for a rear tool bench and comfortable walk-around room with the door shut.',
+    boatOnly: false,
+  },
+  {
+    id: 'swing-tongue',
+    label: 'Folding / Swing Boat Trailer Tongue (−2’ 6")',
+    deltaIn: -30,
+    note: 'Saves ~30" of parked length when a wakeboat or enclosed toy trailer has a folding coupler.',
+    boatOnly: true,
+  },
+] as const
+
+function formatFeetInches(totalInches: number): string {
+  const abs = Math.round(Math.abs(totalInches))
+  const feet = Math.floor(abs / 12)
+  const inches = abs % 12
+  return `${feet}’ ${inches}"`
 }
 
 const MATRIX_STATUS_ICON: Record<RigBadgeStatus, { symbol: string; pillStyle: React.CSSProperties }> = {
@@ -176,9 +283,11 @@ function FitMatrixPanel({ matrix }: { matrix: RvFitMatrix }) {
 function MeasuredHomeCard({
   home,
   rigFilter,
+  hidden = false,
 }: {
   home: RvMeasuredHome
   rigFilter: RigFilterKey
+  hidden?: boolean
 }) {
   const [activePhotoIdx, setActivePhotoIdx] = useState(0)
   const currentPhoto = home.photos[activePhotoIdx] ?? home.photos[0]
@@ -192,7 +301,12 @@ function MeasuredHomeCard({
   ] as const
 
   return (
-    <article id={home.id} className="ed-showroom-card scroll-mt-28">
+    <article
+      id={home.id}
+      hidden={hidden}
+      style={hidden ? { display: 'none' } : undefined}
+      className="ed-showroom-card scroll-mt-28"
+    >
       {/* 1. High-Contrast Architectural Slate & Copper Crown */}
       <div className="ed-showroom-crown">
         <div className="ed-showroom-kicker-row">
@@ -370,18 +484,37 @@ function MeasuredHomeCard({
           </div>
         </details>
 
-        <div className="pt-1 flex flex-wrap items-center gap-3.5">
-          <a
-            href={home.idxHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ed-btn-pine"
+        <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3.5">
+            <a
+              href={home.idxHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ed-btn-pine"
+            >
+              View Live MLS Listing <span aria-hidden="true">↗</span>
+            </a>
+            <Link href={home.guideHref} className="ed-btn-outline-pine">
+              {home.guideLabel} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              dispatchHandPickedPrefill({
+                intent: 'mls-match',
+                corridor: home.city === 'Kootenai County' ? 'Rathdrum & Prairie' : home.city,
+                note: `Looking for active North Idaho homes with an RV/shop bay similar to ${home.title} (${home.clearDepthStat.value} clear depth · ${home.doorHeightStat.value} door).`,
+              })
+              document
+                .getElementById('hand-picked-list')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }}
+            className="font-dm-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#98523E] hover:underline cursor-pointer"
           >
-            View Live MLS Listing <span aria-hidden="true">↗</span>
-          </a>
-          <Link href={home.guideHref} className="ed-btn-outline-pine">
-            {home.guideLabel} <span aria-hidden="true">→</span>
-          </Link>
+            Ask Me to Measure Similar Bays <span aria-hidden="true">↓</span>
+          </button>
         </div>
 
         <p className="font-dm-sans text-[11px] text-[#585A56] leading-snug border-t border-[#1E2426]/12 pt-3">
@@ -392,11 +525,22 @@ function MeasuredHomeCard({
   )
 }
 
-function TownCheatSheetCard({ town }: { town: RvTownCheatSheet }) {
+function TownCheatSheetCard({
+  town,
+  hidden = false,
+}: {
+  town: RvTownCheatSheet
+  hidden?: boolean
+}) {
   const photo = TOWN_PHOTOS[town.city] ?? TOWN_PHOTOS.Hayden
 
   return (
-    <article id={town.id} className="ed-town-card scroll-mt-28">
+    <article
+      id={town.id}
+      hidden={hidden}
+      style={hidden ? { display: 'none' } : undefined}
+      className="ed-town-card scroll-mt-28"
+    >
       <div className="ed-town-photo">
         <Image
           src={photo.src}
@@ -444,6 +588,9 @@ function TownCheatSheetCard({ town }: { town: RvTownCheatSheet }) {
           <p className="font-dm-sans text-xs text-[#585A56] leading-relaxed">
             {town.whereToLook}
           </p>
+          <p className="font-dm-sans text-xs text-[#585A56] leading-relaxed border-l-2 border-[#A45F4B]/65 pl-3">
+            <strong className="text-[#1E2426]">Watch Out For:</strong> {town.watchOutFor}
+          </p>
         </div>
 
         <div className="pt-4 border-t border-[#1E2426]/12 space-y-3">
@@ -487,6 +634,15 @@ export default function RvGarageDirectoryClient({
   const [rigFilter, setRigFilter] = useState<RigFilterKey>('all')
   const [cityFilter, setCityFilter] = useState<'all' | DirectoryCity>('all')
 
+  // Interactive Rig vs. Clear-Depth Calculator state
+  const [calcRigIdx, setCalcRigIdx] = useState(0)
+  const [calcBayIdx, setCalcBayIdx] = useState(0)
+  const [checkedBuffers, setCheckedBuffers] = useState<Record<string, boolean>>({
+    'hitch-rack': true,
+    'workbench-buffer': false,
+    'swing-tongue': false,
+  })
+
   const hasActiveFilter = rigFilter !== 'all' || cityFilter !== 'all'
 
   const resetFilters = () => {
@@ -494,21 +650,171 @@ export default function RvGarageDirectoryClient({
     setCityFilter('all')
   }
 
-  const filteredHomes = measuredHomes.filter((home) => {
+  const matchesHome = (home: RvMeasuredHome): boolean => {
     if (rigFilter !== 'all' && !home.fitsRigs.includes(rigFilter)) return false
     if (cityFilter !== 'all' && home.city !== cityFilter) return false
     return true
-  })
+  }
 
-  const filteredTowns = townCheatSheets.filter((town) => {
+  const matchesTown = (town: RvTownCheatSheet): boolean => {
     if (rigFilter !== 'all' && !town.fitsRigs.includes(rigFilter)) return false
     if (cityFilter === 'Kootenai County') return town.city !== 'Sandpoint'
     if (cityFilter !== 'all' && town.city !== cityFilter) return false
     return true
-  })
+  }
+
+  const matchingHomeCount = measuredHomes.filter(matchesHome).length
+
+  // Automatically reveal any filtered-out card when a user clicks a Hero Reel #anchor jump
+  useEffect(() => {
+    const knownFilterableIds = new Set<string>([
+      ...measuredHomes.map((h) => h.id),
+      ...townCheatSheets.map((t) => t.id),
+    ])
+
+    const revealAndScrollIfFiltered = (rawHash: string, event?: MouseEvent) => {
+      if (!rawHash || !rawHash.startsWith('#') || rawHash.length < 2) return
+      const targetId = decodeURIComponent(rawHash.slice(1))
+      if (!knownFilterableIds.has(targetId)) return
+
+      const targetEl = document.getElementById(targetId)
+      if (!targetEl || !targetEl.hidden) return
+
+      event?.preventDefault()
+      setRigFilter('all')
+      setCityFilter('all')
+      if (window.location.hash !== rawHash) {
+        window.history.pushState(null, '', rawHash)
+      }
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        })
+      })
+    }
+
+    const handleDocumentClick = (event: MouseEvent) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      const anchor = target.closest('a[href^="#"]')
+      if (!anchor) return
+      const href = anchor.getAttribute('href')
+      if (href) revealAndScrollIfFiltered(href, event)
+    }
+
+    const handleHashChange = () => {
+      revealAndScrollIfFiltered(window.location.hash)
+    }
+
+    document.addEventListener('click', handleDocumentClick)
+    window.addEventListener('hashchange', handleHashChange)
+    return () => {
+      document.removeEventListener('click', handleDocumentClick)
+      window.removeEventListener('hashchange', handleHashChange)
+    }
+  }, [measuredHomes, townCheatSheets])
 
   return (
     <div className="space-y-20">
+      {/* Top-of-Directory First-Person Answer Chunk + 6-Corridor Semantic HTML Quick-Compare Table */}
+      <section
+        id="north-idaho-rv-shop-quick-compare"
+        aria-labelledby="rv-quick-compare-heading"
+        className="ed-container space-y-7"
+      >
+        <div className="ed-section-header" style={{ marginBottom: 0 }}>
+          <div>
+            <p className="ed-eyebrow">2026 North Idaho RV &amp; Shop Snapshot · 6 Corridors Compared</p>
+            <h2 id="rv-quick-compare-heading">
+              Where 12–14 ft RV bays &amp; detached shops actually fit <em>across North Idaho.</em>
+            </h2>
+          </div>
+          <Link
+            href="/articles/cost-to-build-detached-shop-rv-garage-north-idaho-vs-buying-turnkey"
+            className="ed-link-underlined"
+          >
+            Read My 2026–2027 Cost to Build a Shop vs. Buy Turnkey Guide <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        <div
+          style={{
+            background: 'var(--alabaster-warm)',
+            border: '1px solid var(--hairline)',
+            borderLeft: '3px solid var(--copper)',
+            padding: '22px 26px',
+          }}
+        >
+          <p
+            style={{ color: 'var(--pine)', fontSize: '16px', lineHeight: 1.75 }}
+            className="font-dm-sans"
+          >
+            {RV_DIRECTORY_ANSWER_CHUNK}
+          </p>
+        </div>
+
+        <div className="ed-nc-table-wrap">
+          <table className="ed-nc-table">
+            <caption className="sr-only">
+              2026 North Idaho RV garage and detached shop comparison across Hayden, Dalton Gardens,
+              Post Falls, Rathdrum, Coeur d’Alene, and Sandpoint by typical bay setup, top local
+              pockets, and zoning, septic, or HOA watch-outs
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">North Idaho Corridor</th>
+                <th scope="col">Typical Bay &amp; Lot Setup</th>
+                <th scope="col">Best Local Pockets</th>
+                <th scope="col">Zoning, Septic &amp; HOA Watch-Out</th>
+                <th scope="col">Direct Guide</th>
+              </tr>
+            </thead>
+            <tbody>
+              {townCheatSheets.map((town) => (
+                <tr key={`quick-${town.id}`}>
+                  <th
+                    scope="row"
+                    style={{
+                      textAlign: 'left',
+                      padding: '15px 18px',
+                      borderTop: '1px solid var(--hairline)',
+                      verticalAlign: 'top',
+                    }}
+                  >
+                    <strong style={{ color: 'var(--pine)', display: 'block', fontSize: '15px' }}>
+                      {town.city}
+                    </strong>
+                    <span
+                      style={{
+                        display: 'block',
+                        marginTop: '4px',
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        letterSpacing: '0.06em',
+                        color: 'var(--bronze)',
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      {town.verificationStamp}
+                    </span>
+                  </th>
+                  <td>
+                    <strong>{town.typicalSetup}</strong>
+                  </td>
+                  <td>{town.whereToLook}</td>
+                  <td>{town.watchOutFor}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>
+                    <Link href={town.guideHref} className="ed-link-underlined">
+                      {town.guideLabel} <span aria-hidden="true">→</span>
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* Sculpted Charcoal-Slate & Brass Rig Configurator Command Bar */}
       <div className="ed-container">
         <div
@@ -580,13 +886,13 @@ export default function RvGarageDirectoryClient({
         </div>
       </div>
 
-      {/* Section A — Active Tape-Measured Showroom Homes */}
+      {/* Section A — Active Tape-Measured Showroom Homes (100% SSR-Persistent DOM) */}
       <section aria-labelledby="measured-homes-heading" className="ed-container space-y-10">
         <div className="ed-section-header" style={{ marginBottom: 0 }}>
           <div>
             <p className="ed-eyebrow">Tape-Measured &amp; Fit-Tested On Site</p>
             <h2 id="measured-homes-heading">
-              Active RV-Shop <em>Showroom</em> ({filteredHomes.length})
+              Active RV-Shop <em>Showroom</em> ({matchingHomeCount})
             </h2>
           </div>
           <p style={{ maxWidth: '44ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
@@ -594,31 +900,42 @@ export default function RvGarageDirectoryClient({
           </p>
         </div>
 
-        {filteredHomes.length === 0 ? (
-          <div className="p-10 border border-[#1E2426]/15 bg-[#FAF7F2] text-center space-y-4">
-            <p className="font-cormorant text-2xl sm:text-3xl text-[#1E2426]">
-              Today’s 4 measured homes sit in Hayden, Rathdrum, and Northern Kootenai County.
-            </p>
-            <p className="font-dm-sans text-sm text-[#585A56] max-w-lg mx-auto">
-              Browse the matching town MLS feeds below, reset your town filter, or{' '}
-              <a
-                href="#rv-alert-signup"
-                className="font-semibold text-[#98523E] underline underline-offset-4"
-              >
-                send Shirin your exact rig dimensions ↓
-              </a>
-            </p>
-            <button type="button" onClick={resetFilters} className="ed-btn-pine cursor-pointer">
-              Show All 4 Measured Homes
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-12">
-            {filteredHomes.map((home) => (
-              <MeasuredHomeCard key={home.id} home={home} rigFilter={rigFilter} />
-            ))}
-          </div>
-        )}
+        <div
+          hidden={matchingHomeCount === 0}
+          style={matchingHomeCount === 0 ? { display: 'none' } : undefined}
+          className="space-y-12"
+        >
+          {measuredHomes.map((home) => (
+            <MeasuredHomeCard
+              key={home.id}
+              home={home}
+              rigFilter={rigFilter}
+              hidden={!matchesHome(home)}
+            />
+          ))}
+        </div>
+
+        <div
+          hidden={matchingHomeCount > 0}
+          style={matchingHomeCount > 0 ? { display: 'none' } : undefined}
+          className="p-10 border border-[#1E2426]/15 bg-[#FAF7F2] text-center space-y-4"
+        >
+          <p className="font-cormorant text-2xl sm:text-3xl text-[#1E2426]">
+            Today’s 4 measured homes sit in Hayden, Rathdrum, and Northern Kootenai County.
+          </p>
+          <p className="font-dm-sans text-sm text-[#585A56] max-w-lg mx-auto">
+            Browse the matching town MLS feeds below, reset your town filter, or{' '}
+            <a
+              href="#rv-alert-signup"
+              className="font-semibold text-[#98523E] underline underline-offset-4"
+            >
+              send me your exact rig dimensions ↓
+            </a>
+          </p>
+          <button type="button" onClick={resetFilters} className="ed-btn-pine cursor-pointer">
+            Show All 4 Measured Homes
+          </button>
+        </div>
       </section>
 
       {/* Full-Bleed Viewport-Locked Panoramic Scroll Window — Page Scrolls Smoothly Over 44'2" Super-Bay */}
@@ -677,7 +994,347 @@ export default function RvGarageDirectoryClient({
         </div>
       </section>
 
-      {/* Section B — 6 Photo-Backed Destination Town Cards */}
+      {/* Interactive "Will My Rig Actually Fit?" Slab-vs.-Clear-Depth Diagnostic Checker */}
+      <section
+        id="rig-clearance-calculator"
+        aria-labelledby="rig-calculator-heading"
+        className="ed-container"
+      >
+        <div className="border border-[#1E2426]/18 bg-[#14191B] text-[#FAF7F2] p-6 sm:p-10 shadow-md">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.28fr_1fr] gap-8 lg:gap-12 items-start">
+            <div className="space-y-6">
+              <div>
+                <p
+                  style={{ color: '#D6B384' }}
+                  className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.22em]"
+                >
+                  Interactive Tape-Measure Check · Nominal MLS Slab vs. Interior Clear Space
+                </p>
+                <h2
+                  id="rig-calculator-heading"
+                  style={{ color: '#FAF7F2' }}
+                  className="font-cormorant text-3xl sm:text-4xl leading-[1.08] mt-2"
+                >
+                  Will my rig actually fit{' '}
+                  <em style={{ color: '#D6B384', fontStyle: 'italic' }}>with the door shut?</em>
+                </h2>
+                <p
+                  style={{ color: 'rgba(250, 247, 242, 0.78)' }}
+                  className="font-dm-sans text-sm leading-relaxed mt-2.5"
+                >
+                  MLS listings quote exterior concrete footprints — losing 1 to 3.5+ feet inside to
+                  stem walls, 2×6 framing, and overhead door tracks. Pick your rig, choose a North
+                  Idaho bay tier, and toggle real-world gear buffers:
+                </p>
+              </div>
+
+              <div className="space-y-2">
+                <p
+                  style={{ color: '#D6B384' }}
+                  className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.16em]"
+                >
+                  01 · Select Your Rig
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Select your rig">
+                  {RIG_CALCULATOR_PRESETS.map((rig, idx) => {
+                    const active = calcRigIdx === idx
+                    return (
+                      <button
+                        key={rig.id}
+                        type="button"
+                        onClick={() => setCalcRigIdx(idx)}
+                        aria-pressed={active}
+                        style={{
+                          backgroundColor: active ? '#C5A273' : 'rgba(255, 255, 255, 0.06)',
+                          color: active ? '#13181A' : '#FAF7F2',
+                          borderColor: active ? '#C5A273' : 'rgba(255, 255, 255, 0.16)',
+                        }}
+                        className="px-3.5 py-2.5 border font-dm-sans text-xs font-semibold tracking-[0.03em] transition-colors cursor-pointer text-left"
+                      >
+                        <span className="block">{rig.label}</span>
+                        <span
+                          style={{
+                            color: active
+                              ? 'rgba(19, 24, 26, 0.78)'
+                              : 'rgba(250, 247, 242, 0.62)',
+                          }}
+                          className="block text-[10.5px] font-normal mt-0.5"
+                        >
+                          {rig.sub}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <p
+                  style={{ color: '#D6B384' }}
+                  className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.16em]"
+                >
+                  02 · Compare Nominal MLS Slab vs. Tape-Measured Bay
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Select bay size">
+                  {BAY_SLAB_PRESETS.map((bay, idx) => {
+                    const active = calcBayIdx === idx
+                    return (
+                      <button
+                        key={bay.id}
+                        type="button"
+                        onClick={() => setCalcBayIdx(idx)}
+                        aria-pressed={active}
+                        style={{
+                          backgroundColor: active ? '#C5A273' : 'rgba(255, 255, 255, 0.06)',
+                          color: active ? '#13181A' : '#FAF7F2',
+                          borderColor: active ? '#C5A273' : 'rgba(255, 255, 255, 0.16)',
+                        }}
+                        className="px-3.5 py-2.5 border font-dm-sans text-xs font-semibold tracking-[0.03em] transition-colors cursor-pointer text-left"
+                      >
+                        <span className="block">{bay.label}</span>
+                        <span
+                          style={{
+                            color: active
+                              ? 'rgba(19, 24, 26, 0.8)'
+                              : 'rgba(250, 247, 242, 0.65)',
+                          }}
+                          className="block text-[10.5px] font-normal mt-0.5"
+                        >
+                          {bay.sub}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <p
+                  style={{ color: '#D6B384' }}
+                  className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.16em]"
+                >
+                  03 · Practical Hitch, Workbench &amp; Trailer-Tongue Adjustments
+                </p>
+                <div className="grid grid-cols-1 gap-2.5">
+                  {RIG_BUFFER_TOGGLES.map((toggle) => {
+                    const selectedRig = RIG_CALCULATOR_PRESETS[calcRigIdx]
+                    const disabled = toggle.boatOnly && !selectedRig.isBoatOrTrailer
+                    const checked = !disabled && Boolean(checkedBuffers[toggle.id])
+                    const sign = toggle.deltaIn >= 0 ? '+' : '−'
+                    return (
+                      <button
+                        key={toggle.id}
+                        type="button"
+                        disabled={disabled}
+                        onClick={() =>
+                          setCheckedBuffers((prev) => ({
+                            ...prev,
+                            [toggle.id]: !prev[toggle.id],
+                          }))
+                        }
+                        aria-pressed={checked}
+                        style={{
+                          backgroundColor: checked
+                            ? 'rgba(197, 162, 115, 0.14)'
+                            : 'rgba(255, 255, 255, 0.03)',
+                          borderColor: checked
+                            ? 'rgba(214, 179, 132, 0.65)'
+                            : 'rgba(255, 255, 255, 0.12)',
+                          opacity: disabled ? 0.45 : 1,
+                        }}
+                        className={`p-3 border text-left transition-colors ${
+                          disabled ? 'cursor-not-allowed' : 'cursor-pointer'
+                        } flex flex-col gap-1`}
+                      >
+                        <div className="flex items-center justify-between gap-2 w-full">
+                          <span className="font-dm-sans text-xs font-semibold text-[#FAF7F2]">
+                            {checked ? '✓ ' : '+ '}
+                            {toggle.label}
+                          </span>
+                          <span
+                            style={{ color: toggle.deltaIn < 0 ? '#9CD3A8' : '#D6B384' }}
+                            className="font-dm-sans text-xs font-bold shrink-0"
+                          >
+                            {disabled
+                              ? 'Boat / Trailer Only'
+                              : `${sign}${formatFeetInches(toggle.deltaIn)}`}
+                          </span>
+                        </div>
+                        <span
+                          style={{ color: 'rgba(250, 247, 242, 0.64)' }}
+                          className="font-dm-sans text-[11px] leading-snug"
+                        >
+                          {toggle.note}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {(() => {
+              const selectedRig = RIG_CALCULATOR_PRESETS[calcRigIdx]
+              const selectedBay = BAY_SLAB_PRESETS[calcBayIdx]
+              const bufferIn = RIG_BUFFER_TOGGLES.reduce((sum, item) => {
+                if (item.boatOnly && !selectedRig.isBoatOrTrailer) return sum
+                return sum + (checkedBuffers[item.id] ? item.deltaIn : 0)
+              }, 0)
+              const requiredLengthIn = selectedRig.lengthIn + bufferIn
+              const depthSpareIn = selectedBay.clearDepthIn - requiredLengthIn
+              const overheadMarginIn = selectedBay.clearDoorIn - selectedRig.heightIn
+              const doorPasses =
+                selectedBay.clearDoorIn >= selectedRig.minDoorIn && overheadMarginIn >= 6
+
+              let verdictTitle = 'PASS — Fits Cleanly With Door Shut'
+              let verdictColor = '#9CD3A8'
+              let verdictDetail = `+${formatFeetInches(depthSpareIn)} clear interior length spare and +${formatFeetInches(overheadMarginIn)} overhead margin under a high-lift door.`
+
+              if (!doorPasses || depthSpareIn < 0) {
+                verdictTitle = 'FAILS — Door or Bay Too Short'
+                verdictColor = '#F4A698'
+                if (!doorPasses && depthSpareIn < 0) {
+                  verdictDetail = `Needs a ${formatFeetInches(selectedRig.minDoorIn)}+ clear door (this bay has ${formatFeetInches(selectedBay.clearDoorIn)}) AND runs ${formatFeetInches(depthSpareIn)} too long for the ${formatFeetInches(selectedBay.clearDepthIn)} interior bay.`
+                } else if (!doorPasses) {
+                  verdictDetail = `Length fits, but the ${formatFeetInches(selectedBay.clearDoorIn)} door header fails ${selectedRig.label} (~${formatFeetInches(selectedRig.heightIn)} tall; step up to a ${formatFeetInches(selectedRig.minDoorIn)}+ door).`
+                } else {
+                  verdictDetail = `Door height clears, but your rig + selected buffers run ${formatFeetInches(depthSpareIn)} longer than the ${formatFeetInches(selectedBay.clearDepthIn)} usable wall-to-door depth.`
+                }
+              } else if (depthSpareIn < 18) {
+                verdictTitle = 'TIGHT — <18" Spare'
+                verdictColor = '#F3C978'
+                verdictDetail = `Paper fit with only ${formatFeetInches(depthSpareIn)} total front-and-rear bumper margin — unpin hitch gear and confirm wall-to-track inches with a tape measure before offering.`
+              }
+
+              const activeBufferNames = RIG_BUFFER_TOGGLES.filter(
+                (t) => !(t.boatOnly && !selectedRig.isBoatOrTrailer) && checkedBuffers[t.id],
+              ).map((t) => t.label)
+
+              return (
+                <div className="border border-[#C5A273]/35 bg-[#0D1113] p-6 sm:p-8 space-y-5">
+                  <div>
+                    <p
+                      style={{ color: '#D6B384' }}
+                      className="font-dm-sans text-[10px] font-semibold uppercase tracking-[0.22em]"
+                    >
+                      Live Tape-Measure Verdict · {selectedBay.label}
+                    </p>
+                    <p
+                      style={{ color: 'rgba(250, 247, 242, 0.58)' }}
+                      className="font-dm-sans text-[11px] mt-1"
+                    >
+                      Benchmark: {selectedBay.benchmark}
+                    </p>
+                  </div>
+
+                  <div
+                    style={{
+                      borderColor: verdictColor,
+                      backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                    }}
+                    className="p-4 border-l-4 space-y-1.5"
+                    aria-live="polite"
+                  >
+                    <p
+                      style={{ color: verdictColor }}
+                      className="font-dm-sans text-xs font-bold uppercase tracking-[0.12em]"
+                    >
+                      {verdictTitle}
+                    </p>
+                    <p
+                      style={{ color: 'rgba(250, 247, 242, 0.84)' }}
+                      className="font-dm-sans text-xs leading-relaxed"
+                    >
+                      {verdictDetail}
+                    </p>
+                  </div>
+
+                  <div className="space-y-2.5 pb-4 border-b border-white/12 font-dm-sans text-xs">
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: 'rgba(250, 247, 242, 0.72)' }}>
+                        Usable Wall-to-Door Depth
+                      </span>
+                      <span className="font-semibold text-[#FAF7F2]">
+                        {formatFeetInches(selectedBay.clearDepthIn)} ({selectedBay.clearDepthIn}&quot;)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: 'rgba(250, 247, 242, 0.72)' }}>
+                        Required Rig + Buffer Length
+                      </span>
+                      <span className="font-semibold text-[#FAF7F2]">
+                        {formatFeetInches(requiredLengthIn)} ({requiredLengthIn}&quot;)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: 'rgba(250, 247, 242, 0.72)' }}>
+                        Clear Door Header vs. Rig Height
+                      </span>
+                      <span
+                        style={{ color: doorPasses ? '#9CD3A8' : '#F4A698' }}
+                        className="font-semibold"
+                      >
+                        {formatFeetInches(selectedBay.clearDoorIn)} door vs. ~
+                        {formatFeetInches(selectedRig.heightIn)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p
+                      style={{ color: 'rgba(250, 247, 242, 0.62)' }}
+                      className="font-dm-sans text-[11px] uppercase tracking-[0.14em]"
+                    >
+                      {depthSpareIn >= 0 ? 'Net Interior Length Spare' : 'Interior Length Deficit'}
+                    </p>
+                    <p
+                      style={{ color: depthSpareIn >= 18 ? '#FAF7F2' : verdictColor }}
+                      className="font-cormorant text-5xl sm:text-[52px] leading-none mt-1"
+                    >
+                      {depthSpareIn >= 0 ? '+' : '−'}
+                      {formatFeetInches(depthSpareIn)}
+                    </p>
+                  </div>
+
+                  <p
+                    style={{ color: 'rgba(250, 247, 242, 0.72)' }}
+                    className="font-dm-sans text-xs leading-relaxed"
+                  >
+                    Assumes high-lift door tracks and a side-mount jackshaft opener (standard
+                    center-rail openers hang 12&quot;–16&quot; lower). I verify door headers, slab
+                    depth, and driveway turning angles on video before you tour.
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      dispatchHandPickedPrefill({
+                        intent: 'mls-match',
+                        corridor:
+                          cityFilter === 'all' || cityFilter === 'Kootenai County'
+                            ? 'Hayden & Rathdrum'
+                            : cityFilter,
+                        note: `My rig: ${selectedRig.label} (needs ~${formatFeetInches(requiredLengthIn)} clear bay depth${
+                          activeBufferNames.length > 0 ? ` w/ ${activeBufferNames.join(', ')}` : ''
+                        } and ${formatFeetInches(selectedRig.minDoorIn)}+ clear door). Please pull matching North Idaho RV-bay & shop homes.`,
+                      })
+                      document
+                        .getElementById('hand-picked-list')
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    }}
+                    style={{ backgroundColor: '#C5A273', color: '#13181A' }}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 font-dm-sans text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#D8B78A] transition-colors cursor-pointer"
+                  >
+                    Send Shirin My Rig Specs for a Verified MLS Pull <span aria-hidden="true">↓</span>
+                  </button>
+                </div>
+              )
+            })()}
+          </div>
+        </div>
+      </section>
+
+      {/* Section B — 6 Photo-Backed Destination Town Cards (100% SSR-Persistent DOM) */}
       <section aria-labelledby="town-cheat-sheets-heading" className="ed-container space-y-8">
         <div className="ed-section-header" style={{ marginBottom: 0 }}>
           <div>
@@ -695,8 +1352,8 @@ export default function RvGarageDirectoryClient({
         </div>
 
         <div className="ed-town-grid">
-          {filteredTowns.map((town) => (
-            <TownCheatSheetCard key={town.id} town={town} />
+          {townCheatSheets.map((town) => (
+            <TownCheatSheetCard key={town.id} town={town} hidden={!matchesTown(town)} />
           ))}
         </div>
       </section>

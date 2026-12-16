@@ -35,7 +35,7 @@ test('ARTICLES_INDEX (68+ guides) organizes every article into the 7 North Idaho
     diskSlugs.length,
     `ARTICLES_INDEX (${ARTICLES_INDEX.length}) must match app/articles/*/page.tsx count (${diskSlugs.length})`,
   )
-  assert.ok(ARTICLES_INDEX.length >= 72, `expected >= 72 guides, found ${ARTICLES_INDEX.length}`)
+  assert.ok(ARTICLES_INDEX.length >= 75, `expected >= 75 guides, found ${ARTICLES_INDEX.length}`)
 
   const seenHrefs = new Set()
   for (const entry of ARTICLES_INDEX) {
@@ -65,7 +65,7 @@ test('ARTICLES_INDEX (68+ guides) organizes every article into the 7 North Idaho
   const sellersMarket = ARTICLES_INDEX.filter((a) => articleMatchesCategory(a, 'Sellers & Market'))
 
   assert.ok(newConstruction.length >= 10, `expected >= 10 New Construction guides, found ${newConstruction.length}`)
-  assert.ok(rvShopsAcreage.length >= 10, `expected >= 10 RV, Shops & Acreage guides, found ${rvShopsAcreage.length}`)
+  assert.ok(rvShopsAcreage.length >= 13, `expected >= 13 RV, Shops & Acreage guides, found ${rvShopsAcreage.length}`)
   assert.ok(seniorSres.length >= 6, `expected >= 6 55+ & SRES® guides, found ${seniorSres.length}`)
   assert.ok(relocationTowns.length >= 16, `expected >= 16 Relocation & Towns guides, found ${relocationTowns.length}`)
   assert.ok(pricesTaxesBuying.length >= 22, `expected >= 22 Prices, Taxes & Buying guides, found ${pricesTaxesBuying.length}`)
@@ -81,6 +81,9 @@ test('ARTICLES_INDEX (68+ guides) organizes every article into the 7 North Idaho
   assert.ok(articleMatchesCategory(bySlug('new-construction-homes-rathdrum-idaho-builders-rv-bays-buyer-guide'), 'RV, Shops & Acreage'))
   assert.ok(articleMatchesCategory(bySlug('moving-from-oregon-to-north-idaho-taxes-cost-of-living-buyer-guide'), 'Relocation & Towns'))
   assert.ok(articleMatchesCategory(bySlug('moving-from-oregon-to-north-idaho-taxes-cost-of-living-buyer-guide'), '55+ & SRES®'))
+  assert.ok(articleMatchesCategory(bySlug('cost-to-build-detached-shop-rv-garage-north-idaho-vs-buying-turnkey'), 'RV, Shops & Acreage'))
+  assert.ok(articleMatchesCategory(bySlug('rv-camper-van-boat-parking-hoa-rules-winter-storage-north-idaho'), 'RV, Shops & Acreage'))
+  assert.ok(articleMatchesCategory(bySlug('north-idaho-rv-garage-50-amp-power-heating-septic-dump-buyer-checklist'), 'RV, Shops & Acreage'))
 
   // /articles.md mirror groups by the 6 specialty headings
   const articlesMd = renderMarkdownForPath('/articles.md')
