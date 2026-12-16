@@ -1,10 +1,13 @@
 'use client'
 
+import Link from 'next/link'
 import { useId, useState } from 'react'
 
 export interface FaqItem {
   q: string
   a: string
+  linkHref?: string
+  linkLabel?: string
 }
 
 export default function FaqAccordion({ items }: { items: FaqItem[] }) {
@@ -38,6 +41,13 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
               style={{ padding: '0 36px 26px 0' }}
             >
               <p style={{ fontSize: '15px', lineHeight: 1.78, color: 'var(--ink-muted)' }}>{item.a}</p>
+              {item.linkHref && item.linkLabel && (
+                <p style={{ marginTop: '12px' }}>
+                  <Link href={item.linkHref} className="ed-link-underlined">
+                    {item.linkLabel} <span aria-hidden="true">→</span>
+                  </Link>
+                </p>
+              )}
             </div>
           </div>
         )

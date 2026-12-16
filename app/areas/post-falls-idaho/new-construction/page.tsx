@@ -11,6 +11,7 @@ import {
   POST_FALLS_SAMPLE_HOMES,
   POST_FALLS_FLOORPLAN_TIERS,
   GREENSTONE_POST_FALLS_COMMUNITIES,
+  POST_FALLS_NEW_CONSTRUCTION_FAQS,
 } from '@/lib/post-falls-new-construction'
 
 const PAGE_PATH = '/areas/post-falls-idaho/new-construction'
@@ -22,44 +23,7 @@ const PAGE_DESCRIPTION =
 
 export const metadata = heroMetadata(PAGE_PATH, PAGE_TITLE, PAGE_DESCRIPTION, postFallsPrairieCard)
 
-const FAQS = [
-  {
-    q: 'How much do new construction homes cost in Post Falls, Idaho right now?',
-    a: 'Checked directly on builder websites and the Coeur d’Alene MLS on November 23–24, 2026, brand-new attached twin homes at Viking’s Wildflower Meadows start at $375,556 to $376,220, Millworx live-work townhomes start at $405,000 ($420,000+ currently listed), Greenstone’s North Place cottages start at $404,000, Trutina 55+ single-level homes run $415,000 to $527,000, and single-family master-planned homes at Crown Reserve start at $414,990 (Hayden Homes), $420,950 (Lennar), and $559,999+ (Monogram Homes’ park-enclave plans with 3-car and RV-bay options). Mid-to-upper single-family specs in Foxtail, Montrose, and The Parkllyn span roughly $450,000 to $1,002,880, while custom Spokane River waterfront builds exceed $2.5M.',
-  },
-  {
-    q: 'Which builders are actively building in Post Falls in 2026?',
-    a: 'Seven primary production and neighborhood builders verified active or upcoming in Post Falls in November 2026 are Hayden Homes (Crown Reserve active; North Place and Rosewater Place coming soon), Architerra Homes (Foxtail and The Parkllyn active; The Post townhomes coming soon), Greenstone Homes (North Place, Trutina 55+, and Montrose), Lennar (Crown Reserve), Monogram Homes (Crown Reserve 19-lot park enclave with RV-garage plans), Viking Construction (Montrose, North Place East, and Wildflower Meadows), and Millworx (central Post Falls townhomes), alongside local semi-custom and waterfront builders in Millsap Landing and Estates at Waterstone.',
-  },
-  {
-    q: 'Why should I contact my own buyer’s agent before visiting a Post Falls model home?',
-    a: 'Under Idaho Code § 54-2085, the on-site listing agents at a model home represent the builder (the seller), and most Post Falls builders use a first-visit registration policy requiring your buyer’s agent to introduce or accompany you on Visit #1. Reaching out to Shirin before signing in at a model office or builder website — including under Idaho Assigned Agency (Idaho Code § 54-2088) when BHHS Jacklin Real Estate represents the community — gives you a dedicated buyer’s agent assigned specifically to your side of the purchase for floor-plan comparisons, finished-cost math, lender APR review, and independent pre-closing and radon inspections.',
-  },
-  {
-    q: 'Are there 55+ or single-level new construction communities in Post Falls?',
-    a: 'Yes. Trutina at North Place by Greenstone Homes is a dedicated age-restricted 55+ resort-style neighborhood offering single-level cottages and ranchers from $415,000 to $527,000 (998 to 1,664 sq ft, checked November 23, 2026). Beyond age-restricted neighborhoods, non-age-restricted single-level ranch floor plans are actively built in Foxtail, The Parkllyn, Crown Reserve, North Place, and Montrose. As a certified Seniors Real Estate Specialist (SRES®), Shirin helps downsizers compare zero-step entry details, HOA snow removal coverage, and resale flexibility side by side.',
-  },
-  {
-    q: 'Where can I buy a new construction home with an RV garage or shop in Post Falls?',
-    a: 'Most high-density HOA subdivisions in Post Falls restrict tall RV doors and detached shops, so target verified RV-bay pockets: Monogram Homes at Crown Reserve (starting at $559,999 across 19 park-enclave homesites, where single-level plans like the Stratford offer a 32-foot RV garage option and the Lexington offers oversized 3-car/RV configurations), Millsap Landing in central Post Falls (where a 2026 3-bed home with an attached 2-car plus large RV garage on 0.20 acres listed at $659,000 on November 23, 2026), select estate lots in The Parkllyn, or nearby Rathdrum shop-lot communities such as Thayer Farms North ($539,999+). Always verify clear door height (12 ft vs. 14 ft) and CC&R rules in writing before signing.',
-  },
-  {
-    q: 'What is usually NOT included in a Post Falls builder’s advertised base price?',
-    a: 'Every builder contract differs, so verify each line item in writing before signing: backyard sod and irrigation (many production homes include front-yard landscaping only), perimeter and side-gate fencing, window blinds or shades, refrigerator, washer and dryer, garage door openers, and lot premiums for corner, greenbelt, or larger parcels. Factoring those post-closing cash items alongside the finished contract price is the only accurate way to compare a new build against an established Post Falls resale home.',
-  },
-  {
-    q: 'Do I still need a home inspection and radon test on brand-new construction in Post Falls?',
-    a: 'Unequivocally yes. Municipal building inspectors check minimum code compliance in brief milestone visits — they do not test every outlet, crawl every truss bay for insulation gaps, check roof flashing detail by detail, or test indoor air. Independent pre-drywall and pre-closing inspections routinely catch grading, plumbing, HVAC balancing, or electrical punch-list items while the builder is still on the hook. In addition, Kootenai County sits in EPA Radon Zone 1 (where roughly 2 in 5 tested Idaho homes measure at or above 4.0 pCi/L), so testing radon before your 11-month builder warranty walkthrough or closing is essential.',
-  },
-  {
-    q: 'Can you still find new construction in Post Falls under $400,000, or 3-, 4-, and 5-bedroom floor plans?',
-    a: 'Yes across every bedroom tier (checked November 23–24, 2026): sub-$400K new construction starts at $375,556 to $376,220 for Viking’s 2-bedroom single-level Riverview Twin Homes in Wildflower Meadows (with Architerra’s upcoming The Post townhomes also slated for the high $300Ks and Greenstone’s North Place cottages starting at $404,000). Three-bedroom new builds run from $414,990 at Crown Reserve (Hayden Homes) and $439,950 (Lennar Willow) to $445K–$527K single-level plans in Trutina 55+ and $559,999+ RV-bay park-enclave plans by Monogram. Four-bedroom floor plans span roughly $465,000 to $568,617 across Crown Reserve, Montrose (Greenstone Clearwater up to 2,338 sq ft), North Place East (Viking 2,681 sq ft spec), and Foxtail. Five-bedroom (and up to 7-bedroom) floor plans are actively built by Hayden Homes at Crown Reserve (up to 3,195 sq ft) and Architerra Homes at Foxtail (3,000+ sq ft) and The Parkllyn (up to 3,870 sq ft, $650,000–$1,002,880).',
-  },
-  {
-    q: 'Where does Greenstone Homes build in Post Falls (North Place vs. Trutina 55+ vs. Montrose)?',
-    a: 'Greenstone Homes actively builds in three distinct Post Falls neighborhoods checked November 23, 2026: (1) North Place (all-ages master plan south of Prairie Avenue, offering 998–1,664 sq ft rear-alley cottages from $404,000–$504,000 and the 1,586 sq ft front-entry Springfield Rancher at $517,000), (2) Trutina at North Place (age-qualified 55+ resort enclave right next door offering eight single-level cottage and rancher plans from $415,000–$527,000, roughly $10K–$11K above the equivalent all-ages base plan in exchange for dedicated 55+ programming and planned Future Lodge amenities), and (3) Montrose (established central Post Falls community with 60 acres of parks and 5+ miles of trails, offering seven front-entry Clearwater 3- and 4-bedroom plans from $497,000–$558,000, 1,586–2,338 sq ft).',
-  },
-]
+const FAQS = POST_FALLS_NEW_CONSTRUCTION_FAQS
 
 const PRIMARY_SOURCES = [
   {
@@ -890,14 +854,28 @@ export default function PostFallsNewConstructionPage() {
                 </tr>
                 <tr>
                   <td><strong>Foxtail</strong></td>
-                  <td>Architerra Homes</td>
+                  <td>
+                    <Link
+                      className="ed-link-underlined"
+                      href="/articles/architerra-homes-post-falls-coeur-dalene-foxtail-parkllyn-trails-buyer-guide"
+                    >
+                      Architerra Homes
+                    </Link>
+                  </td>
                   <td>$468,900 – $611,600 (available homes)</td>
                   <td>1,336 – 3,000+</td>
                   <td>Fast I-90 commute, greenbelts &amp; Treaty Rock Elem</td>
                 </tr>
                 <tr>
                   <td><strong>The Parkllyn</strong></td>
-                  <td>Architerra Homes</td>
+                  <td>
+                    <Link
+                      className="ed-link-underlined"
+                      href="/articles/architerra-homes-post-falls-coeur-dalene-foxtail-parkllyn-trails-buyer-guide"
+                    >
+                      Architerra Homes
+                    </Link>
+                  </td>
                   <td>Mid-$400Ks start ($470.5K – $1,002,880 specs)</td>
                   <td>1,300 – 3,870</td>
                   <td>Hwy 41 convenience from ranches to executive lots</td>
@@ -945,6 +923,22 @@ export default function PostFallsNewConstructionPage() {
               </ul>
               <p style={{ marginTop: '14px' }}>
                 Related guides on this site:{' '}
+                <Link href="/articles/how-to-buy-new-construction-north-idaho-visit-one-contracts-inspections-taxes">
+                  Visit #1 Registration, Builder Contracts, Inspections &amp; Year-2 Taxes
+                </Link>{' '}
+                ·{' '}
+                <Link href="/articles/north-idaho-builder-rate-buydowns-incentives-vs-price-cuts-buyer-guide">
+                  Builder Rate Buydowns vs. Price Cuts in North Idaho
+                </Link>{' '}
+                ·{' '}
+                <Link href="/articles/architerra-homes-post-falls-coeur-dalene-foxtail-parkllyn-trails-buyer-guide">
+                  Architerra Homes (Foxtail, The Parkllyn, The Trails &amp; The Enclave)
+                </Link>{' '}
+                ·{' '}
+                <Link href="/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide">
+                  Hayden Homes at Crown Reserve (All 9 Plans)
+                </Link>{' '}
+                ·{' '}
                 <Link href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check">HOAs in North Idaho Subdivisions</Link> ·{' '}
                 <Link href="/articles/radon-north-idaho-testing-costs-mitigation">Radon Testing &amp; Mitigation in Kootenai County</Link> ·{' '}
                 <Link href="/articles/earnest-money-idaho-how-much-when-due-refundable">Earnest Money Rules in Idaho</Link> ·{' '}
@@ -973,7 +967,7 @@ export default function PostFallsNewConstructionPage() {
               Ask About a Specific Subdivision <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <FaqAccordion items={FAQS} />
+          <FaqAccordion items={[...FAQS]} />
         </div>
       </section>
 

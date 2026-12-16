@@ -38,6 +38,45 @@ export function articleMatchesCategory(entry: ArticleEntry, category: string): b
 
 export const ARTICLES_INDEX: ArticleEntry[] = [
   {
+    href: '/articles/architerra-homes-post-falls-coeur-dalene-foxtail-parkllyn-trails-buyer-guide',
+    title:
+      'Architerra Homes in Post Falls & Coeur d’Alene (2026–2027): Foxtail, The Parkllyn, The Trails & Buyer’s Guide',
+    excerpt:
+      'Local Post Falls REALTOR® & SRES® guide to Architerra Homes across Foxtail, The Parkllyn, upcoming The Post townhomes, The Trails & gated The Enclave ($468.9K–$1M+): compare Debut, Iconic & Signature lines, 3–7 bed plans, yard inclusions & Loan Peak 4.99%/5.49% buydowns.',
+    category: 'New Construction',
+    categories: ['New Construction', 'Relocation & Towns', 'Prices, Taxes & Buying'],
+    rawCategory: 'North Idaho Builders',
+    readTime: '12 min read',
+    date: 'December 15, 2026',
+    badge: 'New — December 2026',
+  },
+  {
+    href: '/articles/north-idaho-builder-rate-buydowns-incentives-vs-price-cuts-buyer-guide',
+    title:
+      'Builder Rate Buydowns vs. Price Cuts in North Idaho (2026–2027): Real Monthly Payment Math',
+    excerpt:
+      'Why North Idaho homebuilders fund permanent 30-year mortgage-rate buydowns and $5K–$20K closing credits instead of cutting face price — with side-by-side P&I payment math ($330/mo vs. $97/mo savings), temporary 2-1 traps, local builder promos, and CFPB APR checks.',
+    category: 'New Construction',
+    categories: ['New Construction', 'Prices, Taxes & Buying'],
+    rawCategory: 'New-Build Financing',
+    readTime: '12 min read',
+    date: 'December 15, 2026',
+    badge: 'New — December 2026',
+  },
+  {
+    href: '/articles/how-to-buy-new-construction-north-idaho-visit-one-contracts-inspections-taxes',
+    title:
+      'How to Buy New Construction in North Idaho: Visit #1 Rules, Builder Contracts, Inspections & Year-2 Taxes',
+    excerpt:
+      'Step-by-step North Idaho new-build buyer protection guide: Idaho Code § 54-2085 & § 54-2088 Visit #1 Assigned Agency, proprietary builder contracts vs. Idaho RE-21, Kootenai vs. Bonner County inspections, Month-11 warranty/radon checks, and avoiding § 63-317 Year-2 occupancy-tax escrow shock.',
+    category: 'New Construction',
+    categories: ['New Construction', 'Prices, Taxes & Buying', 'Relocation & Towns'],
+    rawCategory: 'New-Build Buyer Protection',
+    readTime: '13 min read',
+    date: 'December 15, 2026',
+    badge: 'New — December 2026',
+  },
+  {
     href: '/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide',
     title:
       'Hayden Homes at Crown Reserve Post Falls (2026–2027): All 9 Floor Plans, Prices ($414,990+) & Buyer’s Guide',

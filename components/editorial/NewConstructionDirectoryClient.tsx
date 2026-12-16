@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import VideoPlayer from '@/components/VideoPlayer'
@@ -8,6 +8,7 @@ import { dispatchHandPickedPrefill } from '@/components/WebMcpBridge'
 import {
   NEW_BUILD_CITIES,
   NEW_BUILD_FILTER_OPTIONS,
+  NEW_CONSTRUCTION_ANSWER_CHUNK,
   type NewBuildCity,
   type NewBuildFilterKey,
   type NewBuildTownCheatSheet,
@@ -44,7 +45,13 @@ const TOWN_PHOTOS: Record<string, { src: string; alt: string }> = {
   },
 }
 
-function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEntry }) {
+function NewConstructionEntryCard({
+  entry,
+  hidden = false,
+}: {
+  entry: NewConstructionDirectoryEntry
+  hidden?: boolean
+}) {
   const [activePhotoIdx, setActivePhotoIdx] = useState(0)
   const photos = entry.photos ?? []
   const currentPhoto = photos[activePhotoIdx] ?? photos[0]
@@ -66,7 +73,12 @@ function NewConstructionEntryCard({ entry }: { entry: NewConstructionDirectoryEn
   ] as const
 
   return (
-    <article id={entry.id} className="ed-showroom-card scroll-mt-28">
+    <article
+      id={entry.id}
+      hidden={hidden}
+      style={hidden ? { display: 'none' } : undefined}
+      className="ed-showroom-card scroll-mt-28"
+    >
       {/* 1. High-Contrast Architectural Slate & Copper Crown */}
       <div className="ed-showroom-crown">
         <div className="ed-showroom-kicker-row">
@@ -427,15 +439,154 @@ export default function NewConstructionDirectoryClient({
     return tierOk && cityOk
   }
 
-  const activeEntries = entries.filter((e) => e.listingStatus !== 'sold' && matchesFilters(e))
-  const soldBenchmarks = entries.filter((e) => e.listingStatus === 'sold' && matchesFilters(e))
-  const visibleTownSheets =
-    selectedCity === 'all'
-      ? townCheatSheets
-      : townCheatSheets.filter((t) => t.city === selectedCity)
+  const allActiveEntries = entries.filter((e) => e.listingStatus !== 'sold')
+  const allSoldEntries = entries.filter((e) => e.listingStatus === 'sold')
+  const matchingActiveCount = allActiveEntries.filter(matchesFilters).length
+  const matchingSoldCount = allSoldEntries.filter(matchesFilters).length
+
+  useEffect(() => {
+    const knownFilterableIds = new Set<string>([
+      ...entries.map((e) => e.id),
+      ...townCheatSheets.map((t) => t.id),
+    ])
+
+    const revealAndScrollIfFiltered = (rawHash: string, event?: MouseEvent) => {
+      if (!rawHash || !rawHash.startsWith('#') || rawHash.length <= 1) return
+      const targetId = decodeURIComponent(rawHash.slice(1))
+      if (!knownFilterableIds.has(targetId)) return
+
+      const targetEl = document.getElementById(targetId)
+      if (!targetEl || !targetEl.hidden) return
+
+      event?.preventDefault()
+      setSelectedTier('all')
+      setSelectedCity('all')
+      if (window.location.hash !== rawHash) {
+        window.history.pushState(null, '', rawHash)
+      }
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        })
+      })
+    }
+
+    const handleDocumentClick = (event: MouseEvent) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      const anchor = target.closest('a[href^="#"]')
+      if (!anchor) return
+      const href = anchor.getAttribute('href')
+      if (href) revealAndScrollIfFiltered(href, event)
+    }
+
+    const handleHashChange = () => {
+      revealAndScrollIfFiltered(window.location.hash)
+    }
+
+    document.addEventListener('click', handleDocumentClick)
+    window.addEventListener('hashchange', handleHashChange)
+    return () => {
+      document.removeEventListener('click', handleDocumentClick)
+      window.removeEventListener('hashchange', handleHashChange)
+    }
+  }, [entries, townCheatSheets])
 
   return (
     <div className="space-y-20">
+      {/* Top-of-Directory First-Person Answer Chunk + 5-Town Semantic HTML Quick-Compare Table */}
+      <section
+        id="north-idaho-new-construction-quick-compare"
+        aria-labelledby="nc-quick-compare-heading"
+        className="ed-container space-y-7"
+      >
+        <div className="ed-section-header" style={{ marginBottom: 0 }}>
+          <div>
+            <p className="ed-eyebrow">2026 North Idaho New-Build Snapshot · 5 Towns Compared</p>
+            <h2 id="nc-quick-compare-heading">
+              What new construction actually costs <em>across North Idaho.</em>
+            </h2>
+          </div>
+          <Link
+            href="/articles/how-to-buy-new-construction-north-idaho-visit-one-contracts-inspections-taxes"
+            className="ed-link-underlined"
+          >
+            Read My Visit #1, Contracts &amp; Year-2 Tax Protection Guide <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        <div
+          style={{
+            background: 'var(--alabaster-warm)',
+            border: '1px solid var(--hairline)',
+            borderLeft: '3px solid var(--copper)',
+            padding: '22px 26px',
+          }}
+        >
+          <p
+            style={{ color: 'var(--pine)', fontSize: '16px', lineHeight: 1.75 }}
+            className="font-dm-sans"
+          >
+            {NEW_CONSTRUCTION_ANSWER_CHUNK}
+          </p>
+        </div>
+
+        <div className="ed-nc-table-wrap">
+          <table className="ed-nc-table">
+            <caption className="sr-only">
+              2026 North Idaho new construction comparison across Post Falls, Rathdrum, Hayden,
+              Coeur d’Alene, and Sandpoint by verified price band, builders, yard inclusions, and
+              specialty garage or 55+ fit
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">North Idaho Town</th>
+                <th scope="col">Verified 2026 Price Band</th>
+                <th scope="col">Active Builders &amp; Key Pockets</th>
+                <th scope="col">Out-the-Door Yard / Fence Watch-Out</th>
+                <th scope="col">Specialty Fit (Crew-Cab / RV / 55+)</th>
+                <th scope="col">Direct Guide</th>
+              </tr>
+            </thead>
+            <tbody>
+              {townCheatSheets.map((town) => (
+                <tr key={`quick-${town.id}`}>
+                  <th scope="row" style={{ textAlign: 'left', padding: '15px 18px', borderTop: '1px solid var(--hairline)', verticalAlign: 'top' }}>
+                    <strong style={{ color: 'var(--pine)', display: 'block', fontSize: '15px' }}>
+                      {town.city}
+                    </strong>
+                    <span
+                      style={{
+                        display: 'block',
+                        marginTop: '4px',
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        letterSpacing: '0.06em',
+                        color: 'var(--bronze)',
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      {town.verificationStamp}
+                    </span>
+                  </th>
+                  <td>
+                    <strong>{town.active2025PlusSnapshot}</strong>
+                  </td>
+                  <td>{town.primaryBuildersAndPockets}</td>
+                  <td>{town.outTheDoorWatchOut}</td>
+                  <td>{town.specialtyFit}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>
+                    <Link href={town.guideHref} className="ed-link-underlined">
+                      {town.guideLabel} <span aria-hidden="true">→</span>
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* Sculpted Charcoal-Slate & Brass New-Build Command Bar */}
       <div className="ed-container">
         <div id="directory-filter-deck" className="ed-command-bar scroll-mt-24">
@@ -510,7 +661,7 @@ export default function NewConstructionDirectoryClient({
           <div>
             <p className="ed-eyebrow">Active 2026 New Construction Homes &amp; Enclaves</p>
             <h2 id="audited-new-builds-heading">
-              New Construction Homes <em>for Sale &amp; Audited Specs</em> ({activeEntries.length})
+              New Construction Homes <em>for Sale &amp; Audited Specs</em> ({matchingActiveCount})
             </h2>
           </div>
           <p style={{ maxWidth: '46ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
@@ -518,31 +669,37 @@ export default function NewConstructionDirectoryClient({
           </p>
         </div>
 
-        {activeEntries.length > 0 ? (
-          <div className="space-y-12">
-            {activeEntries.map((entry) => (
-              <NewConstructionEntryCard key={entry.id} entry={entry} />
-            ))}
-          </div>
-        ) : (
-          <div className="border border-[#1E2426]/15 bg-[#FAF7F2] p-10 text-center space-y-4">
-            <p className="font-cormorant text-2xl sm:text-3xl text-[#1E2426]">
-              No featured showroom card matches that exact Town + Tier filter yet.
-            </p>
-            <p className="font-dm-sans text-sm text-[#585A56] max-w-lg mx-auto">
-              Use the {selectedCity !== 'all' ? selectedCity : 'town'} live MLS feed below, or reset
-              filters to browse all {entries.length} featured options.
-            </p>
-            <button type="button" onClick={resetFilters} className="ed-btn-pine cursor-pointer">
-              Show All Featured Options
-            </button>
-          </div>
-        )}
+        <div className="space-y-12" hidden={matchingActiveCount === 0}>
+          {allActiveEntries.map((entry) => (
+            <NewConstructionEntryCard
+              key={entry.id}
+              entry={entry}
+              hidden={!matchesFilters(entry)}
+            />
+          ))}
+        </div>
+
+        <div
+          hidden={matchingActiveCount > 0}
+          className="border border-[#1E2426]/15 bg-[#FAF7F2] p-10 text-center space-y-4"
+        >
+          <p className="font-cormorant text-2xl sm:text-3xl text-[#1E2426]">
+            No featured showroom card matches that exact Town + Tier filter yet.
+          </p>
+          <p className="font-dm-sans text-sm text-[#585A56] max-w-lg mx-auto">
+            Use the {selectedCity !== 'all' ? selectedCity : 'town'} live MLS feed below, or reset
+            filters to browse all {entries.length} featured options.
+          </p>
+          <button type="button" onClick={resetFilters} className="ed-btn-pine cursor-pointer">
+            Show All Featured Options
+          </button>
+        </div>
       </section>
 
       {/* Sold Benchmark Archive */}
-      {soldBenchmarks.length > 0 && (
+      {allSoldEntries.length > 0 && (
         <section
+          hidden={matchingSoldCount === 0}
           aria-labelledby="sold-benchmarks-heading"
           className="ed-container space-y-8 pt-8 border-t border-[#1E2426]/12"
         >
@@ -552,12 +709,16 @@ export default function NewConstructionDirectoryClient({
               id="sold-benchmarks-heading"
               className="font-cormorant text-3xl sm:text-4xl text-[#1E2426] mt-2"
             >
-              Past Floor-Plan Benchmarks ({soldBenchmarks.length})
+              Past Floor-Plan Benchmarks ({matchingSoldCount})
             </h2>
           </div>
           <div className="space-y-10">
-            {soldBenchmarks.map((entry) => (
-              <NewConstructionEntryCard key={entry.id} entry={entry} />
+            {allSoldEntries.map((entry) => (
+              <NewConstructionEntryCard
+                key={entry.id}
+                entry={entry}
+                hidden={!matchesFilters(entry)}
+              />
             ))}
           </div>
         </section>
@@ -612,7 +773,7 @@ export default function NewConstructionDirectoryClient({
               <span className="ed-monumental-bar" aria-hidden="true" />
               <p className="ed-monumental-label">Visit #1 Buyer Protection</p>
               <p className="ed-monumental-copy">
-                Registering with Shirin on your first model-home visit gives you independent contract &amp; inspection advocacy at zero added base-price cost.
+                Connecting with me before your first model-home visit puts dedicated contract &amp; inspection advocacy on your side at zero added base-price cost.
               </p>
             </div>
           </div>
@@ -807,8 +968,8 @@ export default function NewConstructionDirectoryClient({
                     className="font-dm-sans text-xs leading-relaxed"
                   >
                     Planning benchmark only — exact lot premiums, rear-yard addenda, and DHI / Loan
-                    Peak / CMG permanent rate buydowns vary by lot. Shirin pulls the written
-                    inclusion sheet on any home before you tour.
+                    Peak / CMG permanent rate buydowns vary by lot. I pull the written inclusion
+                    sheet on any home before you tour.
                   </p>
 
                   <button
@@ -822,7 +983,7 @@ export default function NewConstructionDirectoryClient({
                     style={{ backgroundColor: '#C5A273', color: '#13181A' }}
                     className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 font-dm-sans text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#D8B78A] transition-colors cursor-pointer"
                   >
-                    Get Exact Finished-Cost Sheet From Shirin <span aria-hidden="true">↓</span>
+                    Ask Me for the Exact Finished-Cost Sheet <span aria-hidden="true">↓</span>
                   </button>
                 </div>
               )
@@ -931,10 +1092,17 @@ export default function NewConstructionDirectoryClient({
         </div>
 
         <div className="ed-town-grid">
-          {visibleTownSheets.map((town) => {
+          {townCheatSheets.map((town) => {
             const photo = TOWN_PHOTOS[town.city] ?? TOWN_PHOTOS['Post Falls']
+            const townMatches = selectedCity === 'all' || town.city === selectedCity
             return (
-              <article key={town.id} id={town.id} className="ed-town-card scroll-mt-28">
+              <article
+                key={town.id}
+                id={town.id}
+                hidden={!townMatches}
+                style={!townMatches ? { display: 'none' } : undefined}
+                className="ed-town-card scroll-mt-28"
+              >
                 <div className="ed-town-photo">
                   <Image
                     src={photo.src}

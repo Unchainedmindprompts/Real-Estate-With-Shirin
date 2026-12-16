@@ -20,8 +20,8 @@ test('NEW_CONSTRUCTION_ENTRIES (12 options), NORTH_IDAHO_BUILDER_MATRIX (10 buil
   assert.equal(NEW_BUILD_TOWN_CHEAT_SHEETS.length, 5)
   assert.equal(NEW_BUILD_CITIES.length, 5)
   assert.equal(NEW_BUILD_FILTER_OPTIONS.length, 5)
-  assert.equal(NEW_CONSTRUCTION_FAQS.length, 7)
-  assert.ok(NEW_CONSTRUCTION_SOURCES.length >= 13)
+  assert.equal(NEW_CONSTRUCTION_FAQS.length, 11)
+  assert.ok(NEW_CONSTRUCTION_SOURCES.length >= 15)
 
   const seenIds = new Set()
 
@@ -109,6 +109,11 @@ test('NEW_CONSTRUCTION_ENTRIES (12 options), NORTH_IDAHO_BUILDER_MATRIX (10 buil
   assert.equal(
     haydenBuilderRow?.guideHref,
     '/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide',
+  )
+  const architerraBuilderRow = NORTH_IDAHO_BUILDER_MATRIX.find((b) => b.id === 'builder-architerra')
+  assert.equal(
+    architerraBuilderRow?.guideHref,
+    '/articles/architerra-homes-post-falls-coeur-dalene-foxtail-parkllyn-trails-buyer-guide',
   )
 
   for (const builder of NORTH_IDAHO_BUILDER_MATRIX) {
@@ -218,4 +223,8 @@ test('/new-construction-directory and /new-construction-directory.md return rich
   assert.match(pageSrc, /New Construction Homes in North Idaho \(2026\)/)
   assert.match(heroSrc, /New Construction Homes/)
   assert.match(clientSrc, /true-finished-cost-estimator/)
+  assert.match(clientSrc, /north-idaho-new-construction-quick-compare/)
+  assert.match(clientSrc, /<table className="ed-nc-table">/)
+  assert.match(clientSrc, /hidden=\{!matchesFilters\(entry\)\}/)
+  assert.match(clientSrc, /hidden=\{!townMatches\}/)
 })

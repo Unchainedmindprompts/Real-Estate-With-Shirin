@@ -97,7 +97,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: baseUrl, lastModified: lastModFor('app/page.tsx', 'components/home/FieldGuide.tsx'), changeFrequency: 'weekly', priority: 1.0 },
     { url: `${baseUrl}/post-falls-realtor`, lastModified: lastModFor('app/post-falls-realtor/page.tsx'), changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${baseUrl}/new-construction-directory`, lastModified: lastModFor('app/new-construction-directory/page.tsx', 'lib/new-construction-directory.ts'), changeFrequency: 'weekly', priority: 0.94 },
+    { url: `${baseUrl}/new-construction-directory`, lastModified: lastModFor('app/new-construction-directory/page.tsx', 'lib/new-construction-directory.ts', 'components/editorial/NewConstructionDirectoryClient.tsx'), changeFrequency: 'weekly', priority: 0.94 },
     { url: `${baseUrl}/rv-garage-directory`, lastModified: lastModFor('app/rv-garage-directory/page.tsx', 'lib/rv-garage-directory.ts'), changeFrequency: 'weekly', priority: 0.92 },
     { url: `${baseUrl}/55-plus-single-level-directory`, lastModified: lastModFor('app/55-plus-single-level-directory/page.tsx', 'lib/senior-single-level-directory.ts'), changeFrequency: 'weekly', priority: 0.92 },
     { url: `${baseUrl}/about`, lastModified: lastModFor('app/about/page.tsx'), changeFrequency: 'monthly', priority: 0.9 },

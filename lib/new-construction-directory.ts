@@ -118,11 +118,22 @@ export interface NewBuildTownCheatSheet {
   active2025PlusSnapshot: string
   primaryBuildersAndPockets: string
   outTheDoorWatchOut: string
+  specialtyFit: string
   idxHref: string
   idxLabel: string
   guideHref: string
   guideLabel: string
 }
+
+export interface NewConstructionFaqItem {
+  q: string
+  a: string
+  linkHref?: string
+  linkLabel?: string
+}
+
+export const NEW_CONSTRUCTION_ANSWER_CHUNK =
+  'Right now across North Idaho, brand-new construction starts at $375,556 for single-level Post Falls twin homes, $414,990 for detached single-family homes at Crown Reserve, and $449,995 for in-town Coeur d’Alene 2-car-garage condos at Pinewood — stretching up to $756,500 Rathdrum RV Super-Bay ranchers and $1.46M turnkey Hayden shop estates. Because advertised base prices rarely include rear sod, sprinklers, or fencing, I audit true move-in totals across all five towns below.'
 
 export const NEW_BUILD_CITIES: readonly NewBuildCity[] = [
   'Post Falls',
@@ -1340,8 +1351,8 @@ export const NORTH_IDAHO_BUILDER_MATRIX: readonly NorthIdahoBuilderRow[] = [
     yardFenceAndGarageAudit:
       'Debut, Iconic & Signature lines up to 7 beds / 3,870 sq ft; check per-home rear landscaping, fencing & 3-car bay depth.',
     publishedIncentiveCheck: '4.99% FHA / 5.49% Conv 30-yr fixed via Loan Peak Financial on eligible QMIs',
-    guideHref: '/areas/post-falls-idaho/new-construction#foxtail',
-    guideLabel: 'Foxtail & Parkllyn Breakdown',
+    guideHref: '/articles/architerra-homes-post-falls-coeur-dalene-foxtail-parkllyn-trails-buyer-guide',
+    guideLabel: 'Architerra Foxtail, Parkllyn & Trails Guide',
   },
   {
     id: 'builder-atlas',
@@ -1385,11 +1396,13 @@ export const NEW_BUILD_TOWN_CHEAT_SHEETS: readonly NewBuildTownCheatSheet[] = [
     city: 'Post Falls',
     placeKey: 'postFalls',
     verificationStamp: '37 Active/Soon 2025+ Listings',
-    active2025PlusSnapshot: '$375,556 twin homes to $1.0M+ Parkllyn specs & $2.589M riverfront',
+    active2025PlusSnapshot: '$375,556 twin homes & $414,990 detached SFH to $1.0M+ Parkllyn specs',
     primaryBuildersAndPockets:
       '10 active pockets: Crown Reserve (Hayden, Lennar, Monogram), North Place & Trutina 55+ (Greenstone, Viking), Montrose, Foxtail & The Parkllyn (Architerra), Millworx, Wildflower Meadows & Millsap Landing',
     outTheDoorWatchOut:
-      'Rear sod, irrigation, fencing & blinds can add $20K–$45K to base prices; register your buyer’s agent prior to Visit #1 at each builder desk',
+      'Rear sod, irrigation, fencing & blinds can add $20K–$35K+ to base prices; connect before Visit #1 at each builder desk',
+    specialtyFit:
+      'Trutina 55+ zero-step cottages, Monogram 32-ft RV bays, Millsap tall RV bays & fast 25-min Spokane I-90 commute',
     idxHref: IDX_NEW_CONSTRUCTION_POST_FALLS,
     idxLabel: '37 Live Post Falls 2025+ Builds',
     guideHref: '/areas/post-falls-idaho/new-construction',
@@ -1400,11 +1413,13 @@ export const NEW_BUILD_TOWN_CHEAT_SHEETS: readonly NewBuildTownCheatSheet[] = [
     city: 'Rathdrum',
     placeKey: 'rathdrum',
     verificationStamp: 'Shop & Super-Bay Capital',
-    active2025PlusSnapshot: 'Published communities from $539,999+ (Thayer Farms North) & $558,000+ (Atlas @ Trossicks)',
+    active2025PlusSnapshot: '$539,999+ Thayer Farms North to $756,500 RV Super-Bay ranchers',
     primaryBuildersAndPockets:
       'Monogram Homes at Thayer Farms North (24×32×12 shop option), Atlas Building Group at Trossicks (tape-measured 44’2" RV Super-Bay at $756.5K), Radiant Lake & prairie acreage custom builds',
     outTheDoorWatchOut:
       'Confirm city sewer vs. 10-acre Rathdrum Prairie Aquifer septic rules and Lakeland #272 school parcel boundaries',
+    specialtyFit:
+      '22’7" Crew-Cab 2-car bays, 44’2" pull-through RV Super-Bays (13’11" door), and financed 24×32×12 detached shops',
     idxHref: IDX_NEW_CONSTRUCTION_RATHDRUM,
     idxLabel: 'Browse Rathdrum 2025+ New Builds',
     guideHref: '/articles/new-construction-homes-rathdrum-idaho-builders-rv-bays-buyer-guide',
@@ -1415,11 +1430,13 @@ export const NEW_BUILD_TOWN_CHEAT_SHEETS: readonly NewBuildTownCheatSheet[] = [
     city: 'Hayden',
     placeKey: 'hayden',
     verificationStamp: '23 Active/Soon 2025+ Listings',
-    active2025PlusSnapshot: 'Starting at $549,000 · Honeysuckle Glade $579K specs to $1.46M Wyoming Estates',
+    active2025PlusSnapshot: '$549,000+ infill · $579K Honeysuckle Glade to $1.46M Wyoming Estates',
     primaryBuildersAndPockets:
       'Timbered Ridge Homes at Honeysuckle Glade ($579K + $10K Phase 1 promo), West Cliff Homes at Wyoming Estates ($1.44M–$1.46M w/ heated RV shops), and north/west US-95 custom infill',
     outTheDoorWatchOut:
       'Separate compact 0.10-ac patio-lot infill (zero RV parking) from 0.27-ac+ shop-capable lots; verify CdA #271 vs. Lakeland #272 school line',
+    specialtyFit:
+      'Main-floor-primary Craftsman infill near Hayden Lake + turnkey 3-car + 35’0" heated/cooled 50A detached RV shops',
     idxHref: IDX_NEW_CONSTRUCTION_HAYDEN,
     idxLabel: '23 Live Hayden 2025+ New Builds',
     guideHref: '/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide',
@@ -1431,11 +1448,13 @@ export const NEW_BUILD_TOWN_CHEAT_SHEETS: readonly NewBuildTownCheatSheet[] = [
     placeKey: 'coeurDalene',
     verificationStamp: '57 Live 2025+ Listings (24 Condos)',
     active2025PlusSnapshot:
-      '$449,995 in-town Pinewood condos & $639,995–$799,995 Spokane River Grand Mill up to custom waterfront',
+      '$449,995 in-town Pinewood condos & $639,995–$799,995 Grand Mill to custom waterfront',
     primaryBuildersAndPockets:
       'D.R. Horton at Pinewood (Downtown/Midtown border, $449,995+) & Grand Mill (Spokane River beach + Centennial Trail, $639,995–$799,995), Architerra at The Trails & The Enclave, Monarch Custom Homes & Riverstone/Bellerive infill',
     outTheDoorWatchOut:
       'Verify condominium HOA coverage (Pinewood & Grand Mill include snow, grounds, water & sewer) vs. single-family lot premiums and strict outbuilding bans',
+    specialtyFit:
+      'Lock-and-leave HOA snow/grounds care, walkable Downtown/Midtown & Centennial Trail condos, and gated Enclave luxury ranches',
     idxHref: IDX_NEW_CONSTRUCTION_COEUR_DALENE,
     idxLabel: "57 Live Coeur d'Alene 2025+ Builds",
     guideHref: '/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders',
@@ -1446,11 +1465,13 @@ export const NEW_BUILD_TOWN_CHEAT_SHEETS: readonly NewBuildTownCheatSheet[] = [
     city: 'Sandpoint',
     placeKey: 'sandpoint',
     verificationStamp: 'Mountain, Lake & Bonner Acreage',
-    active2025PlusSnapshot: 'In-town Sandpoint / Dover Bay specs, Schweitzer resort builds & Sagle custom acreage',
+    active2025PlusSnapshot: 'In-town Sandpoint & Dover Bay specs to Sagle acreage & Schweitzer ski builds',
     primaryBuildersAndPockets:
       'In-town Sandpoint & Ponderay residential infill, Dover Bay waterfront/trail communities, Schweitzer Mountain ski builds, and Simplicity / regional custom builders on Bonner County acreage',
     outTheDoorWatchOut:
       '~60–65 in. valley snow (~300 in. at Schweitzer) requires engineered roof snow-load verification; unincorporated Bonner County uses Building Location Permits (BLPs) + State DOPL trades inspections',
+    specialtyFit:
+      'Heavy-snow gable-entry boat/RV barns on 1–10+ ac Sagle acreage & Dover Bay / Lake Pend Oreille resort living',
     idxHref: IDX_NEW_CONSTRUCTION_SANDPOINT,
     idxLabel: 'Browse Sandpoint 2025+ New Builds',
     guideHref: '/areas/sandpoint-idaho',
@@ -1458,34 +1479,62 @@ export const NEW_BUILD_TOWN_CHEAT_SHEETS: readonly NewBuildTownCheatSheet[] = [
   },
 ] as const
 
-export const NEW_CONSTRUCTION_FAQS: readonly { q: string; a: string }[] = [
+export const NEW_CONSTRUCTION_FAQS: readonly NewConstructionFaqItem[] = [
   {
     q: 'Why does checking “New Construction” on home-search sites miss so many new homes in North Idaho?',
-    a: 'On most public home-search sites, clicking the “New Construction” checkbox brings back almost nothing — because local listing agents often leave that optional box unchecked when entering a brand-new home into the Coeur d’Alene MLS. Searching instead for homes built in 2025 or newer immediately uncovers 37 active new builds in Post Falls and 23 in Hayden. That’s why every search button in this directory is already set to 2025+ homes for you.',
+    a: 'On most public home-search sites, clicking the “New Construction” checkbox brings back almost nothing — because local listing agents often leave that optional box unchecked when entering a brand-new home into the Coeur d’Alene MLS. Searching instead for homes built in 2025 or newer immediately uncovers 37 active new builds in Post Falls and 23 in Hayden. That’s why every search button here is already set to 2025+ homes for you.',
   },
   {
     q: 'What do North Idaho builders leave out of their advertised base price?',
-    a: 'Production base prices routinely exclude backyard sod and sprinkler zones, perimeter vinyl or cedar fencing, window blinds, refrigerator, washer/dryer, central A/C on select entry tiers, garage door openers, and corner or greenbelt lot premiums — items that can add $20,000 to $45,000+ out of pocket after closing. By contrast, enclaves like Monogram Homes at Crown Reserve ($559,999+) and West Cliff Homes at Wyoming Estates ($1.44M–$1.46M) bundle full front/rear landscaping and fencing into the purchase price. Always line-item finished out-the-door cost before comparing a new build against resale.',
+    a: 'Most production base prices exclude backyard sod, rear sprinklers, perimeter fencing, window blinds, and refrigerators — items that easily add $20,000 to $35,000+ after closing. By contrast, pockets like Monogram Homes’ Park Enclave at Crown Reserve ($559,999+) bundle full front-and-rear landscaping and white vinyl fencing upfront. Before you tour, I pull the exact lot inclusion sheet so you can compare true move-in totals.',
+    linkHref: '/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades',
+    linkLabel: 'See My Full Sod, Fence & Base-Price Breakdown',
   },
   {
     q: 'Will a full-size Crew-Cab pickup truck fit inside a standard North Idaho new-construction 2-car garage?',
-    a: 'Never assume it will without a tape measure. A standard short-bed Crew-Cab pickup (such as a 19 ft 4 in Chevy Silverado RST or Ford F-150) leaves almost zero walk-around clearance inside a 19.5- to 20-foot production garage once drywall and garage-door tracks are installed. When we tape-measured 11530 N. Woolridge Way in Rathdrum’s Atlas @ Trossicks on December 7, 2026, its 2-car side measured 22 ft 7 in deep (+3 ft 3 in to spare ahead of a Crew Cab) alongside a 44 ft 2 in RV Super-Bay. Shirin tape-measures actual drywall-to-door depth on any spec home you shortlist.',
+    a: 'Never assume it fits without a real tape measure. A short-bed Crew-Cab pickup like a 19 ft 4 in Silverado leaves almost zero walk-around room inside a standard 19.5- to 20-foot production bay once drywall and door tracks go up. When I measured 11530 N. Woolridge Way in Rathdrum, its 2-car bay gave 22 ft 7 in of clear depth — and I happily measure any home you shortlist.',
   },
   {
     q: 'Why should I connect with a dedicated buyer’s agent before visiting a North Idaho model home on Visit #1?',
-    a: 'Under Idaho real estate agency law (Idaho Code § 54-2085), the on-site listing agents staffing a new-home community represent the builder (the seller). Most North Idaho builders also use a first-visit registration policy requiring your buyer’s agent to introduce or accompany you on Visit #1 before you sign in at a model desk or builder website. Connecting with Shirin first — including through Assigned Agency under Idaho Code § 54-2088 when Berkshire Hathaway HomeServices Jacklin Real Estate represents the community — puts a dedicated buyer’s agent exclusively in your corner for floor-plan and lot comparisons, finished-cost review, lender rate-buydown math, and independent pre-closing and radon inspections.',
+    a: 'Under Idaho Code § 54-2085, the sales agents staffing a model home represent the builder, and most builders require your buyer’s agent to introduce or accompany you on your very first visit. Reaching out to me beforehand — including under Assigned Agency (Idaho Code § 54-2088) on BHHS Jacklin-listed communities — puts a dedicated advocate on your side for lot selection, finished-cost math, rate-buydown comparisons, and independent inspections.',
+    linkHref: '/articles/how-to-buy-new-construction-north-idaho-visit-one-contracts-inspections-taxes',
+    linkLabel: 'Read My Visit #1, Contracts & Buyer Protection Guide',
   },
   {
     q: 'What is the lowest-priced new construction home in North Idaho right now?',
-    a: 'Checked across builder releases and the Coeur d’Alene MLS in December 2026, deeded new construction in Post Falls starts at $375,556 to $376,220 for Viking Construction’s 2-bedroom, 1,161 sq ft single-level Riverview Twin Homes in Wildflower Meadows, followed by Greenstone’s all-ages North Place single-level cottages at $404,000 ($415,000 in age-restricted Trutina 55+), Millworx central live-work townhomes from $405,000 ($420,000 active), Hayden Homes detached single-family homes at Crown Reserve from $414,990, and Lennar Crown Reserve cottage plans from $420,950. Inside Coeur d’Alene city limits, brand-new 2-car-garage construction starts at $449,995 for D.R. Horton’s 3-bedroom, 1,529 sq ft Opal condominiums at Pinewood on the Downtown and Midtown CdA border.',
+    a: 'As of December 2026, brand-new homeownership in North Idaho starts at $375,556 in Post Falls for Viking Construction’s single-level Riverview Twin Homes at Wildflower Meadows. If you want zero shared walls, Greenstone’s North Place cottages start at $404,000, Hayden Homes’ detached 3-bedroom ranchers at Crown Reserve start at $414,990, and D.R. Horton’s 2-car-garage Pinewood condos inside Coeur d’Alene city limits start at $449,995.',
+    linkHref: '/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes',
+    linkLabel: 'Compare Every Sub-$425K North Idaho New Build',
   },
   {
     q: 'Are builder rate buydowns better than negotiating a price cut on a completed spec home?',
-    a: 'On standing move-in-ready (“quick move-in”) inventory, builders strongly prefer funding permanent 30-year rate buydowns (such as Architerra’s published 4.99% FHA / 5.49% Conventional promo or Hayden Homes’ 3.99%/5.99% event) and $5,000–$20,000 closing credits rather than cutting headline face price, because a public price cut lowers appraisal comps for the next 30 lots in the subdivision. A permanent rate buydown often lowers your monthly principal-and-interest payment two to three times more than an equivalent dollar reduction off the purchase price — though you should always compare the builder lender’s APR and fees against an independent local lender.',
+    a: 'On completed move-in-ready homes, builders strongly prefer funding permanent 30-year mortgage-rate buydowns or $5,000 to $20,000 closing credits rather than cutting face price, which protects appraisal comps across the rest of the neighborhood. For example, a builder-paid rate buydown into the low-to-mid-5% range often cuts your monthly payment more than twice as much as a $15,000 price drop — though I always help you compare independent lender APRs too.',
+    linkHref: '/articles/north-idaho-builder-rate-buydowns-incentives-vs-price-cuts-buyer-guide',
+    linkLabel: 'See Side-by-Side Monthly Payment & Buydown Math',
   },
   {
     q: 'Do I still need an independent home inspection and radon test on a brand-new home in Kootenai or Bonner County?',
-    a: 'Yes. City and county code inspectors perform brief milestone checks for minimum code compliance (and in unincorporated Bonner County, the county issues a Building Location Permit rather than full structural inspections, while State DOPL inspects electrical, plumbing, and HVAC trades). Independent pre-closing inspectors routinely catch roof-flashing gaps, attic insulation voids, grading slope issues, and reversed wiring while the builder must fix them free of charge — and because Kootenai and Bonner Counties sit in EPA Radon Zone 1, testing indoor radon before closing or your 11-month warranty deadline is essential.',
+    a: 'Yes — city and county inspectors only check minimum code in brief visits, and unincorporated Bonner County issues Building Location Permits without county structural framing inspections. My buyers’ independent pre-closing inspectors routinely catch roof-flashing gaps, attic insulation voids, or grading issues while the builder must fix them free. Because Kootenai and Bonner Counties sit in EPA Radon Zone 1, I also recommend testing indoor radon before closing.',
+  },
+  {
+    q: 'Should I buy a move-in-ready spec home or build from dirt through a North Idaho winter?',
+    a: 'If you want keys within 30 to 45 days and the strongest builder rate buydowns, a completed or near-complete quick-move-in spec home almost always wins. Starting from dirt typically takes 6 to 9 months — and winter freeze cycles between November and March can pause excavation or exterior concrete pours unless the foundation is already in. I help you weigh standing-spec incentives against picking your own lot from scratch.',
+  },
+  {
+    q: 'Why do Year-2 property taxes and mortgage escrow often jump on a brand-new North Idaho home?',
+    a: 'In Year 1, lenders often estimate monthly tax escrow off the unimproved dirt-lot value, then Idaho assesses pro-rated occupancy tax on the finished home from your move-in date under Idaho Code § 63-317 — causing a Year-2 escrow catch-up shock if nobody warned you. I make sure your lender estimates full improved taxes upfront and remind you to file Idaho’s $125,000 Homeowner’s Exemption (Idaho Code § 63-602G) right after closing.',
+    linkHref: '/articles/idaho-homestead-exemption-two-exemptions-explained',
+    linkLabel: 'Read My Idaho $125,000 Homeowner’s Exemption Guide',
+  },
+  {
+    q: 'What does a typical North Idaho builder warranty cover, and why schedule an 11-month inspection?',
+    a: 'While exact terms are set by each builder’s written contract, many North Idaho builders follow a 1-2-10 structure: 1 year on workmanship and finishes, 2 years on plumbing, electrical, and HVAC systems, and 10 years on major structural framing. I always tell my clients to hire an independent inspector — and run a winter EPA Zone 1 radon check — at Month 11 so settled drywall, flashing, or drainage items get fixed before Year 1 expires.',
+    linkHref: '/articles/how-to-buy-new-construction-north-idaho-visit-one-contracts-inspections-taxes',
+    linkLabel: 'Read My Pre-Drywall, Final & 11-Month Inspection Checklist',
+  },
+  {
+    q: 'How can I buy North Idaho new construction if I’m relocating or need to sell my current home first?',
+    a: 'It comes down to matching the build stage to your home-sale timeline. Most builders decline unlisted home-sale contingencies on completed quick-move-in specs, whereas a home that is 90 to 150 days from completion — or a dirt-start lot — often gives you breathing room to list and close out of state. Before you fly into Spokane, I film unedited street, garage, and lot walkthrough videos so you can narrow your top choices from home.',
   },
 ] as const
 
@@ -1574,5 +1623,15 @@ export const NEW_CONSTRUCTION_SOURCES: readonly { label: string; url: string }[]
     label:
       'Idaho Code § 54-2088 (Assigned Agency — Designating Separate Individual Licensees Within a Brokerage to Represent Buyer and Seller Respectively)',
     url: 'https://legislature.idaho.gov/statutesrules/idstat/Title54/T54CH20/SECT54-2088/',
+  },
+  {
+    label:
+      'Idaho Code § 63-317 (Occupancy Tax — Pro-Rated Property Tax Assessment on Newly Constructed Improvements From First Occupancy Date)',
+    url: 'https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH03/SECT63-317/',
+  },
+  {
+    label:
+      'Idaho Code § 63-602G (Property Exempt From Taxation — Homestead / Homeowner’s Property Tax Exemption up to 50% of Value or $125,000)',
+    url: 'https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH06/SECT63-602G/',
   },
 ] as const

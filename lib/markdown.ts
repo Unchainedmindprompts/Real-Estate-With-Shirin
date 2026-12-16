@@ -31,6 +31,7 @@ import {
   POST_FALLS_SAMPLE_HOMES,
   POST_FALLS_FLOORPLAN_TIERS,
   GREENSTONE_POST_FALLS_COMMUNITIES,
+  POST_FALLS_NEW_CONSTRUCTION_FAQS,
 } from './post-falls-new-construction.ts'
 import {
   RV_DIRECTORY_FAQS,
@@ -46,6 +47,7 @@ import {
 } from './senior-single-level-directory.ts'
 import {
   NEW_BUILD_TOWN_CHEAT_SHEETS,
+  NEW_CONSTRUCTION_ANSWER_CHUNK,
   NEW_CONSTRUCTION_ENTRIES,
   NEW_CONSTRUCTION_FAQS,
   NEW_CONSTRUCTION_SOURCES,
@@ -136,9 +138,9 @@ function renderPostFallsNewConstructionMarkdown(): string {
     '',
     `- **Live Post Falls New Construction MLS Search (2025+ Builds):** ${IDX_NEW_CONSTRUCTION_POST_FALLS}`,
     '',
-    '## Model-Home Registration Rule for Buyers',
+    '## Model-Home Representation & Visit #1 Courtesy Rule (Idaho Code § 54-2085 & § 54-2088)',
     '',
-    'In Post Falls builder communities, the sales agent sitting inside the model home represents the builder — not the buyer. Builders typically require your buyer’s agent to accompany you (or register you in advance) on your **very first model-home visit or builder registration** so your independent representation is covered by the builder’s marketing budget.',
+    `Under Idaho Code § 54-2085, the sales agents staffing a Post Falls model home represent the builder (the seller). Most Post Falls builders use a first-visit registration policy requiring your buyer’s agent to introduce or accompany you on your **very first model-home visit or online builder inquiry** — including Assigned Agency under Idaho Code § 54-2088 on communities listed through ${BROKERAGE_NAME} — so you have a dedicated buyer’s agent on your side for floor-plan fit, finished lot addenda, rate-buydown math, and independent inspections.`,
     '',
     '## Sample Move-In-Ready & Active New Construction Homes for Sale in Post Falls (Verified Nov 2026)',
     '',
@@ -198,7 +200,25 @@ function renderPostFallsNewConstructionMarkdown(): string {
     }
   }
 
+  lines.push('## Frequently Asked Questions', '')
+  for (const faq of POST_FALLS_NEW_CONSTRUCTION_FAQS) {
+    lines.push(`### ${faq.q}`, '', faq.a)
+    if (faq.linkHref && faq.linkLabel) {
+      lines.push('', `- [${faq.linkLabel}](${BASE_URL}${faq.linkHref})`)
+    }
+    lines.push('')
+  }
+
   lines.push(
+    '## Companion Post Falls & North Idaho New-Build Deep Dives',
+    '',
+    `- [North Idaho Verified New Construction & 10-Builder Directory](${BASE_URL}/new-construction-directory)`,
+    `- [Hayden Homes at Crown Reserve Post Falls: All 9 Floor Plans ($414,990+)](${BASE_URL}/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide)`,
+    `- [Architerra Homes Guide: Foxtail, The Parkllyn, The Trails & The Enclave](${BASE_URL}/articles/architerra-homes-post-falls-coeur-dalene-foxtail-parkllyn-trails-buyer-guide)`,
+    `- [Builder Rate Buydowns vs. Price Cuts in North Idaho](${BASE_URL}/articles/north-idaho-builder-rate-buydowns-incentives-vs-price-cuts-buyer-guide)`,
+    `- [How to Buy New Construction: Visit #1, Contracts, Inspections & Year-2 Taxes](${BASE_URL}/articles/how-to-buy-new-construction-north-idaho-visit-one-contracts-inspections-taxes)`,
+    `- [What Post Falls Builders Leave Out of Base Price (Sod, Fence & A/C)](${BASE_URL}/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades)`,
+    '',
     '---',
     `Next steps: [Browse live Post Falls new construction homes for sale (2025+ MLS filter)](${IDX_NEW_CONSTRUCTION_POST_FALLS}) · [Request a floor-plan or lot walkthrough with Shirin](${BASE_URL}/contact) (${PHONE_DISPLAY}).`,
   )
@@ -317,7 +337,16 @@ function renderNewConstructionDirectoryMarkdown(): string {
     '',
     `Curated by [${AGENT_NAME}](${BASE_URL}/about), Licensed REALTOR® & ${AGENT_DESIGNATION_FULL} (${LICENSE_LABEL}) with ${BROKERAGE_NAME} (${BROKERAGE_ADDRESS_LINE} · Brokerage Office: ${BROKERAGE_PHONE_DISPLAY}).`,
     '',
-    'Compare audited 2026 new construction spec homes, multi-builder subdivisions, 10 active builders, rear-yard & fence inclusions, Crew-Cab pickup garage depths, and rate-buydown promotions across Post Falls, Rathdrum, Hayden, Coeur d’Alene, and Sandpoint ($375,556 twin homes & $449,995 in-town Coeur d’Alene condos to $1,460,000 turnkey estates).',
+    NEW_CONSTRUCTION_ANSWER_CHUNK,
+    '',
+    '## Quick-Compare Snapshot: 5 North Idaho New-Construction Towns (2026)',
+    '',
+    '| North Idaho Town | Verified 2026 Price Band | Active Builders & Key Pockets | Out-the-Door Yard / Fence Watch-Out | Specialty Fit (Crew-Cab / RV / 55+) | Direct Guide |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...NEW_BUILD_TOWN_CHEAT_SHEETS.map(
+      (t) =>
+        `| **${t.city}** (${t.verificationStamp}) | ${t.active2025PlusSnapshot} | ${t.primaryBuildersAndPockets} | ${t.outTheDoorWatchOut} | ${t.specialtyFit} | [${t.guideLabel}](${BASE_URL}${t.guideHref}) |`,
+    ),
     '',
     '## Pre-Visit Courtesy & Model-Home Representation Rule',
     '',
@@ -375,19 +404,41 @@ function renderNewConstructionDirectoryMarkdown(): string {
     '',
     '## Part 03 — 5-Town New Construction Cheat-Sheets & Live 2025+ MLS Portals',
     '',
-    '| Town | 2026 Price Snapshot | Primary Builders & Pockets | Out-the-Door Watch-Out | Live 2025+ MLS Portal |',
-    '| --- | --- | --- | --- | --- |',
+    '| Town | 2026 Price Snapshot | Primary Builders & Pockets | Out-the-Door Watch-Out | Specialty Fit | Live 2025+ MLS Portal |',
+    '| --- | --- | --- | --- | --- | --- |',
     ...NEW_BUILD_TOWN_CHEAT_SHEETS.map(
       (t) =>
-        `| **${t.city}** (${t.verificationStamp}) | ${t.active2025PlusSnapshot} | ${t.primaryBuildersAndPockets} | ${t.outTheDoorWatchOut} | [${t.idxLabel}](${t.idxHref}) |`,
+        `| **${t.city}** (${t.verificationStamp}) | ${t.active2025PlusSnapshot} | ${t.primaryBuildersAndPockets} | ${t.outTheDoorWatchOut} | ${t.specialtyFit} | [${t.idxLabel}](${t.idxHref}) |`,
     ),
+    '',
+    '## Part 04 — All 15 Companion New-Construction Deep-Dive Guides',
+    '',
+    `- [Coeur d’Alene New Construction: Pinewood ($449,995+) vs. Grand Mill & Custom Builders](${BASE_URL}/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders)`,
+    `- [Post Falls New Construction Homes & 10-Community Hub](${BASE_URL}/areas/post-falls-idaho/new-construction)`,
+    `- [Rathdrum New Construction: Shop-Capable Subdivisions & 44’ 2" RV Super-Bays](${BASE_URL}/articles/new-construction-homes-rathdrum-idaho-builders-rv-bays-buyer-guide)`,
+    `- [Hayden Homes at Crown Reserve Post Falls: All 9 Floor Plans ($414,990+)](${BASE_URL}/articles/hayden-homes-crown-reserve-post-falls-floor-plans-prices-buyer-guide)`,
+    `- [Crown Reserve Post Falls: Hayden Homes vs. Lennar vs. Monogram Compared](${BASE_URL}/articles/crown-reserve-post-falls-hayden-homes-lennar-monogram-floor-plans)`,
+    `- [Architerra Homes Guide: Foxtail, The Parkllyn, The Trails & The Enclave](${BASE_URL}/articles/architerra-homes-post-falls-coeur-dalene-foxtail-parkllyn-trails-buyer-guide)`,
+    `- [Greenstone Homes in Post Falls: Montrose, North Place & Trutina 55+](${BASE_URL}/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide)`,
+    `- [Trutina at North Place (55+) & Post Falls Single-Level New Construction](${BASE_URL}/articles/55-plus-single-level-new-construction-post-falls-idaho)`,
+    `- [New Construction Under $425K in Post Falls: Twins, Cottages & Townhomes](${BASE_URL}/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes)`,
+    `- [Honeysuckle Glade in Hayden: Timbered Ridge Plans ($579K + $10K Promo)](${BASE_URL}/articles/honeysuckle-glade-hayden-idaho-timbered-ridge-buyer-guide)`,
+    `- [What Builders Leave Out of Base Price: Sod, Sprinklers, Fencing & A/C](${BASE_URL}/articles/what-post-falls-builders-dont-include-base-price-sod-fencing-upgrades)`,
+    `- [Builder Rate Buydowns vs. Price Cuts in North Idaho (2026–2027)](${BASE_URL}/articles/north-idaho-builder-rate-buydowns-incentives-vs-price-cuts-buyer-guide)`,
+    `- [How to Buy New Construction: Visit #1, Contracts, Inspections & Year-2 Taxes](${BASE_URL}/articles/how-to-buy-new-construction-north-idaho-visit-one-contracts-inspections-taxes)`,
+    `- [New Construction vs. Resale in North Idaho: Where Is the Better Value?](${BASE_URL}/articles/new-construction-vs-resale-north-idaho-better-value)`,
+    `- [Cost to Build a House in North Idaho: On-Your-Land $/Sq Ft, Permits & Process](${BASE_URL}/articles/new-construction-north-idaho-builders-costs-process)`,
     '',
     '## Frequently Asked Questions',
     '',
   )
 
   for (const faq of NEW_CONSTRUCTION_FAQS) {
-    lines.push(`### ${faq.q}`, '', faq.a, '')
+    lines.push(`### ${faq.q}`, '', faq.a)
+    if (faq.linkHref && faq.linkLabel) {
+      lines.push('', `- [${faq.linkLabel}](${BASE_URL}${faq.linkHref})`)
+    }
+    lines.push('')
   }
 
   lines.push('## Primary Sources & Statutory Citations', '')
