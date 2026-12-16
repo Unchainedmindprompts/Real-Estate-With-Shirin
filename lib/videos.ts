@@ -33,6 +33,31 @@ export type Video = {
 
 export const videos: Video[] = [
   {
+    slug: 'dr-horton-grand-mill-spokane-river-cda-tour',
+    title:
+      'Brand-New Spokane River & Centennial Trail Townhomes in Coeur d’Alene - D.R. Horton Grand Mill Tour',
+    description:
+      'Take a 2-minute 31-second 1080p 60fps on-site tour inside D.R. Horton’s Grand Mill Emerald Series® residences along the Spokane River in Coeur d’Alene, Idaho ($639,995 Ash plan · 1,953 sq ft · MLS #26-3695 up to the photographed $799,995 Onyx plan · 2,166 sq ft · 4 bed / 3.5 bath + private 2nd-floor office & covered balcony · MLS #26-3690) — showcasing 10-ft main-level ceilings, warm natural-oak ceiling-height cabinetry with stainless double wall ovens & 5-burner gas cooktop, oversized white quartz island, 3-sided matte-black glass fireplace, direct paved River Mill / Centennial bike-trail frontage (ride from DOMA Coffee Roasting Company straight through Riverstone into Downtown Coeur d’Alene), and private neighborhood Spokane River sandy beach & park access flowing directly into glacier-carved Lake Coeur d’Alene. Built by D.R. Horton; active Grand Mill MLS listings courtesy of Lilia Sandberg, DRH Realty Company, Inc.',
+    contentUrl: 'https://www.youtube.com/watch?v=q3seyc3v6Cg',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/q3seyc3v6Cg?rel=0',
+    thumbnail:
+      '/images/new-construction-directory/grand-mill-spokane-river/04-grand-mill-natural-oak-gourmet-kitchen-double-ovens-island.webp',
+    publishedAt: '2026-12-15T15:46:11-08:00',
+    duration: 'PT2M31S',
+    guideHref: '/new-construction-directory#dr-horton-grand-mill-spokane-river-cda',
+    guideLabel: 'View All 12 Grand Mill Photos & CdA Spokane River Audit',
+    listingHref:
+      'https://shirinabplanalp.jacklinrealestate.com/property/263-263690-3276-n-grandmill-ln-101-coeur-d-alene-ID-83814',
+    listingLabel: 'View 3276 N. Grandmill Ln #101 on MLS ($799,995)',
+    courtesyNote:
+      'Built by D.R. Horton · Active Grand Mill MLS listings (including 3232 N. Grandmill Ln #103, MLS #26-3695 & 3276 N. Grandmill Ln #101, MLS #26-3690) courtesy of Lilia Sandberg, DRH Realty Company, Inc.',
+    transcript: [
+      `[00:00–00:46] On-camera walkthrough with ${AGENT_NAME} (${LICENSE_SHORT_LABEL}, ${BROKERAGE_SHORT_NAME}) inside the 10-ft-ceiling second-floor main living level of D.R. Horton’s Emerald Series® Onyx residence at Grand Mill in Coeur d’Alene, Idaho (3276 N. Grandmill Ln #101 · MLS #26-3690 · $799,995; companion 1,953 sq ft Ash plan at 3232 N. Grandmill Ln #103 · MLS #26-3695 starting at $639,995) — highlighting the warm natural-oak gourmet kitchen, 5-burner stainless gas cooktop, built-in stainless double wall ovens, walk-in corner pantry, oversized white quartz island, spacious open dining and living room, and private second-floor office opening through glass sliding doors onto a covered outdoor entertaining balcony deck.`,
+      '[00:46–01:46] Full architectural B-roll sweep across the 3-sided matte-black glass fireplace column, sunlit triple kitchen window bank, ground-floor en-suite guest bedroom & rear-entry 2-car garage level, and upstairs third-floor primary suite featuring a dark vertical board-and-batten accent wall, walk-in closet, and 9-drawer dual natural-oak quartz spa vanity with frameless glass shower.',
+      '[01:46–02:31] On-site Spokane River shoreline & neighborhood park walk directly across from the Grand Mill front doors — showing the <2-minute walk across the paved River Mill / Centennial Trail corridor to the neighborhood sandy beach, park lawn, and calm Spokane River water flowing into Lake Coeur d’Alene, noting recent community pricing starting in the $600Ks ($639,995+), and closing with statutory MLS courtesy credit: Built by D.R. Horton · Active Grand Mill listings courtesy of Lilia Sandberg, DRH Realty Company, Inc.',
+    ].join('\n\n'),
+  },
+  {
     slug: 'dr-horton-pinewood-sapphire-4bed-2car-cda-tour',
     title:
       'Brand-New 4-Bedroom + 2-Car Garage Home - Coeur d’Alene’s Downtown & Midtown Border | D.R. Horton',

@@ -79,6 +79,14 @@ test('NEW_CONSTRUCTION_ENTRIES (12 options), NORTH_IDAHO_BUILDER_MATRIX (10 buil
       `${pinewoodId} must credit listing agents Felix Oleynik & Dan Carpenter, BHHS Jacklin Real Estate`,
     )
   }
+  const grandMillEntry = NEW_CONSTRUCTION_ENTRIES.find(
+    (e) => e.id === 'dr-horton-grand-mill-spokane-river-cda',
+  )
+  assert.equal(grandMillEntry?.video?.watchUrl, 'https://www.youtube.com/watch?v=q3seyc3v6Cg')
+  assert.equal(
+    grandMillEntry?.video?.embedUrl,
+    'https://www.youtube-nocookie.com/embed/q3seyc3v6Cg?rel=0',
+  )
   const sapphireEntry = NEW_CONSTRUCTION_ENTRIES.find(
     (e) => e.id === 'dr-horton-pinewood-sapphire-plan-cda',
   )
@@ -198,6 +206,7 @@ test('/new-construction-directory and /new-construction-directory.md return rich
     assert.match(res.body, /D\.R\. Horton at Grand Mill/)
     assert.match(res.body, /D\.R\. Horton at Pinewood/)
     assert.match(res.body, /DOMA Coffee Roasting Company/)
+    assert.match(res.body, /q3seyc3v6Cg/)
     assert.match(res.body, /HEqMkZlHII8/)
     assert.match(res.body, /Felix Oleynik & Dan Carpenter/)
     assert.match(res.body, /Lilia Sandberg/)

@@ -119,10 +119,12 @@ test('videos library and /videos.md + Hayden RV-shop & Barndominium Markdown mir
   assert.match(videosMd.body, /FQptYFsoqtY/)
   assert.match(videosMd.body, /CNYX75uTbyA/)
   assert.match(videosMd.body, /HEqMkZlHII8/)
+  assert.match(videosMd.body, /q3seyc3v6Cg/)
   assert.match(videosMd.body, /929581120143926/)
   assert.match(videosMd.body, /@ThisIsNorthIdaho/)
   assert.match(videosMd.body, /Brad Jordan & Kaitlyn Jordan/)
   assert.match(videosMd.body, /Jennifer Mandel/)
+  assert.match(videosMd.body, /Lilia Sandberg/)
   assert.doesNotMatch(videosMd.body, /noindex/i)
 
   const barndoGuideMd = renderMarkdownForPath(

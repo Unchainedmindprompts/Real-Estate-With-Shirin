@@ -176,6 +176,7 @@ export const NEW_BUILD_FILTER_OPTIONS: readonly {
 ] as const
 
 const video11530 = getVideoBySlug('11530-woolridge-way-rathdrum-44ft-rv-super-bay-tour')!
+const videoGrandMill = getVideoBySlug('dr-horton-grand-mill-spokane-river-cda-tour')!
 const videoPinewoodSapphire = getVideoBySlug('dr-horton-pinewood-sapphire-4bed-2car-cda-tour')!
 const video11059 = getVideoBySlug('11059-armonia-way-hayden-35ft-rv-shop-tour')!
 
@@ -420,6 +421,14 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
         height: 1600,
       },
     ],
+    video: {
+      slug: videoGrandMill.slug,
+      embedUrl: videoGrandMill.embedUrl,
+      watchUrl: videoGrandMill.contentUrl,
+      thumbnail: videoGrandMill.thumbnail,
+      title: videoGrandMill.title,
+      durationLabel: '2m 31s · 1080p 60fps Interior & Spokane River Beach Tour',
+    },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-263690-3276-n-grandmill-ln-101-coeur-d-alene-ID-83814',
     idxLabel: 'View Onyx MLS Spec ($799,995)',

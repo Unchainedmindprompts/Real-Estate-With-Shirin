@@ -23,6 +23,7 @@ const articleUrl = `${BASE_URL}/articles/${SLUG}`
 const ogImageUrl = `${BASE_URL}/images/new-construction-directory/grand-mill-spokane-river/04-grand-mill-natural-oak-gourmet-kitchen-double-ovens-island.webp`
 
 const pinewoodSapphireVideo = getVideoBySlug('dr-horton-pinewood-sapphire-4bed-2car-cda-tour')!
+const grandMillVideo = getVideoBySlug('dr-horton-grand-mill-spokane-river-cda-tour')!
 
 const sources = [
   {
@@ -225,10 +226,13 @@ const articleSchema = {
   author: AGENT_AUTHOR_STUB,
   publisher: BRAND_PUBLISHER_STUB,
   datePublished: '2026-12-13T07:30:00-08:00',
-  dateModified: '2026-12-13T07:30:00-08:00',
+  dateModified: '2026-12-15T16:30:00-08:00',
   mainEntityOfPage: articleUrl,
   isPartOf: { '@id': `${BASE_URL}/articles` },
-  hasPart: [{ '@id': `${articleUrl}#video-pinewood-sapphire` }],
+  hasPart: [
+    { '@id': `${articleUrl}#video-pinewood-sapphire` },
+    { '@id': `${articleUrl}#video-grand-mill` },
+  ],
   url: articleUrl,
   keywords: [
     "new construction homes Coeur d'Alene Idaho",
@@ -326,6 +330,25 @@ const videoSchema = {
   inLanguage: 'en-US',
 }
 
+const grandMillVideoSchema = {
+  '@type': 'VideoObject',
+  '@id': `${articleUrl}#video-grand-mill`,
+  name: grandMillVideo.title,
+  description: grandMillVideo.description,
+  thumbnailUrl: `${BASE_URL}${grandMillVideo.thumbnail}`,
+  uploadDate: grandMillVideo.publishedAt,
+  duration: grandMillVideo.duration,
+  contentUrl: grandMillVideo.contentUrl,
+  embedUrl: grandMillVideo.embedUrl,
+  url: `${articleUrl}#grand-mill-spokane-river`,
+  transcript: grandMillVideo.transcript,
+  isPartOf: { '@id': `${articleUrl}#article` },
+  creator: AGENT_AUTHOR_STUB,
+  author: AGENT_AUTHOR_STUB,
+  publisher: BRAND_PUBLISHER_STUB,
+  inLanguage: 'en-US',
+}
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -361,7 +384,13 @@ export default function CoeurDaleneNewConstructionGuidePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(
-            jsonLdGraph([articleSchema, videoSchema, faqSchema, breadcrumbSchema]),
+            jsonLdGraph([
+              articleSchema,
+              videoSchema,
+              grandMillVideoSchema,
+              faqSchema,
+              breadcrumbSchema,
+            ]),
           ),
         }}
       />
@@ -389,7 +418,7 @@ export default function CoeurDaleneNewConstructionGuidePage() {
 
           <div className="flex flex-wrap items-center gap-3 mb-6">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">
-              Coeur d’Alene On-Site Shoot · 35 Nikon Z 8 Photos + Video
+              Coeur d’Alene On-Site Shoot · 35 Nikon Z 8 Photos + 2 Video Tours
             </span>
             <span className="text-[#66605A] text-xs font-dm-sans">·</span>
             <span className="text-xs text-[#66605A] font-dm-sans">13 min read</span>
@@ -487,7 +516,7 @@ export default function CoeurDaleneNewConstructionGuidePage() {
           <div className="lg:grid lg:grid-cols-3 lg:gap-12">
             <article className="lg:col-span-2 font-dm-sans text-[17px] text-[#3D3832] leading-relaxed space-y-6">
               <p>
-                On December 11, 2026, we walked three completed move-in-ready spec residences across two very different Coeur d’Alene corridors with a Nikon Z 8 — capturing 35 architectural frames and a 1080p 60fps walkthrough video so you can inspect the actual finish levels, window sightlines, 2-car garage courts, paved bike-trail frontage, and Spokane River shoreline instead of relying on recycled portal computer renderings.
+                On December 11, 2026, we walked three completed move-in-ready spec residences across two very different Coeur d’Alene corridors with a Nikon Z 8 — capturing 35 architectural frames and two 1080p 60fps walkthrough videos so you can inspect the actual finish levels, window sightlines, 2-car garage courts, paved bike-trail frontage, and Spokane River shoreline instead of relying on recycled portal computer renderings.
               </p>
 
               <p>
@@ -759,6 +788,29 @@ export default function CoeurDaleneNewConstructionGuidePage() {
                   Tour all 12 Grand Mill photos in the directory →
                 </Link>
               </p>
+
+              {/* Embedded 2:31 1080p 60fps Grand Mill Interior & Spokane River Beach Video Walkthrough */}
+              <div className="my-8 bg-[#FAF7F2] border border-[#E8DDD0] rounded-sm p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416]">
+                    On-Site 1080p 60fps Video Tour · Grand Mill Emerald Series® &amp; Spokane River Beach
+                  </span>
+                  <Link
+                    href={`/videos#${grandMillVideo.slug}`}
+                    className="text-xs font-semibold text-[#8B5416] hover:underline"
+                  >
+                    Read Scene-by-Scene Transcript →
+                  </Link>
+                </div>
+                <VideoPlayer
+                  embedUrl={grandMillVideo.embedUrl}
+                  thumbnail={grandMillVideo.thumbnail}
+                  title={grandMillVideo.title}
+                />
+                <p className="text-xs text-[#66605A] leading-relaxed">
+                  Walk the 10-ft-ceiling warm natural-oak gourmet kitchen, 3-sided glass fireplace, private second-floor office &amp; covered balcony deck inside 3276 N. Grandmill Ln #101 ($799,995 Onyx spec · Ash plan from $639,995), then step directly across the paved trail to the neighborhood Spokane River sandy beach. <em>Built by D.R. Horton · Active Grand Mill MLS listings (#26-3695 &amp; #26-3690) courtesy of Lilia Sandberg, DRH Realty Company, Inc.</em>
+                </p>
+              </div>
 
               {/* Side-by-Side Pinewood vs Grand Mill Matrix */}
               <h3 className="font-cormorant text-2xl text-[#1C1A17] pt-4 font-semibold">

@@ -501,7 +501,13 @@ export default function CoeurDaleneAreaPage() {
                     href="/new-construction-directory#dr-horton-grand-mill-spokane-river-cda"
                     className="ed-btn-pine"
                   >
-                    Tour Grand Mill (12 Photos) <span aria-hidden="true">→</span>
+                    Tour Grand Mill (12 Photos + Video) <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link
+                    href="/videos#dr-horton-grand-mill-spokane-river-cda-tour"
+                    className="ed-link-underlined"
+                  >
+                    Watch 2:31 Video Tour <span aria-hidden="true">→</span>
                   </Link>
                   <a
                     href={IDX_NEW_CONSTRUCTION_CONDOS_COEUR_DALENE}

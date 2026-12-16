@@ -397,7 +397,7 @@ export default function NewConstructionDirectoryPage() {
                   {[
                     {
                       num: '01',
-                      tag: '35 On-Site Photos + Video',
+                      tag: '35 On-Site Photos + 2 Videos',
                       title: 'Coeur d’Alene New Construction: Pinewood ($449.9K) vs. Grand Mill & Custom Builders',
                       href: '/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders',
                     },
