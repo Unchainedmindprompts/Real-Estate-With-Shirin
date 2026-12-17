@@ -1,5 +1,5 @@
 // Canonical V2 dataset for the North Idaho Verified RV Garage & Shop Directory
-// (`/rv-garage-directory`). Separates the 4 active on-site tape-measured homes
+// (`/rv-garage-directory`). Separates the 4 active on-site measured homes
 // (`RV_MEASURED_HOMES`) from the 6 compact town cheat-sheets (`RV_TOWN_CHEAT_SHEETS`).
 
 import {
@@ -122,7 +122,7 @@ export interface RvDirectoryFaqItem {
 }
 
 export const RV_DIRECTORY_ANSWER_CHUNK =
-  'When I tape-measure RV bays and detached shops across North Idaho, advertised 30-foot slabs routinely lose 2.5 to 3.5 feet inside to stem walls, framing, and door tracks. High-roof 24’ 2" Sprinter vans and wakeboats clear a 12’ 0" high-lift door easily, while fifth-wheels and Class A coaches need a 13’ 11" to 14’ 0" header and 44’ 2"+ clear bay depth — with HOA, lot-coverage, snow-load, and septic rules shifting sharply across all six corridors below.'
+  'When I measure RV bays and detached shops across North Idaho, advertised 30-foot slabs routinely lose 2.5 to 3.5 feet inside to stem walls, framing, and door tracks. High-roof 24’ 2" Sprinter vans and wakeboats clear a 12’ 0" high-lift door easily, while fifth-wheels and Class A coaches need a 13’ 11" to 14’ 0" header and 44’ 2"+ clear bay depth — with HOA, lot-coverage, snow-load, and septic rules shifting sharply across all six corridors below.'
 
 export const DIRECTORY_CITIES: readonly DirectoryCity[] = [
   'Hayden',
@@ -191,7 +191,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       },
       {
         label: 'Measurement Note',
-        text: 'MLS quotes “22×36 shop”; actual tape-measured interior clear space is 21’0" W × 35’0" D × 14’3" H w/ side-mount opener.',
+        text: 'MLS quotes “22×36 shop”; measured interior clear space is 21’0" W × 35’0" D × 14’3" H w/ side-mount opener.',
       },
     ],
     courtesyAttribution:
@@ -246,7 +246,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
     idxLabel: 'View Live MLS Listing ($1.46M)',
     guideHref:
       '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens#wyoming-estates-fit-test',
-    guideLabel: 'Full Tape-Measure Audit',
+    guideLabel: 'Full On-Site Bay Audit',
   },
   {
     id: '11033-armonia-way-wyoming-estates',
@@ -292,7 +292,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       {
         src: '/images/hayden-rv-fit-test/11033-armonia-charcoal-26ft-rv-shop-shirin.webp',
         alt: 'Shirin Abplanalp inside the 26 ft 5 in deep detached charcoal RV shop at 11033 N. Armonia Way in Hayden with Sprinter 170 EXT parked inside',
-        caption: '26’5" tape-measured clear depth (~27" buffer around 24’2" Sprinter)',
+        caption: '26’5" measured clear depth (~27" buffer around 24’2" Sprinter)',
         width: 2880,
         height: 1994,
       },
@@ -354,7 +354,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       },
       {
         label: 'Measurement Note',
-        text: '2,300+ sq ft shop is MLS-published spec (exact wall-to-wall interior inches not tape-measured on site); physically fit-tested Dec 5, 2026 parking our 24’2" Sprinter 170 EXT diagonally indoors with massive clearance to spare.',
+        text: '2,300+ sq ft shop is MLS-published spec (exact wall-to-wall interior inches not measured with a tape measure on site); physically fit-tested Dec 5, 2026 parking our 24’2" Sprinter 170 EXT diagonally indoors with massive clearance to spare.',
       },
     ],
     courtesyAttribution:
@@ -414,7 +414,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
   {
     id: '11530-woolridge-way-atlas-trossicks',
     title: '11530 N. Woolridge Way · Atlas @ Trossicks',
-    subtitle: 'Mountain-Modern “Olympia A” + Tape-Measured 44’ 2" Pull-Through RV Super-Bay',
+    subtitle: 'Mountain-Modern “Olympia A” + Measured 44’ 2" Pull-Through RV Super-Bay',
     city: 'Rathdrum',
     placeKey: 'rathdrum',
     streetAddress: '11530 N. Woolridge Way',
@@ -436,7 +436,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
     oneLineTakeaway:
       '44’2" clear door-to-door RV Super-Bay swallows a 24’2" high-roof Sprinter with 20’0" of length to spare while the open-span 20’0" × 22’7" 2-car side parks a 19’4" Silverado RST (+3’3" spare).',
     fitMatrix: {
-      heading: 'Dual-Bay Tape-Measure & Vehicle Fit Matrix',
+      heading: 'Dual-Bay Dimensions & Vehicle Fit Matrix',
       stamp: '34’ 11" Combined Open-Span Width · Zero Dividing Wall',
       rows: [
         {
@@ -484,7 +484,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       },
       {
         label: 'Measurement Note',
-        text: 'Tape-measured on site Dec 7, 2026 in inches and converted to feet/inches; 2-car door opening (~7’0" / 84" 4-section panel alignment vs. standard 8’0" / 96") is flagged for quick tape confirmation on visit #2.',
+        text: 'Measured on site Dec 7, 2026 in inches and converted to feet/inches; 2-car door opening (~7’0" / 84" 4-section panel alignment vs. standard 8’0" / 96") is flagged for quick confirmation on visit #2.',
       },
     ],
     courtesyAttribution:
@@ -506,7 +506,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       },
       {
         src: '/images/atlas-trossicks-fit-test/11530-woolridge-44ft2in-pull-through-rv-super-bay-interior.webp',
-        alt: 'Interior of the tape-measured 44 ft 2 in deep by 14 ft 11 in wide RV Super-Bay at 11530 N. Woolridge Way showing 16 ft 2 in ceiling, high-lift side-mount opener, and rear roll-up pull-through door',
+        alt: 'Interior of the measured 44 ft 2 in deep by 14 ft 11 in wide RV Super-Bay at 11530 N. Woolridge Way showing 16 ft 2 in ceiling, high-lift side-mount opener, and rear roll-up pull-through door',
         caption: '44’2" (530") clear door-to-door depth × 14’11" width × 16’2" ceiling + rear roll-up pull-through',
         width: 2400,
         height: 1600,
@@ -600,7 +600,7 @@ export const RV_TOWN_CHEAT_SHEETS: readonly RvTownCheatSheet[] = [
     placeKey: 'rathdrum',
     verificationStamp: 'Verified Dec 7, 2026',
     fitsRigs: ['sprinter', 'wakeboat', 'fifth-wheel'],
-    typicalSetup: '13’11"–14’ super-bays (tape-measured 44’2" × 14’11") & 0.5–5 ac prairie shops',
+    typicalSetup: '13’11"–14’ super-bays (measured 44’2" × 14’11") & 0.5–5 ac prairie shops',
     whereToLook:
       'Atlas @ Trossicks (11530 N. Woolridge Way measured 44’2" pull-thru), Thayer Farms shop lots (confirm 12’ door) & Prairie acreage',
     watchOutFor:
@@ -646,7 +646,7 @@ export const RV_TOWN_CHEAT_SHEETS: readonly RvTownCheatSheet[] = [
 export const RV_DIRECTORY_FAQS: readonly RvDirectoryFaqItem[] = [
   {
     q: 'Why is the real parking space inside a shop shorter than what the listing says?',
-    a: 'Most listing dimensions are measured around the outside of the building. Once you account for concrete stem walls, insulated framing, drywall, and overhead door tracks, you lose 1 to 3.5 feet of usable interior length. One Hayden shop advertised as 30 feet deep tape-measured 26’ 5" wall-to-door — fitting our 24’ 2" Sprinter only after unpinning the rear bike rack, which is why I measure every bay before you offer.',
+    a: 'Most listing dimensions are measured around the outside of the building. Once you account for concrete stem walls, insulated framing, drywall, and overhead door tracks, you lose 1 to 3.5 feet of usable interior length. One Hayden shop advertised as 30 feet deep actually measured 26’ 5" wall-to-door — fitting our 24’ 2" Sprinter only after unpinning the rear bike rack, which is why I measure every bay before you offer.',
   },
   {
     q: 'Do I need a 12-foot or 14-foot garage door for a camper van, wakeboat, or fifth-wheel?',
@@ -709,7 +709,7 @@ export const RV_DIRECTORY_FAQS: readonly RvDirectoryFaqItem[] = [
 export const RV_DIRECTORY_SOURCES = [
   {
     label:
-      'On-Site Tape-Measure Dual-Bay Audit — 11530 N. Woolridge Way, Atlas @ Trossicks, Rathdrum, ID 83858 (MLS #26-5259, Active $756,500 · 2,100 sq ft “Olympia A” + open-span 44 ft 2 in × 14 ft 11 in pull-through RV Super-Bay w/ 13 ft 11 in front door & 20 ft 0 in × 22 ft 7 in 2-car bay; built by Atlas Building Group; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty; measured on site December 7, 2026)',
+      'On-Site Dual-Bay Measurement Audit — 11530 N. Woolridge Way, Atlas @ Trossicks, Rathdrum, ID 83858 (MLS #26-5259, Active $756,500 · 2,100 sq ft “Olympia A” + open-span 44 ft 2 in × 14 ft 11 in pull-through RV Super-Bay w/ 13 ft 11 in front door & 20 ft 0 in × 22 ft 7 in 2-car bay; built by Atlas Building Group; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty; measured on site December 7, 2026)',
     url: 'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',
   },
   {
@@ -719,7 +719,7 @@ export const RV_DIRECTORY_SOURCES = [
   },
   {
     label:
-      'On-Site Tape-Measure & 24 ft 2 in Sprinter 170 EXT Fit Test — 11059 N. Armonia Way (MLS #26-9005, Active $1,460,000) & 11033 N. Armonia Way (MLS #26-11002, Active $1,440,000), Wyoming Estates, Hayden, ID (built by West Cliff Homes; listings courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate; field-tested Dec 1, 2026, MLS status checked Dec 5, 2026)',
+      'On-Site Measurement & 24 ft 2 in Sprinter 170 EXT Fit Test — 11059 N. Armonia Way (MLS #26-9005, Active $1,460,000) & 11033 N. Armonia Way (MLS #26-11002, Active $1,440,000), Wyoming Estates, Hayden, ID (built by West Cliff Homes; listings courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate; field-tested Dec 1, 2026, MLS status checked Dec 5, 2026)',
     url: 'https://shirinabplanalp.jacklinrealestate.com/property/263-269005-11059-n-armonia-way-hayden-lake-ID-83835',
   },
   {

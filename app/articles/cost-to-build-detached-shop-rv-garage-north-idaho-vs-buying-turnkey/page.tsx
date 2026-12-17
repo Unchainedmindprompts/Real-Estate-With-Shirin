@@ -658,7 +658,7 @@ export default function CostToBuildShopVsTurnkeyGuidePage() {
                   className="w-full h-auto object-cover"
                 />
                 <figcaption className="p-4 text-xs text-[#5C5650] leading-relaxed">
-                  <strong>44’ 2&quot; Pull-Through RV Super-Bay (11530 N. Woolridge Way · Rathdrum · $756,500 · MLS #26-5259):</strong> Tape-measured on site at 44’ 2&quot; door-to-door clear depth × 14’ 11&quot; width × 16’ 2&quot; ceiling behind a 13’ 11&quot; front door + rear roll-up door, open-spanned to a 20’ 0&quot; × 22’ 7&quot; 2-car bay on city sewer. <em>Built by Atlas Building Group · Listing courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty.</em>
+                  <strong>44’ 2&quot; Pull-Through RV Super-Bay (11530 N. Woolridge Way · Rathdrum · $756,500 · MLS #26-5259):</strong> Measured on site at 44’ 2&quot; door-to-door clear depth × 14’ 11&quot; width × 16’ 2&quot; ceiling behind a 13’ 11&quot; front door + rear roll-up door, open-spanned to a 20’ 0&quot; × 22’ 7&quot; 2-car bay on city sewer. <em>Built by Atlas Building Group · Listing courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty.</em>
                 </figcaption>
               </figure>
 
@@ -667,7 +667,7 @@ export default function CostToBuildShopVsTurnkeyGuidePage() {
                   <strong>$539,999+ Builder Shop-Lot Packages (Rathdrum):</strong> At Monogram Homes’ Thayer Farms North, dedicated shop-lot packages start at $539,999+ with approved matching 24’ × 32’ × 12’ detached shops and a 90-amp subpanel engineered into the CC&amp;Rs from day one (confirm exact overhead door header height before framing).
                 </li>
                 <li>
-                  <strong>$756,500 Turnkey 44’ 2&quot; Pull-Through RV Super-Bay (Rathdrum):</strong> Active spec <strong>11530 N. Woolridge Way</strong> (MLS #26-5259, 2,100 sq ft single-level Olympia A on 0.23 ac, built by Atlas Building Group; listing courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty) delivers a tape-measured 44’ 2&quot; pull-through 13’ 11&quot;-door RV bay + open-span 2-car garage on municipal water and sewer — zero drainfield reserve risk and zero HOA outbuilding fight.
+                  <strong>$756,500 Turnkey 44’ 2&quot; Pull-Through RV Super-Bay (Rathdrum):</strong> Active spec <strong>11530 N. Woolridge Way</strong> (MLS #26-5259, 2,100 sq ft single-level Olympia A on 0.23 ac, built by Atlas Building Group; listing courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty) delivers an on-site measured 44’ 2&quot; pull-through 13’ 11&quot;-door RV bay + open-span 2-car garage on municipal water and sewer — zero drainfield reserve risk and zero HOA outbuilding fight.
                 </li>
                 <li>
                   <strong>$998,000 Turnkey 5.08-Acre Barndominium + 2,300+ Sq Ft Heated Shop (Northern Kootenai County):</strong> Active listing <strong>25817 N. Dickens Rd</strong> (MLS #26-10504, 2,422 sq ft custom living + 2,300+ sq ft Modine-heated 14×14 pull-through RV shop; listing courtesy of Brad Jordan &amp; Kaitlyn Jordan, {BROKERAGE_NAME}) maintains a 50%+ living-to-shop ratio for conventional financing — read the full breakdown in my{' '}
@@ -680,7 +680,7 @@ export default function CostToBuildShopVsTurnkeyGuidePage() {
                   .
                 </li>
                 <li>
-                  <strong>$1,460,000 In-Town Luxury + Tape-Measured 35’ 0&quot; Heated &amp; Cooled Shop (Hayden):</strong> Active spec <strong>11059 N. Armonia Way</strong> in Wyoming Estates (MLS #26-9005, 3,549 sq ft + 3-car garage + detached 35’ 0&quot; × 21’ 0&quot; × 14’ 3&quot; mini-split heated/cooled shop with 50A NEMA 14-50R power; built by West Cliff Homes, listing courtesy of Jennifer Mandel, {BROKERAGE_NAME}) shows what a fully matched stick-frame architectural shop looks like when built alongside the residence.
+                  <strong>$1,460,000 In-Town Luxury + Measured 35’ 0&quot; Heated &amp; Cooled Shop (Hayden):</strong> Active spec <strong>11059 N. Armonia Way</strong> in Wyoming Estates (MLS #26-9005, 3,549 sq ft + 3-car garage + detached 35’ 0&quot; × 21’ 0&quot; × 14’ 3&quot; mini-split heated/cooled shop with 50A NEMA 14-50R power; built by West Cliff Homes, listing courtesy of Jennifer Mandel, {BROKERAGE_NAME}) shows what a fully matched stick-frame architectural shop looks like when built alongside the residence.
                 </li>
               </ul>
 

@@ -187,7 +187,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
     listingStatus: 'active',
     title: '11530 N. Woolridge Way · Atlas @ Trossicks',
     subtitle:
-      'Tape-Measured Single-Level “Olympia A” Spec w/ Waterfall Quartz Double-Oven Kitchen & Crew-Cab + RV Bays',
+      'Single-Level “Olympia A” Spec w/ Waterfall Quartz Double-Oven Kitchen & Measured Crew-Cab + RV Bays',
     city: 'Rathdrum',
     placeKey: 'rathdrum',
     corridorAnchor: 'Rathdrum Prairie · Trossicks Subdivision (City Services)',
@@ -218,7 +218,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
       },
     ],
     oneLineTakeaway:
-      'Unlike standard 19.5-ft tract garages that trap full-size pickups outside in winter, this single-level Olympia A spec was tape-measured on site at 22’7" deep on the 2-car side plus 44’2" deep in the pull-through RV Super-Bay — paired with custom wood cabinetry and Bosch double ovens inside.',
+      'Unlike standard 19.5-ft tract garages that trap full-size pickups outside in winter, this single-level Olympia A spec was measured on site at 22’7" deep on the 2-car side plus 44’2" deep in the pull-through RV Super-Bay — paired with custom wood cabinetry and Bosch double ovens inside.',
     expandedDetails: [
       {
         label: 'Interior Finish Audit (On-Site Dec 7, 2026)',
@@ -1212,7 +1212,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
     builderLabel: 'West Cliff Homes · 2 Completed Turnkey Specs',
     priceLabel: '$1,440,000 – $1,460,000',
     priceSub: 'MLS #26-11002 ($1.44M) & #26-9005 ($1.46M)',
-    verificationStamp: 'Tape-Measured on Site: Dec 1, 2026',
+    verificationStamp: 'Measured on Site: Dec 1, 2026',
     yardFenceStat: { value: 'Full Yard + Gates', sub: 'Landscaped + cedar RV gates' },
     garageTruckStat: { value: '3-Car + Heated Shop', sub: '35’0" & 26’5" measured shops' },
     floorplanLotStat: { value: '3,397–3,549 sf', sub: '3–4 bd + office · 0.27 ac' },
@@ -1237,11 +1237,11 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
     expandedDetails: [
       {
         label: '11059 N. Armonia Way ($1,460,000 · MLS #26-9005)',
-        text: '3,549 sq ft, 4 bedrooms, 3 baths on 0.27 acres plus a matching detached shop tape-measured at 35’0" clear depth × 21’0" width × 14’3" ceiling (12’0" high-lift door, Samsung WindFree mini-split heat/AC, 50A NEMA 14-50R outlet).',
+        text: '3,549 sq ft, 4 bedrooms, 3 baths on 0.27 acres plus a matching detached shop measured on site at 35’0" clear depth × 21’0" width × 14’3" ceiling (12’0" high-lift door, Samsung WindFree mini-split heat/AC, 50A NEMA 14-50R outlet).',
       },
       {
         label: '11033 N. Armonia Way ($1,440,000 · MLS #26-11002)',
-        text: '3,397 sq ft, 3 bedrooms + dedicated office, 3.5 baths on 0.27 acres with vaulted quartz kitchen and detached heated/cooled shop tape-measured at 26’5" clear depth behind double cedar RV gates.',
+        text: '3,397 sq ft, 3 bedrooms + dedicated office, 3.5 baths on 0.27 acres with vaulted quartz kitchen and detached heated/cooled shop measured on site at 26’5" clear depth behind double cedar RV gates.',
       },
     ],
     courtesyAttribution:
@@ -1277,7 +1277,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
       '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens#wyoming-estates-fit-test',
     guideLabel: 'Compare 11059 vs. 11033 Audit',
     secondaryGuideHref: '/rv-garage-directory#11059-armonia-way-wyoming-estates',
-    secondaryGuideLabel: 'Open Tape-Measured Shop Specs',
+    secondaryGuideLabel: 'Open Measured Shop Specs',
   },
 ] as const
 
@@ -1367,7 +1367,7 @@ export const NORTH_IDAHO_BUILDER_MATRIX: readonly NorthIdahoBuilderRow[] = [
     id: 'builder-atlas',
     builder: 'Atlas Building Group',
     activeCitiesAndCommunities: 'Rathdrum (Atlas @ Trossicks) + Coeur d’Alene Custom Design-Build',
-    verifiedPriceBand: 'From $558,000+ · Tape-measured Olympia A spec at $756,500',
+    verifiedPriceBand: 'From $558,000+ · Measured Olympia A spec at $756,500',
     yardFenceAndGarageAudit:
       '11530 N. Woolridge Way verified on site: 22’7" Crew-Cab 2-car bay + 44’2" pull-through RV Super-Bay + Bosch double ovens.',
     publishedIncentiveCheck: 'Completed spec availability vs. semi-custom lot build schedule',
@@ -1392,7 +1392,7 @@ export const NORTH_IDAHO_BUILDER_MATRIX: readonly NorthIdahoBuilderRow[] = [
       'Hayden (Wyoming Estates turnkey luxury) · CdA & Post Falls (Millworx, Millsap Landing, Monarch Custom Homes)',
     verifiedPriceBand: '$420K (Millworx) · $659K (Millsap) · $1.44M–$2.5M+ custom',
     yardFenceAndGarageAudit:
-      'Wyoming Estates ($1.44M–$1.46M) delivers full yard, cedar gates, 3-car garage + tape-measured 26’5" to 35’0" heated shops.',
+      'Wyoming Estates ($1.44M–$1.46M) delivers full yard, cedar gates, 3-car garage + measured 26’5" to 35’0" heated shops.',
     publishedIncentiveCheck: 'Millworx $5,000 incentive on 1227 E Millworx Loop; custom build allowances vary',
     guideHref: '/articles/new-construction-north-idaho-builders-costs-process',
     guideLabel: 'Custom & Regional Build Process',
@@ -1424,7 +1424,7 @@ export const NEW_BUILD_TOWN_CHEAT_SHEETS: readonly NewBuildTownCheatSheet[] = [
     verificationStamp: 'Shop & Super-Bay Capital',
     active2025PlusSnapshot: '$539,999+ Thayer Farms North to $756,500 RV Super-Bay ranchers',
     primaryBuildersAndPockets:
-      'Monogram Homes at Thayer Farms North (24×32×12 shop option), Atlas Building Group at Trossicks (tape-measured 44’2" RV Super-Bay at $756.5K), Radiant Lake & prairie acreage custom builds',
+      'Monogram Homes at Thayer Farms North (24×32×12 shop option), Atlas Building Group at Trossicks (measured 44’2" RV Super-Bay at $756.5K), Radiant Lake & prairie acreage custom builds',
     outTheDoorWatchOut:
       'Confirm city sewer vs. 10-acre Rathdrum Prairie Aquifer septic rules and Lakeland #272 school parcel boundaries',
     specialtyFit:

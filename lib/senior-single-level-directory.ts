@@ -495,7 +495,7 @@ export const SENIOR_VERIFIED_ENTRIES: readonly SeniorDirectoryEntry[] = [
         text: 'Zero interior stairs across 2,100 sq ft: glass entry foyer, vaulted great room with floor-to-ceiling charcoal slate linear fireplace & floating LED hearth, waterfall quartz island, Bosch 5-burner gas cooktop & double wall ovens, walk-in prep-sink pantry, and frameless slate walk-in primary shower with corner bench.',
       },
       {
-        label: 'Tape-Measured Dual-Bay Specs',
+        label: 'Measured Dual-Bay Specs',
         text: 'RV Super-Bay measures 44’ 2" L (530") × 14’ 11" W (179") × 16’ 2" H (194") with a 13’ 11" (167") front door + rear roll-up pull-through door; open-span 2-car side measures 22’ 7" D × 20’ 0" W × 9’ 4" H with side-mount jackshaft openers on both front doors.',
       },
     ],
@@ -543,7 +543,7 @@ export const SENIOR_VERIFIED_ENTRIES: readonly SeniorDirectoryEntry[] = [
       'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',
     idxLabel: 'View 11530 N. Woolridge Way on MLS ($756,500)',
     guideHref: '/rv-garage-directory#11530-woolridge-way-atlas-trossicks',
-    guideLabel: 'Full Dual-Bay Tape-Measure Fit Matrix',
+    guideLabel: 'Full Dual-Bay Dimensions & Fit Matrix',
     secondaryGuideHref: '/articles/homes-with-shops-rv-garages-post-falls-rathdrum-idaho',
     secondaryGuideLabel: 'Rathdrum & Post Falls RV Guide',
   },

@@ -117,17 +117,17 @@ const wyomingFitTestRows = [
   },
   {
     spec: 'Interior Clear Width (Drywall-to-Drywall)',
-    armonia11059: '21 ft 0 in (252") tape-measured',
+    armonia11059: '21 ft 0 in (252") measured on site',
     armonia11033:
       'Safely ~14+ ft wide (est. from ~10-ft door opening + ~2 ft return wall each side — narrower than MLS “20-ft” callout)',
   },
   {
-    spec: 'Tape-Measured Interior Ceiling Height',
+    spec: 'Measured Interior Ceiling Height',
     armonia11059: '14 ft 3 in (171")',
     armonia11033: '14 ft 3 in (171")',
   },
   {
-    spec: 'Tape-Measured Interior Clear Depth (Back Wall to Door)',
+    spec: 'Measured Interior Clear Depth (Back Wall to Door)',
     armonia11059: '35 ft 0 in (420")',
     armonia11033: '26 ft 5 in (317") — 3 ft 7 in shorter than nominal “30-ft” exterior callout!',
   },
@@ -208,7 +208,7 @@ const dualToyMatrix = [
 const faqs = [
   {
     q: 'Why does a shop advertised as “20×30” on the MLS measure shorter inside when parking a Sprinter or boat?',
-    a: 'Builders and listing remarks often quote nominal or exterior footprints, while stem walls, 2×6 insulated wall framing, drywall, and interior overhead-door track hardware eat significant usable interior width and depth. When we field-tested two brand-new detached RV shops in Hayden’s Wyoming Estates on December 1, 2026, the “22×36” shop at 11059 N. Armonia Way tape-measured 21 ft 0 in wide by 35 ft 0 in deep inside (easily fitting our 24 ft 2 in Sprinter 170 EXT with a rear hitch bike rack still mounted), whereas the “20×30” shop at 11033 N. Armonia Way paired an ~10-ft-wide door (+ ~2 ft on each side, safely ~14+ ft wide inside) with 26 ft 5 in of tape-measured interior depth — plenty for the bare 24 ft 2 in van (~27 inches of length buffer), but requiring you to pull off a rear hitch bike rack before shutting the door. Always bring a tape measure before offering.',
+    a: 'Builders and listing remarks often quote nominal or exterior footprints, while stem walls, 2×6 insulated wall framing, drywall, and interior overhead-door track hardware eat significant usable interior width and depth. When we field-tested two brand-new detached RV shops in Hayden’s Wyoming Estates on December 1, 2026, the “22×36” shop at 11059 N. Armonia Way measured 21 ft 0 in wide by 35 ft 0 in deep inside (easily fitting our 24 ft 2 in Sprinter 170 EXT with a rear hitch bike rack still mounted), whereas the “20×30” shop at 11033 N. Armonia Way paired an ~10-ft-wide door (+ ~2 ft on each side, safely ~14+ ft wide inside) with 26 ft 5 in of measured interior depth — plenty for the bare 24 ft 2 in van (~27 inches of length buffer), but requiring you to pull off a rear hitch bike rack before shutting the door. Always bring a tape measure before offering.',
   },
   {
     q: 'Why is it so hard to find a home with an RV garage inside Coeur d’Alene city limits?',
@@ -492,7 +492,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               <strong style={{ color: '#FAF7F1' }}>Pictured above (Dec 1, 2026):</strong> Shirin
               inside the detached heated &amp; cooled shop at{' '}
               <strong style={{ color: '#FAF7F1' }}>11059 N. Armonia Way in Hayden’s Wyoming Estates</strong>{' '}
-              after backing our 24’2” Mercedes Sprinter 170 EXT 3500 all the way in — tape-measured
+              after backing our 24’2” Mercedes Sprinter 170 EXT 3500 all the way in — measured on site
               at <strong style={{ color: '#E2B872' }}>35’0” clear interior depth × 21’0” width × 14’3” ceiling</strong>{' '}
               behind a 12’0” high-lift door. (Listing courtesy of Jennifer Mandel, BHHS Jacklin Real
               Estate.)
@@ -536,7 +536,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               href="#wyoming-estates-fit-test"
               className="text-xs font-dm-sans font-semibold uppercase tracking-widest text-[#8B5416] hover:underline"
             >
-              Jump to Hayden Sprinter Fit Test &amp; Tape-Measure Table ↓
+              Jump to Hayden Sprinter Fit Test &amp; Dimensions Table ↓
             </a>
           </div>
         </div>
@@ -629,10 +629,10 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               {/* FLAGSHIP SECTION: DEC 1, 2026 WYOMING ESTATES ON-SITE FIT TEST */}
               <div id="wyoming-estates-fit-test" className="scroll-mt-28">
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#8B5416] mb-2">
-                  Real-World Van &amp; Tape-Measure Audit · December 1, 2026
+                  Real-World Van &amp; On-Site Clearance Audit · December 1, 2026
                 </p>
                 <h2 className="font-cormorant text-3xl sm:text-4xl text-[#1C1A17] mb-5 font-semibold leading-tight">
-                  1. Field-Tested in Hayden (Dec 1, 2026): Tape-Measuring &amp; Parking a 24-Foot
+                  1. Field-Tested in Hayden (Dec 1, 2026): Measuring &amp; Parking a 24-Foot
                   Sprinter 170 EXT Inside Two <em>Wyoming Estates</em> Detached RV Shops
                 </h2>
 
@@ -668,7 +668,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                 <div className="my-8 border border-[#E8DDD0] rounded-sm overflow-hidden">
                   <div className="bg-[#1C1A17] px-5 py-4">
                     <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A]">
-                      MLS Slab Callout vs. Actual Tape-Measured Interior: Wyoming Estates, Hayden (Dec
+                      MLS Slab Callout vs. Measured Interior Clear Space: Wyoming Estates, Hayden (Dec
                       1, 2026)
                     </p>
                   </div>
@@ -1386,7 +1386,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
               {/* Bottom Custom MLS Search CTA */}
               <div className="bg-[#1C1A17] rounded-sm p-8 mt-4">
                 <p className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-[#C4842A] mb-4">
-                  Want Me to Tape-Measure a Hayden or Dalton Gardens Shop for Your Rig?
+                  Want Me to Measure a Hayden or Dalton Gardens Shop for Your Rig?
                 </p>
                 <div className="flex items-start gap-5 mb-6">
                   <Image

@@ -620,7 +620,7 @@ export default function MovingFromOregonToNorthIdahoGuidePage() {
                 >
                   Step-by-Step Out-of-State Buying Guide
                 </Link>
-                ). Typically we start with a relaxed phone or Zoom chat to match your Oregon equity and daily routine to two North Idaho corridors, I film unedited walkthrough videos of promising homes (including garage tape-measurements and driveway sun checks), and we time your scouting weekend and Idaho RE-21 offer around your Oregon listing timeline so you never feel rushed.
+                ). Typically we start with a relaxed phone or Zoom chat to match your Oregon equity and daily routine to two North Idaho corridors, I film unedited walkthrough videos of promising homes (including garage measurements and driveway sun checks), and we time your scouting weekend and Idaho RE-21 offer around your Oregon listing timeline so you never feel rushed.
               </p>
 
               {/* Relocation Concierge Card (variant="relocation-custom") */}

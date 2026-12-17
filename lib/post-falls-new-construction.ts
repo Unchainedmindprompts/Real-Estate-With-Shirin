@@ -454,9 +454,9 @@ export const POST_FALLS_NEW_CONSTRUCTION_FAQS: readonly PostFallsNewConstruction
   },
   {
     q: 'Where can I buy a new construction home with an RV garage or shop in Post Falls?',
-    a: 'Most standard Post Falls HOAs restrict tall RV doors and backyard metal shops, so I steer RV and boat owners to verified pockets first. Inside Crown Reserve’s Park Enclave ($559,999+), Monogram Homes builds single-level ranchers with an optional 32-foot RV bay, while central Post Falls’ Millsap Landing offers attached tall RV garages around $659,000. I always tape-measure real door height and interior depth before we write an offer.',
+    a: 'Most standard Post Falls HOAs restrict tall RV doors and backyard metal shops, so I steer RV and boat owners to verified pockets first. Inside Crown Reserve’s Park Enclave ($559,999+), Monogram Homes builds single-level ranchers with an optional 32-foot RV bay, while central Post Falls’ Millsap Landing offers attached tall RV garages around $659,000. I always measure real door height and interior depth before we write an offer.',
     linkHref: '/rv-garage-directory',
-    linkLabel: 'Open My Tape-Measured North Idaho RV Garage Directory',
+    linkLabel: 'Open My North Idaho RV Garage & Shop Directory',
   },
   {
     q: 'What is usually NOT included in a Post Falls builder’s advertised base price?',

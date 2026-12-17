@@ -94,7 +94,7 @@ const faqs = [
   },
   {
     q: 'Can you buy brand-new construction with a shop or RV garage in Post Falls or Rathdrum?',
-    a: 'Yes, in specific pockets — though most high-density HOA subdivisions disallow them. Verified late-2026 options include Monogram Homes at Crown Reserve in Post Falls (starting at $559,999+ across 19 park-enclave homesites, where single-level plans like the Stratford offer an optional 32-foot RV garage and the Lexington offers oversized 3-car/RV configurations), Millsap Landing in central Post Falls (where a 2026 3-bed home with an attached 2-car plus large RV garage on 0.20 acres listed at $659,000), Monogram Homes’ Thayer Farms North in Rathdrum (shop lots starting at $539,999+ offering 24 ft × 32 ft × 12 ft shops with a 90-amp subpanel), and Atlas Building Group in Rathdrum (Atlas @ Trossicks from $558,000+, including active spec 11530 N. Woolridge Way at $756,500, MLS #26-5259 — where we tape-measured a 44 ft 2 in × 14 ft 11 in pull-through RV Super-Bay with a 13 ft 11 in front door and open-span 20 ft 0 in × 22 ft 7 in 2-car bay on December 7, 2026; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty).',
+    a: 'Yes, in specific pockets — though most high-density HOA subdivisions disallow them. Verified late-2026 options include Monogram Homes at Crown Reserve in Post Falls (starting at $559,999+ across 19 park-enclave homesites, where single-level plans like the Stratford offer an optional 32-foot RV garage and the Lexington offers oversized 3-car/RV configurations), Millsap Landing in central Post Falls (where a 2026 3-bed home with an attached 2-car plus large RV garage on 0.20 acres listed at $659,000), Monogram Homes’ Thayer Farms North in Rathdrum (shop lots starting at $539,999+ offering 24 ft × 32 ft × 12 ft shops with a 90-amp subpanel), and Atlas Building Group in Rathdrum (Atlas @ Trossicks from $558,000+, including active spec 11530 N. Woolridge Way at $756,500, MLS #26-5259 — where we measured a 44 ft 2 in × 14 ft 11 in pull-through RV Super-Bay with a 13 ft 11 in front door and open-span 20 ft 0 in × 22 ft 7 in 2-car bay on December 7, 2026; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty).',
   },
   {
     q: 'Is Post Falls or Rathdrum better if I want a detached 30×40 or 40×60 shop?',
@@ -162,9 +162,9 @@ const shopPockets = [
   {
     name: 'Atlas @ Trossicks & Semi-Custom RV-Bay Plans (Rathdrum & Kootenai)',
     priceBand: 'Plans from $558,000+ · Measured Spec $756,500 (MLS #26-5259)',
-    setup: 'Tape-measured 44’ 2" × 14’ 11" pull-through RV Super-Bay (13’ 11" door) + open-span 2-car',
+    setup: 'Measured 44’ 2" × 14’ 11" pull-through RV Super-Bay (13’ 11" door) + open-span 2-car',
     notes:
-      'On Dec 7, 2026 we tape-measured active Olympia A spec 11530 N. Woolridge Way ($756,500, MLS #26-5259, listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty): 44’2" door-to-door depth, 13’11" front door + rear roll-up pull-through, 16’2" ceiling, and 34’11" combined open-span width across the 2-car and RV bays with dual side-mount jackshaft openers.',
+      'On Dec 7, 2026 we measured active Olympia A spec 11530 N. Woolridge Way ($756,500, MLS #26-5259, listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty): 44’2" door-to-door depth, 13’11" front door + rear roll-up pull-through, 16’2" ceiling, and 34’11" combined open-span width across the 2-car and RV bays with dual side-mount jackshaft openers.',
   },
   {
     name: 'The Parkllyn Estate Tier & North Post Falls Custom Pockets (Post Falls)',
@@ -600,7 +600,7 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                   11530 N. Woolridge Way · Atlas @ Trossicks (“Olympia A” Dual-Bay Fit Test)
                 </h3>
                 <p className="font-dm-sans text-sm text-[#3E3934] leading-relaxed mb-3">
-                  Instead of guessing from exterior slab specs, we tape-measured both open-span bays inside{' '}
+                  Instead of guessing from exterior slab specs, we measured both open-span bays inside{' '}
                   <strong className="text-[#1C1A17]">11530 N. Woolridge Way</strong> in Rathdrum: the{' '}
                   <strong className="text-[#1C1A17]">44’ 2” (530”) × 14’ 11” RV Super-Bay</strong> clears a{' '}
                   <strong className="text-[#1C1A17]">13’ 11” front overhead door</strong> (16’ 2” ceiling, side-mount
@@ -807,7 +807,7 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                 </ul>
               </div>
               <p className="text-sm mb-10">
-                Published November 23, 2026; updated December 7, 2026 with on-site tape-measure audit of 11530 N. Woolridge Way in Rathdrum’s Atlas @ Trossicks (MLS #26-5259, listing courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty). Live MLS filter behavior and active Post Falls / Rathdrum examples were verified on November 23 and December 7, 2026. Builder prices, shop-lot availability, garage door dimensions, HOA CC&amp;Rs, and municipal/county setback or septic rules vary by parcel and change without notice; confirm exact clear door height, bay depth, permits, and recorded covenants in writing for any specific property before signing. General real estate information only, not engineering or legal advice.
+                Published November 23, 2026; updated December 7, 2026 with on-site dual-bay measurements of 11530 N. Woolridge Way in Rathdrum’s Atlas @ Trossicks (MLS #26-5259, listing courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty). Live MLS filter behavior and active Post Falls / Rathdrum examples were verified on November 23 and December 7, 2026. Builder prices, shop-lot availability, garage door dimensions, HOA CC&amp;Rs, and municipal/county setback or septic rules vary by parcel and change without notice; confirm exact clear door height, bay depth, permits, and recorded covenants in writing for any specific property before signing. General real estate information only, not engineering or legal advice.
               </p>
 
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-5 font-semibold">

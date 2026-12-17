@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   title:
     'Selling a Home With a Shop, RV Garage, or Acreage in North Idaho (2026 Seller’s Guide): Pricing & Appraisal Math',
   description:
-    'Why Zestimates and generic $/sq ft comps miss North Idaho detached heated shops, 12–14 ft RV bays, 400A power, barndominiums, and 0.5–10 acre utilities by $40K–$100K+ — and how Shirin tape-measures and markets shop-homes to out-of-state cash buyers.',
+    'Why Zestimates and generic $/sq ft comps miss North Idaho detached heated shops, 12–14 ft RV bays, 400A power, barndominiums, and 0.5–10 acre utilities by $40K–$100K+ — and how Shirin measures and markets shop-homes to out-of-state cash buyers.',
   alternates: {
     canonical: articleUrl,
   },
@@ -86,7 +86,7 @@ const shopValueMatrix = [
     realBuyerAndAppraisalImpact:
       'A true 13’6"–14’0" clear opening unlocks Class A motorhomes, fifth-wheels & high-roof Sprinter 3500s — expanding your cash buyer pool dramatically',
     preListingPrep:
-      'Tape-measure actual clear opening below the bottom weather seal + photograph high-lift track clearance',
+      'Measure actual clear opening below the bottom weather seal + photograph high-lift track clearance',
   },
   {
     feature: 'Interior Clear Bay Depth & Pull-Through Rear Door',
@@ -129,7 +129,7 @@ const faqs = [
   },
   {
     q: 'Why do half of North Idaho RV-garage and shop listings get missed by buyers searching online?',
-    a: 'When we tested public home-search filters across Coeur d’Alene, Hayden, Post Falls, Rathdrum, and Sandpoint, checking generic boxes like “RV Access” or “3+ Car Garage” hid dozens of active shop-homes because listing agents left optional MLS garage boxes blank or buried “36×48 shop w/ 14-ft door” in paragraph four of the description. When I list a shop or RV-bay property, we fill in every Coeur d’Alene MLS garage and outbuilding detail, put exact tape-measured door height and bay depth in line one of the listing description, and feature the tour to buyers already browsing our top-ranked North Idaho RV Garage & Shop Directory.',
+    a: 'When we tested public home-search filters across Coeur d’Alene, Hayden, Post Falls, Rathdrum, and Sandpoint, checking generic boxes like “RV Access” or “3+ Car Garage” hid dozens of active shop-homes because listing agents left optional MLS garage boxes blank or buried “36×48 shop w/ 14-ft door” in paragraph four of the description. When I list a shop or RV-bay property, we fill in every Coeur d’Alene MLS garage and outbuilding detail, put exact measured door height and bay depth in line one of the listing description, and feature the tour to buyers already browsing our top-ranked North Idaho RV Garage & Shop Directory.',
   },
   {
     q: 'How does an appraiser value a detached shop or barndominium differently from main living square footage?',
@@ -140,8 +140,8 @@ const faqs = [
     a: 'Honesty and permit documentation up front protect your net proceeds. Under Idaho Code § 39-4116 and county building rules, appraisers and underwriters verify whether habitable living space inside or above a shop received a residential building permit and whether Panhandle Health District’s septic permit covers the total bedroom/fixture count (especially over the Rathdrum Prairie Aquifer, where accessory living units on septic carry strict 5-to-10-acre density rules). Pulling your Kootenai County, Bonner County, and Panhandle Health records before we list lets us price permitted guest quarters confidently — or disclose unpermitted bonus space cleanly so a deal never collapses two weeks before closing.',
   },
   {
-    q: 'Why do tape-measured dimensions and 1080p walkthrough videos matter so much to out-of-state cash buyers?',
-    a: 'A huge share of buyers shopping for North Idaho RV-garage homes, Dalton Gardens 1-to-2-acre shop estates, Rathdrum Prairie parcels, and Bonner County timbered shop properties live in Washington, California, Oregon, or Arizona — and they own a very specific rig (a 24 ft 2 in high-roof Sprinter 170 EXT, a 26-foot cabin boat on a trailer, or a 42-foot fifth-wheel). If your listing only says “oversized RV garage,” an out-of-state cash buyer hesitates to book a flight because they have been burned by 10-foot doors and side-yard eave pinch points before. Showing exact tape-measured door height, drywall-to-door depth, and driveway turning geometry on 1080p 60fps video gives serious buyers the certainty to fly in and write strong offers.',
+    q: 'Why do exact measured dimensions and 1080p walkthrough videos matter so much to out-of-state cash buyers?',
+    a: 'A huge share of buyers shopping for North Idaho RV-garage homes, Dalton Gardens 1-to-2-acre shop estates, Rathdrum Prairie parcels, and Bonner County timbered shop properties live in Washington, California, Oregon, or Arizona — and they own a very specific rig (a 24 ft 2 in high-roof Sprinter 170 EXT, a 26-foot cabin boat on a trailer, or a 42-foot fifth-wheel). If your listing only says “oversized RV garage,” an out-of-state cash buyer hesitates to book a flight because they have been burned by 10-foot doors and side-yard eave pinch points before. Showing exact measured door height, drywall-to-door depth, and driveway turning geometry on 1080p 60fps video gives serious buyers the certainty to fly in and write strong offers.',
   },
   {
     q: 'Should I list my North Idaho shop or acreage property in winter/early spring, or wait until summer?',
@@ -307,7 +307,7 @@ export default function SellingHomeWithShopRvAcreagePage() {
           </h1>
 
           <p className="font-dm-sans text-lg text-[#5C5650] max-w-3xl mb-8 leading-relaxed">
-            If you own a North Idaho property with a heated 36×48 detached shop, a 14-foot pull-through RV bay, a permitted barndominium, or 1 to 10 usable acres, pricing your home off generic subdivision <code>$/sq ft</code> averages is the fastest way to leave real equity on the table. Because my husband Mark and I spend so much time inside North Idaho RV garages and shops — physically tape-measuring door clearances, fit-testing a 24 ft 2 in high-roof Sprinter van, and filming 1080p walkthroughs — I see firsthand what serious shop buyers pay extra for, and why standard MLS listings accidentally hide those exact specs.
+            If you own a North Idaho property with a heated 36×48 detached shop, a 14-foot pull-through RV bay, a permitted barndominium, or 1 to 10 usable acres, pricing your home off generic subdivision <code>$/sq ft</code> averages is the fastest way to leave real equity on the table. Because my husband Mark and I spend so much time inside North Idaho RV garages and shops — physically measuring door clearances, fit-testing a 24 ft 2 in high-roof Sprinter van, and filming 1080p walkthroughs — I see firsthand what serious shop buyers pay extra for, and why standard MLS listings accidentally hide those exact specs.
           </p>
 
           <div className="flex items-center gap-4">
@@ -465,10 +465,10 @@ export default function SellingHomeWithShopRvAcreagePage() {
               </p>
               <ul className="list-disc pl-6 space-y-3 mb-6">
                 <li>
-                  <strong>44’ 2&quot; Pull-Through Super-Bay vs. Standard 3-Car:</strong> When we tape-measured <code>11530 N. Woolridge Way</code> in Rathdrum’s Atlas @ Trossicks ($756,500 · MLS #26-5259 · <em>Built by Atlas Building Group · Listing courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty</em>), showing the exact <strong>44 ft 2 in interior depth, 13 ft 11 in front clear door, rear pull-through roll-up door, and 22 ft 7 in Crew-Cab side bay</strong> immediately tells a motorhome or wakeboat buyer that both rigs fit side by side.
+                  <strong>44’ 2&quot; Pull-Through Super-Bay vs. Standard 3-Car:</strong> When we measured <code>11530 N. Woolridge Way</code> in Rathdrum’s Atlas @ Trossicks ($756,500 · MLS #26-5259 · <em>Built by Atlas Building Group · Listing courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty</em>), showing the exact <strong>44 ft 2 in interior depth, 13 ft 11 in front clear door, rear pull-through roll-up door, and 22 ft 7 in Crew-Cab side bay</strong> immediately tells a motorhome or wakeboat buyer that both rigs fit side by side.
                 </li>
                 <li>
-                  <strong>35’ 0&quot; vs. 26’ 5&quot; Detached Heated Shops:</strong> In Hayden’s Wyoming Estates, tape-measuring <code>11059 N. Armonia Way</code> (35 ft 0 in clear shop depth · MLS #26-9005) alongside <code>11033 N. Armonia Way</code> (26 ft 5 in clear shop depth · MLS #26-11002 · <em>both built by West Cliff Homes · listings courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate</em>) with a 24 ft 2 in Sprinter van parked inside proved which bay fits a Sprinter alone versus a Sprinter plus workbench or longer trailer.
+                  <strong>35’ 0&quot; vs. 26’ 5&quot; Detached Heated Shops:</strong> In Hayden’s Wyoming Estates, measuring <code>11059 N. Armonia Way</code> (35 ft 0 in clear shop depth · MLS #26-9005) alongside <code>11033 N. Armonia Way</code> (26 ft 5 in clear shop depth · MLS #26-11002 · <em>both built by West Cliff Homes · listings courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate</em>) with a 24 ft 2 in Sprinter van parked inside proved which bay fits a Sprinter alone versus a Sprinter plus workbench or longer trailer.
                 </li>
                 <li>
                   <strong>5-Acre Permitted Barndominium / Shouse Scale:</strong> At <code>25817 N. Dickens Rd</code> in Northern Kootenai County ($998,000 · MLS #26-10504 · <em>Listing courtesy of Brad Jordan &amp; Kaitlyn Jordan, Berkshire Hathaway HomeServices Jacklin Real Estate</em>), filming the 2,300+ sq ft heated pull-through shop (14×14, 10×14, and rear 8×8 doors) demonstrated scale that 2D listing photos flatten completely.

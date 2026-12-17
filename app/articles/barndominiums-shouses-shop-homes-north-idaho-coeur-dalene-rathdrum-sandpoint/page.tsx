@@ -951,7 +951,7 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                     </p>
                     <p className="text-xs text-[#5C5650]">
                       <strong className="text-[#1C1A17]">Field-verification scope:</strong> Exact
-                      wall-to-wall interior inches were not tape-measured on site; we physically
+                      wall-to-wall interior inches were not measured with a tape measure on site; we physically
                       parked our 24’2” high-roof Sprinter 170 EXT diagonally indoors with massive
                       floor and overhead clearance to spare and verified the 14’×14’, 10’×14’, and
                       rear 8’×8’ insulated roll-up doors with high-lift tracks, 50-amp RV power,
@@ -1220,7 +1220,7 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                 >
                   1080p 60fps Hayden RV-Shop Video Walkthroughs
                 </Link>{' '}
-                and compare tape-measure-by-tape-measure in our{' '}
+                and compare measured bay dimensions side by side in our{' '}
                 <Link
                   href="/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens"
                   className="text-[#8B5416] hover:underline font-medium"

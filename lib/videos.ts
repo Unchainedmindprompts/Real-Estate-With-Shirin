@@ -138,7 +138,7 @@ export const videos: Video[] = [
     slug: '11059-armonia-way-hayden-35ft-rv-shop-tour',
     title: '11059 N. Armonia Way (Hayden, ID) — New Construction Home + 35-Foot Heated RV Shop Tour',
     description:
-      'Take a 34-second day-to-twilight architectural tour of 11059 N. Armonia Way in Hayden’s Wyoming Estates (MLS #26-9005 · 3,549 sq ft · 4 bed / 3 bath · 0.27 ac), featuring a detached mini-split heated and cooled RV shop tape-measured at 35 ft 0 in clear interior depth × 21 ft 0 in width × 14 ft 3 in ceiling behind a 12-ft high-lift door—field-tested on-site with a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT. Built by West Cliff Homes; listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate.',
+      'Take a 34-second day-to-twilight architectural tour of 11059 N. Armonia Way in Hayden’s Wyoming Estates (MLS #26-9005 · 3,549 sq ft · 4 bed / 3 bath · 0.27 ac), featuring a detached mini-split heated and cooled RV shop measured on site at 35 ft 0 in clear interior depth × 21 ft 0 in width × 14 ft 3 in ceiling behind a 12-ft high-lift door—field-tested on-site with a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT. Built by West Cliff Homes; listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate.',
     contentUrl: 'https://www.youtube.com/watch?v=2ye-tc9Ty-M',
     embedUrl: 'https://www.youtube-nocookie.com/embed/2ye-tc9Ty-M?rel=0',
     sameAs: [
@@ -149,7 +149,7 @@ export const videos: Video[] = [
     publishedAt: '2026-12-03T19:14:35-08:00',
     duration: 'PT34S',
     guideHref: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens#wyoming-estates-fit-test',
-    guideLabel: 'Read Full Hayden RV-Shop Tape-Measure Guide',
+    guideLabel: 'Read Full Hayden RV-Shop Fit-Test Guide',
     listingHref: 'https://shirinabplanalp.jacklinrealestate.com/property/263-269005-11059-n-armonia-way-hayden-lake-ID-83835',
     listingLabel: 'View 11059 N. Armonia Way on MLS ($1.46M)',
     courtesyNote:
@@ -158,7 +158,7 @@ export const videos: Video[] = [
       '[00:00–00:06] Day-to-twilight exterior architectural reveal of 11059 N. Armonia Way in Hayden, Idaho (Wyoming Estates) — 3,549 sq ft, 4 bedrooms, 3 baths on a manicured 0.27-acre in-town lot with white board-and-batten siding, warm cedar accents, 3-car house garage, and wide horizontal wood privacy gate leading to the matching detached RV shop.',
       '[00:06–00:14] Interior tour of the vaulted great room with floor-to-ceiling stone fireplace and custom built-ins, flowing into the gourmet chef’s kitchen featuring an oversized quartz island, custom cabinetry, professional-grade range, and walk-in pantry.',
       '[00:14–00:21] Main-level spa primary suite with dual vanities, freestanding soaking tub, walk-in tile shower, and covered rear patio opening onto the fenced backyard.',
-      '[00:21–00:34] Gated paved side-yard RV drive and on-site fit test inside the detached heated and air-conditioned RV shop: tape-measured at 35 ft 0 in (420") clear interior depth × 21 ft 0 in (252") drywall-to-drywall width × 14 ft 3 in (171") ceiling height behind a 12 ft 0 in high-lift overhead door, equipped with Samsung WindFree mini-split HVAC, recessed LED strip lighting, and a 50-amp NEMA 14-50R (125/250V) RV shore-power outlet — shown with Shirin Abplanalp and a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked completely inside with 10 ft 10 in of length margin to spare.',
+      '[00:21–00:34] Gated paved side-yard RV drive and on-site fit test inside the detached heated and air-conditioned RV shop: measured on site at 35 ft 0 in (420") clear interior depth × 21 ft 0 in (252") drywall-to-drywall width × 14 ft 3 in (171") ceiling height behind a 12 ft 0 in high-lift overhead door, equipped with Samsung WindFree mini-split HVAC, recessed LED strip lighting, and a 50-amp NEMA 14-50R (125/250V) RV shore-power outlet — shown with Shirin Abplanalp and a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked completely inside with 10 ft 10 in of length margin to spare.',
     ].join('\n\n'),
   },
   {

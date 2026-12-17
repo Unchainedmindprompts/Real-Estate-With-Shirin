@@ -143,7 +143,7 @@ const collectionRows = [
     interiorProfile:
       'Clean contemporary Northwest lines, open kitchen islands, durable hard-surface main living, and efficient 3- to 4-bedroom layouts',
     lotAndGarageCheck:
-      'Standard 2-car garages (~19.5–20+ ft — tape-measure for Crew-Cab trucks); verify rear sod, sprinkler zones & side fencing per lot',
+      'Standard 2-car garages (~19.5–20+ ft — measure for Crew-Cab trucks); verify rear sod, sprinkler zones & side fencing per lot',
   },
   {
     tier: 'Iconic Collection',

@@ -220,7 +220,7 @@ function getLiveRigVerdict(
     }
   }
   return {
-    tag: 'On-Site Tape-Measure Verdict',
+    tag: 'On-Site Measured Verdict',
     verdict: home.rigBadges[0]?.label ?? home.oneLineTakeaway,
   }
 }
@@ -448,7 +448,7 @@ function MeasuredHomeCard({
 
         <details className="ed-spec-vault group">
           <summary>
-            <span>Open Tape-Measure &amp; Vehicle Fit Vault</span>
+            <span>Open Measured Dimensions &amp; Vehicle Fit Vault</span>
             <span aria-hidden="true" className="text-[#A45F4B] text-base leading-none">
               +
             </span>
@@ -886,17 +886,17 @@ export default function RvGarageDirectoryClient({
         </div>
       </div>
 
-      {/* Section A — Active Tape-Measured Showroom Homes (100% SSR-Persistent DOM) */}
+      {/* Section A — Active Measured Showroom Homes (100% SSR-Persistent DOM) */}
       <section aria-labelledby="measured-homes-heading" className="ed-container space-y-10">
         <div className="ed-section-header" style={{ marginBottom: 0 }}>
           <div>
-            <p className="ed-eyebrow">Tape-Measured &amp; Fit-Tested On Site</p>
+            <p className="ed-eyebrow">Measured &amp; Fit-Tested On Site</p>
             <h2 id="measured-homes-heading">
               Active RV-Shop <em>Showroom</em> ({matchingHomeCount})
             </h2>
           </div>
           <p style={{ maxWidth: '44ch', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-muted)' }}>
-            Every bay below has been physically tape-measured drywall-to-door on site — never pulled from unverified MLS remarks.
+            Every bay below has been physically measured drywall-to-door on site — never pulled from unverified MLS remarks.
           </p>
         </div>
 
@@ -953,7 +953,7 @@ export default function RvGarageDirectoryClient({
           <div className="ed-scroll-window-head">
             <p className="ed-eyebrow ed-eyebrow-light">Beyond Broken Portal Checkboxes</p>
             <h2 id="rv-window-title">
-              Real tape-measure proof <em>in 1080p 60fps.</em>
+              Measured on site <em>in 1080p 60fps.</em>
             </h2>
           </div>
 
@@ -1008,7 +1008,7 @@ export default function RvGarageDirectoryClient({
                   style={{ color: '#D6B384' }}
                   className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.22em]"
                 >
-                  Interactive Tape-Measure Check · Nominal MLS Slab vs. Interior Clear Space
+                  Interactive Rig-Fit Check · Nominal MLS Slab vs. Interior Clear Space
                 </p>
                 <h2
                   id="rig-calculator-heading"
@@ -1073,7 +1073,7 @@ export default function RvGarageDirectoryClient({
                   style={{ color: '#D6B384' }}
                   className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.16em]"
                 >
-                  02 · Compare Nominal MLS Slab vs. Tape-Measured Bay
+                  02 · Compare Nominal MLS Slab vs. Measured Interior Bay
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Select bay size">
                   {BAY_SLAB_PRESETS.map((bay, idx) => {
@@ -1217,7 +1217,7 @@ export default function RvGarageDirectoryClient({
                       style={{ color: '#D6B384' }}
                       className="font-dm-sans text-[10px] font-semibold uppercase tracking-[0.22em]"
                     >
-                      Live Tape-Measure Verdict · {selectedBay.label}
+                      Live Rig-Fit Verdict · {selectedBay.label}
                     </p>
                     <p
                       style={{ color: 'rgba(250, 247, 242, 0.58)' }}

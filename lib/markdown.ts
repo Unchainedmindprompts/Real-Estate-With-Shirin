@@ -255,7 +255,7 @@ function renderRvGarageDirectoryMarkdown(): string {
         `| **${t.city}** (${t.verificationStamp}) | ${t.typicalSetup} | ${t.whereToLook} | ${t.watchOutFor} | [${t.guideLabel}](${BASE_URL}${t.guideHref}) |`,
     ),
     '',
-    '## Active On-Site Tape-Measured Homes',
+    '## Active On-Site Measured Homes',
     '',
     '| Home | City | Price | Clear Depth | Clear Width | Door Height | Power & Climate |',
     '| --- | --- | --- | --- | --- | --- | --- |',
@@ -624,14 +624,14 @@ function renderVideosMarkdown(): string {
 
   lines.push(
     '---',
-    `Want a private, unedited video walkthrough of a specific North Idaho home, street, or RV shop bay? Filter tape-measured RV-shop homes and 6-town shop cheat sheets in the [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory), [Contact ${AGENT_NAME}](${BASE_URL}/contact) at ${PHONE_DISPLAY} (${PHONE}), or subscribe on YouTube at [${YOUTUBE_HANDLE}](${YOUTUBE_URL}).`,
+    `Want a private, unedited video walkthrough of a specific North Idaho home, street, or RV shop bay? Filter on-site measured RV-shop homes and 6-town shop cheat sheets in the [North Idaho Verified RV Garage & Shop Directory](${BASE_URL}/rv-garage-directory), [Contact ${AGENT_NAME}](${BASE_URL}/contact) at ${PHONE_DISPLAY} (${PHONE}), or subscribe on YouTube at [${YOUTUBE_HANDLE}](${YOUTUBE_URL}).`,
   )
 
   return frontmatter(
     {
       title: 'North Idaho Real Estate & RV-Shop Home Video Tours | Shirin Abplanalp',
       description:
-        'Watch 1080p 60fps North Idaho home, shop, and RV-garage video walkthroughs with Shirin Abplanalp, REALTOR® & SRES® — including on-site tape-measured Hayden detached RV shop tours.',
+        'Watch 1080p 60fps North Idaho home, shop, and RV-garage video walkthroughs with Shirin Abplanalp, REALTOR® & SRES® — including on-site measured Hayden detached RV shop tours.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -1044,10 +1044,10 @@ Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootena
 
 Immediately north of Coeur d'Alene along US-95 and the shores of Hayden Lake (~$553,000 median sale price, ~2.1 months of supply), Hayden attracts buyers looking for wider lots, mature pines, golf-cart pockets around Avondale and Hayden Lake Country Club, and quick 10–15 minute access to Coeur d'Alene amenities without downtown tourist congestion.
 
-## On-Site Hayden Field Tours: Tape-Measured 1080p 60fps RV-Shop Homes
+## On-Site Hayden Field Tours: Measured 1080p 60fps RV-Shop Homes
 
-- **[11059 N. Armonia Way · Wyoming Estates, Hayden, ID ($1,460,000 · MLS #26-9005)](https://www.youtube.com/watch?v=2ye-tc9Ty-M):** 3,549 sq ft · 4 bd / 3 ba on 0.27 ac with a detached mini-split heated & cooled RV shop tape-measured on site at **35’ 0" × 21’ 0" × 14’ 3" ceiling** behind a 12-ft high-lift door (24’ 2" Sprinter 170 EXT parked indoors with 10’ 10" length spare). [Full Directory Specs](${BASE_URL}/rv-garage-directory#11059-armonia-way-wyoming-estates) · [Transcript](${BASE_URL}/videos#11059-armonia-way-hayden-35ft-rv-shop-tour). *Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-9005).*
-- **[11033 N. Armonia Way · Wyoming Estates, Hayden, ID ($1,440,000 · MLS #26-11002)](https://www.youtube.com/watch?v=FQptYFsoqtY):** 3,397 sq ft · 3 bd + office / 3.5 ba on 0.27 ac with a matching detached heated & cooled RV shop tape-measured at **26’ 5" clear interior depth × 14’ 3" ceiling** behind a 12-ft high-lift door (24’ 2" Sprinter 170 EXT verified inside). [Full Directory Specs](${BASE_URL}/rv-garage-directory#11033-armonia-way-wyoming-estates) · [Transcript](${BASE_URL}/videos#11033-armonia-way-hayden-rv-garage-tour). *Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-11002).*
+- **[11059 N. Armonia Way · Wyoming Estates, Hayden, ID ($1,460,000 · MLS #26-9005)](https://www.youtube.com/watch?v=2ye-tc9Ty-M):** 3,549 sq ft · 4 bd / 3 ba on 0.27 ac with a detached mini-split heated & cooled RV shop measured on site at **35’ 0" × 21’ 0" × 14’ 3" ceiling** behind a 12-ft high-lift door (24’ 2" Sprinter 170 EXT parked indoors with 10’ 10" length spare). [Full Directory Specs](${BASE_URL}/rv-garage-directory#11059-armonia-way-wyoming-estates) · [Transcript](${BASE_URL}/videos#11059-armonia-way-hayden-35ft-rv-shop-tour). *Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-9005).*
+- **[11033 N. Armonia Way · Wyoming Estates, Hayden, ID ($1,440,000 · MLS #26-11002)](https://www.youtube.com/watch?v=FQptYFsoqtY):** 3,397 sq ft · 3 bd + office / 3.5 ba on 0.27 ac with a matching detached heated & cooled RV shop measured at **26’ 5" clear interior depth × 14’ 3" ceiling** behind a 12-ft high-lift door (24’ 2" Sprinter 170 EXT verified inside). [Full Directory Specs](${BASE_URL}/rv-garage-directory#11033-armonia-way-wyoming-estates) · [Transcript](${BASE_URL}/videos#11033-armonia-way-hayden-rv-garage-tour). *Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-11002).*
 
 ## What Sets Hayden Apart
 
@@ -1066,7 +1066,7 @@ Next steps: [Read 2026 Hayden Home Cost Breakdown](${BASE_URL}/articles/how-much
 
 Set on the northern edge of the Rathdrum Prairie against Rathdrum Mountain (~$520,000 median sale price), Rathdrum blends small-town pace and Lakeland Joint School District #272 schools with North Idaho’s top options for purpose-built RV Super-Bay subdivisions, shop-friendly lots, and 1-to-10-acre parcels.
 
-## On-Site Rathdrum Field Tour: Tape-Measured 44’ 2" Pull-Through RV Super-Bay
+## On-Site Rathdrum Field Tour: Measured 44’ 2" Pull-Through RV Super-Bay
 
 - **[11530 N. Woolridge Way · Atlas @ Trossicks, Rathdrum, ID ($756,500 · MLS #26-5259)](https://www.youtube.com/watch?v=qqOHC1IJao4):** 2,100 sq ft zero-step single-level “Olympia A” (3 bd / 2 ba on 0.23 ac) featuring a partition-free 34’ 11" open-span garage combining a **44’ 2" × 14’ 11" pull-through RV Super-Bay** (13’ 11" clear front door + rear roll-up door, 16’ 2" ceiling) with a 20’ 0" × 22’ 7" 2-car bay — swallowing a 24’ 2" Sprinter 170 EXT with 20’ 0" of length to spare. [Full Directory Specs](${BASE_URL}/rv-garage-directory) · [Transcript](${BASE_URL}/videos#11530-woolridge-way-rathdrum-44ft-rv-super-bay-tour). *Built by Atlas Building Group · Listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty (MLS #26-5259).*
 

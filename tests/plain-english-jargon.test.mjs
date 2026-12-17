@@ -13,6 +13,11 @@ const BANNED_VISIBLE_JARGON = [
   { label: 'kvCORE', regex: /\bkvcore\b/i },
   { label: 'fractured string', regex: /\bfractured string\b/i },
   { label: 'custom backend', regex: /\bcustom backend\b/i },
+  { label: 'tape-measuring / tape-measures verb', regex: /\btape-measur(?:es|ing)\b/i },
+  {
+    label: 'pronoun/name + tape-measure(d) verb',
+    regex: /\b(?:I|we|Shirin|she|they)\s+(?:always\s+|physically\s+|personally\s+)?tape-measured?\b/i,
+  },
 ]
 
 function stripCodeIdentifiersAndTypes(source) {

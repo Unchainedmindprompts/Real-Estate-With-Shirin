@@ -139,8 +139,8 @@ const faqs = [
     a: 'Rathdrum and Post Falls share the same flat, sun-exposed Rathdrum Prairie floor (~40 to 48 inches of annual valley snow — far drier than Sandpoint’s 60–65+ inches) and connect directly via widened four-lane Highway 41. The difference is what your budget buys in garage and lot utility. Post Falls offers lower sub-$425K attached twin-home and cottage entry points ($375,556–$420,000), whereas Rathdrum shines from $460,000 to $775,000+ when you want wider lots, Lakeland Joint School District 272 schools, factory-integrated 44-foot pull-through RV Super-Bays (like Atlas @ Trossicks), or subdivision lots engineered for a 24×32×12 detached shop (like Thayer Farms North).',
   },
   {
-    q: 'What did your on-site tape-measure audit verify at 11530 N. Woolridge Way in Atlas @ Trossicks?',
-    a: 'On December 7, 2026, Mark and I physically tape-measured and filmed 11530 N. Woolridge Way in Rathdrum’s Atlas @ Trossicks ($756,500 · MLS #26-5259 · 2,100 sq ft single-level “Olympia A” · 3 bed / 2 bath on 0.23 acres · Built by Atlas Building Group · Listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty). Unlike standard tract garages with an interior wall cramping your doors, its partition-free 34 ft 11 in open-span garage combines a 44 ft 2 in deep × 14 ft 11 in wide pull-through RV Super-Bay (13 ft 11 in clear front overhead door, rear pull-through roll-up door, 16 ft 2 in ceiling) right beside a 20 ft 0 in × 22 ft 7 in 2-car bay that clears a 19 ft 4 in Crew-Cab pickup with over 3 feet to spare.',
+    q: 'What did your on-site measurement audit verify at 11530 N. Woolridge Way in Atlas @ Trossicks?',
+    a: 'On December 7, 2026, Mark and I physically measured and filmed 11530 N. Woolridge Way in Rathdrum’s Atlas @ Trossicks ($756,500 · MLS #26-5259 · 2,100 sq ft single-level “Olympia A” · 3 bed / 2 bath on 0.23 acres · Built by Atlas Building Group · Listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty). Unlike standard tract garages with an interior wall cramping your doors, its partition-free 34 ft 11 in open-span garage combines a 44 ft 2 in deep × 14 ft 11 in wide pull-through RV Super-Bay (13 ft 11 in clear front overhead door, rear pull-through roll-up door, 16 ft 2 in ceiling) right beside a 20 ft 0 in × 22 ft 7 in 2-car bay that clears a 19 ft 4 in Crew-Cab pickup with over 3 feet to spare.',
   },
   {
     q: 'Can I build a detached shop or ADU on any Rathdrum new-construction lot?',
@@ -305,7 +305,7 @@ export default function NewConstructionRathdrumBuyerGuidePage() {
           </h1>
 
           <p className="font-dm-sans text-lg text-[#5C5650] max-w-3xl mb-8 leading-relaxed">
-            Ten minutes north of my front door in Post Falls, Rathdrum has quietly become Kootenai County’s capital for brand-new single-level ranchers that actually fit North Idaho toys — Crew-Cab pickups, high-roof Sprinter vans, wakeboats, fifth-wheels, and matching detached workshops. After tape-measuring and filming Rathdrum’s newest pull-through RV Super-Bay spec on site this month, I put together this complete buyer’s guide to Rathdrum’s builders, subdivisions, school boundaries, and prairie septic rules.
+            Ten minutes north of my front door in Post Falls, Rathdrum has quietly become Kootenai County’s capital for brand-new single-level ranchers that actually fit North Idaho toys — Crew-Cab pickups, high-roof Sprinter vans, wakeboats, fifth-wheels, and matching detached workshops. After measuring and filming Rathdrum’s newest pull-through RV Super-Bay spec on site this month, I put together this complete buyer’s guide to Rathdrum’s builders, subdivisions, school boundaries, and prairie septic rules.
           </p>
 
           <div className="flex items-center gap-4">
@@ -449,7 +449,7 @@ export default function NewConstructionRathdrumBuyerGuidePage() {
 
               {/* Section 1: Atlas @ Trossicks */}
               <h2 className="font-cormorant text-3xl text-[#1C1A17] mt-12 mb-4 font-semibold">
-                1. Atlas @ Trossicks: Tape-Measured 44’ 2&quot; Pull-Through RV Super-Bay &amp; Custom-Grade Single-Level Living
+                1. Atlas @ Trossicks: Measured 44’ 2&quot; Pull-Through RV Super-Bay &amp; Custom-Grade Single-Level Living
               </h2>
               <p className="mb-5">
                 Built by{' '}
@@ -464,7 +464,7 @@ export default function NewConstructionRathdrumBuyerGuidePage() {
                 (with published community plans starting around <strong>$558,000+</strong> up into upper-$700K RV Super-Bay specs), <strong>Atlas @ Trossicks</strong> is the benchmark I show buyers who want luxury custom interior finishes paired with serious rig clearance on a manageable city-sewer lot.
               </p>
               <p className="mb-5">
-                On December 7, 2026, Mark and I walked through, tape-measured, and filmed the completed <strong>2,100 sq ft single-level “Olympia A”</strong> spec at <strong>11530 N. Woolridge Way, Rathdrum, ID 83858</strong> (<strong>$756,500 · MLS #26-5259</strong> · <em>Built by Atlas Building Group · Listing courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty</em>). Here is what our physical tape measure confirmed:
+                On December 7, 2026, Mark and I walked through, measured, and filmed the completed <strong>2,100 sq ft single-level “Olympia A”</strong> spec at <strong>11530 N. Woolridge Way, Rathdrum, ID 83858</strong> (<strong>$756,500 · MLS #26-5259</strong> · <em>Built by Atlas Building Group · Listing courtesy of Hayden Anderl &amp; Leslie Clark, Coldwell Banker Schneidmiller Realty</em>). Here is what our physical tape measure confirmed:
               </p>
               <ul className="list-disc pl-6 space-y-2.5 mb-6">
                 <li>

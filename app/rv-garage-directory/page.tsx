@@ -65,7 +65,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: 'image/jpeg',
-        alt: 'Shirin Abplanalp inside a tape-measured 35-foot heated RV shop in Hayden, Idaho with a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked inside',
+        alt: 'Shirin Abplanalp inside a measured 35-foot heated RV shop in Hayden, Idaho with a 24 ft 2 in Mercedes-Benz Sprinter 170 EXT parked inside',
       },
     ],
   },
@@ -190,9 +190,9 @@ const directoryServiceSchema = {
   '@type': 'Service',
   '@id': `${PAGE_URL}#service`,
   name: 'North Idaho RV-Garage, Detached Shop & Custom MLS Remarks Buyer Representation',
-  serviceType: 'Buyer Representation & On-Site RV-Bay Tape-Measure Verification',
+  serviceType: 'Buyer Representation & On-Site RV-Bay Clearance Verification',
   description:
-    'Independent buyer representation, Visit #1 builder lot registration, custom Coeur d’Alene MLS remarks searches, and on-site tape-measure door/depth verification across North Idaho.',
+    'Independent buyer representation, Visit #1 builder lot registration, custom Coeur d’Alene MLS remarks searches, and on-site door and bay depth verification across North Idaho.',
   provider: [{ '@id': BUSINESS_ID }, { '@id': AGENT_ID }],
   areaServed: MARKET_AREA_SERVED,
 }
@@ -611,7 +611,7 @@ export default function RvGarageDirectoryPage() {
             <div className="ed-container space-y-6">
               <details className="ed-nc-sources" style={{ marginTop: 0 }}>
                 <summary>
-                  Primary Sources, Municipal Codes &amp; Tape-Measure Verification Scope (
+                  Primary Sources, Municipal Codes &amp; On-Site Verification Scope (
                   {RV_DIRECTORY_SOURCES.length} Citations)
                 </summary>
                 <div className="ed-nc-sources-body">
@@ -634,7 +634,7 @@ export default function RvGarageDirectoryPage() {
                 Curated by {AGENT_NAME} ({LICENSE_LABEL}, {AGENT_DESIGNATION_FULL}) with{' '}
                 {BROKERAGE_NAME}, {BROKERAGE_ADDRESS_LINE} (Brokerage Office:{' '}
                 {BROKERAGE_PHONE_DISPLAY}; Direct: {PHONE_DISPLAY}; Email: {EMAIL}). Active
-                tape-measured Hayden listings (11059 N. Armonia Way, MLS #26-9005, and 11033 N.
+                measured Hayden listings (11059 N. Armonia Way, MLS #26-9005, and 11033 N.
                 Armonia Way, MLS #26-11002) are built by West Cliff Homes and listed courtesy of
                 Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate; active Bunco
                 Ranch barndominium listing 25817 N. Dickens Rd (MLS #26-10504) is listed courtesy of

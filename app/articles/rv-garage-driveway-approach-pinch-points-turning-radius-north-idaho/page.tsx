@@ -172,7 +172,7 @@ const faqs = [
   },
   {
     q: 'Why can a 10.5-foot concrete side yard still block an 8.5-foot boat trailer or high-roof Sprinter camper van?',
-    a: 'Because tape-measuring foundation-to-fence at ankle height ignores the sky above 8 feet. Under Idaho Code § 49-1010, wakeboat trailers and travel trailers run right up to 8 ft 6 in (102 inches) wide, and tow mirrors span ~9 ft 6 in to 10 feet. Meanwhile, a typical North Idaho architectural roof overhang plus rain gutter projects 16 to 24 inches outward from the house wall right at 8 ft 6 in to 9 ft 0 in height — shrinking a 10 ft 6 in concrete strip down to ~8 ft 6 in of usable high-roof sky clearance. That is why the City of Post Falls explicitly requires residential site plans to dimension both foundation setbacks and roof eave-line setbacks.',
+    a: 'Because measuring foundation-to-fence at ankle height ignores the sky above 8 feet. Under Idaho Code § 49-1010, wakeboat trailers and travel trailers run right up to 8 ft 6 in (102 inches) wide, and tow mirrors span ~9 ft 6 in to 10 feet. Meanwhile, a typical North Idaho architectural roof overhang plus rain gutter projects 16 to 24 inches outward from the house wall right at 8 ft 6 in to 9 ft 0 in height — shrinking a 10 ft 6 in concrete strip down to ~8 ft 6 in of usable high-roof sky clearance. That is why the City of Post Falls explicitly requires residential site plans to dimension both foundation setbacks and roof eave-line setbacks.',
   },
   {
     q: 'Why won’t a 22-foot wakeboat or 24-foot travel trailer back into a 30-foot backyard shop when there is a 20-foot concrete courtyard in front of it?',
@@ -1251,7 +1251,7 @@ export default function RvShopApproachPinchPointsGuidePage() {
                   <p className="font-dm-sans text-xs text-[#5C5650] leading-relaxed mb-4">
                     Found an active shop listing or new-build lot in Hayden, Post Falls, Rathdrum,
                     or Dalton Gardens? Text me the address and your boat/trailer/van length — I’ll
-                    walk the side yard and tape-measure the approach on video before you commit.
+                    walk the side yard and measure the approach on video before you commit.
                   </p>
                   <div className="space-y-2.5">
                     <Link
