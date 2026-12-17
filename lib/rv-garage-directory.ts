@@ -239,7 +239,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       watchUrl: video11059.contentUrl,
       thumbnail: video11059.thumbnail,
       title: video11059.title,
-      durationLabel: '34s · 1080p 60fps Tour',
+      durationLabel: '34s · On-Site Video Tour',
     },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-269005-11059-n-armonia-way-hayden-lake-ID-83835',
@@ -310,7 +310,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       watchUrl: video11033.contentUrl,
       thumbnail: video11033.thumbnail,
       title: video11033.title,
-      durationLabel: '20s · 1080p 60fps Tour',
+      durationLabel: '20s · On-Site Video Tour',
     },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-2611002-11033-n-armonia-way-hayden-ID-83835',
@@ -402,7 +402,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       watchUrl: video25817.contentUrl,
       thumbnail: video25817.thumbnail,
       title: video25817.title,
-      durationLabel: '31s · 1080p Tour',
+      durationLabel: '31s · On-Site Video Tour',
     },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-2610504-25817-n-dickens-rd-athol-ID-83801',
@@ -539,7 +539,7 @@ export const RV_MEASURED_HOMES: readonly RvMeasuredHome[] = [
       watchUrl: video11530.contentUrl,
       thumbnail: video11530.thumbnail,
       title: video11530.title,
-      durationLabel: '54s · 1080p 60fps Full Tour',
+      durationLabel: '54s · Full Video Walkthrough',
     },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',

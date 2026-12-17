@@ -140,8 +140,8 @@ const faqs = [
     a: 'Honesty and permit documentation up front protect your net proceeds. Under Idaho Code § 39-4116 and county building rules, appraisers and underwriters verify whether habitable living space inside or above a shop received a residential building permit and whether Panhandle Health District’s septic permit covers the total bedroom/fixture count (especially over the Rathdrum Prairie Aquifer, where accessory living units on septic carry strict 5-to-10-acre density rules). Pulling your Kootenai County, Bonner County, and Panhandle Health records before we list lets us price permitted guest quarters confidently — or disclose unpermitted bonus space cleanly so a deal never collapses two weeks before closing.',
   },
   {
-    q: 'Why do exact measured dimensions and 1080p walkthrough videos matter so much to out-of-state cash buyers?',
-    a: 'A huge share of buyers shopping for North Idaho RV-garage homes, Dalton Gardens 1-to-2-acre shop estates, Rathdrum Prairie parcels, and Bonner County timbered shop properties live in Washington, California, Oregon, or Arizona — and they own a very specific rig (a 24 ft 2 in high-roof Sprinter 170 EXT, a 26-foot cabin boat on a trailer, or a 42-foot fifth-wheel). If your listing only says “oversized RV garage,” an out-of-state cash buyer hesitates to book a flight because they have been burned by 10-foot doors and side-yard eave pinch points before. Showing exact measured door height, drywall-to-door depth, and driveway turning geometry on 1080p 60fps video gives serious buyers the certainty to fly in and write strong offers.',
+    q: 'Why do exact measured dimensions and walkthrough videos matter so much to out-of-state cash buyers?',
+    a: 'A huge share of buyers shopping for North Idaho RV-garage homes, Dalton Gardens 1-to-2-acre shop estates, Rathdrum Prairie parcels, and Bonner County timbered shop properties live in Washington, California, Oregon, or Arizona — and they own a very specific rig (a 24 ft 2 in high-roof Sprinter 170 EXT, a 26-foot cabin boat on a trailer, or a 42-foot fifth-wheel). If your listing only says “oversized RV garage,” an out-of-state cash buyer hesitates to book a flight because they have been burned by 10-foot doors and side-yard eave pinch points before. Showing exact measured door height, drywall-to-door depth, and driveway turning geometry on video gives serious buyers the certainty to fly in and write strong offers.',
   },
   {
     q: 'Should I list my North Idaho shop or acreage property in winter/early spring, or wait until summer?',
@@ -307,7 +307,7 @@ export default function SellingHomeWithShopRvAcreagePage() {
           </h1>
 
           <p className="font-dm-sans text-lg text-[#5C5650] max-w-3xl mb-8 leading-relaxed">
-            If you own a North Idaho property with a heated 36×48 detached shop, a 14-foot pull-through RV bay, a permitted barndominium, or 1 to 10 usable acres, pricing your home off generic subdivision <code>$/sq ft</code> averages is the fastest way to leave real equity on the table. Because my husband Mark and I spend so much time inside North Idaho RV garages and shops — physically measuring door clearances, fit-testing a 24 ft 2 in high-roof Sprinter van, and filming 1080p walkthroughs — I see firsthand what serious shop buyers pay extra for, and why standard MLS listings accidentally hide those exact specs.
+            If you own a North Idaho property with a heated 36×48 detached shop, a 14-foot pull-through RV bay, a permitted barndominium, or 1 to 10 usable acres, pricing your home off generic subdivision <code>$/sq ft</code> averages is the fastest way to leave real equity on the table. Because my husband Mark and I spend so much time inside North Idaho RV garages and shops — physically measuring door clearances, fit-testing a 24 ft 2 in high-roof Sprinter van, and filming on-site walkthroughs — I see firsthand what serious shop buyers pay extra for, and why standard MLS listings accidentally hide those exact specs.
           </p>
 
           <div className="flex items-center gap-4">
@@ -354,7 +354,7 @@ export default function SellingHomeWithShopRvAcreagePage() {
               </p>
             </div>
             <div className="text-center">
-              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Tape + 1080p</p>
+              <p className="font-cormorant text-3xl text-[#C4842A] font-semibold">Tape + Video</p>
               <p className="font-dm-sans text-xs text-[#FAF7F1] mt-1 uppercase tracking-wide">
                 Verified Fit Marketing
               </p>
@@ -561,7 +561,7 @@ export default function SellingHomeWithShopRvAcreagePage() {
                 4. How I Market Your Shop, RV-Bay, or Acreage Home to Capture Full Value
               </h2>
               <p className="mb-8">
-                When you list your property with me at Berkshire Hathaway HomeServices Jacklin Real Estate, we do far more than upload 25 photos to the MLS. We bring out the tape measure and 4K/1080p 60fps camera rig, document every clearance (door height, clear depth, bay width, ceiling height, slab, amperage, heat source, RV hookups, well GPM, and septic map), spotlight your property inside our top-ranking North Idaho search ecosystem and{' '}
+                When you list your property with me at Berkshire Hathaway HomeServices Jacklin Real Estate, we do far more than upload 25 photos to the MLS. We bring out the tape measure and film a full on-site walkthrough, document every clearance (door height, clear depth, bay width, ceiling height, slab, amperage, heat source, RV hookups, well GPM, and septic map), spotlight your property inside our top-ranking North Idaho search ecosystem and{' '}
                 <Link href="/videos" className="text-[#8B5416] font-semibold hover:underline">
                   @ThisIsNorthIdaho video library
                 </Link>

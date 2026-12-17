@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     title:
       'New Construction Homes in Coeur d’Alene, Idaho (2026): $449,995 Pinewood vs. Spokane River Grand Mill & All CdA Builders',
     description:
-      'Tour 35 on-site Nikon Z 8 photos + 1080p 60fps video across Coeur d’Alene’s new construction pockets — from $449,995 Downtown/Midtown 2-car-garage builds to Spokane River beach residences and luxury custom infill.',
+      'Tour 35 on-site photos and video walkthroughs across Coeur d’Alene’s new construction pockets — from $449,995 Downtown/Midtown 2-car-garage builds to Spokane River beach residences and luxury custom infill.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-13T07:30:00-08:00',
@@ -418,7 +418,7 @@ export default function CoeurDaleneNewConstructionGuidePage() {
 
           <div className="flex flex-wrap items-center gap-3 mb-6">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">
-              Coeur d’Alene On-Site Shoot · 35 Nikon Z 8 Photos + 2 Video Tours
+              Coeur d’Alene On-Site Tour · 35 Photos + 2 Video Walkthroughs
             </span>
             <span className="text-[#66605A] text-xs font-dm-sans">·</span>
             <span className="text-xs text-[#66605A] font-dm-sans">13 min read</span>
@@ -516,7 +516,7 @@ export default function CoeurDaleneNewConstructionGuidePage() {
           <div className="lg:grid lg:grid-cols-3 lg:gap-12">
             <article className="lg:col-span-2 font-dm-sans text-[17px] text-[#3D3832] leading-relaxed space-y-6">
               <p>
-                On December 11, 2026, we walked three completed move-in-ready spec residences across two very different Coeur d’Alene corridors with a Nikon Z 8 — capturing 35 architectural frames and two 1080p 60fps walkthrough videos so you can inspect the actual finish levels, window sightlines, 2-car garage courts, paved bike-trail frontage, and Spokane River shoreline instead of relying on recycled portal computer renderings.
+                On December 11, 2026, we walked three completed move-in-ready spec residences across two very different Coeur d’Alene corridors — capturing 35 on-site architectural photos and two walkthrough videos so you can inspect the actual finish levels, window sightlines, 2-car garage courts, paved bike-trail frontage, and Spokane River shoreline instead of relying on recycled portal computer renderings.
               </p>
 
               <p>
@@ -632,11 +632,11 @@ export default function CoeurDaleneNewConstructionGuidePage() {
                 — finding brand-new 3- or 4-bedroom construction with an enclosed 2-car garage inside Coeur d’Alene city limits for <strong>$71,000 to $151,000 below the city’s ~$601,000 median</strong> is extraordinarily rare. Instead of paying high in-town rent or buying a 1970s resale facing immediate roof, window, and furnace replacement, buyers ready to stop renting and build equity — along with Spokane/I-90 commuters and long-term investors — lock in new James Hardie fiber-cement siding, high-efficiency gas heat, central A/C, a builder structural warranty, and an HOA that handles winter snow removal, grounds, water, sewer, and trash.
               </p>
 
-              {/* Embedded 2:05 1080p 60fps Sapphire Video Walkthrough */}
+              {/* Embedded 2:05 Sapphire Video Walkthrough */}
               <div className="my-8 bg-[#FAF7F2] border border-[#E8DDD0] rounded-sm p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416]">
-                    On-Site 1080p 60fps Video Tour · Pinewood 4-Bed Sapphire Plan ($529,995 Spec)
+                    On-Site Video Tour · Pinewood 4-Bed Sapphire Plan ($529,995 Spec)
                   </span>
                   <Link
                     href={`/videos#${pinewoodSapphireVideo.slug}`}
@@ -789,11 +789,11 @@ export default function CoeurDaleneNewConstructionGuidePage() {
                 </Link>
               </p>
 
-              {/* Embedded 2:31 1080p 60fps Grand Mill Interior & Spokane River Beach Video Walkthrough */}
+              {/* Embedded 2:31 Grand Mill Interior & Spokane River Beach Video Walkthrough */}
               <div className="my-8 bg-[#FAF7F2] border border-[#E8DDD0] rounded-sm p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416]">
-                    On-Site 1080p 60fps Video Tour · Grand Mill Emerald Series® &amp; Spokane River Beach
+                    On-Site Video Tour · Grand Mill Emerald Series® &amp; Spokane River Beach
                   </span>
                   <Link
                     href={`/videos#${grandMillVideo.slug}`}

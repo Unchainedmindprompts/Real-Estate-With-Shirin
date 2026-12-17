@@ -477,7 +477,7 @@ export default function NewConstructionRathdrumBuyerGuidePage() {
                   <strong>22’ 7&quot; Deep Crew-Cab 2-Car Side:</strong> Most production 2-car garages measure 19.5–20 feet and barely close behind a full-size pickup. At 22 ft 7 in deep × 20 ft 0 in wide, a 19 ft 4 in Crew-Cab truck parks comfortably with 3 ft 3 in of workbench walk-around space.
                 </li>
                 <li>
-                  <strong>100% Step-Free Single-Level Interior:</strong> Floor-to-ceiling charcoal slate linear fireplace with floating LED hearth, waterfall quartz island, Bosch double wall ovens + Bosch 5-burner gas cooktop, secondary prep sink in the walk-in pantry, and a walk-in slate primary spa shower (watch the 54-second 1080p tour in our{' '}
+                  <strong>100% Step-Free Single-Level Interior:</strong> Floor-to-ceiling charcoal slate linear fireplace with floating LED hearth, waterfall quartz island, Bosch double wall ovens + Bosch 5-burner gas cooktop, secondary prep sink in the walk-in pantry, and a walk-in slate primary spa shower (watch the 54-second tour in our{' '}
                   <Link
                     href="/new-construction-directory#atlas-trossicks-11530-woolridge-olympia-a"
                     className="text-[#8B5416] font-semibold hover:underline"

@@ -21,7 +21,7 @@ const PAGE_URL = `${BASE_URL}/areas/rathdrum-idaho`
 const PAGE_TITLE =
   'Rathdrum, Idaho Real Estate (2026): Home Prices ($520K Median), 44-Ft RV Super-Bay Tour, Acreage & Barndos'
 const PAGE_DESCRIPTION =
-  'Explore Rathdrum, Idaho homes for sale (~$520,000 median): watch our on-site 1080p Atlas @ Trossicks 44 ft 2 in pull-through RV Super-Bay tour ($756,500), compare prairie acreage, barndominiums, Twin Lakes & Lakeland #272 neighborhoods.'
+  'Explore Rathdrum, Idaho homes for sale (~$520,000 median): watch our on-site Atlas @ Trossicks 44 ft 2 in pull-through RV Super-Bay tour ($756,500), compare prairie acreage, barndominiums, Twin Lakes & Lakeland #272 neighborhoods.'
 
 export const metadata = heroMetadata(
   '/areas/rathdrum-idaho',
@@ -256,7 +256,7 @@ export default function RathdrumAreaPage() {
               <div className="ed-container">
                 <div className="ed-section-header" style={{ marginBottom: '32px' }}>
                   <div>
-                    <p className="ed-eyebrow">On-Site Tape-Measured Rathdrum Video Tour</p>
+                    <p className="ed-eyebrow">On-Site Rathdrum Video Walkthrough</p>
                     <h2 id="rathdrum-tour-heading">
                       Inside Rathdrum’s 44’ 2&quot; <em>pull-through RV Super-Bay.</em>
                     </h2>
@@ -269,7 +269,7 @@ export default function RathdrumAreaPage() {
                       color: 'var(--ink-muted)',
                     }}
                   >
-                    Watch our 54-second 1080p 60fps walkthrough of 11530 N. Woolridge Way at Atlas
+                    Watch our 54-second on-site walkthrough of 11530 N. Woolridge Way at Atlas
                     @ Trossicks — verifying 13 ft 11 in door height, rear pull-through roll-up door,
                     and Crew-Cab pickup clearance.
                   </p>

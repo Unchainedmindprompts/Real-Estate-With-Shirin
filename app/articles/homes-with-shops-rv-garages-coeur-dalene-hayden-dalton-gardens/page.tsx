@@ -751,7 +751,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                   </p>
                 </div>
 
-                {/* Click-to-Play 1080p 60fps Video Walkthroughs */}
+                {/* Click-to-Play Video Walkthroughs */}
                 <div className="my-8 border border-[#E8DDD0] bg-[#F5EFE6] rounded-sm p-5 sm:p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
                     <div>
@@ -759,7 +759,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                         Click-to-Play Video Tours · {YOUTUBE_HANDLE}
                       </p>
                       <h3 className="font-cormorant text-2xl sm:text-[26px] text-[#1C1A17] font-semibold leading-snug">
-                        On-Site 1080p 60fps Video Walkthroughs: Compare Both Wyoming Estates RV-Shop Homes
+                        On-Site Video Walkthroughs: Compare Both Wyoming Estates RV-Shop Homes
                       </h3>
                     </div>
                     <a
@@ -785,7 +785,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                             11059 N. Armonia Way · 35’0” Clear Shop Depth (MLS #26-9005)
                           </p>
                           <p>
-                            34s · 1080p 60fps day-to-twilight tour of the 3,549 sq ft home and
+                            34s · Day-to-twilight tour of the 3,549 sq ft home and
                             21’0” × 35’0” heated/cooled RV shop with Sprinter 170 EXT parked inside.
                             Built by West Cliff Homes; listing courtesy of Jennifer Mandel, BHHS
                             Jacklin Real Estate.
@@ -822,7 +822,7 @@ export default function ShopsAndRvGaragesCdaHaydenDaltonPage() {
                             11033 N. Armonia Way · 26’5” Clear Shop Depth (MLS #26-11002)
                           </p>
                           <p>
-                            20s · 1080p 60fps tour of the 3,397 sq ft contemporary home, gated side-yard
+                            20s · Walkthrough tour of the 3,397 sq ft contemporary home, gated side-yard
                             RV pad, and 26’5”-deep heated/cooled shop fit-tested with our 24’2” Sprinter.
                             Built by West Cliff Homes; listing courtesy of Jennifer Mandel, BHHS
                             Jacklin Real Estate.

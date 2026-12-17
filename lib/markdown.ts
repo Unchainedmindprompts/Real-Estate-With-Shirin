@@ -289,7 +289,7 @@ function renderRvGarageDirectoryMarkdown(): string {
     if (h.video) {
       const watchLabel = h.video.watchUrl.includes('youtube.com')
         ? 'Watch on YouTube'
-        : 'Watch 1080p Video'
+        : 'Watch Video Tour'
       lines.push(
         `- **On-Site Video Walkthrough (${h.video.durationLabel}):** [${watchLabel}](${h.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${h.video.slug})`,
       )
@@ -417,7 +417,7 @@ function renderNewConstructionDirectoryMarkdown(): string {
     }
     if (e.video) {
       lines.push(
-        `- **On-Site 1080p 60fps Video Tour (${e.video.durationLabel}):** [Watch Tour](${e.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${e.video.slug})`,
+        `- **On-Site Video Tour (${e.video.durationLabel}):** [Watch Tour](${e.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${e.video.slug})`,
       )
     }
     lines.push(`- **Live MLS Search:** [${e.idxLabel}](${e.idxHref})`)
@@ -540,7 +540,7 @@ function renderSeniorDirectoryMarkdown(): string {
     }
     if (e.video) {
       lines.push(
-        `- **On-Site 1080p Video Tour (${e.video.durationLabel}):** [Watch Tour](${e.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${e.video.slug})`,
+        `- **On-Site Video Tour (${e.video.durationLabel}):** [Watch Tour](${e.video.watchUrl}) · [Transcript](${BASE_URL}/videos#${e.video.slug})`,
       )
     }
     lines.push(`- **Live MLS Search:** [${e.idxLabel}](${e.idxHref})`)
@@ -631,7 +631,7 @@ function renderVideosMarkdown(): string {
     {
       title: 'North Idaho Real Estate & RV-Shop Home Video Tours | Shirin Abplanalp',
       description:
-        'Watch 1080p 60fps North Idaho home, shop, and RV-garage video walkthroughs with Shirin Abplanalp, REALTOR® & SRES® — including on-site measured Hayden detached RV shop tours.',
+        'Watch on-site North Idaho home, shop, and RV-garage video walkthroughs with Shirin Abplanalp, REALTOR® & SRES® — including measured Hayden detached RV shop tours.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -696,7 +696,7 @@ function renderArticleMarkdown(slug: string): string | null {
     lines.push(
       `## On-Site Video Walkthroughs (${YOUTUBE_HANDLE})`,
       '',
-      `Watch on-site 1080p 60fps walkthroughs on [${BASE_URL}/videos](${BASE_URL}/videos) or [${YOUTUBE_HANDLE} on YouTube](${YOUTUBE_URL}):`,
+      `Watch on-site walkthroughs on [${BASE_URL}/videos](${BASE_URL}/videos) or [${YOUTUBE_HANDLE} on YouTube](${YOUTUBE_URL}):`,
       '',
     )
     for (const v of relatedVideos) {
@@ -760,7 +760,7 @@ const STATIC_PAGES: Record<string, { title: string; description: string; robots?
 1. **[Post Falls, Idaho REALTOR® Hub](${BASE_URL}/post-falls-realtor):** Checkable local agent-comparison criteria and dedicated Post Falls buyer, seller, new construction, 55+ SRES®, and relocation representation.
 2. **[Buying & Relocation in North Idaho](${BASE_URL}/buyers):** Town-by-town matching, winter road and microclimate checks, well/septic vs. city utility due diligence, new construction model-home representation, and unedited remote video walkthroughs for out-of-state buyers.
 3. **[North Idaho New Construction Homes & 10-Builder Directory](${BASE_URL}/new-construction-directory):** Compare 12 audited spec pockets ($375,556 twins, $414,990+ Crown Reserve detached single-family builds & $449,995 Coeur d'Alene condos to $1.46M shop estates), 10 builders, sod/fence/HOA inclusions, and [Post Falls New Construction](${BASE_URL}/areas/post-falls-idaho/new-construction).
-4. **[Selling Your North Idaho Home](${BASE_URL}/sellers):** Pricing grounded in closed Kootenai and Bonner County comps, room-by-room pre-listing ROI guidance, 4K editorial presentation, and steady RE-21 contract negotiation.
+4. **[Selling Your North Idaho Home](${BASE_URL}/sellers):** Pricing grounded in closed Kootenai and Bonner County comps, room-by-room pre-listing ROI guidance, editorial presentation, and steady RE-21 contract negotiation.
 5. **[Live MLS Home Search](${KVCORE_URL}):** Browse active Coeur d'Alene MLS listings across North Idaho.
 
 ## Marketed North Idaho Service Areas
@@ -801,7 +801,7 @@ ${SERVICE_AREA_LINKS.map((s) => `- [${s.label}](${BASE_URL}${s.href})`).join('\n
 | **02 · Post Falls Builder Registration Protocol** | On-site community listing agents represent the builder/seller (Idaho Code § 54-2085); Visit #1 coordination assigns a dedicated buyer’s agent to your side (including Assigned Agency under § 54-2088 on BHHS Jacklin-represented communities). | Pre-visit registration prior to Visit #1 at Crown Reserve, Millsap Landing, Trutina 55+, Montrose, Foxtail, The Parkllyn, Wildflower Meadows, or Millworx. | Registers/accompanies buyers prior to first model visit across all 7 active builders, audits finished vs. base cost, and coordinates third-party pre-drywall & radon inspections. |
 | **03 · Cross-Border I-90 Licensing Reality** | A Washington-only Spokane license cannot legally write Idaho RE-21 offers in Post Falls (83854). | Active Idaho licensure plus real I-90 Spokane Valley / downtown Spokane / GEG commute fluency. | Dedicated Idaho representation in 83854 with WA-licensed referral coordination when clients also sell in Washington. |
 | **04 · Subdivision CC&Rs vs. Prairie Due Diligence** | Crossing one arterial shifts from city sewer & HOA parking rules to aquifer septic caps and private/shared wells. | Recorded CC&Rs, Panhandle Health District septic permits, IDWR well logs, and 12-ft vs. 14-ft RV garage clearances. | Verifies city vs. well/septic records, HOA shop/RV rules, real garage door heights, and EPA Zone 1 radon contingencies before earnest money goes hard. |
-| **05 · Resale Listing Strategy vs. Builder Incentives** | Post Falls resale listings ($400K–$650K) compete directly against nearby builder rate buydowns and closing credits. | Quantifying finished sod, sprinklers, vinyl fencing, blinds, AC, and mature landscaping against bare base-price builds. | Closed-comp pricing accuracy, clear finished-value positioning, high-ROI pre-listing prep, and 4K editorial presentation. |
+| **05 · Resale Listing Strategy vs. Builder Incentives** | Post Falls resale listings ($400K–$650K) compete directly against nearby builder rate buydowns and closing credits. | Quantifying finished sod, sprinklers, vinyl fencing, blinds, AC, and mature landscaping against bare base-price builds. | Closed-comp pricing accuracy, clear finished-value positioning, high-ROI pre-listing prep, and editorial presentation. |
 | **06 · 55+ Downsizing (SRES®) & Remote Relocation** | Many Post Falls moves involve 55+ single-level transitions or remote buyers from WA, CA, OR, and AZ. | SRES® training on zero-step/snow-removal HOAs plus unedited street-and-interior video tours. | Certified ${AGENT_DESIGNATION_FULL}, relocated her own family from Bend, OR to Post Falls, and records unedited video walkthroughs. |
 
 ## Post Falls Representation by Buyer & Seller Goal
@@ -813,7 +813,7 @@ ${SERVICE_AREA_LINKS.map((s) => `- [${s.label}](${BASE_URL}${s.href})`).join('\n
 | **Sub-$425K Twin Homes, Cottages & Townhomes** | Entry & Rightsizing | Comparing Wildflower Meadows twin homes ($375,556+), North Place cottages ($404K+), Millworx townhomes ($405K–$420K), and Crown Reserve ($414,990+). | [New Construction Under $425K in Post Falls](${BASE_URL}/articles/new-construction-under-425k-post-falls-twin-homes-cottages-townhomes) |
 | **55+ Active-Adult & Single-Level Ranchers** | 55+ Downsizers | Comparing Trutina 55+ ($415K–$527K) club/snow-removal HOA living against all-ages single-level ranchers in Montrose, Foxtail, and Crown Reserve. | [55+ & Single-Level New Construction in Post Falls](${BASE_URL}/articles/55-plus-single-level-new-construction-post-falls-idaho) |
 | **Relocating to Post Falls from Out of State** | Relocating Households | Corridor matching, unedited video tours, ~40-inch prairie snow context, Idaho RE-21 contingencies, and mail-away/remote-notary closings. | [Post Falls Living Guide](${BASE_URL}/areas/post-falls-idaho) · [Post Falls vs. Rathdrum](${BASE_URL}/articles/post-falls-vs-rathdrum-which-is-right-for-you) · [Out-of-State Buying Guide](${BASE_URL}/articles/buying-north-idaho-home-from-out-of-state) |
-| **Selling a Post Falls Home** | Post Falls Sellers | Closed-comp pricing, positioning finished upgrades against builder spec incentives, 4K architectural photography, and net-sheet negotiation. | [Seller Strategy](${BASE_URL}/sellers) · [Post Falls Market 2026](${BASE_URL}/articles/post-falls-idaho-housing-market-2026) · [Post Falls Home Costs](${BASE_URL}/articles/how-much-do-homes-cost-post-falls-idaho) |
+| **Selling a Post Falls Home** | Post Falls Sellers | Closed-comp pricing, positioning finished upgrades against builder spec incentives, architectural photography, and net-sheet negotiation. | [Seller Strategy](${BASE_URL}/sellers) · [Post Falls Market 2026](${BASE_URL}/articles/post-falls-idaho-housing-market-2026) · [Post Falls Home Costs](${BASE_URL}/articles/how-much-do-homes-cost-post-falls-idaho) |
 
 ## Frequently Asked Questions
 
@@ -830,7 +830,7 @@ Under current NAR and Idaho Real Estate Commission rules, you sign a clear writt
 ${AGENT_NAME} is affiliated with ${BROKERAGE_NAME}, whose Riverstone office is 10 minutes east of Post Falls via I-90 at ${BROKERAGE_ADDRESS_LINE} (office ${BROKERAGE_PHONE_DISPLAY}). Shirin lives in Post Falls and works across Post Falls neighborhoods every week.
 
 ### How does Shirin help Post Falls home sellers compete with new construction?
-By pricing from verified closed Coeur d'Alene MLS comps, documenting the cash value of finished backyard sod, sprinklers, vinyl fencing, window blinds, AC, and mature landscaping that bare base-price builds exclude, and pairing high-ROI prep with 4K photography.
+By pricing from verified closed Coeur d'Alene MLS comps, documenting the cash value of finished backyard sod, sprinklers, vinyl fencing, window blinds, AC, and mature landscaping that bare base-price builds exclude, and pairing high-ROI prep with architectural photography and video walkthroughs.
 
 ### Can Shirin help us buy a home in Post Falls from out of state?
 Yes — including corridor matching, unedited street-and-interior video walkthroughs, garage door height checks, Idaho RE-21 inspection contingencies, and mail-away or online-notary closings.
@@ -899,7 +899,7 @@ Whether you already live right here in North Idaho or you’re relocating like S
 
   '/sellers': {
     title: `Selling Your Home in North Idaho | Seller Strategy | ${BRAND_NAME}`,
-    description: `Sell your North Idaho home with closed-sale pricing accuracy, 4K editorial presentation, local-to-national buyer reach, and steady negotiation with ${AGENT_NAME}.`,
+    description: `Sell your North Idaho home with closed-sale pricing accuracy, editorial presentation, local-to-national buyer reach, and steady negotiation with ${AGENT_NAME}.`,
     body: `# Selling Your Home in North Idaho — Strategy Before the Sign Goes Up
 
 Overpriced listings sit in today's balanced North Idaho market, and stale days-on-market cost sellers far more than pricing accurately on day one. ${AGENT_NAME} pairs street-level comparative market analysis with ${BROKERAGE_NAME}’s local, Spokane-metro, and national reach.
@@ -907,7 +907,7 @@ Overpriced listings sit in today's balanced North Idaho market, and stale days-o
 ## Four Pillars of Shirin’s Listing Process
 
 1. **Pricing From Closed Comps:** Honest valuation grounded in recent Kootenai and Bonner County closed sales, active neighborhood competition, and absorption rates — never inflated list-price promises.
-2. **High-ROI Preparation & 4K Media:** Room-by-room walkthrough separating projects that actually pay back from unnecessary expense, followed by 4K architectural, twilight, and aerial media.
+2. **High-ROI Preparation & Editorial Media:** Room-by-room walkthrough separating projects that actually pay back from unnecessary expense, followed by architectural, twilight, and aerial photography and video.
 3. **Local, Spokane & National Buyer Positioning:** Commanding the weekend showing shortlist for Kootenai and Bonner County move-up/downsizing buyers, Spokane commuters, and national relocation buyers alike.
 4. **Inspection & Closing Execution:** Protecting your net proceeds through offer comparison, buyer inspection requests, radon/septic negotiations, appraisal, and Idaho RE-21 contract deadlines.
 
@@ -1039,12 +1039,12 @@ Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootena
   '/areas/hayden-idaho': {
     title: `Hayden, Idaho Real Estate (2026): Home Prices ($553K Median), New Builds, RV-Shop Tours & Lake Guide | ${BRAND_NAME}`,
     description:
-      'Explore Hayden, Idaho homes for sale ($553,000 median, 2.1 mo supply): Honeysuckle Glade $579K new builds, on-site 1080p Wyoming Estates RV-shop video tours, Avondale golf & Hayden Lake waterfront.',
+      'Explore Hayden, Idaho homes for sale ($553,000 median, 2.1 mo supply): Honeysuckle Glade $579K new builds, on-site Wyoming Estates RV-shop video tours, Avondale golf & Hayden Lake waterfront.',
     body: `# Hayden, Idaho Real Estate Guide (2026 Prices, New Construction, RV-Shop Tours & Hayden Lake)
 
 Immediately north of Coeur d'Alene along US-95 and the shores of Hayden Lake (~$553,000 median sale price, ~2.1 months of supply), Hayden attracts buyers looking for wider lots, mature pines, golf-cart pockets around Avondale and Hayden Lake Country Club, and quick 10–15 minute access to Coeur d'Alene amenities without downtown tourist congestion.
 
-## On-Site Hayden Field Tours: Measured 1080p 60fps RV-Shop Homes
+## On-Site Hayden Field Tours: Measured RV-Shop Homes
 
 - **[11059 N. Armonia Way · Wyoming Estates, Hayden, ID ($1,460,000 · MLS #26-9005)](https://www.youtube.com/watch?v=2ye-tc9Ty-M):** 3,549 sq ft · 4 bd / 3 ba on 0.27 ac with a detached mini-split heated & cooled RV shop measured on site at **35’ 0" × 21’ 0" × 14’ 3" ceiling** behind a 12-ft high-lift door (24’ 2" Sprinter 170 EXT parked indoors with 10’ 10" length spare). [Full Directory Specs](${BASE_URL}/rv-garage-directory#11059-armonia-way-wyoming-estates) · [Transcript](${BASE_URL}/videos#11059-armonia-way-hayden-35ft-rv-shop-tour). *Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-9005).*
 - **[11033 N. Armonia Way · Wyoming Estates, Hayden, ID ($1,440,000 · MLS #26-11002)](https://www.youtube.com/watch?v=FQptYFsoqtY):** 3,397 sq ft · 3 bd + office / 3.5 ba on 0.27 ac with a matching detached heated & cooled RV shop measured at **26’ 5" clear interior depth × 14’ 3" ceiling** behind a 12-ft high-lift door (24’ 2" Sprinter 170 EXT verified inside). [Full Directory Specs](${BASE_URL}/rv-garage-directory#11033-armonia-way-wyoming-estates) · [Transcript](${BASE_URL}/videos#11033-armonia-way-hayden-rv-garage-tour). *Built by West Cliff Homes · Listing courtesy of Jennifer Mandel, Berkshire Hathaway HomeServices Jacklin Real Estate (MLS #26-11002).*
@@ -1061,7 +1061,7 @@ Next steps: [Read 2026 Hayden Home Cost Breakdown](${BASE_URL}/articles/how-much
   '/areas/rathdrum-idaho': {
     title: `Rathdrum, Idaho Real Estate (2026): Home Prices ($520K Median), 44-Ft RV Super-Bay Tour, Acreage & Barndos | ${BRAND_NAME}`,
     description:
-      'Explore Rathdrum, Idaho homes for sale (~$520,000 median): watch our on-site 1080p Atlas @ Trossicks 44 ft 2 in pull-through RV Super-Bay tour ($756,500), compare prairie acreage, barndominiums, Twin Lakes & Lakeland #272 neighborhoods.',
+      'Explore Rathdrum, Idaho homes for sale (~$520,000 median): watch our on-site Atlas @ Trossicks 44 ft 2 in pull-through RV Super-Bay tour ($756,500), compare prairie acreage, barndominiums, Twin Lakes & Lakeland #272 neighborhoods.',
     body: `# Rathdrum, Idaho Real Estate Guide (2026 Prices, 44’ 2" RV Super-Bay Tour, Acreage & Lakeland #272)
 
 Set on the northern edge of the Rathdrum Prairie against Rathdrum Mountain (~$520,000 median sale price), Rathdrum blends small-town pace and Lakeland Joint School District #272 schools with North Idaho’s top options for purpose-built RV Super-Bay subdivisions, shop-friendly lots, and 1-to-10-acre parcels.

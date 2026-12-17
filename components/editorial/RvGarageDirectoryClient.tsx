@@ -334,7 +334,7 @@ function MeasuredHomeCard({
         <span className="ed-clearance-verdict">{liveVerdict.verdict}</span>
       </div>
 
-      {/* 3. Widescreen Photo Filmstrip + 1080p 60fps Fit-Test Tour Stage */}
+      {/* 3. Widescreen Photo Filmstrip + On-Site Fit-Test Tour Stage */}
       <div className="ed-showroom-stage">
         <div
           className={`grid grid-cols-1 ${
@@ -415,7 +415,7 @@ function MeasuredHomeCard({
                   >
                     {home.video.watchUrl.includes('youtube.com')
                       ? 'Watch on YouTube ↗'
-                      : 'Watch 1080p Video ↗'}
+                      : 'Watch Video Tour ↗'}
                   </a>
                   <Link href={`/videos#${home.video.slug}`} className="hover:underline">
                     Transcript →
@@ -953,7 +953,7 @@ export default function RvGarageDirectoryClient({
           <div className="ed-scroll-window-head">
             <p className="ed-eyebrow ed-eyebrow-light">Beyond Broken Portal Checkboxes</p>
             <h2 id="rv-window-title">
-              Measured on site <em>in 1080p 60fps.</em>
+              Real clearances, <em>measured on site.</em>
             </h2>
           </div>
 
@@ -982,12 +982,12 @@ export default function RvGarageDirectoryClient({
 
             <div className="ed-monumental-stat">
               <p className="ed-monumental-value">
-                60<span>fps</span>
+                24<span>’ 2&quot;</span>
               </p>
               <span className="ed-monumental-bar" aria-hidden="true" />
-              <p className="ed-monumental-label">Cinema Fit-Test Marketing</p>
+              <p className="ed-monumental-label">Sprinter Fit-Tested Indoors</p>
               <p className="ed-monumental-copy">
-                Studio-graded Nikon Z8 imagery and real Sprinter fit tests — the caliber of visual marketing Shirin brings to premier North Idaho shop listings.
+                Physically parked inside active North Idaho shop bays so you see real bumper, hitch-rack, and door clearance before touring.
               </p>
             </div>
           </div>

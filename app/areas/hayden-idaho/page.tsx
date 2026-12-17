@@ -21,7 +21,7 @@ const PAGE_URL = `${BASE_URL}/areas/hayden-idaho`
 const PAGE_TITLE =
   'Hayden, Idaho Real Estate (2026): Home Prices ($553K Median), New Builds, RV-Shop Tours & Lake Guide'
 const PAGE_DESCRIPTION =
-  'Explore Hayden, Idaho homes for sale ($553,000 median, 2.1 mo supply): Honeysuckle Glade $579K new builds, on-site 1080p Wyoming Estates RV-shop video tours, Avondale golf & Hayden Lake waterfront.'
+  'Explore Hayden, Idaho homes for sale ($553,000 median, 2.1 mo supply): Honeysuckle Glade $579K new builds, on-site Wyoming Estates RV-shop video tours, Avondale golf & Hayden Lake waterfront.'
 
 export const metadata = heroMetadata('/areas/hayden-idaho', PAGE_TITLE, PAGE_DESCRIPTION, riverfrontCard)
 
@@ -252,7 +252,7 @@ export default function HaydenAreaPage() {
               <div className="ed-container">
                 <div className="ed-section-header" style={{ marginBottom: '36px' }}>
                   <div style={{ maxWidth: '760px' }}>
-                    <p className="ed-eyebrow">On-Site Hayden Proof · Tape-Measured 1080p 60fps Tours</p>
+                    <p className="ed-eyebrow">On-Site Hayden Walkthroughs · Measured RV-Shop Tours</p>
                     <h2
                       id="hayden-tours-heading"
                       style={{
@@ -274,7 +274,7 @@ export default function HaydenAreaPage() {
                       Open Full RV Garage Directory <span aria-hidden="true">→</span>
                     </Link>
                     <Link className="ed-link-underlined" href="/videos">
-                      All 1080p Video Tours &amp; Transcripts <span aria-hidden="true">→</span>
+                      All Video Tours &amp; Transcripts <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>

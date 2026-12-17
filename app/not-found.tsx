@@ -58,7 +58,7 @@ export default function NotFound() {
               {
                 tag: '04 · Selling',
                 title: 'Selling Your Home',
-                desc: 'Closed-sale pricing strategy, 4K editorial presentation, and out-of-state buyer reach.',
+                desc: 'Closed-sale pricing strategy, editorial presentation, and out-of-state buyer reach.',
                 href: '/sellers',
               },
             ].map((card) => (

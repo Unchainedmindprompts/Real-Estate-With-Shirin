@@ -677,8 +677,8 @@ export default function RvGarageDirectoryPage() {
                   }}
                 >
                   Looking for a bay that actually clears your Sprinter, wakeboat, or coach — or
-                  getting ready to sell a custom North Idaho shop home that deserves this caliber of
-                  4K visual marketing? Let’s talk.
+                  getting ready to sell a custom North Idaho shop home that deserves this level of
+                  on-site marketing? Let’s talk.
                 </p>
                 <div
                   style={{

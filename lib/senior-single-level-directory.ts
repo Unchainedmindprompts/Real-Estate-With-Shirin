@@ -537,7 +537,7 @@ export const SENIOR_VERIFIED_ENTRIES: readonly SeniorDirectoryEntry[] = [
       watchUrl: video11530.contentUrl,
       thumbnail: video11530.thumbnail,
       title: video11530.title,
-      durationLabel: '0:54 · 1080p 60fps Full Interior + RV Bay Tour',
+      durationLabel: '0:54 · Full Interior + RV Bay Tour',
     },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',
@@ -897,7 +897,7 @@ export const SENIOR_DIRECTORY_SOURCES = [
   },
   {
     label:
-      'On-Site Tape Measurement & 1080p 60fps Architectural Tour — 11530 N. Woolridge Way, Atlas @ Trossicks, Rathdrum, ID (MLS #26-5259 · Active $756,500 · 2,100 sq ft single-level “Olympia A” + 44 ft 2 in RV Super-Bay; built by Atlas Building Group; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty; measured Dec 7, 2026)',
+      'On-Site Measurement & Video Walkthrough — 11530 N. Woolridge Way, Atlas @ Trossicks, Rathdrum, ID (MLS #26-5259 · Active $756,500 · 2,100 sq ft single-level “Olympia A” + 44 ft 2 in RV Super-Bay; built by Atlas Building Group; listing courtesy of Hayden Anderl & Leslie Clark, Coldwell Banker Schneidmiller Realty; measured Dec 7, 2026)',
     url: 'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',
   },
   {

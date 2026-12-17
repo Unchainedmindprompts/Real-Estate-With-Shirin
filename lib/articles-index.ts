@@ -68,7 +68,7 @@ export const ARTICLES_INDEX: ArticleEntry[] = [
     title:
       'Inside a Winter-Ready North Idaho RV Garage: 50-Amp Power, Shop Heating, High-Lift Doors & the Septic RV-Dump Trap',
     excerpt:
-      'On-site Nikon Z 8 technical checklist for winter-ready North Idaho RV bays: 50A NEMA 14-50R vs. 30A 120V TT-30R shore power, -10°F mini-split vs. Modine gas vs. radiant floor heating, high-lift jackshaft door tracks, and protecting Rathdrum Prairie Aquifer septic tanks.',
+      'On-site technical checklist for winter-ready North Idaho RV bays: 50A NEMA 14-50R vs. 30A 120V TT-30R shore power, -10°F mini-split vs. Modine gas vs. radiant floor heating, high-lift jackshaft door tracks, and protecting Rathdrum Prairie Aquifer septic tanks.',
     category: 'RV, Shops & Acreage',
     categories: ['RV, Shops & Acreage', 'Prices, Taxes & Buying', 'New Construction'],
     rawCategory: 'RV-Bay Technical Audit',
@@ -153,7 +153,7 @@ export const ARTICLES_INDEX: ArticleEntry[] = [
   {
     href: '/articles/selling-home-with-shop-rv-garage-acreage-north-idaho',
     title: 'Selling a Home With a Shop, RV Garage, or Acreage in North Idaho: Why Portal Zestimates Miss $40K–$100K+ (and How to Capture It)',
-    excerpt: 'Specialty North Idaho seller guide for owners of detached heated shops, 12–14 ft RV bays, barndominiums, and 0.5–10 acre parcels: why portal AVMs misprice 400A/heated slabs, why untagged MLS listings disappear, and how tape-measured specs + 1080p tours reach out-of-state cash buyers.',
+    excerpt: 'Specialty North Idaho seller guide for owners of detached heated shops, 12–14 ft RV bays, barndominiums, and 0.5–10 acre parcels: why portal AVMs misprice 400A/heated slabs, why untagged MLS listings disappear, and how measured specs + video walkthroughs reach out-of-state cash buyers.',
     category: 'Sellers & Market',
     categories: ['Sellers & Market', 'RV, Shops & Acreage'],
     rawCategory: 'Shop & Acreage Sellers',
@@ -197,7 +197,7 @@ export const ARTICLES_INDEX: ArticleEntry[] = [
   {
     href: '/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders',
     title: 'New Construction Homes in Coeur d’Alene, Idaho (2026): From $449,995 In-Town Pinewood to Spokane River Grand Mill & Custom Builders',
-    excerpt: 'On-site Dec 2026 Coeur d’Alene new construction guide (57 live 2025+ builds, 35 Nikon Z 8 photos & 1080p 60fps video): comparing D.R. Horton Pinewood ($449,995+ Downtown/Midtown border) vs. Grand Mill ($639,995–$799,995 Spokane River beach & Centennial Trail), Architerra, Greenstone & custom builders.',
+    excerpt: 'On-site Dec 2026 Coeur d’Alene new construction guide (57 live 2025+ builds, 35 on-site photos & 2 video walkthroughs): comparing D.R. Horton Pinewood ($449,995+ Downtown/Midtown border) vs. Grand Mill ($639,995–$799,995 Spokane River beach & Centennial Trail), Architerra, Greenstone & custom builders.',
     category: 'New Construction',
     categories: ['New Construction', 'Relocation & Towns'],
     rawCategory: 'Coeur d’Alene New Construction',
@@ -263,7 +263,7 @@ export const ARTICLES_INDEX: ArticleEntry[] = [
   {
     href: '/articles/homes-with-shops-rv-garages-coeur-dalene-hayden-dalton-gardens',
     title: 'Homes with Shops & RV Garages in Coeur d’Alene, Dalton Gardens & Hayden: On-Site Sprinter Fit Test, 1–2 Acre Tracts & Wakeboat Math',
-    excerpt: 'Real-world tape-measure & 24-ft Sprinter 170 EXT fit test + 1080p video walkthroughs inside two Hayden detached RV shops (Wyoming Estates: 35’0” vs. 26’5” interior depth), plus Dalton Gardens’ 1–2.5 acre no-HOA shop rules and Coeur d’Alene HOA walls.',
+    excerpt: 'Real-world 24-ft Sprinter 170 EXT fit test & video walkthroughs inside two Hayden detached RV shops (Wyoming Estates: 35’0” vs. 26’5” interior depth), plus Dalton Gardens’ 1–2.5 acre no-HOA shop rules and Coeur d’Alene HOA walls.',
     category: 'RV, Shops & Acreage',
     categories: ['RV, Shops & Acreage'],
     rawCategory: 'North Idaho Buyer Guides',

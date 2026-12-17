@@ -500,7 +500,7 @@ export default function BestNeighborhoodsCoeurDaleneGuidePage() {
                 </li>
               </ul>
               <p className="mb-6">
-                You can browse our 35 on-site Nikon Z 8 photos and 1080p walkthrough video in our dedicated{' '}
+                You can browse our 35 on-site photos and walkthrough videos in our dedicated{' '}
                 <Link
                   href="/articles/new-construction-homes-coeur-dalene-idaho-pinewood-grand-mill-builders"
                   className="text-[#8B5416] font-semibold hover:underline"

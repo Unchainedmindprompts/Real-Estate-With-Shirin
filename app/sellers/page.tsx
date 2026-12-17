@@ -112,7 +112,7 @@ export default function SellersPage() {
                 Before the sign <em>goes up.</em>
               </h1>
               <p className="ed-hero-lead">
-                Closed-sale pricing discipline, editorial 4K presentation, and local-to-national reach — built to command attention in week one and protect your net proceeds through closing.
+                Closed-sale pricing discipline, editorial presentation, and local-to-national reach — built to command attention in week one and protect your net proceeds through closing.
               </p>
               <div className="ed-photo-hero-actions">
                 <a className="ed-btn-brass" href="#valuation">
@@ -171,7 +171,7 @@ export default function SellersPage() {
                     An inflated list price designed to win your listing signature almost always costs you more once days-on-market pile up. And half the pre-listing projects homeowners stress over never pay back at closing.
                   </p>
                   <p>
-                    We start by walking through your home together — separating high-return light and curb-appeal updates from wasted expense, then pairing honest closed-sale pricing with magazine-grade 4K media.
+                    We start by walking through your home together — separating high-return light and curb-appeal updates from wasted expense, then pairing honest closed-sale pricing with magazine-grade photography and video.
                   </p>
                   <div className="ed-human-sig-row">
                     <span className="ed-human-sig" aria-hidden="true">Shirin</span>
@@ -216,7 +216,7 @@ export default function SellersPage() {
                     <span className="ed-process-kicker">Step Three</span>
                     <span className="ed-process-num" aria-hidden="true">03</span>
                   </div>
-                  <h3>4K Editorial Launch</h3>
+                  <h3>Editorial Launch</h3>
                   <span className="ed-process-rule" aria-hidden="true" />
                   <p>
                     Studio-graded photography, twilight/aerial media, and targeted exposure across local and relocating buyer pools.
@@ -272,7 +272,7 @@ export default function SellersPage() {
 
             <div className="ed-monumental-stat">
               <p className="ed-monumental-value">
-                4K <span>Media</span>
+                Editorial <span>Media</span>
               </p>
               <span className="ed-monumental-bar" aria-hidden="true" />
               <p className="ed-monumental-label">Architectural &amp; Twilight</p>

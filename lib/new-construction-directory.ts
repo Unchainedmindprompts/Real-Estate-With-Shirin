@@ -271,7 +271,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
       watchUrl: video11530.contentUrl,
       thumbnail: video11530.thumbnail,
       title: video11530.title,
-      durationLabel: '54s · 1080p 60fps Interior + Bay Tour',
+      durationLabel: '54s · Full Interior + Bay Tour',
     },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-265259-11530-n-woolridge-way-rathdrum-ID-83858',
@@ -427,7 +427,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
       watchUrl: videoGrandMill.contentUrl,
       thumbnail: videoGrandMill.thumbnail,
       title: videoGrandMill.title,
-      durationLabel: '2m 31s · 1080p 60fps Interior & Spokane River Beach Tour',
+      durationLabel: '2m 31s · Interior & Spokane River Beach Tour',
     },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-263690-3276-n-grandmill-ln-101-coeur-d-alene-ID-83814',
@@ -583,7 +583,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
       watchUrl: videoPinewoodSapphire.contentUrl,
       thumbnail: videoPinewoodSapphire.thumbnail,
       title: videoPinewoodSapphire.title,
-      durationLabel: '2m 05s · 1080p 60fps Interior Walkthrough',
+      durationLabel: '2m 05s · Interior Walkthrough',
     },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-2610113-1129-w-pinewood-loop-coeur-d-alene-ID-83814',
@@ -1268,7 +1268,7 @@ export const NEW_CONSTRUCTION_ENTRIES: readonly NewConstructionDirectoryEntry[] 
       watchUrl: video11059.contentUrl,
       thumbnail: video11059.thumbnail,
       title: video11059.title,
-      durationLabel: '34s · 1080p 60fps Architectural & Shop Tour',
+      durationLabel: '34s · Home & Detached Shop Tour',
     },
     idxHref:
       'https://shirinabplanalp.jacklinrealestate.com/property/263-269005-11059-n-armonia-way-hayden-lake-ID-83835',

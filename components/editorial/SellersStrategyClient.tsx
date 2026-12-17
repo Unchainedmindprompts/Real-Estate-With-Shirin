@@ -18,12 +18,12 @@ const STRATEGIES = {
   },
   prep: {
     num: '02 · Presentation',
-    label: 'Staging & 4K Media',
+    label: 'Staging & Photography',
     title: 'Editorial presentation & high-ROI preparation.',
     desc: 'Not every pre-listing project pays you back. Before the photographer arrives, Shirin walks through room by room to separate high-impact updates from unnecessary expense.',
     points: [
       'Prioritized prep checklist focused on natural light, flow, and curb appeal',
-      'Editorial 4K photography and twilight/aerial media tailored to North Idaho buyers',
+      'Editorial photography and twilight/aerial media tailored to North Idaho buyers',
       'Honest guidance on deferred maintenance before buyer inspections',
     ],
   },
@@ -35,7 +35,7 @@ const STRATEGIES = {
     points: [
       'Targeted exposure to local Kootenai & Bonner County move-up, shop, and downsizing buyers',
       'Cross-border Spokane metro reach plus national Berkshire Hathaway HomeServices syndication',
-      'Seamless private showing coordination paired with 4K video tours for out-of-area buyers',
+      'Seamless private showing coordination paired with detailed video tours for out-of-area buyers',
     ],
   },
   closing: {

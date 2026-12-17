@@ -844,7 +844,7 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                     />
                     <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-dm-sans text-[#4A443E]">
                       <span className="font-semibold text-[#1C1A17]">
-                        31s · 1080p On-Site Sprinter Fit-Test Tour
+                        31s · On-Site Sprinter Fit-Test Tour
                       </span>
                       <div className="flex flex-wrap items-center gap-4 font-semibold text-[#8B5416]">
                         <a
@@ -1218,7 +1218,7 @@ export default function NorthIdahoBarndominiumsShousesGuidePage() {
                   href="/videos"
                   className="text-[#8B5416] hover:underline font-medium"
                 >
-                  1080p 60fps Hayden RV-Shop Video Walkthroughs
+                  Hayden RV-Shop Video Walkthroughs
                 </Link>{' '}
                 and compare measured bay dimensions side by side in our{' '}
                 <Link

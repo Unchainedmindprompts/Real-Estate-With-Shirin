@@ -108,7 +108,7 @@ function NewConstructionEntryCard({
         </div>
       </div>
 
-      {/* 2. Optional Widescreen Photo Filmstrip / Architectural Lookbook + 60fps Video Tour Stage */}
+      {/* 2. Optional Widescreen Photo Filmstrip / Architectural Lookbook + Video Tour Stage */}
       {(currentPhoto || entry.video) && (
         <div className="ed-showroom-stage">
           <div
@@ -206,7 +206,7 @@ function NewConstructionEntryCard({
               <div className="hidden lg:flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#1E2426]/12">
                   <span className="font-dm-sans text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#98523E]">
-                    On-Site Nikon Z 8 Photo Tour ({photos.length} Frames)
+                    On-Site Photo Tour ({photos.length} Photos)
                   </span>
                   <span className="font-dm-sans text-[11px] text-[#585A56]">
                     Select any room

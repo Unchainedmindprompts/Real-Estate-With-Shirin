@@ -1302,7 +1302,7 @@ export default function RvShopApproachPinchPointsGuidePage() {
                     <div className="border-t border-[#E8DDD0] pt-3.5">
                       <Link href="/videos" className="block group">
                         <p className="font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors">
-                          On-Site 1080p Shop Video Tours →
+                          On-Site Shop Video Tours →
                         </p>
                         <p className="text-xs text-[#66605A] mt-0.5">
                           Watch Hayden &amp; Bunco Ranch Sprinter fit tests

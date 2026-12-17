@@ -427,8 +427,8 @@ export default function RvDirectoryHeroReel() {
               className="text-sm md:text-[15.5px] font-dm-sans max-w-md leading-relaxed mb-7"
               style={{ color: 'rgba(250, 247, 242, 0.88)' }}
             >
-              Drywall-to-door tape measurements, 12-ft vs. 14-ft clear headers, and 1080p 60fps
-              Sprinter fit-test tours on active North Idaho shop homes.
+              Drywall-to-door measurements, 12-ft vs. 14-ft clear door heights, and real on-site
+              Sprinter fit-test walkthroughs on active North Idaho shop homes.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">

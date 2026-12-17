@@ -617,7 +617,7 @@ export default function ShopsAndRvGaragesPostFallsRathdrumPage() {
                   />
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs font-dm-sans text-[#4A443E]">
                     <span className="font-semibold text-[#1C1A17]">
-                      54s · 1080p 60fps Full Interior + 44’ 2” RV Super-Bay Tour
+                      54s · Full Interior + 44’ 2” RV Super-Bay Tour
                     </span>
                     <div className="flex flex-wrap items-center gap-4 font-semibold text-[#8B5416]">
                       <a

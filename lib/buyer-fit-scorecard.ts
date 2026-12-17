@@ -355,7 +355,7 @@ export function evaluateNorthIdahoBuyerFit(rawInput: BuyerFitInput): BuyerFitRes
 
   const nextStepNote =
     readinessTier === 'Tier A (Priority Ready · 0–90d)'
-      ? 'Priority 0–90 day window: Shirin will pull active private-remarks MLS sheets, check HOA/CCR or builder finished-cost addenda, and line up on-the-ground or live 4K video tours right away.'
+      ? 'Priority 0–90 day window: Shirin will pull active private-remarks MLS sheets, check HOA/CCR or builder finished-cost addenda, and line up on-the-ground or live video tours right away.'
       : readinessTier === 'Tier B (3–6m Narrowing)'
         ? 'Ideal 3–6 month narrowing window: compare closed-sale comps and winter/utility differences across your top two corridors now so you can tour decisively—and check in before any Visit #1 builder model-home stop.'
         : '6–12+ month research window: Shirin will send a low-pressure baseline packet covering seasonal timing, Idaho $125K homeowner exemption rules, and live corridor benchmarks—zero drip spam.'

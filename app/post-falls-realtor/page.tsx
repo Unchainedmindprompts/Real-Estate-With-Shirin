@@ -87,7 +87,7 @@ const COMPARISON_CRITERIA = [
     whatToVerify:
       'Ask prospective listing agents how they quantify your finished upgrades — mature landscaping, backyard sod and sprinklers, vinyl fencing, window blinds, AC, or shop space — against bare builder base prices.',
     shirinStandard:
-      'Prices from closed Coeur d’Alene MLS comps rather than inflated listing pitches, highlights the $15K–$45K+ in post-closing cash items already completed on your resale home, and pairs 4K editorial presentation with out-of-state buyer reach.',
+      'Prices from closed Coeur d’Alene MLS comps rather than inflated listing pitches, highlights the $15K–$45K+ in post-closing cash items already completed on your resale home, and pairs editorial presentation with out-of-state buyer reach.',
   },
   {
     criterion: '06 · 55+ Downsizing (SRES®) & Out-of-State Relocation Workflow',
@@ -210,7 +210,7 @@ const GOAL_MATRIX = [
     goal: 'Selling a Post Falls Home',
     buyerOrSeller: 'Post Falls Homeowners',
     whatShirinHandles:
-      'Street-level comparative market analysis grounded in closed Kootenai County sales, positioning finished resale value against competing builder spec incentives, high-ROI pre-listing prep, 4K architectural photography, and steady net-sheet negotiation.',
+      'Street-level comparative market analysis grounded in closed Kootenai County sales, positioning finished resale value against competing builder spec incentives, high-ROI pre-listing prep, architectural photography, and steady net-sheet negotiation.',
     links: [
       { label: 'Seller Representation & Valuation Strategy', href: '/sellers' },
       {
@@ -273,7 +273,7 @@ const FAQS = [
   },
   {
     q: 'How does Shirin help Post Falls home sellers compete with new construction?',
-    a: 'With 10 active new-construction communities in Post Falls advertising promotional rate buydowns and quick-move-in specs, overpricing a resale home causes it to sit while buyers tour models down the road. Shirin prices from verified closed Coeur d’Alene MLS comps, documents the real cash value of what your resale home already includes that bare base-price builds leave out — backyard sod, underground irrigation, vinyl fencing, window blinds, AC, mature trees, or shop space — and pairs focused pre-listing preparation with 4K architectural photography.',
+    a: 'With 10 active new-construction communities in Post Falls advertising promotional rate buydowns and quick-move-in specs, overpricing a resale home causes it to sit while buyers tour models down the road. Shirin prices from verified closed Coeur d’Alene MLS comps, documents the real cash value of what your resale home already includes that bare base-price builds leave out — backyard sod, underground irrigation, vinyl fencing, window blinds, AC, mature trees, or shop space — and pairs focused pre-listing preparation with architectural photography and video walkthroughs.',
   },
   {
     q: 'Can Shirin help us buy a home in Post Falls from out of state?',

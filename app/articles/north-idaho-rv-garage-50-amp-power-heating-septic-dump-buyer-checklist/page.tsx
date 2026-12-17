@@ -49,7 +49,7 @@ const sources = [
   },
   {
     label:
-      'On-Site North Idaho Nikon Z 8 Shop Systems Audit — 11059 N. Armonia Way, Wyoming Estates, Hayden, ID (MLS #26-9005, Active $1,460,000 · 50A 125/250V NEMA 14-50R RV outlet, Samsung WindFree inverter mini-split & high-lift door tracks; built by West Cliff Homes, listing courtesy of Jennifer Mandel, BHHS Jacklin Real Estate; verified December 2026)',
+      'On-Site North Idaho Shop Systems Audit — 11059 N. Armonia Way, Wyoming Estates, Hayden, ID (MLS #26-9005, Active $1,460,000 · 50A 125/250V NEMA 14-50R RV outlet, Samsung WindFree inverter mini-split & high-lift door tracks; built by West Cliff Homes, listing courtesy of Jennifer Mandel, BHHS Jacklin Real Estate; verified December 2026)',
     url: 'https://shirinabplanalp.jacklinrealestate.com/property/263-269005-11059-n-armonia-way-hayden-lake-ID-83835',
   },
   {
@@ -325,7 +325,7 @@ export default function RvGarageSystemsBuyerChecklistPage() {
 
           <div className="flex flex-wrap items-center gap-3 mb-6">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#8B5416] font-dm-sans">
-              On-Site Nikon Z 8 Systems Audit · Shore Power, Heat &amp; Doors
+              On-Site Shop Systems Checklist · Shore Power, Heat &amp; Doors
             </span>
             <span className="text-[#66605A] text-xs font-dm-sans">·</span>
             <span className="text-xs text-[#66605A] font-dm-sans">11 min read</span>
