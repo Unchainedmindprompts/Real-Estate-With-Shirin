@@ -57,17 +57,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Builder Rate Buydowns vs. Price Cuts in North Idaho (2026–2027): Real Monthly Payment Math',
+    'North Idaho Builder Rate Buydowns vs. Price Cuts: Real Math',
   description:
-    'Why North Idaho homebuilders fund 4.99%–5.99% 30-year rate buydowns and $5K–$20K closing credits instead of cutting face price — with side-by-side P&I payment math, temporary 2-1 traps, and local builder promos.',
+    'Why North Idaho builders offer 4.99%–5.99% fixed rate buydowns and $5K–$20K closing credits over price cuts — with monthly payment math and 2-1 traps.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Builder Rate Buydowns vs. Price Cuts in North Idaho: Which Actually Saves You More Every Month?',
+      'North Idaho Builder Rate Buydowns vs. Price Cuts: Real Math',
     description:
-      'Compare a permanent 30-year builder rate buydown vs. a temporary 2-1 buydown vs. a $15,000 price cut across Post Falls, Coeur d’Alene, Hayden & Rathdrum new builds.',
+      'Why North Idaho builders offer 4.99%–5.99% fixed rate buydowns and $5K–$20K closing credits over price cuts — with monthly payment math and 2-1 traps.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-15T16:00:00-08:00',
@@ -84,9 +84,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'North Idaho Builder Rate Buydowns vs. Price Cuts (2026–2027 Monthly Payment Math)',
+    title: 'North Idaho Builder Rate Buydowns vs. Price Cuts: Real Math',
     description:
-      'See why a permanent builder rate buydown saves 3× more per month than a $15K price drop — plus how to audit affiliated lender APRs.',
+      'Why North Idaho builders offer 4.99%–5.99% fixed rate buydowns and $5K–$20K closing credits over price cuts — with monthly payment math and 2-1 traps.',
     images: [ogImageUrl],
   },
 }

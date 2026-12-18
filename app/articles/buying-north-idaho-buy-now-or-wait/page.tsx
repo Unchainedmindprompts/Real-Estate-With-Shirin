@@ -24,14 +24,14 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
 export const metadata: Metadata = {
   title: 'Buying in North Idaho: Buy Now or Wait for Rates?',
   description:
-    'A practical August 2026 guide to buying a home in North Idaho: mortgage rates, affordability, seller negotiation, new construction, builder incentives, acreage, and where your budget goes furthest.',
+    'Should you buy a home in North Idaho now or wait for lower mortgage rates? Compare builder rate buydowns, seller credits, inventory, and payment trade-offs.',
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
     title: 'Buying a Home in North Idaho in 2026: Should You Buy Now, Wait for Rates, or Look Somewhere Else?',
     description:
-      'A practical August 2026 guide to buying a home in North Idaho: mortgage rates, affordability, seller negotiation, new construction, builder incentives, acreage, and where your budget goes furthest.',
+      'Should you buy a home in North Idaho now or wait for lower mortgage rates? Compare builder rate buydowns, seller credits, inventory, and payment trade-offs.',
     url: PAGE_URL,
     type: 'article',
     publishedTime: '2026-08-19T00:00:00-07:00',

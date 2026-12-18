@@ -42,9 +42,9 @@ const PAGE_URL = `${BASE_URL}${PAGE_PATH}`
 const OG_IMAGE_URL = `${BASE_URL}/images/share/trutina-55-plus-cottages-winter-post-falls.jpg`
 
 const PAGE_TITLE =
-  'North Idaho 55+, Zero-Step & Single-Level Homes Directory (2026 Trutina, HOA Snow & Rancher Specs)'
+  'North Idaho 55+ & Single-Level Homes Directory | Trutina & HOA'
 const PAGE_DESCRIPTION =
-  'Compare 12 verified North Idaho 55+ communities, zero-step cottages, HOA snow-removal rules, and all-ages single-level ranchers (Trutina 55+, Delcardo Village, Meadow Ranch, Syringa Gardens, Golden Spike & 44-ft RV Super-Bay ranchers) across Post Falls, Coeur d’Alene, Hayden & Rathdrum with SRES® Shirin Abplanalp.'
+  'Compare 12 verified North Idaho 55+ communities, zero-step cottages, HOA snow-removal triggers, and single-level ranchers with SRES® Shirin Abplanalp.'
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

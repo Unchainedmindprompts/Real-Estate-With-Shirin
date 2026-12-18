@@ -51,17 +51,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Best Neighborhoods in Post Falls, Idaho (2026 Buyer’s Guide): Montrose, North Place & Trutina 55+, Crown Reserve & Foxtail',
+    'Best Neighborhoods in Post Falls, ID (2026 Buyer Guide)',
   description:
-    'Local Post Falls REALTOR® & SRES® Shirin Abplanalp compares 6 Post Falls neighborhoods side by side: Montrose trails, North Place & Trutina 55+ ($404K–$527K), Crown Reserve (Hayden, Lennar & Monogram 32-ft RV), Foxtail & The Parkllyn, Spokane Riverfront, and Spokane commuter pockets.',
+    'Compare 6 top Post Falls neighborhoods side by side: Montrose, North Place & Trutina 55+, Crown Reserve, Foxtail & The Parkllyn, Spokane River, and prairie.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Best Neighborhoods in Post Falls, Idaho (2026): Montrose, Trutina 55+, Crown Reserve, Foxtail & Riverfront Compared',
+      'Best Neighborhoods in Post Falls, ID (2026 Buyer Guide)',
     description:
-      'From $375,556 single-level twins and $415K Trutina 55+ cottages to Monogram’s 32-ft RV park enclave and Spokane Riverfront — how Post Falls neighborhoods actually live day to day.',
+      'Compare 6 top Post Falls neighborhoods side by side: Montrose, North Place & Trutina 55+, Crown Reserve, Foxtail & The Parkllyn, Spokane River, and prairie.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-14T12:00:00-08:00',
@@ -78,9 +78,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Best Neighborhoods in Post Falls, Idaho (2026 Buyer’s Guide)',
+    title: 'Best Neighborhoods in Post Falls, ID (2026 Buyer Guide)',
     description:
-      'Compare Montrose, North Place & Trutina 55+, Crown Reserve, Foxtail & The Parkllyn, Riverside Harbor, and West Post Falls commuter corridors.',
+      'Compare 6 top Post Falls neighborhoods side by side: Montrose, North Place & Trutina 55+, Crown Reserve, Foxtail & The Parkllyn, Spokane River, and prairie.',
     images: [ogImageUrl],
   },
 }

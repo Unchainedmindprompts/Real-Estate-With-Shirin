@@ -78,17 +78,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Homes with ADUs, Guest Houses & In-Law Suites in Coeur d’Alene, Post Falls & Hayden (2026–2027 Guide)',
+    'North Idaho Homes with ADUs, Guest Houses & In-Law Suites',
   description:
-    'Why Zillow misses 80% of North Idaho ADU & shop-apartment homes, Idaho’s 2026 SB 1354 city ADU law, Kootenai County’s 10-acre aquifer septic trap, 3 active MLS archetypes, and SRES® zero-step checks.',
+    "Find homes with ADUs, guest houses & in-law suites in Coeur d'Alene, Post Falls & Hayden: SB 1354 city ADU rules, 10-acre septic limits & zero-step tips.",
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Homes with ADUs, Guest Houses & In-Law Suites in Coeur d’Alene, Post Falls & Hayden (2026–2027)',
+      'North Idaho Homes with ADUs, Guest Houses & In-Law Suites',
     description:
-      'Complete North Idaho multi-generational buyer’s guide: SB 1354 1,000+ sq ft city ADUs, Kootenai County’s 10-acre aquifer septic rule, shop apartments, and SRES® step-free casita checks.',
+      "Find homes with ADUs, guest houses & in-law suites in Coeur d'Alene, Post Falls & Hayden: SB 1354 city ADU rules, 10-acre septic limits & zero-step tips.",
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-02T15:15:00-08:00',

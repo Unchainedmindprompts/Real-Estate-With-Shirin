@@ -16,13 +16,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "Selling a Home in North Idaho: What Your Home Is Worth in 2026",
 description:
-    "What is your North Idaho home worth in 2026? Median sale prices checked October 28, 2026 run from $520,000 in Rathdrum to $616,050 in Sandpoint, while median list prices run higher in every city. How to read the list to sale gap, price from closed sales, and set a list price that sells.",
+    'What is your North Idaho home worth? Compare closed median prices ($520K Rathdrum to $616K Sandpoint), list-to-sale gaps, and how to price against new builds.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: "Selling a Home in North Idaho: What Your Home Is Worth in 2026",
-description: "Selling in Coeur d'Alene, Post Falls, Hayden, Rathdrum, or Sandpoint? The closed median sale prices, the asking median list prices, why the gap between them is not a discount rate, and how a comparative market analysis prices your specific home.",
+description: 'What is your North Idaho home worth? Compare closed median prices ($520K Rathdrum to $616K Sandpoint), list-to-sale gaps, and how to price against new builds.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-28T00:00:00-07:00',

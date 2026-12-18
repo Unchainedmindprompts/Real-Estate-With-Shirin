@@ -31,13 +31,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "Hayden Home Prices 2026: What Buyers Actually Pay",
 description:
-    "The median Hayden home sold for $600,000 over the last 12 months. What that buys, what $500K vs $850K gets you, and how Hayden compares to Coeur d'Alene, from a local REALTOR.",
+    "The median Hayden, ID home sold for $600,000 over the last 12 months. See what $500K vs. $850K buys and how Hayden compares to Coeur d'Alene and Post Falls.",
 alternates: {
 canonical: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-hayden-idaho',
   },
 openGraph: {
 title: "Hayden, Idaho Home Prices in 2026 (What Buyers Pay)",
-description: "What does a home actually cost in Hayden right now? A local REALTOR breaks down 2026 prices by neighborhood and budget, from the under-$500K pockets to Hayden Lake.",
+description: "The median Hayden, ID home sold for $600,000 over the last 12 months. See what $500K vs. $850K buys and how Hayden compares to Coeur d'Alene and Post Falls.",
 url: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-hayden-idaho',
 type: 'article',
 publishedTime: '2026-10-16T00:00:00-07:00',

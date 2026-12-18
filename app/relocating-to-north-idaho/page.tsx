@@ -16,16 +16,16 @@ import {
 } from '@/lib/schema-ids'
 
 export const metadata: Metadata = {
-  title: 'Relocating to North Idaho: The Complete Local Guide for Out-of-State Buyers',
+  title: 'Relocating to North Idaho: Complete Out-of-State Buyer Guide',
   description:
-    "Everything out-of-state buyers need to know about relocating to North Idaho — cost of living, taxes, towns, schools, weather, commutes, and the buying process. Written by Shirin Abplanalp, a licensed Idaho REALTOR® who made the move herself.",
+    'Out-of-state buyer guide to relocating to North Idaho: compare 5 towns, home prices, taxes, snow zones, schools & commutes with REALTOR® Shirin Abplanalp.',
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/relocating-to-north-idaho',
   },
   openGraph: {
-    title: 'Relocating to North Idaho: The Complete Local Guide for Out-of-State Buyers',
+    title: 'Relocating to North Idaho: Complete Out-of-State Buyer Guide',
     description:
-      "A complete relocation guide for out-of-state buyers moving to North Idaho — covering costs, taxes, neighborhoods, schools, weather, commutes, and the buying process. Written by licensed REALTOR® Shirin Abplanalp.",
+      'Out-of-state buyer guide to relocating to North Idaho: compare 5 towns, home prices, taxes, snow zones, schools & commutes with REALTOR® Shirin Abplanalp.',
     url: 'https://www.realestatewithshirin.com/relocating-to-north-idaho',
     type: 'article',
     publishedTime: '2026-05-31T00:00:00-07:00',
@@ -473,31 +473,55 @@ export default function RelocatingToNorthIdahoPage() {
 
               <div className="my-6 space-y-4 mb-8">
                 <div className="border-l-2 border-[#C4842A] pl-5">
-                  <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Coeur d&rsquo;Alene &mdash; the lake and the lifestyle premium</p>
-                  <p>CDA is the anchor of the region. It has the lake, a walkable downtown (by North Idaho standards), the best-known name, and the highest prices. If you want to walk to a waterfront restaurant or have your kids grow up swimming in Lake Coeur d&rsquo;Alene, CDA commands a premium that most buyers I work with find worth it.</p>
+                  <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">
+                    <Link href="/areas/coeur-dalene-idaho" className="hover:text-[#8B5416] transition-colors">
+                      Coeur d&rsquo;Alene &mdash; the lake and the lifestyle premium
+                    </Link>
+                  </p>
+                  <p>CDA is the anchor of the region. It has the lake, a walkable downtown (by North Idaho standards), the best-known name, and the highest prices. If you want to walk to a waterfront restaurant or have your kids grow up swimming in Lake Coeur d&rsquo;Alene, <Link href="/areas/coeur-dalene-idaho" className={linkClass}>Coeur d&rsquo;Alene real estate</Link> commands a premium that most buyers I work with find worth it.</p>
                 </div>
                 <div className="border-l-2 border-[#C4842A] pl-5">
-                  <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Post Falls &mdash; the practical choice</p>
-                  <p>Post Falls is where the growth is. It&rsquo;s the most affordable major entry point in the region, it has excellent freeway access to Spokane for anyone commuting, and it&rsquo;s added more new construction in the last five years than anywhere else in Kootenai County. If your budget is under $500,000 or you want newer construction, Post Falls is almost always the answer.</p>
+                  <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">
+                    <Link href="/areas/post-falls-idaho" className="hover:text-[#8B5416] transition-colors">
+                      Post Falls &mdash; the practical choice
+                    </Link>
+                  </p>
+                  <p>Post Falls is where the growth is. It&rsquo;s the most affordable major entry point in the region, it has excellent freeway access to Spokane for anyone commuting, and it&rsquo;s added more <Link href="/areas/post-falls-idaho/new-construction" className={linkClass}>Post Falls new construction</Link> in the last five years than anywhere else in Kootenai County. If your budget is under $500,000 or you want a local <Link href="/post-falls-realtor" className={linkClass}>Post Falls REALTOR&reg;</Link> in your corner before visiting builder models, start with my <Link href="/areas/post-falls-idaho" className={linkClass}>Post Falls area guide</Link>.</p>
                 </div>
                 <div className="border-l-2 border-[#C4842A] pl-5">
-                  <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Hayden &mdash; the middle ground</p>
-                  <p>Hayden sits between CDA and Post Falls in both geography and price. It attracts families who want good schools and quiet streets but don&rsquo;t need to be on the lake. Several of the most in-demand family neighborhoods in the region are in Hayden.</p>
+                  <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">
+                    <Link href="/areas/hayden-idaho" className="hover:text-[#8B5416] transition-colors">
+                      Hayden &mdash; the middle ground
+                    </Link>
+                  </p>
+                  <p>Hayden sits between CDA and Post Falls in both geography and price. It attracts families who want good schools and quiet streets — plus measured RV-shop neighborhoods and golf communities covered in my <Link href="/areas/hayden-idaho" className={linkClass}>Hayden real estate guide</Link>.</p>
                 </div>
                 <div className="border-l-2 border-[#C4842A] pl-5">
-                  <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Rathdrum &mdash; the most affordable option</p>
-                  <p>Rathdrum is on the Rathdrum Prairie, which means less snow, more wind, and significantly lower home prices than anywhere in CDA or Hayden. If budget is the primary driver and you don&rsquo;t need to be close to the water, Rathdrum gives you the most square footage per dollar in the immediate region.</p>
+                  <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">
+                    <Link href="/areas/rathdrum-idaho" className="hover:text-[#8B5416] transition-colors">
+                      Rathdrum &mdash; the most affordable option
+                    </Link>
+                  </p>
+                  <p>Rathdrum is on the Rathdrum Prairie, which means less snow, more wind, and lower entry prices than CDA or Hayden. Explore pull-through RV-bay builds and acreage in my <Link href="/areas/rathdrum-idaho" className={linkClass}>Rathdrum real estate guide</Link>.</p>
                 </div>
                 <div className="border-l-2 border-[#C4842A] pl-5">
-                  <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">Sandpoint &mdash; a different kind of move</p>
-                  <p>Sandpoint is farther north on Highway 95 and operates like a different market entirely. It&rsquo;s a ski town on Lake Pend Oreille, with Schweitzer Mountain Resort as the anchor. Prices have risen significantly with demand. If you&rsquo;re buying in Sandpoint, expect a smaller job market, longer drives to Spokane, more winter, and a town that heavily rewards those who came for exactly that.</p>
+                  <p className="font-cormorant text-xl text-[#1C1A17] font-semibold mb-1">
+                    <Link href="/areas/sandpoint-idaho" className="hover:text-[#8B5416] transition-colors">
+                      Sandpoint &mdash; a different kind of move
+                    </Link>
+                  </p>
+                  <p>Sandpoint is farther north on Highway 95 and operates like a different market entirely. It&rsquo;s a ski town on Lake Pend Oreille, with Schweitzer Mountain Resort as the anchor. See what Bonner County living asks for in my <Link href="/areas/sandpoint-idaho" className={linkClass}>Sandpoint real estate guide</Link>.</p>
                 </div>
               </div>
               <p className="mb-10">
                 For the full side-by-side comparison with data:{' '}
                 <a href="/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint" className={linkClass}>Coeur d&rsquo;Alene vs Post Falls vs Hayden vs Rathdrum vs Sandpoint</a>.{' '}
                 For the specific Spokane vs. CDA decision:{' '}
-                <a href="/articles/spokane-vs-coeur-dalene-which-is-right-for-you" className={linkClass}>Spokane vs. Coeur d&rsquo;Alene</a>.
+                <a href="/articles/spokane-vs-coeur-dalene-which-is-right-for-you" className={linkClass}>Spokane vs. Coeur d&rsquo;Alene</a>.{' '}
+                Or jump straight into my{' '}
+                <Link href="/new-construction-directory" className={linkClass}>North Idaho New Construction Directory</Link>,{' '}
+                <Link href="/rv-garage-directory" className={linkClass}>Verified RV Garage &amp; Shop Directory</Link>, or{' '}
+                <Link href="/buyers" className={linkClass}>Buyer Match Hub</Link>.
               </p>
 
               {/* ==================== H2 4: FAMILIES ==================== */}

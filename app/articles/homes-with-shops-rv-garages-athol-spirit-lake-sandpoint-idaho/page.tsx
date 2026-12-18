@@ -56,17 +56,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Homes with Shops & RV Garages in Athol, Spirit Lake, Sagle & Sandpoint, ID (2026 Guide)',
+    'Homes with Shops & RV Garages: Athol, Spirit Lake & Sandpoint',
   description:
-    'Buying a 1–10 acre timbered shop-home along Highway 95 North? Compare Athol, Spirit Lake, Sagle, and Sandpoint — including Bonner County’s Building Location Permit rules vs. Kootenai structural snow-load codes, gable RV doors, and 400A/well utilities.',
+    'Buying a 1–10 acre timbered shop home along Hwy 95 North? Compare Athol, Spirit Lake, Sagle & Sandpoint snow loads, Bonner BLP permits, and gable RV doors.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Homes with Shops & RV Garages in Athol, Spirit Lake, Sagle & Sandpoint, ID (2026 Guide)',
+      'Homes with Shops & RV Garages: Athol, Spirit Lake & Sandpoint',
     description:
-      '1–10 acre pole barns, heated stick-frame shops, Bonner County BLP permit rules (400 / 1,080 sq ft thresholds), and heavy snow-load checks from Athol to Sandpoint.',
+      'Buying a 1–10 acre timbered shop home along Hwy 95 North? Compare Athol, Spirit Lake, Sagle & Sandpoint snow loads, Bonner BLP permits, and gable RV doors.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-30T00:00:00-08:00',

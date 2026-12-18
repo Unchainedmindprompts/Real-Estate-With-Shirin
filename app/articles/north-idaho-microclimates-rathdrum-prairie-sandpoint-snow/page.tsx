@@ -8,14 +8,14 @@ import { LICENSE_NUMBER } from '@/lib/business'
 export const metadata: Metadata = {
   title: 'North Idaho Micro-Climates: Rathdrum Prairie (40" Snow) vs. Sandpoint (80"–90")',
   description:
-    'Post Falls & Rathdrum average 40–41 inches of snow; Sandpoint averages 80–90 inches at lake level (300" at Schweitzer). How ground cover, roof snow loads, and plowing differ for home buyers.',
+    'Post Falls & Rathdrum average 40–41" of snow while Sandpoint gets 80–90" (300" at Schweitzer). Compare ground cover, roof snow loads & HOA plowing rules.',
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow',
   },
   openGraph: {
     title: 'North Idaho Micro-Climates: Rathdrum Prairie (40" Snow) vs. Sandpoint (80"–90")',
     description:
-      "40 inches on the Rathdrum Prairie or 80–90 inches in Sandpoint — a local REALTOR's honest breakdown of North Idaho winters, plowing, and snow-load rules.",
+      'Post Falls & Rathdrum average 40–41" of snow while Sandpoint gets 80–90" (300" at Schweitzer). Compare ground cover, roof snow loads & HOA plowing rules.',
     url: 'https://www.realestatewithshirin.com/articles/north-idaho-microclimates-rathdrum-prairie-sandpoint-snow',
     type: 'article',
     publishedTime: '2026-05-17T00:00:00-07:00',
@@ -538,10 +538,26 @@ export default function MicroClimatesArticlePage() {
                 Why Working With a Local Agent Matters Here
               </h2>
               <p className="mb-6">
-                There are a lot of great Realtors in North Idaho. What I bring to climate-sensitive buyers is a road-tested map of which neighborhoods drift, which private roads get reliably plowed, which subdivisions have HOA snow removal built into dues, and which properties have south-facing driveways that melt themselves versus north-facing slopes that don&apos;t see sun until April. That&apos;s the kind of granular, lived-in knowledge you only get from showing homes through five or six full winters, not from a relocation guide.
+                There are a lot of great Realtors in North Idaho. What I bring to climate-sensitive buyers is a road-tested map of which neighborhoods drift, which private roads get reliably plowed, which subdivisions have{' '}
+                <Link href="/55-plus-single-level-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  HOA snow removal built into dues
+                </Link>
+                , and which properties in{' '}
+                <Link href="/areas/post-falls-idaho" className="text-[#8B5416] hover:underline">
+                  Post Falls
+                </Link>
+                ,{' '}
+                <Link href="/areas/rathdrum-idaho" className="text-[#8B5416] hover:underline">
+                  Rathdrum
+                </Link>
+                , or{' '}
+                <Link href="/areas/sandpoint-idaho" className="text-[#8B5416] hover:underline">
+                  Sandpoint
+                </Link>{' '}
+                have south-facing driveways that melt themselves versus north-facing slopes that don&apos;t see sun until April. That&apos;s the kind of granular, lived-in knowledge you only get from showing homes through five or six full winters, not from a relocation guide.
               </p>
               <p className="mb-10">
-                If you&apos;re planning a move to Kootenai or Bonner County and want a straight answer on what winter actually looks like at the specific address you&apos;re considering, <a href="/contact" className="text-[#8B5416] hover:underline">reach out</a>. I&apos;ll pull the historical snow data for that zip code, tell you who plows the road, and walk you through what equipment the current owners actually use. No pressure, no scripted relocation pitch — just the real picture.
+                If you&apos;re planning a move to Kootenai or Bonner County and want a straight answer on what winter actually looks like at the specific address you&apos;re considering, <Link href="/buyers" className="text-[#8B5416] hover:underline">share the address on my Buyer Hub</Link> or <a href="/contact" className="text-[#8B5416] hover:underline">reach out directly</a>. I&apos;ll pull the historical snow data for that zip code, tell you who plows the road, and walk you through what equipment the current owners actually use. No pressure, no scripted relocation pitch — just the real picture.
               </p>
 
               {/* FAQ */}
@@ -652,6 +668,18 @@ export default function MicroClimatesArticlePage() {
                         <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
                         <p className="font-dm-sans text-xs text-[#66605A] mt-1">Price breakdown by budget, 2026</p>
                       </a>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/areas/post-falls-idaho" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Idaho Real Estate</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">40-inch low-snow prairie &amp; 10 new-build enclaves</p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/55-plus-single-level-directory" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho 55+ &amp; Single-Level Directory</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Trutina 55+ &amp; HOA snow-plowing rules compared</p>
+                      </Link>
                     </div>
                   </div>
                 </div>

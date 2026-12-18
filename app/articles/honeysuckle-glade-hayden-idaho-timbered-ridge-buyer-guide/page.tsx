@@ -77,17 +77,17 @@ const plainTextSources = [
 
 export const metadata: Metadata = {
   title:
-    'Honeysuckle Glade Hayden, ID (Timbered Ridge Homes): 2026 Independent Buyer’s Guide',
+    'Honeysuckle Glade Hayden, ID: Floor Plans, HOA & Buyer Guide',
   description:
-    'Independent buyer-side guide to Honeysuckle Glade in Hayden, Idaho: Fernwood vs. Fernwood II ($579K + $10K incentive), 0.10-acre lot reality, $310/mo 2008 condo HOA distinction, and Phase 2 lots.',
+    "Independent buyer's guide to Honeysuckle Glade in Hayden, ID: Fernwood & Fernwood II ($579K + $10K credit), 0.10-acre lots, $310/mo condo HOA, and Phase 2.",
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Honeysuckle Glade in Hayden, ID: Independent Floor-Plan, Lot & HOA Buyer’s Guide (2026)',
+      'Honeysuckle Glade Hayden, ID: Floor Plans, HOA & Buyer Guide',
     description:
-      'Saw Timbered Ridge Homes’ Honeysuckle Glade ad? Compare 8517 Avalanche Ln & 8429 Snowflake Ln ($579,000), Phase 2 lots, turnkey yard inclusions, 0.10-acre RV limits, and the 2008 condo HOA.',
+      "Independent buyer's guide to Honeysuckle Glade in Hayden, ID: Fernwood & Fernwood II ($579K + $10K credit), 0.10-acre lots, $310/mo condo HOA, and Phase 2.",
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-02T12:00:00-08:00',

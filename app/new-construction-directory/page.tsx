@@ -44,9 +44,9 @@ const PAGE_URL = `${BASE_URL}${PAGE_PATH}`
 const OG_IMAGE_URL = `${BASE_URL}/images/atlas-trossicks-fit-test/11530-woolridge-atlas-trossicks-og-1200x630.jpg`
 
 const PAGE_TITLE =
-  'New Construction Homes in North Idaho (2026): 10 Builders, Prices ($375K–$1.46M) & Spec Audits'
+  'New Construction Homes in North Idaho (2026): 10 Builders'
 const PAGE_DESCRIPTION =
-  'Browse 2026 new construction homes for sale across Coeur d’Alene, Post Falls, Hayden, Rathdrum & Sandpoint ($375,556 twins & $449,995 CdA builds to $1.46M shop estates): compare 10 builders, sod/fence/HOA inclusions & rate buydowns.'
+  "Compare 2026 new construction homes across Post Falls, Coeur d'Alene, Hayden, Rathdrum & Sandpoint ($375.6K twins to $1.46M RV-shop builds) and 10 builders."
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

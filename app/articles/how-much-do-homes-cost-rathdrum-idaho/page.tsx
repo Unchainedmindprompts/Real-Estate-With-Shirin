@@ -31,13 +31,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "Rathdrum Home Prices 2026: What Buyers Actually Pay",
 description:
-    "The median Rathdrum home sold for $520,000 over the last 12 months. What that buys, what $450K vs $650K gets you, and how Rathdrum compares to Post Falls, from a local REALTOR.",
+    'The median Rathdrum, ID home sold for $520,000 over the last 12 months. See what $450K vs. $650K buys across subdivisions, RV-bay builds, and prairie lots.',
 alternates: {
 canonical: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-rathdrum-idaho',
   },
 openGraph: {
 title: "Rathdrum, Idaho Home Prices in 2026 (What Buyers Pay)",
-description: "What does a home actually cost in Rathdrum right now? A local REALTOR breaks down 2026 prices by budget and by part of town, from the entry level to acreage and Twin Lakes.",
+description: 'The median Rathdrum, ID home sold for $520,000 over the last 12 months. See what $450K vs. $650K buys across subdivisions, RV-bay builds, and prairie lots.',
 url: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-rathdrum-idaho',
 type: 'article',
 publishedTime: '2026-10-17T00:00:00-07:00',

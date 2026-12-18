@@ -17,13 +17,13 @@ const sources = [
 export const metadata: Metadata = {
 title: 'Are North Idaho Homebuyers Pulling Back? What the Latest Housing Data Means Locally',
 description:
-    'Nationally, homes under contract fell 10.5% year over year in October 2026 (Realtor.com, published November 4, 2026). In Kootenai County, the latest local snapshot tells a different story through September: 1,975 homes sold year to date, up 4.0%, at a $569,900 median, up 4.3% (Coeur d’Alene Regional REALTORS). What the national pullback does and does not say about North Idaho in November.',
+    'National pending sales fell 10.5% YoY, yet Kootenai County closed sales rose 4.0% YTD at a $569,900 median. Here is what local data shows for North Idaho.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: 'Are North Idaho Homebuyers Pulling Back? What the Latest Housing Data Means Locally',
-description: 'The national October pullback, checked against the local record: national pending sales down 10.5%, local closed sales up 4.0% year to date through September, local listings down slightly, and a 7.24% mortgage rate. No local October pending figure has been published yet, and this guide does not invent one.',
+description: 'National pending sales fell 10.5% YoY, yet Kootenai County closed sales rose 4.0% YTD at a $569,900 median. Here is what local data shows for North Idaho.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-05T00:00:00-08:00',

@@ -72,17 +72,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'RV, Camper Van & Boat Parking Rules in North Idaho Subdivisions (2026–2027): HOA Clocks, Non-HOA Pockets & Storage Math',
+    'North Idaho RV, Sprinter & Boat HOA Parking & Storage Rules',
   description:
-    'Understand 24–72 hour HOA driveway clocks, 6-ft fence sightline traps for 10’2" Sprinters and wakeboats, winter street snowplow rules, non-HOA pockets in CdA/Post Falls/Hayden/Rathdrum, and 10-year off-site storage math ($28.8K–$60K).',
+    'Check 24–72 hr HOA driveway clocks, 6-ft fence sightline rules for 10-ft Sprinters & boats, non-HOA pockets in CdA/Post Falls/Hayden, and storage cost math.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'RV, Camper Van & Boat Parking Rules in North Idaho Subdivisions (2026–2027): HOA Clocks, Non-HOA Pockets & Storage Math',
+      'North Idaho RV, Sprinter & Boat HOA Parking & Storage Rules',
     description:
-      'Why 6-foot subdivision fences still trigger HOA violation letters on high-roof Sprinters and wakeboats — plus where you CAN park at home and 10-year storage vs. RV-bay equity math.',
+      'Check 24–72 hr HOA driveway clocks, 6-ft fence sightline rules for 10-ft Sprinters & boats, non-HOA pockets in CdA/Post Falls/Hayden, and storage cost math.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-16T09:15:00-08:00',
@@ -99,9 +99,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RV, Camper Van & Boat Parking Rules in North Idaho Subdivisions (2026–2027)',
+    title: 'North Idaho RV, Sprinter & Boat HOA Parking & Storage Rules',
     description:
-      '24–72 hr HOA loading clocks, 6-ft fence sightline traps, non-HOA pockets, and 10-year indoor storage rent vs. at-home RV bay buying power.',
+      'Check 24–72 hr HOA driveway clocks, 6-ft fence sightline rules for 10-ft Sprinters & boats, non-HOA pockets in CdA/Post Falls/Hayden, and storage cost math.',
     images: [ogImageUrl],
   },
 }

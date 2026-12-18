@@ -18,15 +18,15 @@ const sources = [
   { label: 'Real Estate With Shirin, New Construction in North Idaho: Builders, Costs, and Process (published October 27, 2026): the process, builder, and permit guide this article extends, which states plainly that builder warranty coverage, duration, and who services it are set by each builder contract and are not standard across builders, and that no build timeline, warranty term, or builder fee is stated as a standard', url: 'https://www.realestatewithshirin.com/articles/new-construction-north-idaho-builders-costs-process' },
 ]
 export const metadata: Metadata = {
-title: 'New Construction vs. Resale in North Idaho: Where Are Buyers Finding Better Value?',
+title: 'New Construction vs. Resale Homes in North Idaho: True Cost',
 description:
-    'Neither side wins in general. On November 9, 2026, Lennar listed Crown Reserve in Post Falls at $416,950 to $492,950 and Monogram listed its lowest Thayer Farms North plan at $459,900, against Homes.com median sale prices of $539,900 in Post Falls and $551,000 in Rathdrum. The comparison that counts is finished price vs. finished price, plus the age of the systems and the cash needed after closing.',
+    'New construction vs. resale in Post Falls, Rathdrum & CdA: compare $415K–$493K builder base prices + sod/fence/blinds costs vs. $520K–$540K turnkey resales.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
-title: 'New Construction vs. Resale in North Idaho: Where Are Buyers Finding Better Value?',
-description: 'Starting prices sit below the medians until the finished price is assembled. A side by side look at finished price, system age, energy code, warranties, incentives, and cash after closing, with every figure dated.',
+title: 'New Construction vs. Resale Homes in North Idaho: True Cost',
+description: 'New construction vs. resale in Post Falls, Rathdrum & CdA: compare $415K–$493K builder base prices + sod/fence/blinds costs vs. $520K–$540K turnkey resales.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-09T00:00:00-08:00',

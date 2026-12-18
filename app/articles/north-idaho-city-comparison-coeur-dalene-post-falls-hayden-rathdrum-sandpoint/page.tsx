@@ -8,7 +8,7 @@ import { LICENSE_NUMBER } from '@/lib/business'
 export const metadata: Metadata = {
   title: "Coeur d'Alene vs Post Falls vs Hayden vs Rathdrum vs Sandpoint (2026 Data Comparison)",
   description:
-    "All 5 North Idaho cities compared side by side: home values ($531K Post Falls to $645K Hayden), days on market, Spokane commutes, snowfall (40\" vs 90\"), schools, and property taxes.",
+    "Compare Coeur d'Alene, Post Falls, Hayden, Rathdrum & Sandpoint side by side: home prices ($531K–$645K), Spokane commutes, snowfall (40\" vs 90\"), and taxes.",
   alternates: {
     canonical:
       'https://www.realestatewithshirin.com/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint',
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Coeur d'Alene vs Post Falls vs Hayden vs Rathdrum vs Sandpoint: 2026 Comparison",
     description:
-      'Home prices ($531K–$645K), schools, commutes, snow, taxes, and what people only tell you after closing across all five North Idaho cities.',
+      "Compare Coeur d'Alene, Post Falls, Hayden, Rathdrum & Sandpoint side by side: home prices ($531K–$645K), Spokane commutes, snowfall (40\" vs 90\"), and taxes.",
     url: 'https://www.realestatewithshirin.com/articles/north-idaho-city-comparison-coeur-dalene-post-falls-hayden-rathdrum-sandpoint',
     type: 'article',
     publishedTime: '2026-05-23T00:00:00-07:00',

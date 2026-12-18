@@ -19,9 +19,9 @@ import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 const PAGE_URL = `${BASE_URL}/areas/hayden-idaho`
 const PAGE_TITLE =
-  'Hayden, Idaho Real Estate (2026): Home Prices ($553K Median), New Builds, RV-Shop Tours & Lake Guide'
+  'Hayden, ID Real Estate: Homes, New Builds, RV Shops & Lake'
 const PAGE_DESCRIPTION =
-  'Explore Hayden, Idaho homes for sale ($553,000 median, 2.1 mo supply): Honeysuckle Glade $579K new builds, on-site Wyoming Estates RV-shop video tours, Avondale golf & Hayden Lake waterfront.'
+  'Explore Hayden, ID homes for sale ($553K median): Honeysuckle Glade new builds, Wyoming Estates RV-shop walkthroughs, Avondale golf, and Hayden Lake.'
 
 export const metadata = heroMetadata('/areas/hayden-idaho', PAGE_TITLE, PAGE_DESCRIPTION, riverfrontCard)
 

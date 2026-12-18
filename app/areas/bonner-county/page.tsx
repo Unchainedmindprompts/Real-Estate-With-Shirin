@@ -6,9 +6,9 @@ import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 const PAGE_URL = `${BASE_URL}/areas/bonner-county`
 const PAGE_TITLE =
-  'Bonner County, Idaho Real Estate (2026): Sandpoint, Lake Pend Oreille, Wooded Acreage & Rural Buying Guide'
+  'Bonner County, ID Real Estate: Sandpoint, Lakes & Acreage'
 const PAGE_DESCRIPTION =
-  'Explore Bonner County, Idaho real estate: compare Sandpoint (~$616K median), Sagle wooded acreage, Priest River (~$409K median) & Priest Lake waterfront, Bonner BLP barndominium & snow-load rules, and rural well/septic due diligence.'
+  'Explore Bonner County, ID homes for sale: compare Sandpoint (~$616K median), Sagle acreage, Priest River, Lake Pend Oreille, snow loads, and rural permits.'
 
 export const metadata = heroMetadata(
   '/areas/bonner-county',

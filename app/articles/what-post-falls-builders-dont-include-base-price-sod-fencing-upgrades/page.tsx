@@ -54,16 +54,16 @@ const sources = [
 ]
 
 export const metadata: Metadata = {
-  title: 'What Post Falls Builders Don’t Include in Base Price (Sod, Fencing, Blinds & Finished Cost)',
+  title: "What Post Falls Builders Don't Include: Sod, Fence & Blinds",
   description:
-    'Before comparing a $415K builder banner price to a Post Falls resale home, check these 6 often-excluded items: backyard sod & sprinklers, fencing, window blinds, appliances, lot premiums, and radon/A/C.',
+    'Before comparing a $415K Post Falls builder base price to a resale home, check 6 extra cash items: backyard sod & sprinklers, fencing, blinds, A/C, and radon.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
-    title: 'What Post Falls Builders Don’t Include in Base Price (Backyard Sod, Fencing, Blinds & True Cost)',
+    title: "What Post Falls Builders Don't Include: Sod, Fence & Blinds",
     description:
-      'A plain-English pre-contract worksheet for Post Falls new construction buyers: what base prices leave out, which builders include full yards, and how to use $5K–$20K builder promos.',
+      'Before comparing a $415K Post Falls builder base price to a resale home, check 6 extra cash items: backyard sod & sprinklers, fencing, blinds, A/C, and radon.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-29T00:00:00-08:00',

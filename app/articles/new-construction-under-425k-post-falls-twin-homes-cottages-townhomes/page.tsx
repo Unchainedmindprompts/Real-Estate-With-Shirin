@@ -44,16 +44,16 @@ const sources = [
 ]
 
 export const metadata: Metadata = {
-  title: 'New Construction Under $425K in Post Falls: Twin Homes, Cottages & Townhomes (2026)',
+  title: 'New Construction Under $425K in Post Falls: Twins & Cottages',
   description:
-    'Every brand-new home option under $425,000 in Post Falls, Idaho compared side by side: Wildflower Meadows ($375,556), North Place cottages ($404K+), Millworx ($405K–$420K), and Crown Reserve ($414,990+).',
+    'Compare every brand-new home under $425,000 in Post Falls, ID: Wildflower Meadows ($375,556), North Place ($404K+), Millworx ($405K+), and Crown Reserve.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
-    title: 'New Construction Under $425K in Post Falls: Twin Homes, Cottages & Townhomes Compared',
+    title: 'New Construction Under $425K in Post Falls: Twins & Cottages',
     description:
-      'Yes, you can still buy brand-new construction under $425,000 in Post Falls. Compare zero-lot-line twin homes, detached alley cottages, live-work townhomes, and entry single-family builds.',
+      'Compare every brand-new home under $425,000 in Post Falls, ID: Wildflower Meadows ($375,556), North Place ($404K+), Millworx ($405K+), and Crown Reserve.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-29T00:00:00-08:00',

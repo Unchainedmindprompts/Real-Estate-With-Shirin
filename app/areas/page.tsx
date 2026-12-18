@@ -5,8 +5,8 @@ import { BASE_URL, BUSINESS_ID, WEBSITE_ID, jsonLdGraph, serializeJsonLd } from 
 
 export const metadata = heroMetadata(
   '/areas',
-  "Northern Idaho Real Estate Areas | Post Falls, Coeur d'Alene, Hayden",
-  "Shirin Abplanalp serves buyers and sellers across Post Falls, Coeur d'Alene, Hayden, and Kootenai County Idaho.",
+  'North Idaho Real Estate Areas | Post Falls, CdA & Sandpoint',
+  "Explore North Idaho real estate guides for Post Falls, Coeur d'Alene, Hayden, Rathdrum, Sandpoint, Kootenai County, and Bonner County with Shirin Abplanalp.",
   riverfrontCard,
 )
 

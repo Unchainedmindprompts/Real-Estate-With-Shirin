@@ -7,14 +7,14 @@ import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd }
 export const metadata: Metadata = {
   title: 'Buying a Home Without a Realtor in Idaho (2026): Model-Home Traps, NAR Rules & What Solo Buyers Lose',
   description:
-    'Why 12% of buyers go unrepresented after the NAR settlement, the builder model-home trap in Post Falls & Coeur d’Alene, how non-exclusive Idaho buyer agreements work, and how sellers still pay buyer-agent fees.',
+    'Buying a home without an agent in Idaho? Understand Post Falls & CdA model-home builder representation, NAR buyer agreements, and how seller credits work.',
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/buying-home-without-agent-nar-settlement-north-idaho',
   },
   openGraph: {
     title: 'Buying a Home Without a Realtor in Idaho (2026): Model-Home Traps, NAR Rules & What Solo Buyers Lose',
     description:
-      'What the NAR settlement actually changed, the open-house & builder model-home trap, what solo North Idaho buyers risk losing, and how to structure a zero-lock-in buyer agreement.',
+      'Buying a home without an agent in Idaho? Understand Post Falls & CdA model-home builder representation, NAR buyer agreements, and how seller credits work.',
     url: 'https://www.realestatewithshirin.com/articles/buying-home-without-agent-nar-settlement-north-idaho',
     type: 'article',
     publishedTime: '2026-05-22T00:00:00-07:00',

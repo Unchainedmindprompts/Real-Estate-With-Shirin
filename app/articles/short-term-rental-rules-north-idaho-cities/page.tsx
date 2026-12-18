@@ -17,14 +17,14 @@ const sources = [
 export const metadata: Metadata = {
   title: 'North Idaho Airbnb & Short-Term Rental Rules (2026 HB 583): Permits Gone, 8% Tax & HOA Bans',
   description:
-    'Idaho HB 583 (Code 67-6539, effective July 1, 2026) ended city STR permits & Sandpoint’s 35-unit cap in Coeur d’Alene, Post Falls, Hayden & Sandpoint. What still blocks hosts: HOA CC&Rs, 5 safety rules, and 8% tax.',
+    "Idaho HB 583 (§ 67-6539) ended city Airbnb permits & caps in Coeur d'Alene, Post Falls, Hayden & Sandpoint. See what still applies: HOA bans, safety & 8% tax.",
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title: 'North Idaho Airbnb & Short-Term Rental Rules (2026 HB 583): Permits Gone, 8% Tax & HOA Bans',
     description:
-      "Do you need an Airbnb permit in Coeur d'Alene, Post Falls, Hayden, or Sandpoint? Since July 1, 2026, city permits and caps are barred by HB 583 — here are the 5 safety items, 8% lodging tax, and HOA traps that remain.",
+      "Idaho HB 583 (§ 67-6539) ended city Airbnb permits & caps in Coeur d'Alene, Post Falls, Hayden & Sandpoint. See what still applies: HOA bans, safety & 8% tax.",
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-10-26T00:00:00-07:00',
@@ -397,7 +397,27 @@ width={56} height={56} sizes="56px" />
 </div>
 </div>
 <p className="font-dm-sans text-[#9A9590] leading-relaxed mb-6">
-                  If you are weighing a North Idaho home partly for rental income, the question has changed. It is no longer which city will give you a permit. It is whether the HOA documents, the insurance, the taxes, and the price you pay all line up. I can help you work through that picture for a specific home and neighborhood, with no pressure and no pitch, just an honest conversation.
+                  If you are weighing a North Idaho home partly for rental income, the question has changed. It is no longer which city will give you a permit. It is whether the{' '}
+                  <Link href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="text-[#C4842A] hover:underline">
+                    recorded HOA CC&amp;Rs
+                  </Link>
+                  , the insurance, the taxes, and the price you pay all line up — whether you are looking in{' '}
+                  <Link href="/areas/coeur-dalene-idaho" className="text-[#C4842A] hover:underline">
+                    Coeur d&apos;Alene
+                  </Link>
+                  ,{' '}
+                  <Link href="/areas/post-falls-idaho" className="text-[#C4842A] hover:underline">
+                    Post Falls
+                  </Link>
+                  , or{' '}
+                  <Link href="/areas/sandpoint-idaho" className="text-[#C4842A] hover:underline">
+                    Sandpoint
+                  </Link>
+                  . Share a listing or tell me what you want on my{' '}
+                  <Link href="/buyers" className="text-[#C4842A] hover:underline">
+                    Buyer Hub
+                  </Link>
+                  , and I can help you work through that picture with no pressure and no pitch.
 </p>
 <div className="flex flex-col sm:flex-row gap-4">
 <a
@@ -463,6 +483,18 @@ className="inline-block text-center bg-[#8B4F2A] hover:bg-[#6E3D1F] text-white f
 <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Coeur d&apos;Alene Real Estate</p>
 <p className="font-dm-sans text-xs text-[#66605A] mt-1">The area guide for the largest of the five markets</p>
 </a>
+</div>
+<div className="border-t border-[#E8DDD0] pt-4">
+<Link href="/areas/post-falls-idaho" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Post Falls Real Estate</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">10 new-build communities, riverfront &amp; HOA corridors</p>
+</Link>
+</div>
+<div className="border-t border-[#E8DDD0] pt-4">
+<Link href="/articles/hoa-north-idaho-subdivisions-fees-rules-what-to-check" className="block group">
+<p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">HOAs in North Idaho Subdivisions</p>
+<p className="font-dm-sans text-xs text-[#66605A] mt-1">How CC&amp;R rental limits, fee caps &amp; disclosures work</p>
+</Link>
 </div>
 <div className="border-t border-[#E8DDD0] pt-4">
 <a href="/articles/buying-lakefront-property-north-idaho-lake-coeur-dalene-hayden-lake-pend-oreille" className="block group">

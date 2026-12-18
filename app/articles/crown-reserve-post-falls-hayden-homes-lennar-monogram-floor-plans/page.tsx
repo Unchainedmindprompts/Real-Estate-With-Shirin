@@ -44,16 +44,16 @@ const sources = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Crown Reserve Post Falls: Hayden Homes vs. Lennar vs. Monogram Floor Plans (2026)',
+  title: 'Crown Reserve Post Falls: Hayden vs. Lennar vs. Monogram',
   description:
-    'Comparing all three builders inside Crown Reserve in Post Falls, Idaho: Hayden Homes ($414,990+), Lennar ($420,950–$492,950), and Monogram Homes ($559,999+ RV-bay & landscaped park enclave).',
+    'Compare all 3 builders at Crown Reserve in Post Falls, ID: Hayden Homes ($414,990+), Lennar ($420,950–$492,950), and Monogram Homes ($559,999+ RV-bay plans).',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
-    title: 'Crown Reserve Post Falls: Hayden Homes vs. Lennar vs. Monogram Floor Plans Compared',
+    title: 'Crown Reserve Post Falls: Hayden vs. Lennar vs. Monogram',
     description:
-      'Three builders share one north-central Post Falls subdivision — with completely different floor plans, single-level availability, RV bays, yard inclusions, and incentives. Checked November 2026.',
+      'Compare all 3 builders at Crown Reserve in Post Falls, ID: Hayden Homes ($414,990+), Lennar ($420,950–$492,950), and Monogram Homes ($559,999+ RV-bay plans).',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-29T00:00:00-08:00',
@@ -595,6 +595,36 @@ export default function CrownReservePostFallsComparisonPage() {
                         </p>
                         <p className="font-dm-sans text-xs text-[#66605A] mt-1">
                           12–14 ft door heights, Monogram RV bays &amp; Rathdrum shop lots
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/articles/greenstone-homes-post-falls-montrose-trutina-floor-plans-buyer-guide" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Greenstone Homes Post Falls: Montrose &amp; Trutina 55+
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          Compare North Place, Trutina 55+ &amp; Montrose floor plans
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/articles/architerra-homes-post-falls-coeur-dalene-foxtail-parkllyn-trails-buyer-guide" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Architerra Homes: Foxtail, The Parkllyn &amp; The Trails
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          3–7 bed Post Falls &amp; CdA floor plans and rate buydowns
+                        </p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/areas/post-falls-idaho" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">
+                          Post Falls, Idaho Real Estate Guide
+                        </p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">
+                          All 6 Post Falls corridors, median prices &amp; Spokane commutes
                         </p>
                       </Link>
                     </div>

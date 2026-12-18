@@ -58,16 +58,16 @@ const sources = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Trutina at North Place (55+) & Post Falls Single-Level Homes: Floor Plans, Buy vs. Rent & HOA Rules',
+  title: 'Trutina 55+ & Post Falls Single-Level Homes: Plans & Prices',
   description:
-    'Inside Trutina at North Place (55+) in Post Falls ($415,000–$527,000): every published floor plan, buying vs. renting at Trutina, Future Lodge & HOA snow rules, established 55+ resales (Syringa Gardens, Delcardo Village, Meadow Ranch), and 6 all-ages rancher alternatives.',
+    'Inside Trutina at North Place (55+) in Post Falls ($415K–$527K): floor plans, buy vs. rent, HOA snow triggers, 55+ resales, and all-ages single-level homes.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
-    title: 'Trutina at North Place (55+) & Post Falls Single-Level Homes: Floor Plans, HOA Rules & All-Ages Alternatives',
+    title: 'Trutina 55+ & Post Falls Single-Level Homes: Plans & Prices',
     description:
-      'Compare Greenstone’s 8 Trutina 55+ ownership plans ($415K–$527K) vs. Trutina rental apartments, established North Idaho 55+ neighborhoods, and 6 all-ages single-level rancher pockets.',
+      'Inside Trutina at North Place (55+) in Post Falls ($415K–$527K): floor plans, buy vs. rent, HOA snow triggers, 55+ resales, and all-ages single-level homes.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-23T00:00:00-08:00',
@@ -84,9 +84,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Trutina at North Place (55+) & Post Falls Single-Level Homes: Floor Plans & HOA Rules',
+    title: 'Trutina 55+ & Post Falls Single-Level Homes: Plans & Prices',
     description:
-      'Photographed Dec 2026 on site: Greenstone’s 8 Trutina 55+ plans ($415K–$527K), Future Prairie Lodge, winter snow clearing, and 6 all-ages rancher alternatives.',
+      'Inside Trutina at North Place (55+) in Post Falls ($415K–$527K): floor plans, buy vs. rent, HOA snow triggers, 55+ resales, and all-ages single-level homes.',
     images: [ogImageUrl],
   },
 }

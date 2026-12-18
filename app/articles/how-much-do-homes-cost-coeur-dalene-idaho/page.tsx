@@ -31,14 +31,14 @@ const sources = [
 export const metadata: Metadata = {
   title: "Coeur d'Alene Home Prices (2026): $575K Median + What $450K, $650K & $1M Actually Buy",
   description:
-    "Median Coeur d'Alene sale price: $575,000 (ZHVI $604,956). See what under-$500K, $650K, and $1.2M+ actually buy by neighborhood, CdA vs. Post Falls (-14%), and Idaho's 5.3% tax math.",
+    "Median Coeur d'Alene home price is $575,000 ($605K ZHVI). See what $450K, $650K, and $1.2M+ buy by neighborhood, CdA vs. Post Falls (-14%), and tax math.",
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-coeur-dalene-idaho',
   },
   openGraph: {
     title: "Coeur d'Alene Home Prices (2026): $575K Median + What $450K, $650K & $1M Actually Buy",
     description:
-      "Median Coeur d'Alene sale price: $575,000. A local REALTOR breaks down 2026 prices by neighborhood and budget — under-$500K pockets, $650K family neighborhoods, Post Falls savings, and lakefront.",
+      "Median Coeur d'Alene home price is $575,000 ($605K ZHVI). See what $450K, $650K, and $1.2M+ buy by neighborhood, CdA vs. Post Falls (-14%), and tax math.",
     url: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-coeur-dalene-idaho',
     type: 'article',
     publishedTime: '2026-10-15T00:00:00-07:00',

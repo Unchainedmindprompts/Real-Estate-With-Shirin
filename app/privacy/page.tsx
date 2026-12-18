@@ -22,7 +22,7 @@ const PAGE_PATH = '/privacy'
 const PAGE_URL = `${BASE_URL}${PAGE_PATH}`
 const PAGE_TITLE = 'Privacy Policy & Real Estate Disclosures | Real Estate With Shirin'
 const PAGE_DESCRIPTION =
-  'Plain-English privacy policy, BHHS Jacklin Real Estate independent franchisee notice, Idaho Real Estate Commission agency disclosure, Fair Housing commitment, and MLS data disclaimers.'
+  'Plain-English privacy policy, BHHS Jacklin Real Estate franchisee disclosure, Idaho Real Estate Commission agency notice, Fair Housing, and MLS disclaimers.'
 
 export const metadata = heroMetadata(PAGE_PATH, PAGE_TITLE, PAGE_DESCRIPTION, riverfrontCard)
 

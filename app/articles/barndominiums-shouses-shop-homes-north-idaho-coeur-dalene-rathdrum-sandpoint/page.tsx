@@ -102,17 +102,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Barndominiums & Shop-Homes (“Shouses”) in North Idaho: Snow Loads, Septic & Lending (2026 Guide)',
+    'Barndominiums & Shouses in North Idaho: Snow Loads & Loans',
   description:
-    'Why Zillow and public MLS filters return 0 results for North Idaho barndominiums and shouses, Idaho Code § 39-4116 ag-barn permit traps, Kootenai vs. Bonner snow loads (43–150+ psf), 50%+ living ratio loans, and 444 active 1–20 acre parcels.',
+    'Buying or building a North Idaho barndominium or shouse: why MLS searches miss them, ag-barn permit traps, 43–150+ psf snow loads, and 50%+ living loans.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Barndominiums & Shop-Homes (“Shouses”) in North Idaho: Why Portals Return Zero Results, Snow Loads, Septic & Lending Rules',
+      'Barndominiums & Shouses in North Idaho: Snow Loads & Loans',
     description:
-      'Complete North Idaho barndominium & shouse buyer’s guide: broken MLS style filters, Idaho Code § 39-4116 residential permits, Kootenai vs. Bonner snow-load engineering, 50%+ living lending rules, and SRES® radiant-slab living.',
+      'Buying or building a North Idaho barndominium or shouse: why MLS searches miss them, ag-barn permit traps, 43–150+ psf snow loads, and 50%+ living loans.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-03T20:45:00-08:00',

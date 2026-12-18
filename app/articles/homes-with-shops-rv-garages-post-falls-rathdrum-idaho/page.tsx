@@ -64,16 +64,16 @@ const sources = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Homes with Shops & RV Garages in Post Falls & Rathdrum, Idaho (2026 Buyer’s Guide)',
+  title: 'Homes with Shops & RV Garages in Post Falls & Rathdrum, ID',
   description:
-    'Why Zillow and public MLS filters miss half the shop and RV-bay homes in Post Falls and Rathdrum, what a high-roof Sprinter 3500 or fifth-wheel actually requires (12–14 ft doors, bay depth, CC&Rs), and verified shop-lot builders.',
+    'Why MLS filters miss half the shop & RV-garage homes in Post Falls and Rathdrum, 12–14 ft door clearances for Sprinters or fifth-wheels, and top builders.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
-    title: 'Homes with Shops & RV Garages in Post Falls & Rathdrum, Idaho (2026 Buyer’s Guide)',
+    title: 'Homes with Shops & RV Garages in Post Falls & Rathdrum, ID',
     description:
-      'Public home-search checkboxes miss active RV-bay and shop homes in Kootenai County. Door height math (12 ft vs. 14 ft), verified Post Falls & Rathdrum shop pockets ($539,999+), septic reserve traps, and how to pull the real MLS list.',
+      'Why MLS filters miss half the shop & RV-garage homes in Post Falls and Rathdrum, 12–14 ft door clearances for Sprinters or fifth-wheels, and top builders.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-23T00:00:00-08:00',

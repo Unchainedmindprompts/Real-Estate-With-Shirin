@@ -60,17 +60,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'How to Buy New Construction in North Idaho (2026–2027): Visit #1, Builder Contracts, Inspections & Year-2 Taxes',
+    'How to Buy New Construction in North Idaho: Visit #1 to Close',
   description:
-    'Step-by-step North Idaho new-build buyer protection guide: Idaho § 54-2085 & § 54-2088 Visit #1 representation, builder contracts vs. RE-21, Kootenai vs. Bonner inspections, EPA Zone 1 radon & § 63-317 Year-2 occupancy tax.',
+    'North Idaho new-build buyer guide: Visit #1 agent representation (§ 54-2085), builder contracts vs. RE-21, inspections, radon, and Year-2 occupancy tax.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Buying New Construction in North Idaho: Visit #1 Rules, Builder Contracts, Inspections & Avoiding Year-2 Tax Shock',
+      'How to Buy New Construction in North Idaho: Visit #1 to Close',
     description:
-      'Everything a North Idaho new-home buyer should know before stepping into a model home — from Idaho Assigned Agency and builder contract clauses to 11-month warranty inspections and occupancy tax.',
+      'North Idaho new-build buyer guide: Visit #1 agent representation (§ 54-2085), builder contracts vs. RE-21, inspections, radon, and Year-2 occupancy tax.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-15T16:00:00-08:00',
@@ -87,9 +87,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'How to Buy New Construction in North Idaho: Visit #1, Contracts, Inspections & Year-2 Taxes',
+    title: 'How to Buy New Construction in North Idaho: Visit #1 to Close',
     description:
-      'Step-by-step protection checklist covering Visit #1 registration, builder contracts vs. Idaho RE-21, Kootenai vs. Bonner inspections, and Idaho occupancy tax.',
+      'North Idaho new-build buyer guide: Visit #1 agent representation (§ 54-2085), builder contracts vs. RE-21, inspections, radon, and Year-2 occupancy tax.',
     images: [ogImageUrl],
   },
 }

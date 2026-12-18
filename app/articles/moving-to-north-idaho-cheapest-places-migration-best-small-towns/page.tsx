@@ -7,7 +7,7 @@ import { AGENT_AUTHOR_STUB, BRAND_PUBLISHER_STUB, jsonLdGraph, serializeJsonLd }
 export const metadata: Metadata = {
   title: 'Moving to North Idaho (2026): Most Affordable Towns, Real Home Prices & Honest Tradeoffs',
   description:
-    'Honest 2026 relocation guide to North Idaho: where $400K–$550K actually buys a home (Post Falls $531K, Rathdrum $578K, Spirit Lake & Priest River), Census migration data, and best small towns.',
+    'Honest North Idaho relocation guide: where $400K–$550K buys a home (Post Falls $531K, Rathdrum $578K, Spirit Lake & Priest River) plus Census migration facts.',
   alternates: {
     canonical:
       'https://www.realestatewithshirin.com/articles/moving-to-north-idaho-cheapest-places-migration-best-small-towns',
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Moving to North Idaho (2026): Most Affordable Towns, Real Home Prices & Honest Tradeoffs',
     description:
-      'Where to find affordable homes in North Idaho, why 93% of growth comes from in-migration, and the best small towns ranked by lifestyle — from an active local REALTOR®.',
+      'Honest North Idaho relocation guide: where $400K–$550K buys a home (Post Falls $531K, Rathdrum $578K, Spirit Lake & Priest River) plus Census migration facts.',
     url: 'https://www.realestatewithshirin.com/articles/moving-to-north-idaho-cheapest-places-migration-best-small-towns',
     type: 'article',
     publishedTime: '2026-05-27T00:00:00-07:00',

@@ -38,13 +38,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "Best Realtor in North Idaho: How to Choose One (2026)",
 description:
-    "How to choose the best realtor in North Idaho: the license, experience, relocation, and review checks to run, with Shirin Abplanalp's verified credentials as the worked example.",
+    'How to choose the best REALTOR® in North Idaho: active Idaho license, local MLS comps, new-build registration, and relocation checks to verify up front.',
 alternates: {
 canonical: 'https://www.realestatewithshirin.com/articles/best-realtor-north-idaho-how-to-choose',
   },
 openGraph: {
 title: "Best Realtor in North Idaho: How to Choose One (2026 Guide)",
-description: "There is no single best realtor for everyone in North Idaho. Here is how to evaluate any agent on checkable criteria, and how one local agent measures up against them.",
+description: 'How to choose the best REALTOR® in North Idaho: active Idaho license, local MLS comps, new-build registration, and relocation checks to verify up front.',
 url: 'https://www.realestatewithshirin.com/articles/best-realtor-north-idaho-how-to-choose',
 type: 'article',
 publishedTime: '2026-10-18T00:00:00-07:00',

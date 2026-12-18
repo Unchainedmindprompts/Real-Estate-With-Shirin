@@ -6,16 +6,16 @@ import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { LICENSE_NUMBER } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Buying Property on the Prairie: Wells, Septic, and Road Rights-of-Way | Shirin Abplanalp',
+  title: 'Buying North Idaho Prairie Land: Wells, Septic & Road Rules',
   description:
-    "A working Realtor's guide to the real infrastructure costs of buying raw land or rural homes in Kootenai County: well drilling depths, Panhandle Health District septic requirements, and private road maintenance realities.",
+    'Real infrastructure checks before buying rural Kootenai County prairie homes or land: IDWR well depths, Panhandle Health aquifer septic caps, and road dues.',
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/buying-property-prairie-wells-septic-roads',
   },
   openGraph: {
-    title: 'Buying Property on the Prairie: Well Depths, Septic Systems, and County Road Rights-of-Way',
+    title: 'Buying North Idaho Prairie Land: Wells, Septic & Road Rules',
     description:
-      'The infrastructure costs most relocation buyers never see coming — wells, septic permits, and who actually plows the road in February.',
+      'Real infrastructure checks before buying rural Kootenai County prairie homes or land: IDWR well depths, Panhandle Health aquifer septic caps, and road dues.',
     url: 'https://www.realestatewithshirin.com/articles/buying-property-prairie-wells-septic-roads',
     type: 'article',
     publishedTime: '2026-05-19T00:00:00-07:00',

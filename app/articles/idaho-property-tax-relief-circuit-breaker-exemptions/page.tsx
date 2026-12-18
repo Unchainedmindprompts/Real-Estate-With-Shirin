@@ -20,13 +20,13 @@ const sources = [
 export const metadata: Metadata = {
 title: 'Idaho Property Tax Relief: The Circuit Breaker, Exemptions, and Programs That Lower the Bill',
 description:
-    'Idaho relief is three separate levers, not one program. The homeowner\'s exemption cuts taxable value for every owner-occupant. The Circuit Breaker pays $250 to $1,500 of the remaining tax for qualified homeowners who apply every year, January 1 to April 15, 2027, on 2026 income of $40,030 or less. Deferral only postpones the tax, with interest.',
+    "2027 Idaho property tax relief guide: $125K Homeowner's Exemption, $250–$1,500 Circuit Breaker (<= $40,030 income, due Apr 15), veterans relief & deferral.",
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: 'Idaho Property Tax Relief: The Circuit Breaker, Exemptions, and Programs That Lower the Bill',
-description: 'The 2027 figures, checked November 12, 2026: Circuit Breaker $250 to $1,500, income limit $40,030 on 2026 income, veterans benefit up to $1,500 with no income limit, and deferral at a $63,400 limit that postpones tax instead of reducing it.',
+description: "2027 Idaho property tax relief guide: $125K Homeowner's Exemption, $250–$1,500 Circuit Breaker (<= $40,030 income, due Apr 15), veterans relief & deferral.",
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-12T00:00:00-08:00',
@@ -45,7 +45,7 @@ authors: ['Shirin Abplanalp'],
     card: 'summary_large_image',
     title: 'Idaho Property Tax Relief: The Circuit Breaker, Exemptions & Senior/Veterans Programs',
     description:
-      '2027 Idaho property tax relief math: $125,000 Homeowner’s Exemption, $250–$1,500 Circuit Breaker (<= $40,030 income), 100% Disabled Veterans benefit, and deferral.',
+      "2027 Idaho property tax relief guide: $125K Homeowner's Exemption, $250–$1,500 Circuit Breaker (<= $40,030 income, due Apr 15), veterans relief & deferral.",
     images: ['https://www.realestatewithshirin.com/images/share/post-falls-prairie.jpg'],
   },
 }

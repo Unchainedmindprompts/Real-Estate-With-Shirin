@@ -23,13 +23,13 @@ const sources = [
 export const metadata: Metadata = {
 title: 'Buying a Manufactured Home on Land in North Idaho',
 description:
-    'With a manufactured home, the land decides almost everything. Whether you own the land drives the title, the loan, and the tax treatment. Idaho Code 63-304 is the switch: remove the running gear, affix the home permanently, and record a Statement of Intent. Chattel versus mortgage, FHA Title I versus Title II, the June 15, 1976 HUD line, and the Rathdrum Prairie Aquifer septic check.',
+    'Buying a manufactured home on land in North Idaho: Idaho Code 63-304 real-property conversion, FHA Title II loans, 1976 HUD rules, and prairie septic caps.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: 'Buying a Manufactured Home on Land in North Idaho',
-description: 'Own the land and record the Idaho 63-304 Statement of Intent, and the home can be treated as real property. Skip that paper, and the loan is usually chattel: higher cost, fewer protections, per the CFPB. The checks to run before you write an offer.',
+description: 'Buying a manufactured home on land in North Idaho: Idaho Code 63-304 real-property conversion, FHA Title II loans, 1976 HUD rules, and prairie septic caps.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-02T00:00:00-08:00',

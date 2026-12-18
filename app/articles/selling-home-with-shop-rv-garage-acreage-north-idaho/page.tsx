@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   title:
     'Selling a Home With a Shop, RV Garage, or Acreage in North Idaho (2026 Seller’s Guide): Pricing & Appraisal Math',
   description:
-    'Why Zestimates and generic $/sq ft comps miss North Idaho detached heated shops, 12–14 ft RV bays, 400A power, barndominiums, and 0.5–10 acre utilities by $40K–$100K+ — and how Shirin measures and markets shop-homes to out-of-state cash buyers.',
+    'Why automated valuations underprice North Idaho heated shops, 12–14 ft RV bays, 400A power & acreage by $40K–$100K+ — and how to market measured shop specs.',
   alternates: {
     canonical: articleUrl,
   },
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     title:
       'Selling a Home With a Shop, RV Bay, or Acreage in North Idaho (2026): Don’t Leave $40K–$100K+ on the Table',
     description:
-      'How North Idaho detached heated shops, 14-ft RV doors, pull-through bays, permitted shop apartments, and wells/septic actually price and appraise — plus why untagged MLS listings miss half your buyer pool.',
+      'Why automated valuations underprice North Idaho heated shops, 12–14 ft RV bays, 400A power & acreage by $40K–$100K+ — and how to market measured shop specs.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-14T12:00:00-08:00',
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Selling a Home With a Shop, RV Garage, or Acreage in North Idaho (2026)',
     description:
-      'Why automated portal Zestimates misprice 12–14 ft RV doors, 400A heated shops, and Kootenai/Bonner acreage — and how to capture full market value.',
+      'Why automated valuations underprice North Idaho heated shops, 12–14 ft RV bays, 400A power & acreage by $40K–$100K+ — and how to market measured shop specs.',
     images: [ogImageUrl],
   },
 }

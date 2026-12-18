@@ -66,17 +66,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Inside a Winter-Ready North Idaho RV Garage: 50-Amp Power, Shop Heating, High-Lift Doors & the Septic RV-Dump Trap',
+    'North Idaho RV Garage Checklist: 50-Amp, Heat & Septic Dump',
   description:
-    'Pre-offer technical buyer checklist for North Idaho RV garages and detached shops: 50A NEMA 14-50R vs. 30A TT-30R wiring traps, -10°F mini-split vs. Modine gas vs. radiant slab heating, high-lift door tracks, and why RV blackwater kills rural septic tanks.',
+    'Buyer checklist for North Idaho RV garages & detached shops: 50A vs. 30A power, sub-zero gas vs. mini-split heat, high-lift doors & rural septic dump traps.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Inside a Winter-Ready North Idaho RV Garage: 50-Amp Power, Shop Heating, High-Lift Doors & the Septic RV-Dump Trap',
+      'North Idaho RV Garage Checklist: 50-Amp, Heat & Septic Dump',
     description:
-      'Photographed on-site guide to 50-amp RV shore power, -10°F shop heating systems, high-lift ceiling-hugger tracks, and protecting Rathdrum Prairie Aquifer septic tanks.',
+      'Buyer checklist for North Idaho RV garages & detached shops: 50A vs. 30A power, sub-zero gas vs. mini-split heat, high-lift doors & rural septic dump traps.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-16T09:20:00-08:00',
@@ -93,9 +93,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Inside a Winter-Ready North Idaho RV Garage: 50A Power, Heating & Septic Rules',
+    title: 'North Idaho RV Garage Checklist: 50-Amp, Heat & Septic Dump',
     description:
-      'Verify 50A NEMA 14-50R vs. 30A 120V TT-30R outlets, -10°F shop heaters, high-lift tracks, and Panhandle Health septic rules before you buy.',
+      'Buyer checklist for North Idaho RV garages & detached shops: 50A vs. 30A power, sub-zero gas vs. mini-split heat, high-lift doors & rural septic dump traps.',
     images: [ogImageUrl],
   },
 }

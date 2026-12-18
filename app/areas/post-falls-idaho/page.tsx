@@ -15,9 +15,9 @@ import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 const PAGE_URL = `${BASE_URL}/areas/post-falls-idaho`
 const PAGE_TITLE =
-  'Post Falls, Idaho Real Estate (2026): Home Prices ($521K Median), 10 New-Build Subdivisions & Shop Corridors'
+  'Post Falls, ID Real Estate: Prices, 10 New Builds & Shops'
 const PAGE_DESCRIPTION =
-  'Explore Post Falls, Idaho homes for sale (~$521,000 median, 1.4 mo supply, 25-min I-90 Spokane commute): compare all 10 2026 new-build communities ($375.6K twins to RV-bay homes), Trutina 55+, riverfront & shop corridors with REALTOR® Shirin Abplanalp.'
+  'Explore Post Falls, ID homes for sale (~$521K median, 25-min Spokane commute): compare 10 new-build communities, Trutina 55+, riverfront, and RV-shop homes.'
 
 export const metadata = heroMetadata(
   '/areas/post-falls-idaho',

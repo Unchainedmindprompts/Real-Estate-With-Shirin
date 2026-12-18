@@ -23,15 +23,15 @@ const sources = [
   { label: 'Real Estate With Shirin, selling and market update baseline: Homes.com median sale prices over the last 12 months checked October 28, 2026 (Coeur d\'Alene $575,000; Post Falls $525,000; Hayden $600,000; Rathdrum $520,000; Sandpoint $616,050), used only for the NFIP coverage cap comparison in this article', url: 'https://www.realestatewithshirin.com/articles/selling-a-home-north-idaho-what-your-home-is-worth' },
 ]
 export const metadata: Metadata = {
-title: "Homeowners Insurance in Idaho: What It Costs and What It Covers",
+title: 'Homeowners Insurance in Idaho: Costs, Wildfire & Flood Rules',
 description:
-    "There is no single average cost of homeowners insurance in Idaho. Idaho policyholders paid $884 a year on average in the most recent NAIC data, while quotes for a $300,000 to $350,000 dwelling policy average roughly $1,400 to $2,500 depending on the sample. Fire and wildfire are covered, flood is not.",
+    'What homeowners insurance costs in Idaho ($884 NAIC average; $1,400–$2,500 typical dwelling quotes), how wildfire risk affects rural quotes, and flood gaps.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
-title: "Homeowners Insurance in Idaho: What It Costs and What It Covers",
-description: "A labeled range, not a single average: what Idaho homeowners actually paid, what current quotes average by sample, what a standard policy covers, and why flood needs its own policy.",
+title: 'Homeowners Insurance in Idaho: Costs, Wildfire & Flood Rules',
+description: 'What homeowners insurance costs in Idaho ($884 NAIC average; $1,400–$2,500 typical dwelling quotes), how wildfire risk affects rural quotes, and flood gaps.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-30T00:00:00-07:00',

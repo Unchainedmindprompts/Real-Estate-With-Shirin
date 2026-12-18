@@ -15,10 +15,10 @@ const guide = {
 
 export const metadata: Metadata = {
   title: 'Moving from Washington to North Idaho: Buyer Guide',
-  description: guide.description,
+  description: 'Moving from Washington to North Idaho or keeping a Spokane job? Compare I-90 commutes, WA vs. ID tax trade-offs, contingent sale timing, and local towns.',
   alternates: { canonical: `${BASE_URL}/articles/${guide.slug}` },
   openGraph: {
-    title: guide.title, description: guide.description, type: 'article',
+    title: guide.title, description: 'Moving from Washington to North Idaho or keeping a Spokane job? Compare I-90 commutes, WA vs. ID tax trade-offs, contingent sale timing, and local towns.', type: 'article',
     url: `${BASE_URL}/articles/${guide.slug}`, publishedTime: guide.datePublished,
     modifiedTime: guide.dateModified, authors: [AGENT_NAME], images: [`${BASE_URL}${guide.image}`],
   },

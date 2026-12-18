@@ -42,9 +42,9 @@ const PAGE_URL = `${BASE_URL}/rv-garage-directory`
 const OG_IMAGE_URL = `${BASE_URL}/images/hayden-rv-fit-test/wyoming-estates-35ft-heated-rv-shop-hayden-og-1200x630.jpg`
 
 const PAGE_TITLE =
-  'North Idaho Verified RV Garage & Shop Directory (2026 Door, Depth & Sprinter Fit Specs) | Shirin Abplanalp'
+  'North Idaho RV Garage & Shop Homes Directory | Door & Bay Fit'
 const PAGE_DESCRIPTION =
-  'Real drywall-to-door tape measurements on active North Idaho RV-shop homes plus a 6-town buyer cheat sheet across Hayden, Dalton Gardens, Post Falls, Rathdrum, Coeur d’Alene, and Sandpoint.'
+  "Real door-height & bay-depth tape measurements on North Idaho RV-shop homes plus a 6-town buyer cheat sheet for Hayden, Post Falls, Rathdrum & Coeur d'Alene."
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

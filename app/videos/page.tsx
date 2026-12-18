@@ -9,14 +9,14 @@ const PAGE_URL = `${BASE_URL}/videos`
 const OG_IMAGE_URL = `${BASE_URL}/images/hayden-rv-fit-test/wyoming-estates-35ft-heated-rv-shop-hayden-og-1200x630.jpg`
 
 export const metadata: Metadata = {
-  title: 'North Idaho Real Estate & RV-Shop Home Video Tours | Shirin Abplanalp',
+  title: 'North Idaho Home & RV-Shop Video Tours | Shirin Abplanalp',
   description:
-    'Watch on-site North Idaho home, shop, and RV-garage video walkthroughs with Shirin Abplanalp, REALTOR® & SRES® — including measured Hayden detached RV shop tours.',
+    'Watch on-site North Idaho home, new-build & RV-garage video walkthroughs with REALTOR® & SRES® Shirin Abplanalp, including measured Hayden & Rathdrum shops.',
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: 'North Idaho Real Estate & RV-Shop Home Video Tours | Shirin Abplanalp',
+    title: 'North Idaho Home & RV-Shop Video Tours | Shirin Abplanalp',
     description:
-      'On-site North Idaho architectural tours, tape-measured RV-shop fit tests, and neighborhood walkthroughs from Shirin Abplanalp (@ThisIsNorthIdaho).',
+      'Watch on-site North Idaho home, new-build & RV-garage video walkthroughs with REALTOR® & SRES® Shirin Abplanalp, including measured Hayden & Rathdrum shops.',
     url: PAGE_URL,
     type: 'website',
     images: [

@@ -18,13 +18,13 @@ const sources = [
 export const metadata: Metadata = {
 title: 'Are North Idaho Home Prices Falling? Why National Headlines Don’t Tell the Whole Story',
 description:
-    'National asking prices fell 2.2% in October 2026 (Realtor.com), while national sold prices rose 1.3% in September (NAR) and repeat sales indexes rose 2.1% to 2.4% in August, below 3.4% inflation. Locally, the Kootenai County median sold price was $569,900 year to date through September, up 4.3%. Four different measures, kept separate, with no local decline claimed.',
+    'Are North Idaho home prices falling? Compare national asking-price dips (-2.2%) against Kootenai County closed sales ($569,900 median, +4.3% YTD) clearly.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: 'Are North Idaho Home Prices Falling? Why National Headlines Don’t Tell the Whole Story',
-description: 'List prices down nationally, sold prices up nationally, prices down after inflation, and Kootenai County sold prices up 4.3% year to date. Why those four statements can all be true at once, and why unlike measures must never be compared as if they were the same.',
+description: 'Are North Idaho home prices falling? Compare national asking-price dips (-2.2%) against Kootenai County closed sales ($569,900 median, +4.3% YTD) clearly.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-08T00:00:00-08:00',

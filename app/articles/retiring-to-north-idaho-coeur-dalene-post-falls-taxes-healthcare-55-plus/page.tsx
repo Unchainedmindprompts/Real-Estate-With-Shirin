@@ -66,17 +66,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Retiring to North Idaho (2026–2027 SRES® Guide): Coeur d’Alene & Post Falls Taxes, Healthcare, Snow & 55+ Homes',
+    'Retiring to North Idaho: Taxes, Healthcare, Snow & 55+ Homes',
   description:
-    'Honest SRES® guide to retiring in Coeur d’Alene, Post Falls, Hayden, Rathdrum & Sandpoint: 2026–2027 Idaho vs. Washington retirement tax math (0% Social Security, 5.3% 401k, $0 estate tax), Kootenai Health & Medicare networks, winter snow by town, and all 12 55+ & single-level options.',
+    "SRES® guide to retiring in Coeur d'Alene & Post Falls: ID vs. WA retirement taxes (0% Social Security, $0 estate tax), Kootenai Health, snow & 12 55+ options.",
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Retiring to North Idaho (2026–2027): Idaho vs. Washington Taxes, Healthcare, Winter Snow & 55+ Communities',
+      'Retiring to North Idaho: Taxes, Healthcare, Snow & 55+ Homes',
     description:
-      'Side-by-side 2026–2027 retirement guide by Post Falls SRES® Shirin Abplanalp: ID vs. WA taxes, Kootenai Health & Spokane Medicare reality, flat-grid snowfall by town, and 55+ vs. all-ages single-level homes.',
+      "SRES® guide to retiring in Coeur d'Alene & Post Falls: ID vs. WA retirement taxes (0% Social Security, $0 estate tax), Kootenai Health, snow & 12 55+ options.",
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-14T10:30:00-08:00',
@@ -93,9 +93,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Retiring to North Idaho (2026–2027): Taxes, Hospitals, Snow & 55+ Communities',
+    title: 'Retiring to North Idaho: Taxes, Healthcare, Snow & 55+ Homes',
     description:
-      'Compare Idaho vs. Washington retirement taxes, Kootenai Health & Medicare networks, valley snowfall by town, and 12 verified 55+ & single-level pockets.',
+      "SRES® guide to retiring in Coeur d'Alene & Post Falls: ID vs. WA retirement taxes (0% Social Security, $0 estate tax), Kootenai Health, snow & 12 55+ options.",
     images: [ogImageUrl],
   },
 }

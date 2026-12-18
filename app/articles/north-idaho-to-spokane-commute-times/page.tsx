@@ -6,14 +6,14 @@ import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 export const metadata: Metadata = {
   title: "North Idaho to Spokane Commute Times (Town by Town)",
   description:
-    "Compare North Idaho to Spokane routes, construction, winter travel, and exact-address commute checks before choosing a home.",
+    "Real drive times from Post Falls, Coeur d'Alene, Hayden, Rathdrum & Sandpoint to downtown Spokane, Spokane Valley, and Spokane Airport (GEG) in winter & peak.",
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/north-idaho-to-spokane-commute-times',
   },
   openGraph: {
     title: 'Commute Times from North Idaho to Spokane: Town-by-Town Guide',
     description:
-      "Town-by-town route considerations, the official I-90 construction schedule, and a practical home-to-work test-drive checklist for buyers.",
+      "Real drive times from Post Falls, Coeur d'Alene, Hayden, Rathdrum & Sandpoint to downtown Spokane, Spokane Valley, and Spokane Airport (GEG) in winter & peak.",
     url: 'https://www.realestatewithshirin.com/articles/north-idaho-to-spokane-commute-times',
     type: 'article',
     publishedTime: '2026-05-21T00:00:00-07:00',

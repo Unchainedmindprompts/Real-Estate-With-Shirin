@@ -74,17 +74,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Why “Has an RV Shop” Isn’t Enough: Side-Yard Pinch Points, Eave Overhangs & Turning Traps in North Idaho',
+    'North Idaho RV Shop Driveways: Eaves, Setbacks & Turn Traps',
   description:
-    'Before buying a North Idaho shop home off a 2D floorplan PDF, check the 4 driveway clearances MLS remarks skip: 8’6” trailer width vs. roof eaves (Idaho Code § 49-1010), 5-ft setback door offsets, 20-ft courtyard traps for 47-ft truck+boat rigs, and powered dolly workarounds.',
+    "Before buying a North Idaho RV-shop home off a 2D plan, check 4 driveway clearances: roof eaves vs. 8'6\" rigs, 5-ft setbacks, and courtyard turn radii.",
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Why “Has an RV Shop” on the MLS Isn’t Enough: Side-Yard Pinch Points, Eave Overhangs & Turning-Radius Traps in North Idaho',
+      'North Idaho RV Shop Driveways: Eaves, Setbacks & Turn Traps',
     description:
-      'Field-photographed North Idaho buyer’s guide to detached shop driveway geometry: fence-to-eave sky clearance, half-hidden backyard doors, 46–50 ft hooked-up boat/trailer turning math, and Shirin’s pre-offer lot walk.',
+      "Before buying a North Idaho RV-shop home off a 2D plan, check 4 driveway clearances: roof eaves vs. 8'6\" rigs, 5-ft setbacks, and courtyard turn radii.",
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-06T13:25:00-08:00',
@@ -95,9 +95,9 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title:
-      'Why “Has an RV Shop” Isn’t Enough: Side-Yard Pinch Points, Eaves & Turning Traps in North Idaho',
+      'North Idaho RV Shop Driveways: Eaves, Setbacks & Turn Traps',
     description:
-      'Field-photographed guide to side-yard eave pinch points, offset backyard shop doors, and hooked-up boat/trailer turning math in Hayden, Post Falls, and Rathdrum.',
+      "Before buying a North Idaho RV-shop home off a 2D plan, check 4 driveway clearances: roof eaves vs. 8'6\" rigs, 5-ft setbacks, and courtyard turn radii.",
     images: [ogImageUrl],
   },
 }

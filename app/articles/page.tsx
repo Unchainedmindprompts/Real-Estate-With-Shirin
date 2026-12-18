@@ -15,7 +15,7 @@ const ARTICLE_SLUGS = fs
 export const metadata = heroMetadata(
   '/articles',
   'Northern Idaho Real Estate Articles | Shirin Abplanalp',
-  'Real estate insights, market updates, and Northern Idaho lifestyle guides from Shirin Abplanalp, licensed realtor at Berkshire Hathaway HomeServices Jacklin Real Estate.',
+  "Data-backed North Idaho real estate guides on Coeur d'Alene, Post Falls, Hayden, Rathdrum & Sandpoint prices, taxes, new builds, RV shops, and 55+ living.",
   lakeHouseCard,
 )
 

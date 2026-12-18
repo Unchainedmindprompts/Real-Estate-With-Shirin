@@ -15,10 +15,10 @@ const guide = {
 
 export const metadata: Metadata = {
   title: 'Moving from Arizona to North Idaho: Home Buyer Guide',
-  description: guide.description,
+  description: 'Practical relocation guide for Arizona buyers moving to North Idaho: winter snow zones, heating and A/C checks, wildfire insurance, taxes, and scouting tips.',
   alternates: { canonical: `${BASE_URL}/articles/${guide.slug}` },
   openGraph: {
-    title: guide.title, description: guide.description, type: 'article',
+    title: guide.title, description: 'Practical relocation guide for Arizona buyers moving to North Idaho: winter snow zones, heating and A/C checks, wildfire insurance, taxes, and scouting tips.', type: 'article',
     url: `${BASE_URL}/articles/${guide.slug}`, publishedTime: guide.datePublished,
     modifiedTime: guide.dateModified, authors: [AGENT_NAME], images: [`${BASE_URL}${guide.image}`],
   },

@@ -25,9 +25,9 @@ import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 const PAGE_URL = `${BASE_URL}/areas/coeur-dalene-idaho`
 const PAGE_TITLE =
-  "Coeur d'Alene, Idaho Real Estate (2026): Home Prices ($601K Median), Neighborhoods, Waterfront & Buyer Guide"
+  "Coeur d'Alene, ID Real Estate: Prices & Neighborhoods Guide"
 const PAGE_DESCRIPTION =
-  "Explore Coeur d'Alene, Idaho homes for sale (~$601,000 median): compare Fort Grounds, Sanders Beach, Midtown, Riverstone, Dalton Gardens & Blackwell Hill, understand 3-tier lakefront pricing, and browse verified North Idaho home directories."
+  "Explore Coeur d'Alene, ID homes for sale (~$601K median): compare Sanders Beach, Midtown, Riverstone & Dalton Gardens, lakefront tiers, and new builds."
 const cdaWaterfrontVideo = getVideoBySlug('coeur-dalene-waterfront-floating-boardwalk-marina-tour')!
 
 export const metadata = heroMetadata(

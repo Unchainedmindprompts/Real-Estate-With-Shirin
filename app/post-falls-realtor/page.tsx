@@ -39,8 +39,8 @@ import { IDX_NEW_CONSTRUCTION_POST_FALLS, IDX_SEARCH_BY_AREA } from '@/lib/idx-s
 const PAGE_PATH = '/post-falls-realtor'
 const PAGE_URL = `${BASE_URL}${PAGE_PATH}`
 const PAGE_TITLE =
-  'Post Falls, Idaho REALTOR® — Buyer, Seller & New Construction Agent | Shirin Abplanalp'
-const PAGE_DESCRIPTION = `Comparing realtors in Post Falls, Idaho? Review checkable local criteria and work with ${AGENT_NAME} (${LICENSE_SHORT_LABEL}, SRES®, ${BROKERAGE_SHORT_NAME}) for Post Falls buying, selling, new construction, and relocation.`
+  'Post Falls, ID REALTOR® | Shirin Abplanalp · BHHS Jacklin'
+const PAGE_DESCRIPTION = `Work with Post Falls, ID REALTOR® ${AGENT_NAME} (${LICENSE_SHORT_LABEL}, SRES®, ${BROKERAGE_SHORT_NAME}) for buying, selling, new builds, and relocation.`
 
 export const metadata = heroMetadata(PAGE_PATH, PAGE_TITLE, PAGE_DESCRIPTION, postFallsPrairieCard)
 

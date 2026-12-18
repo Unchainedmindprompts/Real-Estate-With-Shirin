@@ -18,12 +18,12 @@ const PAGE_URL = `${BASE_URL}/articles/${SLUG}`
 export const metadata: Metadata = {
   title: "When to Move to Coeur d'Alene: A Month-by-Month Honest Guide for Buyers",
   description:
-    "An honest month-by-month read on relocating to Coeur d'Alene — what each season feels like, what it does to the local real estate market, and how to time your move so the place reveals itself in the right order.",
+    "Month-by-month guide to moving to Coeur d'Alene: how North Idaho seasons shape inventory, pricing leverage, snow access, and the best months to visit.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "When to Move to Coeur d'Alene: A Month-by-Month Honest Guide for Buyers",
     description:
-      "What each season actually feels like in Coeur d'Alene, what it does to the market, and how to time your move. Real data + a local REALTOR's honest read.",
+      "Month-by-month guide to moving to Coeur d'Alene: how North Idaho seasons shape inventory, pricing leverage, snow access, and the best months to visit.",
     url: PAGE_URL,
     type: 'article',
     publishedTime: '2026-06-10T00:00:00-07:00',

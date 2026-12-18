@@ -54,17 +54,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Architerra Homes in Post Falls & Coeur d’Alene (2026–2027): Foxtail, The Parkllyn, The Trails & Buyer’s Guide',
+    'Architerra Homes Post Falls & CdA: Foxtail, Parkllyn & Trails',
   description:
-    'Local Post Falls REALTOR® & SRES® guide to Architerra Homes across Foxtail, The Parkllyn, The Post, The Trails & The Enclave ($468.9K–$1M+): compare Debut, Iconic & Signature lines, 3–7 bed plans, yard inclusions & 4.99%/5.49% buydowns.',
+    "Buyer's guide to Architerra Homes in Post Falls & Coeur d'Alene ($468.9K–$1M+): compare Foxtail, The Parkllyn & The Trails, 3–7 bed plans, and buydowns.",
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Architerra Homes in Post Falls & Coeur d’Alene: Comparing Foxtail, The Parkllyn, The Trails & The Enclave',
+      'Architerra Homes Post Falls & CdA: Foxtail, Parkllyn & Trails',
     description:
-      'Compare all 5 Architerra Homes North Idaho communities, Debut vs. Iconic vs. Signature finish tiers, 3-to-7 bedroom layouts, rear-yard & 3-car garage checks, and Loan Peak rate-buydown math.',
+      "Buyer's guide to Architerra Homes in Post Falls & Coeur d'Alene ($468.9K–$1M+): compare Foxtail, The Parkllyn & The Trails, 3–7 bed plans, and buydowns.",
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-15T16:00:00-08:00',
@@ -81,9 +81,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Architerra Homes North Idaho Guide: Foxtail, The Parkllyn, The Trails & The Enclave',
+    title: 'Architerra Homes Post Falls & CdA: Foxtail, Parkllyn & Trails',
     description:
-      'Compare Architerra’s 5 Post Falls & Coeur d’Alene neighborhoods ($468.9K–$1M+), Debut/Iconic/Signature tiers, yard inclusions & Loan Peak rate buydowns.',
+      "Buyer's guide to Architerra Homes in Post Falls & Coeur d'Alene ($468.9K–$1M+): compare Foxtail, The Parkllyn & The Trails, 3–7 bed plans, and buydowns.",
     images: [ogImageUrl],
   },
 }

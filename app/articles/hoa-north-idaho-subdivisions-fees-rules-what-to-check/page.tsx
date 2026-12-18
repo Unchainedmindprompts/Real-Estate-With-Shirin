@@ -21,13 +21,13 @@ const sources = [
 export const metadata: Metadata = {
 title: 'HOAs in North Idaho Subdivisions: Fees, Rules, and What to Check Before You Buy',
 description:
-    'Idaho has no standard HOA fee and no statewide resale packet. What buyers get instead is a set of rights under the Homeowner’s Association Act, Idaho Code Title 55, Chapter 32: a free statement of the seller’s assessment account within five business days that binds the HOA, a January 1 fee disclosure that caps that year’s fees, transfer fees only where the CC&Rs expressly allow them, and fines that require 30 days notice and a board vote.',
+    'Understand North Idaho HOA fees, CC&R rules, and your statutory buyer protections under Idaho Code Title 55, Chapter 32 before waiving due diligence.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: 'HOAs in North Idaho Subdivisions: Fees, Rules, and What to Check Before You Buy',
-description: 'In Idaho the subdivision documents, not a state schedule, set the fees and the rules. The checks the Homeowner’s Association Act gives you before closing: the free binding statement of account, the January 1 fee disclosure, and the CC&R clauses to read first.',
+description: 'Understand North Idaho HOA fees, CC&R rules, and your statutory buyer protections under Idaho Code Title 55, Chapter 32 before waiving due diligence.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-03T00:00:00-08:00',

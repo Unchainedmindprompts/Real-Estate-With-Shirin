@@ -15,15 +15,15 @@ const sources = [
   { label: 'Real Estate With Shirin, Earnest Money in Idaho, October 2026: contract terms, delivery clocks, and forfeiture are set in the Idaho RE-21 purchase agreement the parties sign; cross linked for contract term questions rather than restated here', url: 'https://www.realestatewithshirin.com/articles/earnest-money-idaho-how-much-when-due-refundable' },
 ]
 export const metadata: Metadata = {
-title: 'How Much Can You Negotiate on a North Idaho Home in November 2026?',
+title: 'How Much Can You Negotiate on a North Idaho Home? (Data Guide)',
 description:
-    'There is no standard November discount in North Idaho. The room that exists is specific: days on market against the city average, a listing that has already cut its price, and seller credits capped by loan rules at 3%, 6%, or 9% on a conventional loan (Fannie Mae B3-4.1-02). Local closed sales were up 4.0% year to date through September 2026, so across the board low offers are not what the local data supports.',
+    'Where real buyer negotiation room exists in North Idaho: days-on-market benchmarks, prior price cuts, and 3%–9% conventional seller-credit limits.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
-title: 'How Much Can You Negotiate on a North Idaho Home in November 2026?',
-description: 'No promised discount. The negotiable ground in November 2026, with the hard loan limits: seller credits and buydowns share one capped pot on a conventional loan, national price cuts reached 20.5% of listings in October, and a 7.18% rate benchmark frames the buydown choice.',
+title: 'How Much Can You Negotiate on a North Idaho Home? (Data Guide)',
+description: 'Where real buyer negotiation room exists in North Idaho: days-on-market benchmarks, prior price cuts, and 3%–9% conventional seller-credit limits.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-06T00:00:00-08:00',

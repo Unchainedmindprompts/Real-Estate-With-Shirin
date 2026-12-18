@@ -49,16 +49,16 @@ const sources = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Greenstone Homes Post Falls (2026): Montrose vs. North Place vs. Trutina 55+ Floor Plans & Prices',
+  title: 'Greenstone Homes Post Falls: Montrose, North Place & Trutina',
   description:
-    'Independent buyer’s guide to Greenstone Homes in Post Falls, Idaho ($404K–$558K): comparing North Place, Trutina 55+, and Montrose floor plans, why the same 1,586 sq ft Springfield plan varies by $30K, HOA rules & Visit #1 representation.',
+    "Independent buyer's guide to Greenstone Homes in Post Falls ($404K–$558K): compare Montrose, North Place & Trutina 55+ floor plans, pricing, and HOA rules.",
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
-    title: 'Greenstone Homes Post Falls: Montrose vs. North Place vs. Trutina 55+ Floor Plans ($404K–$558K)',
+    title: 'Greenstone Homes Post Falls: Montrose, North Place & Trutina',
     description:
-      'Side-by-side guide to all 3 Greenstone Homes Post Falls communities: Cottage Collection vs. Clearwater ranchers, the $30,000 same-plan spread, HOA snow/lawn rules, and Visit #1 buyer registration.',
+      "Independent buyer's guide to Greenstone Homes in Post Falls ($404K–$558K): compare Montrose, North Place & Trutina 55+ floor plans, pricing, and HOA rules.",
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-08T13:30:00-08:00',
@@ -75,9 +75,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Greenstone Homes Post Falls (2026): Montrose vs. North Place vs. Trutina 55+ Floor Plans',
+    title: 'Greenstone Homes Post Falls: Montrose, North Place & Trutina',
     description:
-      'Compare every Greenstone Homes Post Falls neighborhood ($404K–$558K), same-plan pricing spreads, HOA snow/lawn fine print, and Visit #1 buyer registration.',
+      "Independent buyer's guide to Greenstone Homes in Post Falls ($404K–$558K): compare Montrose, North Place & Trutina 55+ floor plans, pricing, and HOA rules.",
     images: [ogImageUrl],
   },
 }

@@ -51,17 +51,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'New Construction Homes in Rathdrum, Idaho (2026 Buyer’s Guide): Atlas @ Trossicks 44’2" RV Super-Bay, Thayer Farms North & Builders',
+    'New Construction Homes in Rathdrum, ID: Builders & RV Bays',
   description:
-    'On-site 2026 buyer’s guide to Rathdrum, Idaho new construction: comparing Atlas @ Trossicks ($558K+ to $756.5K tape-measured 44’2" pull-through RV Super-Bay), Thayer Farms North ($459.9K–$539,999+ shop-capable lots), Radiant Lake, Timber Landing, Lakeland #272 schools & Post Falls price math.',
+    'Compare Rathdrum, ID new construction: Atlas @ Trossicks ($558K–$756.5K measured 44-ft RV Super-Bays), Thayer Farms North ($459.9K+), Radiant Lake & Timber.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'New Construction Homes in Rathdrum, Idaho (2026): Builders, Shop Lots & 44’ 2" RV Super-Bay Audit',
+      'New Construction Homes in Rathdrum, ID: Builders & RV Bays',
     description:
-      'Compare Rathdrum’s top 2026 builders and subdivisions — Atlas @ Trossicks, Monogram at Thayer Farms North, Radiant Lake & Timber Landing — plus city sewer vs. 5–10 acre prairie septic rules.',
+      'Compare Rathdrum, ID new construction: Atlas @ Trossicks ($558K–$756.5K measured 44-ft RV Super-Bays), Thayer Farms North ($459.9K+), Radiant Lake & Timber.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-14T12:00:00-08:00',
@@ -78,9 +78,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'New Construction Homes in Rathdrum, Idaho (2026 Buyer’s Guide)',
+    title: 'New Construction Homes in Rathdrum, ID: Builders & RV Bays',
     description:
-      'Compare Atlas @ Trossicks (44’2" RV Super-Bay), Thayer Farms North (24×32×12 shops), Radiant Lake & Timber Landing on the flat Rathdrum Prairie.',
+      'Compare Rathdrum, ID new construction: Atlas @ Trossicks ($558K–$756.5K measured 44-ft RV Super-Bays), Thayer Farms North ($459.9K+), Radiant Lake & Timber.',
     images: [ogImageUrl],
   },
 }

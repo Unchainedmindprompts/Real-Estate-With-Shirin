@@ -226,10 +226,9 @@ function renderPostFallsNewConstructionMarkdown(): string {
 
   return frontmatter(
     {
-      title:
-        'Post Falls New Construction Homes (2026): Sub-$400K to 5-Bed Floor Plans, 10 Communities & Prices',
+      title: 'Post Falls New Construction Homes: 10 Communities & Prices',
       description:
-        'Compare new construction homes for sale in Post Falls, Idaho ($375,556 twin homes to 3-, 4- & 5-bedroom floor plans): all 10 communities, Greenstone, Hayden, Lennar, Architerra, Trutina 55+ & RV bays.',
+        'Compare new construction homes in Post Falls, ID ($375.6K twins to 5-bed & RV-bay plans) across 10 communities: Greenstone, Hayden, Lennar & Architerra.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -355,10 +354,9 @@ function renderRvGarageDirectoryMarkdown(): string {
 
   return frontmatter(
     {
-      title:
-        'North Idaho Verified RV Garage & Shop Directory (2026 Door, Depth & Sprinter Fit Specs) | Shirin Abplanalp',
+      title: 'North Idaho RV Garage & Shop Homes Directory | Door & Bay Fit',
       description:
-        'Real drywall-to-door tape measurements on active North Idaho RV-shop homes plus a 6-town buyer cheat sheet across Hayden, Dalton Gardens, Post Falls, Rathdrum, Coeur d’Alene, and Sandpoint.',
+        "Real door-height & bay-depth tape measurements on North Idaho RV-shop homes plus a 6-town buyer cheat sheet for Hayden, Post Falls, Rathdrum & Coeur d'Alene.",
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -489,10 +487,9 @@ function renderNewConstructionDirectoryMarkdown(): string {
 
   return frontmatter(
     {
-      title:
-        'New Construction Homes in North Idaho (2026): 10 Builders, Prices ($375K–$1.46M) & Spec Audits | Shirin Abplanalp',
+      title: 'New Construction Homes in North Idaho (2026): 10 Builders',
       description:
-        'Browse 2026 new construction homes for sale across Coeur d’Alene, Post Falls, Hayden, Rathdrum & Sandpoint ($375,556 twins & $449,995 CdA builds to $1.46M shop estates): compare 10 builders, sod/fence/HOA inclusions & rate buydowns.',
+        "Compare 2026 new construction homes across Post Falls, Coeur d'Alene, Hayden, Rathdrum & Sandpoint ($375.6K twins to $1.46M RV-shop builds) and 10 builders.",
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -580,10 +577,9 @@ function renderSeniorDirectoryMarkdown(): string {
 
   return frontmatter(
     {
-      title:
-        'North Idaho 55+, Zero-Step & Single-Level Homes Directory (2026 Trutina, HOA Snow & Rancher Specs) | Shirin Abplanalp',
+      title: 'North Idaho 55+ & Single-Level Homes Directory | Trutina & HOA',
       description:
-        'Compare 12 verified North Idaho 55+ communities (Trutina 55+, Delcardo Village, Meadow Ranch, Syringa Gardens & Golden Spike), zero-step cottages, HOA snow-removal rules, and all-ages single-level ranchers across Post Falls, Coeur d’Alene, Hayden, Rathdrum, and Sandpoint.',
+        'Compare 12 verified North Idaho 55+ communities, zero-step cottages, HOA snow-removal triggers, and single-level ranchers with SRES® Shirin Abplanalp.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -629,9 +625,9 @@ function renderVideosMarkdown(): string {
 
   return frontmatter(
     {
-      title: 'North Idaho Real Estate & RV-Shop Home Video Tours | Shirin Abplanalp',
+      title: 'North Idaho Home & RV-Shop Video Tours | Shirin Abplanalp',
       description:
-        'Watch on-site North Idaho home, shop, and RV-garage video walkthroughs with Shirin Abplanalp, REALTOR® & SRES® — including measured Hayden detached RV shop tours.',
+        'Watch on-site North Idaho home, new-build & RV-garage video walkthroughs with REALTOR® & SRES® Shirin Abplanalp, including measured Hayden & Rathdrum shops.',
       canonical_url: canonicalUrl,
       author: AGENT_NAME,
     },
@@ -667,7 +663,7 @@ function renderArticlesIndexMarkdown(): string {
     {
       title: `North Idaho Real Estate Guides & Research | ${BRAND_NAME}`,
       description:
-        'Data-backed North Idaho real estate guides on Coeur d’Alene, Post Falls, Hayden, Rathdrum, and Sandpoint new construction, RV/shop homes, 55+ communities, home prices, property taxes, and relocation.',
+        "Data-backed North Idaho real estate guides on Coeur d'Alene, Post Falls, Hayden, Rathdrum & Sandpoint prices, taxes, new builds, RV shops, and 55+ living.",
       canonical_url: `${BASE_URL}/articles`,
     },
     lines.join('\n'),
@@ -742,7 +738,7 @@ function renderArticleMarkdown(slug: string): string | null {
 const STATIC_PAGES: Record<string, { title: string; description: string; robots?: string; body: string }> = {
   '/': {
     title: `${AGENT_NAME} | North Idaho REALTOR® | BHHS Jacklin`,
-    description: `${AGENT_NAME} is a licensed North Idaho REALTOR® with BHHS Jacklin Real Estate helping buyers, sellers, and relocating families in Post Falls, Coeur d'Alene, Hayden, Rathdrum, and Sandpoint.`,
+    description: `${AGENT_NAME}, North Idaho REALTOR® & SRES® at BHHS Jacklin Real Estate: data-backed buying, selling & relocation in Post Falls, Coeur d'Alene & Sandpoint.`,
     body: `# ${BRAND_NAME} — ${AGENT_NAME}, Licensed North Idaho REALTOR® & SRES®
 
 **${BRAND_NAME}** is the customer-facing real estate practice of **${AGENT_NAME}** (${LICENSE_LABEL}, ${AGENT_DESIGNATION_FULL}) with **${BROKERAGE_NAME}** (${BROKERAGE_ADDRESS_LINE}). Based in Post Falls, Shirin represents residential home buyers, sellers, 55+ downsizers, and relocating families across **Post Falls**, **Coeur d'Alene**, **Hayden**, **Rathdrum**, **Sandpoint**, **Kootenai County**, and **Bonner County**.
@@ -781,8 +777,8 @@ ${SERVICE_AREA_LINKS.map((s) => `- [${s.label}](${BASE_URL}${s.href})`).join('\n
   },
 
   '/post-falls-realtor': {
-    title: `Post Falls, Idaho REALTOR® — Buyer, Seller & New Construction Agent | ${AGENT_NAME}`,
-    description: `Comparing realtors in Post Falls, Idaho? Review checkable local criteria and work with ${AGENT_NAME} (${LICENSE_SHORT_LABEL}, SRES®, BHHS Jacklin Real Estate) for Post Falls buying, selling, new construction, and relocation.`,
+    title: `Post Falls, ID REALTOR® | ${AGENT_NAME} · BHHS Jacklin`,
+    description: `Work with Post Falls, ID REALTOR® ${AGENT_NAME} (${LICENSE_SHORT_LABEL}, SRES®, BHHS Jacklin Real Estate) for buying, selling, new builds, and relocation.`,
     body: `# Post Falls, Idaho REALTOR® — Local Representation, Checkable Facts
 
 **${AGENT_NAME}** (${LICENSE_LABEL}, ${AGENT_DESIGNATION_FULL}) lives in Post Falls, Idaho (\`83854\`) and represents residential home buyers, sellers, new-construction shoppers, 55+ downsizers, and relocating families with **${BROKERAGE_NAME}**.
@@ -920,8 +916,8 @@ Submit your property address or neighborhood, name, and phone number or email on
   },
 
   '/relocating-to-north-idaho': {
-    title: `Relocating to North Idaho: Complete Local Guide | ${BRAND_NAME}`,
-    description: `Comprehensive North Idaho relocation guide covering towns, cost of living, Idaho 5.3% income tax, $125K homeowner's exemption, schools, snow zones, and Spokane commutes.`,
+    title: 'Relocating to North Idaho: Complete Out-of-State Buyer Guide',
+    description: `Out-of-state buyer guide to relocating to North Idaho: compare 5 towns, home prices, taxes, snow zones, schools & commutes with REALTOR® ${AGENT_NAME}.`,
     body: `# Relocating to North Idaho — The Complete Local Guide for Out-of-State Buyers
 
 Written by [${AGENT_NAME}](${BASE_URL}/about), a licensed Idaho REALTOR® (${LICENSE_LABEL}) and SRES® who relocated to Post Falls with her own family.
@@ -947,8 +943,8 @@ Next step: [Request a 15-minute relocation call with Shirin](${BASE_URL}/contact
   },
 
   '/areas': {
-    title: `North Idaho Areas & Communities We Serve | ${BRAND_NAME}`,
-    description: `Explore real estate guides for Post Falls, Coeur d'Alene, Hayden, Rathdrum, Sandpoint, Kootenai County, and Bonner County with ${AGENT_NAME}.`,
+    title: 'North Idaho Real Estate Areas | Post Falls, CdA & Sandpoint',
+    description: `Explore North Idaho real estate guides for Post Falls, Coeur d'Alene, Hayden, Rathdrum, Sandpoint, Kootenai County, and Bonner County with ${AGENT_NAME}.`,
     body: `# North Idaho Communities & Counties Served by ${BRAND_NAME}
 
 ${AGENT_NAME} (${LICENSE_LABEL}, ${BROKERAGE_NAME}) serves residential buyers, sellers, and relocating households across Kootenai County and Bonner County in North Idaho:
@@ -971,9 +967,9 @@ Questions about which town fits your routine? [Contact Shirin](${BASE_URL}/conta
   },
 
   '/areas/post-falls-idaho': {
-    title: `Post Falls, Idaho Real Estate (2026): Home Prices ($521K Median), Neighborhoods, New Builds & RV Garages | ${BRAND_NAME}`,
+    title: 'Post Falls, ID Real Estate: Prices, 10 New Builds & Shops',
     description:
-      'Explore Post Falls, Idaho homes for sale (~$521,138 median, 1.4 mo supply): compare 6 residential corridors, 10 new construction subdivisions ($375,556+), Trutina 55+ cottages, RV-garage builds & Spokane I-90 commutes.',
+      'Explore Post Falls, ID homes for sale (~$521K median, 25-min Spokane commute): compare 10 new-build communities, Trutina 55+, riverfront, and RV-shop homes.',
     body: `# Post Falls, Idaho Real Estate Guide (2026 Prices, 6 Corridors, New Construction & RV Garages)
 
 Post Falls sits along the Spokane River on the western edge of Coeur d'Alene in Kootenai County (~$521,138 median sale price, ~1.4 months of supply, ~40 inches annual valley snowfall), offering direct I-90 access to both downtown Coeur d'Alene (~12–15 minutes east) and Spokane Valley / Spokane International Airport (~25–35 minutes west).
@@ -1004,9 +1000,9 @@ Post Falls sits along the Spokane River on the western edge of Coeur d'Alene in 
   },
 
   '/areas/coeur-dalene-idaho': {
-    title: `Coeur d'Alene, Idaho Real Estate (2026): Home Prices ($601K Median), Neighborhoods, Waterfront & Buyer Guide | ${BRAND_NAME}`,
+    title: "Coeur d'Alene, ID Real Estate: Prices & Neighborhoods Guide",
     description:
-      "Explore Coeur d'Alene, Idaho homes for sale (~$601,000 median): compare Fort Grounds, Sanders Beach, Midtown, Riverstone, Dalton Gardens & Blackwell Hill, understand 3-tier lakefront pricing, and browse verified North Idaho home directories.",
+      "Explore Coeur d'Alene, ID homes for sale (~$601K median): compare Sanders Beach, Midtown, Riverstone & Dalton Gardens, lakefront tiers, and new builds.",
     body: `# Coeur d'Alene, Idaho Real Estate Guide (2026 Prices, Neighborhoods & 3-Tier Waterfront Pricing)
 
 Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootenai County and North Idaho (~$601,000 median sale price, ~$288/sq ft, 2.6 months of supply), set on the north shore of Lake Coeur d'Alene and Tubbs Hill.
@@ -1037,9 +1033,9 @@ Coeur d'Alene is the civic, waterfront, healthcare, and dining anchor of Kootena
   },
 
   '/areas/hayden-idaho': {
-    title: `Hayden, Idaho Real Estate (2026): Home Prices ($553K Median), New Builds, RV-Shop Tours & Lake Guide | ${BRAND_NAME}`,
+    title: 'Hayden, ID Real Estate: Homes, New Builds, RV Shops & Lake',
     description:
-      'Explore Hayden, Idaho homes for sale ($553,000 median, 2.1 mo supply): Honeysuckle Glade $579K new builds, on-site Wyoming Estates RV-shop video tours, Avondale golf & Hayden Lake waterfront.',
+      'Explore Hayden, ID homes for sale ($553K median): Honeysuckle Glade new builds, Wyoming Estates RV-shop walkthroughs, Avondale golf, and Hayden Lake.',
     body: `# Hayden, Idaho Real Estate Guide (2026 Prices, New Construction, RV-Shop Tours & Hayden Lake)
 
 Immediately north of Coeur d'Alene along US-95 and the shores of Hayden Lake (~$553,000 median sale price, ~2.1 months of supply), Hayden attracts buyers looking for wider lots, mature pines, golf-cart pockets around Avondale and Hayden Lake Country Club, and quick 10–15 minute access to Coeur d'Alene amenities without downtown tourist congestion.
@@ -1059,9 +1055,9 @@ Next steps: [Read 2026 Hayden Home Cost Breakdown](${BASE_URL}/articles/how-much
   },
 
   '/areas/rathdrum-idaho': {
-    title: `Rathdrum, Idaho Real Estate (2026): Home Prices ($520K Median), 44-Ft RV Super-Bay Tour, Acreage & Barndos | ${BRAND_NAME}`,
+    title: 'Rathdrum, ID Real Estate: Prices, RV Super-Bays & Acreage',
     description:
-      'Explore Rathdrum, Idaho homes for sale (~$520,000 median): watch our on-site Atlas @ Trossicks 44 ft 2 in pull-through RV Super-Bay tour ($756,500), compare prairie acreage, barndominiums, Twin Lakes & Lakeland #272 neighborhoods.',
+      'Explore Rathdrum, ID homes for sale (~$520K median): tour Atlas @ Trossicks 44-ft pull-through RV Super-Bays, prairie acreage, barndos, and Lakeland #272.',
     body: `# Rathdrum, Idaho Real Estate Guide (2026 Prices, 44’ 2" RV Super-Bay Tour, Acreage & Lakeland #272)
 
 Set on the northern edge of the Rathdrum Prairie against Rathdrum Mountain (~$520,000 median sale price), Rathdrum blends small-town pace and Lakeland Joint School District #272 schools with North Idaho’s top options for purpose-built RV Super-Bay subdivisions, shop-friendly lots, and 1-to-10-acre parcels.
@@ -1080,9 +1076,9 @@ Next step: [Request a Hand-Picked Rathdrum RV-Shop or Acreage List](${BASE_URL}/
   },
 
   '/areas/sandpoint-idaho': {
-    title: `Sandpoint, Idaho Real Estate (2026): Home Prices ($616K Median), Lake Pend Oreille, Schweitzer & Acreage Guide | ${BRAND_NAME}`,
+    title: 'Sandpoint, ID Real Estate: Homes, Lake Pend Oreille & Ski',
     description:
-      'Explore Sandpoint, Idaho homes for sale (~$616,000 median): compare Downtown Sandpoint, Dover Bay marina living, Schweitzer Mountain ski properties & Selle Valley acreage, winter snow realities, and verified North Idaho home directories.',
+      'Explore Sandpoint, ID homes for sale (~$616K median): compare Downtown Sandpoint, Dover Bay marina, Schweitzer ski homes, Selle Valley acreage, and snow.',
     body: `# Sandpoint, Idaho Real Estate Guide (2026 Prices, Lake Pend Oreille, Schweitzer & Bonner Acreage)
 
 Roughly 45 miles north of Coeur d'Alene across the Long Bridge in Bonner County (~$616,000 median sale price), Sandpoint sits between **Lake Pend Oreille** (Idaho’s largest and deepest lake) and **Schweitzer Mountain Resort** — functioning as a genuine year-round mountain and lake town rather than a commuter suburb.
@@ -1097,9 +1093,9 @@ Next step: [Read 2026 Sandpoint Home Cost Guide](${BASE_URL}/articles/how-much-d
   },
 
   '/areas/kootenai-county': {
-    title: `Kootenai County, Idaho Real Estate (2026): Cities ($520K–$601K Medians), 0.452% Taxes, Acreage & Shop Tour | ${BRAND_NAME}`,
+    title: 'Kootenai County, ID Real Estate: Cities, Taxes & Acreage',
     description:
-      'Explore Kootenai County, Idaho homes for sale (~$569,900 county median): compare Coeur d’Alene, Post Falls, Hayden & Rathdrum, 0.452% property taxes, watch our 5-acre Bunco Ranch barndominium + 2,300 sq ft RV shop fit-test video, and browse verified directories.',
+      "Explore Kootenai County, ID homes (~$569.9K median): compare Coeur d'Alene, Post Falls, Hayden & Rathdrum, 0.452% property taxes, barndos, and RV shops.",
     body: `# Kootenai County, Idaho Real Estate Guide (2026 Cities, 0.452% Taxes & 5-Acre Barndo Fit-Test Tour)
 
 Kootenai County is the economic and population center of North Idaho (~$569,900 county-wide closed median, ~0.452% effective property tax rate + up to $125,000 Idaho Homeowner’s Exemption), uniting [Coeur d'Alene](${BASE_URL}/areas/coeur-dalene-idaho) (~$601K), [Hayden](${BASE_URL}/areas/hayden-idaho) (~$553K), [Post Falls](${BASE_URL}/areas/post-falls-idaho) (~$521K), and [Rathdrum](${BASE_URL}/areas/rathdrum-idaho) (~$520K) along the I-90 and US-95 corridors.
@@ -1119,9 +1115,9 @@ Kootenai County is the economic and population center of North Idaho (~$569,900 
   },
 
   '/areas/bonner-county': {
-    title: `Bonner County, Idaho Real Estate (2026): Sandpoint, Lake Pend Oreille, Wooded Acreage & Rural Buying Guide | ${BRAND_NAME}`,
+    title: 'Bonner County, ID Real Estate: Sandpoint, Lakes & Acreage',
     description:
-      'Explore Bonner County, Idaho real estate: compare Sandpoint (~$616K median), Sagle wooded acreage, Priest River (~$409K median) & Priest Lake waterfront, Bonner BLP barndominium & snow-load rules, and rural well/septic due diligence.',
+      'Explore Bonner County, ID homes for sale: compare Sandpoint (~$616K median), Sagle acreage, Priest River, Lake Pend Oreille, snow loads, and rural permits.',
     body: `# Bonner County, Idaho Real Estate Guide (Sandpoint, Lake Pend Oreille, Priest River & Wooded Acreage)
 
 Immediately north of Kootenai County, Bonner County centers on [Sandpoint](${BASE_URL}/areas/sandpoint-idaho) (~$616K median), **Lake Pend Oreille**, Sagle wooded acreage, Priest River (~$409K median), **Priest Lake**, and **Schweitzer Mountain Resort** — drawing buyers who prioritize mountain scenery, deep-water boating, skiing, and lower-density timbered acreage (~$37K median raw land cost per acre).
@@ -1163,7 +1159,7 @@ Whether you are six weeks from listing your home, planning a scouting trip to Po
   '/privacy': {
     title: `Privacy Policy & Real Estate Disclosures | ${BRAND_NAME}`,
     description:
-      'Plain-English privacy policy, BHHS Jacklin Real Estate independent franchisee notice, Idaho Real Estate Commission agency disclosure, Fair Housing commitment, and MLS data disclaimers.',
+      'Plain-English privacy policy, BHHS Jacklin Real Estate franchisee disclosure, Idaho Real Estate Commission agency notice, Fair Housing, and MLS disclaimers.',
     body: `# Privacy Policy & Real Estate Disclosures — ${BRAND_NAME}
 
 *Updated November 2026*

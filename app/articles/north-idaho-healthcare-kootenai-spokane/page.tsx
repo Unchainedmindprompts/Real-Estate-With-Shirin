@@ -6,16 +6,16 @@ import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { LICENSE_NUMBER } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'North Idaho Healthcare Guide: Kootenai Health, Northwest Specialty & Spokane Commutes | Shirin Abplanalp',
+  title: 'North Idaho Healthcare: Kootenai Health, Post Falls & Spokane',
   description:
-    "A Realtor's honest assessment of healthcare access for North Idaho retirees: Kootenai Health's Level II Trauma designation, Northwest Specialty Hospital in Post Falls, when Spokane is actually necessary, and Life Flight Network coverage.",
+    'Healthcare guide for North Idaho buyers & retirees: Kootenai Health Level II Trauma in CdA, Northwest Specialty in Post Falls, and Spokane hospital proximity.',
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/north-idaho-healthcare-kootenai-spokane',
   },
   openGraph: {
-    title: 'Navigating Healthcare in Kootenai County: Regional Care vs. Spokane Commutes',
+    title: 'North Idaho Healthcare: Kootenai Health, Post Falls & Spokane',
     description:
-      "For the overwhelming majority of medical needs, you do not need to drive to Spokane. Here's what North Idaho's healthcare ecosystem actually looks like.",
+      'Healthcare guide for North Idaho buyers & retirees: Kootenai Health Level II Trauma in CdA, Northwest Specialty in Post Falls, and Spokane hospital proximity.',
     url: 'https://www.realestatewithshirin.com/articles/north-idaho-healthcare-kootenai-spokane',
     type: 'article',
     publishedTime: '2026-05-23T00:00:00-07:00',

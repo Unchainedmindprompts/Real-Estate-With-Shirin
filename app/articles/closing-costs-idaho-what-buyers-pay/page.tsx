@@ -16,13 +16,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "Closing Costs in Idaho: What Buyers Actually Pay",
 description:
-    "Budget 2 to 5 percent of the price for closing costs on top of your down payment (CFPB). Idaho's measured fee average is $3,497, or 0.70 percent (Bankrate, LodeStar). Here is what buyers and sellers each pay, city by city in North Idaho.",
+    'Idaho buyers typically budget 2%–5% for closing costs above their down payment ($3,497 average fees). See exact buyer vs. seller costs across North Idaho.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: "Closing Costs in Idaho: What Buyers Actually Pay (2026)",
-description: "The CFPB budget rule, Idaho's $3,497 measured fee average, who pays what by Idaho custom, and computed closing cost ranges for Coeur d'Alene, Post Falls, Hayden, Rathdrum, and Sandpoint medians.",
+description: 'Idaho buyers typically budget 2%–5% for closing costs above their down payment ($3,497 average fees). See exact buyer vs. seller costs across North Idaho.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-21T00:00:00-07:00',

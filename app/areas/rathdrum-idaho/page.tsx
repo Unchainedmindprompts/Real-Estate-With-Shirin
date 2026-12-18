@@ -19,9 +19,9 @@ import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 const PAGE_URL = `${BASE_URL}/areas/rathdrum-idaho`
 const PAGE_TITLE =
-  'Rathdrum, Idaho Real Estate (2026): Home Prices ($520K Median), 44-Ft RV Super-Bay Tour, Acreage & Barndos'
+  'Rathdrum, ID Real Estate: Prices, RV Super-Bays & Acreage'
 const PAGE_DESCRIPTION =
-  'Explore Rathdrum, Idaho homes for sale (~$520,000 median): watch our on-site Atlas @ Trossicks 44 ft 2 in pull-through RV Super-Bay tour ($756,500), compare prairie acreage, barndominiums, Twin Lakes & Lakeland #272 neighborhoods.'
+  'Explore Rathdrum, ID homes for sale (~$520K median): tour Atlas @ Trossicks 44-ft pull-through RV Super-Bays, prairie acreage, barndos, and Lakeland #272.'
 
 export const metadata = heroMetadata(
   '/areas/rathdrum-idaho',

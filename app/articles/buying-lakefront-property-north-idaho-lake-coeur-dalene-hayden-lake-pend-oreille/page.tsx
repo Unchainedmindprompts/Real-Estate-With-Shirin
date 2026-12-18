@@ -28,13 +28,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "Lakefront Property in North Idaho: Prices, Docks & Permits",
 description:
-    "Lakefront trades in its own market: Sanders Beach lists at a $946,500 median, Hayden Lake at $1,372,500, and Sandpoint's average sale is $1,203,461. Frontage, docks, permits, septic, and lake levels, from a local REALTOR.",
+    "North Idaho lakefront buyer's guide: compare Lake Coeur d'Alene, Hayden Lake & Lake Pend Oreille pricing, IDWR dock permits, shoreline septic, and frontage.",
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: "Buying Lakefront Property in North Idaho (2026 Guide)",
-description: "Lake Coeur d'Alene, Hayden Lake, and Lake Pend Oreille compared on frontage pricing, dock and encroachment permits, water and septic, and seasonal lake levels, using only figures already published on this site plus primary Idaho sources.",
+description: "North Idaho lakefront buyer's guide: compare Lake Coeur d'Alene, Hayden Lake & Lake Pend Oreille pricing, IDWR dock permits, shoreline septic, and frontage.",
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-22T00:00:00-07:00',

@@ -51,17 +51,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Best Neighborhoods in Coeur d’Alene, Idaho (2026 Buyer’s Guide): Sanders Beach, Midtown, Riverstone, CdA Place & 55+',
+    "Best Neighborhoods in Coeur d'Alene, ID (2026 Buyer Guide)",
   description:
-    'Honest 2026 neighborhood-by-neighborhood Coeur d’Alene buyer’s guide: comparing Sanders Beach & Fort Grounds, Midtown & Garden District, Spokane River / Riverstone / Grand Mill & Pinewood ($449,995+), CdA Place, Delcardo Village & Meadow Ranch 55+, and Dalton Gardens shop lots.',
+    "Neighborhood-by-neighborhood Coeur d'Alene buyer's guide: Sanders Beach, Fort Grounds, Midtown, Riverstone, Grand Mill, Pinewood, CdA Place, and 55+ enclaves.",
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Coeur d’Alene Neighborhoods Compared (2026): Walkable Lake Core, River Trail, Greenbelts, 55+ & Shop Acreage',
+      "Best Neighborhoods in Coeur d'Alene, ID (2026 Buyer Guide)",
     description:
-      'Local REALTOR® & SRES® Shirin Abplanalp breaks down 6 Coeur d’Alene corridors by real 2026 prices, HOA & shop rules, Centennial Trail access, winter snow, and what to check before touring.',
+      "Neighborhood-by-neighborhood Coeur d'Alene buyer's guide: Sanders Beach, Fort Grounds, Midtown, Riverstone, Grand Mill, Pinewood, CdA Place, and 55+ enclaves.",
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-14T12:00:00-08:00',
@@ -78,9 +78,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Best Neighborhoods in Coeur d’Alene, Idaho (2026 Buyer’s Guide)',
+    title: "Best Neighborhoods in Coeur d'Alene, ID (2026 Buyer Guide)",
     description:
-      'Compare Sanders Beach, Fort Grounds, Midtown, Riverstone & Grand Mill, Pinewood ($449,995+), CdA Place, 55+ enclaves, and Dalton Gardens.',
+      "Neighborhood-by-neighborhood Coeur d'Alene buyer's guide: Sanders Beach, Fort Grounds, Midtown, Riverstone, Grand Mill, Pinewood, CdA Place, and 55+ enclaves.",
     images: [ogImageUrl],
   },
 }

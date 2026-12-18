@@ -23,13 +23,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "Idaho's Homestead Exemption, Explained: Two Different Exemptions",
 description:
-    "Idaho uses one name for two unrelated protections. The creditor homestead under Idaho Code 55-1003 protects up to $175,000 of equity and does not lower property tax. The homeowner's exemption under 63-602G exempts 50 percent of assessed value, capped at $125,000, and does not protect against creditors.",
+    "Idaho has two separate protections: the $125,000 Homeowner's Exemption cutting property taxes (§ 63-602G) vs. the $175,000 creditor homestead (§ 55-1003).",
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: "Idaho's Homestead Exemption, Explained: Two Different Exemptions",
-description: "Two exemptions, one name: $175,000 of equity protected from most creditors under Title 55, and 50 percent of assessed value up to $125,000 exempt from property tax under 63-602G. Who qualifies, how to claim each, and which deadline is real.",
+description: "Idaho has two separate protections: the $125,000 Homeowner's Exemption cutting property taxes (§ 63-602G) vs. the $175,000 creditor homestead (§ 55-1003).",
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-31T00:00:00-07:00',

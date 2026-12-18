@@ -20,11 +20,11 @@ const sources = [
 
 export const metadata: Metadata = {
   title: "Spokane vs Coeur d'Alene: Homes, Costs & Commutes",
-  description,
+  description: "Compare Spokane, WA vs. Coeur d'Alene & Post Falls, ID: home prices, WA 0% income tax vs. ID lower property taxes, I-90 commutes, schools, and lake access.",
   alternates: { canonical: articleUrl },
   openGraph: {
     title,
-    description,
+    description: "Compare Spokane, WA vs. Coeur d'Alene & Post Falls, ID: home prices, WA 0% income tax vs. ID lower property taxes, I-90 commutes, schools, and lake access.",
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-05-03T00:00:00-07:00',

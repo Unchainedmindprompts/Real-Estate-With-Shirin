@@ -8,14 +8,14 @@ import { LICENSE_NUMBER } from '@/lib/business'
 export const metadata: Metadata = {
   title: 'North Idaho Property Taxes (2026): All 5 Counties (0.398%–0.673% + $125K Exemption)',
   description:
-    'Bonner County: 0.398%. Kootenai County: 0.452%. Shoshone: 0.673%. Official Idaho State Tax Commission rates, estimated annual tax on a $600K home, and the $125,000 homeowner exemption.',
+    'Compare all 5 North Idaho county property tax rates: Bonner (0.398%), Kootenai (0.452%) to Shoshone (0.673%), $600K tax bills, and the $125K exemption.',
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison',
   },
   openGraph: {
     title: 'North Idaho Property Taxes (2026): Kootenai (0.452%) vs Bonner (0.398%) & $125K Exemption',
     description:
-      'Bonner County: 0.398%. Kootenai: 0.452%. Shoshone: 0.673%. Official Idaho State Tax Commission rates, $600K home tax bills, and every exemption program buyers should know.',
+      'Compare all 5 North Idaho county property tax rates: Bonner (0.398%), Kootenai (0.452%) to Shoshone (0.673%), $600K tax bills, and the $125K exemption.',
     url: 'https://www.realestatewithshirin.com/articles/north-idaho-property-taxes-county-comparison',
     type: 'article',
     publishedTime: '2026-05-20T00:00:00-07:00',

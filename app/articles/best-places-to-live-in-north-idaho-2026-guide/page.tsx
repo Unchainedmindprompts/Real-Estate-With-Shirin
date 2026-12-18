@@ -31,14 +31,14 @@ const sources = [
 export const metadata: Metadata = {
   title: 'Best Places to Live in North Idaho (2026): 5 Cities & Small Towns Ranked by Price & Lifestyle',
   description:
-    "Best places to live in Northern Idaho compared on real 2026 numbers: Post Falls ($531K), Rathdrum ($578K), Coeur d'Alene ($605K), Sandpoint ($635K), Hayden ($645K), plus Spirit Lake & Priest River.",
+    "Compare the best places to live in North Idaho by price and lifestyle: Post Falls ($531K), Rathdrum ($578K), Coeur d'Alene ($605K), Sandpoint, and Hayden.",
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/best-places-to-live-in-north-idaho-2026-guide',
   },
   openGraph: {
     title: 'Best Places to Live in North Idaho (2026): 5 Cities & Small Towns Ranked',
     description:
-      "Post Falls ($531K), Rathdrum ($578K), Coeur d'Alene ($605K), Sandpoint ($635K), and Hayden ($645K) compared on home values, growth, snow, and pace — plus North Idaho's best small towns.",
+      "Compare the best places to live in North Idaho by price and lifestyle: Post Falls ($531K), Rathdrum ($578K), Coeur d'Alene ($605K), Sandpoint, and Hayden.",
     url: 'https://www.realestatewithshirin.com/articles/best-places-to-live-in-north-idaho-2026-guide',
     type: 'article',
     publishedTime: '2026-10-19T00:00:00-07:00',

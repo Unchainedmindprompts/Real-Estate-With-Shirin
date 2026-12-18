@@ -18,13 +18,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "Post Falls vs Rathdrum Idaho: Prices, Pace & Which Fits You",
 description:
-    "Post Falls and Rathdrum median sale prices are effectively tied at $521,138 and $520,000. The real choice is entry price, speed, and commute position vs room, new construction, and growth, from a local REALTOR.",
+    'Post Falls ($521K median) vs. Rathdrum ($520K median): compare I-90 Spokane commute speed and river access against larger RV-shop lots, acreage, and schools.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: "Post Falls vs. Rathdrum, Idaho: Which Is Right for You? (2026)",
-description: "Same sale price, different product. Post Falls and Rathdrum compared on entry price, days to pending, typical value, lots, new construction, growth, schools, services, and the Spokane commute.",
+description: 'Post Falls ($521K median) vs. Rathdrum ($520K median): compare I-90 Spokane commute speed and river access against larger RV-shop lots, acreage, and schools.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-21T00:00:00-07:00',

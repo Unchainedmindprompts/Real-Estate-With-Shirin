@@ -6,9 +6,9 @@ import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 const PAGE_URL = `${BASE_URL}/areas/sandpoint-idaho`
 const PAGE_TITLE =
-  'Sandpoint, Idaho Real Estate (2026): Home Prices ($616K Median), Lake Pend Oreille, Schweitzer & Acreage Guide'
+  'Sandpoint, ID Real Estate: Homes, Lake Pend Oreille & Ski'
 const PAGE_DESCRIPTION =
-  'Explore Sandpoint, Idaho homes for sale (~$616,000 median): compare Downtown Sandpoint, Dover Bay marina living, Schweitzer Mountain ski properties & Selle Valley acreage, winter snow realities, and verified North Idaho home directories.'
+  'Explore Sandpoint, ID homes for sale (~$616K median): compare Downtown Sandpoint, Dover Bay marina, Schweitzer ski homes, Selle Valley acreage, and snow.'
 
 export const metadata = heroMetadata(
   '/areas/sandpoint-idaho',

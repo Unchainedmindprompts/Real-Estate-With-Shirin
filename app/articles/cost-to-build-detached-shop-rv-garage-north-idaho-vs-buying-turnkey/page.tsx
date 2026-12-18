@@ -72,17 +72,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Cost to Build a Detached Shop or RV Garage in North Idaho vs. Buying Turnkey (2026–2027 Guide)',
+    'Cost to Build a Detached RV Shop in North Idaho vs. Turnkey',
   description:
-    'Compare real 2026–2027 costs to build a 30×40 or 40×60 detached RV shop in Kootenai & Bonner County ($95K–$185K+ finished) against buying a turnkey North Idaho shop home — including snow-load trusses, 40% lot caps, and 100% septic reserves.',
+    'Compare 2026–2027 costs to build a 30×40 or 40×60 detached RV shop in North Idaho ($95K–$185K+ finished) vs. buying turnkey, plus snow-load & septic rules.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Cost to Build a Detached Shop or RV Garage in North Idaho vs. Buying Turnkey (2026–2027 Guide)',
+      'Cost to Build a Detached RV Shop in North Idaho vs. Turnkey',
     description:
-      'Why adding a finished heated 30×40 or 40×60 RV shop after closing runs $95K–$185K+ in North Idaho — plus the 4 unbuildable-backyard permit traps and real turnkey comps.',
+      'Compare 2026–2027 costs to build a 30×40 or 40×60 detached RV shop in North Idaho ($95K–$185K+ finished) vs. buying turnkey, plus snow-load & septic rules.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-16T09:10:00-08:00',
@@ -99,9 +99,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cost to Build a Detached Shop or RV Garage in North Idaho vs. Buying Turnkey',
+    title: 'Cost to Build a Detached RV Shop in North Idaho vs. Turnkey',
     description:
-      '2026–2027 Kootenai & Bonner County shop build costs ($52K pole shell to $185K+ stick-frame RV shop), unbuildable backyard traps, and turnkey resale math.',
+      'Compare 2026–2027 costs to build a 30×40 or 40×60 detached RV shop in North Idaho ($95K–$185K+ finished) vs. buying turnkey, plus snow-load & septic rules.',
     images: [ogImageUrl],
   },
 }

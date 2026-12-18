@@ -17,13 +17,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "Earnest Money in Idaho: How Much, When It Is Due, and When You Get It Back",
 description:
-    "No Idaho law sets the earnest money amount. It is negotiated in the RE-21 purchase agreement, typically 1 to 3 percent of the price in practice. When it is due, who holds it, and when it comes back, in North Idaho terms.",
+    'How earnest money works in Idaho RE-21 home purchases: typical 1%–3% deposit ranges, delivery deadlines, who holds escrow, and when buyers get a full refund.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: "Earnest Money in Idaho: How Much, When It Is Due, and When You Get It Back",
-description: "The amount is negotiated, not set by statute: 1 to 3 percent in practice, three business days to deliver if the RE-21 blank is left empty, who holds the deposit in Idaho, and the contract rules that decide refunds.",
+description: 'How earnest money works in Idaho RE-21 home purchases: typical 1%–3% deposit ranges, delivery deadlines, who holds escrow, and when buyers get a full refund.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-29T00:00:00-07:00',

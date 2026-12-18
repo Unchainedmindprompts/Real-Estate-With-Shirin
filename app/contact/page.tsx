@@ -18,7 +18,7 @@ import EditorialContactForm from '@/components/editorial/EditorialContactForm'
 export const metadata = heroMetadata(
   '/contact',
   'Contact Shirin Abplanalp | Northern Idaho Realtor · Berkshire Hathaway HomeServices Jacklin Real Estate',
-  "Get in touch with Shirin Abplanalp, licensed Northern Idaho realtor at Berkshire Hathaway HomeServices Jacklin Real Estate. Serving Post Falls, Coeur d'Alene, Hayden, and Kootenai County.",
+  "Contact Shirin Abplanalp, licensed North Idaho REALTOR® & SRES® at BHHS Jacklin Real Estate, serving Post Falls, Coeur d'Alene, Hayden, Rathdrum & Sandpoint.",
   riverfrontCard,
 )
 

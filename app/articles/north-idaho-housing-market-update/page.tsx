@@ -16,13 +16,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "North Idaho Housing Market Update: October 2026",
 description:
-    "Median sale prices across all five North Idaho cities from one source and one window (Homes.com, last 12 months, checked October 25, 2026): Sandpoint $616,050 down 9%, Rathdrum $520,000 up 11%, and what the split means for buyers and sellers.",
+    'North Idaho housing market update across all 5 cities: compare closed median prices from Rathdrum ($520,000, +11%) to Sandpoint ($616,050) and supply trends.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: "North Idaho Housing Market Update (October 2026)",
-description: "What are North Idaho home prices doing right now, city by city? One source, one window, all five cities: median sale prices, average days on market, and months of supply, from a local REALTOR.",
+description: 'North Idaho housing market update across all 5 cities: compare closed median prices from Rathdrum ($520,000, +11%) to Sandpoint ($616,050) and supply trends.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-25T00:00:00-07:00',

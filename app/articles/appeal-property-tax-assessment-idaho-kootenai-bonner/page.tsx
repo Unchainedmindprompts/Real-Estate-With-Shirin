@@ -21,13 +21,13 @@ const sources = [
 export const metadata: Metadata = {
 title: 'How to Appeal Your Property Tax Assessment in Idaho',
 description:
-    'In Idaho you appeal the value on your assessment notice, not your tax bill. The notice arrives by the first Monday in June and a written appeal on the county form must be filed with the Board of Equalization by the end of business on the fourth Monday in June, June 28, 2027 for the next cycle. Kootenai and Bonner County steps, evidence, and the 30 day next level.',
+    'How to appeal your Kootenai or Bonner County property tax assessment notice before the fourth-Monday June deadline, what comps work, and how hearings work.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: 'How to Appeal Your Property Tax Assessment in Idaho',
-description: 'Appeal the January 1 market value, not the tax bill. File the county Board of Equalization form by the fourth Monday in June, June 28, 2027 next. Talking to the assessor first helps, but it does not file an appeal.',
+description: 'How to appeal your Kootenai or Bonner County property tax assessment notice before the fourth-Monday June deadline, what comps work, and how hearings work.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-01T00:00:00-07:00',

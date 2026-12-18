@@ -31,13 +31,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "Sandpoint Home Prices 2026: What Buyers Actually Pay",
 description:
-    "The median Sandpoint home sold for $619,080 over the last 12 months. What that buys, what $750K vs $1.5M gets you, and how Sandpoint compares to Coeur d'Alene, from a local REALTOR.",
+    'The median Sandpoint, ID home sold for $619,080 over the last 12 months. See what $550K, $750K, and $1.5M+ buy from in-town streets to Lake Pend Oreille.',
 alternates: {
 canonical: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-sandpoint-idaho',
   },
 openGraph: {
 title: "Sandpoint, Idaho Home Prices in 2026 (What Buyers Pay)",
-description: "What does a home actually cost in Sandpoint right now? A local REALTOR breaks down 2026 prices by budget and by part of the market, from in-town homes to Lake Pend Oreille and Schweitzer.",
+description: 'The median Sandpoint, ID home sold for $619,080 over the last 12 months. See what $550K, $750K, and $1.5M+ buy from in-town streets to Lake Pend Oreille.',
 url: 'https://www.realestatewithshirin.com/articles/how-much-do-homes-cost-sandpoint-idaho',
 type: 'article',
 publishedTime: '2026-10-20T00:00:00-07:00',

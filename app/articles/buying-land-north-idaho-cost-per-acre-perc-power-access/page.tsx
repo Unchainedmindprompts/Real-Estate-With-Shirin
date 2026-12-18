@@ -27,14 +27,14 @@ const sources = [
 export const metadata: Metadata = {
   title: 'Buying Land in North Idaho (2026): $/Acre ($37K–$57.5K), Well Depths, Septic & Access Traps',
   description:
-    'North Idaho land medians: $57,500/acre in Kootenai County vs. $37,063/acre in Bonner County. Before closing, run these Panhandle Health septic, IDWR well-depth, power-extension, and 60-ft easement checks.',
+    'North Idaho land medians run $57,500/acre in Kootenai vs. $37,063/acre in Bonner County. Check Panhandle Health septic, IDWR wells, power, and easements.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title: 'Buying Land in North Idaho (2026): $/Acre ($37K–$57.5K), Well Depths, Septic & Access Traps',
     description:
-      'Kootenai County ($57,500/ac) vs. Bonner County ($37,063/ac) land compared, plus Panhandle Health 8-ft septic test holes, well logs, Kootenai Electric proposals, and recorded legal access checks.',
+      'North Idaho land medians run $57,500/acre in Kootenai vs. $37,063/acre in Bonner County. Check Panhandle Health septic, IDWR wells, power, and easements.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-10-23T00:00:00-07:00',

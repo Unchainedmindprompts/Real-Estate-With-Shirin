@@ -23,16 +23,16 @@ const sources = [
   { label: 'Kootenai County: Application and Permit Forms (building permit application may be submitted online; Fast Track Permit program offers an expedited review pathway for eligible permits)', url: 'https://www.kcgov.us/221/Application-Permit-Forms' },
 ]
 export const metadata: Metadata = {
-  title: 'Cost to Build a House in North Idaho (2026): Custom On-Your-Land $/Sq Ft, Permits & Process',
+  title: 'Cost to Build a House in North Idaho (2026 $/Sq Ft & Permits)',
   description:
-    'What does it cost to build a house in North Idaho in 2026? Compare the $162/sq ft NAHB construction-only benchmark, Kootenai & Bonner County rural permits, well/septic site work, and custom vs. subdivision build routes.',
+    'What does it cost to build a house in North Idaho? Compare construction $/sq ft benchmarks, Kootenai vs. Bonner permits, well/septic costs & custom builders.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
-    title: 'Cost to Build a House in North Idaho (2026): $/Sq Ft, On-Your-Land Permits & Build Timeline',
+    title: 'Cost to Build a House in North Idaho (2026 $/Sq Ft & Permits)',
     description:
-      'Break down North Idaho custom vs. subdivision building costs, where the construction money goes by stage, Kootenai County Fast Track permits, and how to compare building on your land against active 2026 spec homes.',
+      'What does it cost to build a house in North Idaho? Compare construction $/sq ft benchmarks, Kootenai vs. Bonner permits, well/septic costs & custom builders.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-10-27T00:00:00-07:00',

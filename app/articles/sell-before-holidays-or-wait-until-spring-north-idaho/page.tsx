@@ -17,13 +17,13 @@ const sources = [
 export const metadata: Metadata = {
 title: 'Sell Before the Holidays or Wait Until Spring? A North Idaho Seller’s Guide',
 description:
-    'December is usually the month with the fewest listings nationally, yet NAR historical averages show sales tick up about 3.9% from November to December on motivated buyers. Spring historically buys about 16.7% more views and about 9 days faster pace in Realtor.com best week research, not a guaranteed price gain. Locally, Kootenai County closed sales were up 4.0% year to date through September 2026. A decision framework, with no North Idaho seasonal premium invented and no guarantee about spring 2027.',
+    'Should you sell your North Idaho home before the holidays or wait for spring? Compare low winter competition vs. spring buyer traffic with Kootenai MLS data.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: 'Sell Before the Holidays or Wait Until Spring? A North Idaho Seller’s Guide',
-description: 'The holiday market is smaller, not dead, and its buyers are deadline driven. What waiting for spring historically buys nationally, what it costs, and how to decide for your own North Idaho home.',
+description: 'Should you sell your North Idaho home before the holidays or wait for spring? Compare low winter competition vs. spring buyer traffic with Kootenai MLS data.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-07T00:00:00-08:00',

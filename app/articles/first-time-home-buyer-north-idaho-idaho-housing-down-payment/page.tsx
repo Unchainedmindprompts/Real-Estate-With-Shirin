@@ -16,13 +16,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "First-Time Home Buyer in North Idaho: Idaho Housing Programs and Down Payment Help",
 description:
-    "Idaho Housing will finance up to 8 percent of the price toward your down payment and closing costs, with as little as $500 of your own money. Here is how the assistance, the loans, and the eight steps to closing work in North Idaho.",
+    'Idaho Housing finances up to 8% toward down payment and closing costs with as little as $500 down. Learn loan options and 8 steps to buying in North Idaho.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: "First-Time Home Buyer in North Idaho: Idaho Housing Programs and Down Payment Help (2026)",
-description: "Up to 8 percent of the price in Idaho Housing down payment assistance, the $500 minimum contribution, the $170,000 income limit, Finally Home! education, and the step-by-step path to a Coeur d'Alene closing.",
+description: 'Idaho Housing finances up to 8% toward down payment and closing costs with as little as $500 down. Learn loan options and 8 steps to buying in North Idaho.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-21T00:00:00-07:00',

@@ -56,17 +56,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Hayden Homes at Crown Reserve Post Falls (2026–2027): All 9 Floor Plans, Prices ($414,990+) & Buyer’s Guide',
+    'Hayden Homes Crown Reserve Post Falls: All 9 Floor Plans',
   description:
-    'Local Post Falls REALTOR® & SRES® guide to Hayden Homes at Crown Reserve ($414,990+): compare all 9 floor plans (6 single-level ranchers + 2-story plans up to 3,195 sq ft), alley vs. front-entry lots, backyard inclusions, and rate-buydown math.',
+    'Compare all 9 Hayden Homes floor plans at Crown Reserve in Post Falls ($414,990+): 6 single-level ranchers, 2-story plans, yard inclusions, and buydowns.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Hayden Homes at Crown Reserve Post Falls: All 9 Floor Plans, Single-Level Ranchers & Finished-Price Math',
+      'Hayden Homes Crown Reserve Post Falls: All 9 Floor Plans',
     description:
-      'Why Hayden Homes at Crown Reserve ($414,990+) is Post Falls’ best-value detached 3-to-5 bedroom single-family new build — comparing all 9 blueprints, alley vs. front-entry garages, sod/fence checks & monthly payment math.',
+      'Compare all 9 Hayden Homes floor plans at Crown Reserve in Post Falls ($414,990+): 6 single-level ranchers, 2-story plans, yard inclusions, and buydowns.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-14T19:30:00-08:00',
@@ -83,9 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hayden Homes at Crown Reserve Post Falls: All 9 Floor Plans & Prices ($414,990+)',
+    title: 'Hayden Homes Crown Reserve Post Falls: All 9 Floor Plans',
     description:
-      'Compare all 9 Hayden Homes Crown Reserve floor plans (6 single-level ranchers + 2-story layouts up to 3,195 sq ft), alley vs. front-entry garages, yard inclusions & monthly payment math.',
+      'Compare all 9 Hayden Homes floor plans at Crown Reserve in Post Falls ($414,990+): 6 single-level ranchers, 2-story plans, yard inclusions, and buydowns.',
     images: [ogImageUrl],
   },
 }

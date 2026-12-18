@@ -51,17 +51,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'Moving from Oregon to North Idaho (2026–2027 Guide): 9.9% vs. 5.3% Taxes, $1M Estate Tax, Climate & Town Match',
+    'Moving from Oregon to North Idaho: Taxes, Costs & Town Match',
   description:
-    'Written by a former Bend, Oregon resident now living and working as a Post Falls REALTOR® & SRES®: side-by-side Oregon vs. Idaho tax math (9.9% OR income & $1M estate tax vs. 5.3% ID flat tax, $0 estate tax & 6% sales tax), property taxes, climate trade-offs, and matching Portland, Willamette Valley & Bend buyers to North Idaho’s 5 towns.',
+    'Former Bend resident & Post Falls REALTOR® compares Oregon vs. Idaho taxes (9.9% & $1M estate vs. 5.3% & $0 estate tax), snow, and all 5 North Idaho towns.',
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'Moving from Oregon to North Idaho (2026–2027): Taxes, $1M Estate Threshold, Climate & Best Towns Compared',
+      'Moving from Oregon to North Idaho: Taxes, Costs & Town Match',
     description:
-      'Having moved my own family from Bend, Oregon to Post Falls, here is the honest side-by-side guide for Oregonians comparing Coeur d’Alene, Post Falls, Hayden, Rathdrum, and Sandpoint.',
+      'Former Bend resident & Post Falls REALTOR® compares Oregon vs. Idaho taxes (9.9% & $1M estate vs. 5.3% & $0 estate tax), snow, and all 5 North Idaho towns.',
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-14T12:00:00-08:00',
@@ -78,9 +78,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Moving from Oregon to North Idaho (2026–2027 Buyer’s Guide)',
+    title: 'Moving from Oregon to North Idaho: Taxes, Costs & Town Match',
     description:
-      'Compare Oregon’s 9.9% income tax & $1M estate tax against Idaho’s 5.3% flat tax, $0 estate tax, $125K homeowner exemption, and 5 North Idaho towns.',
+      'Former Bend resident & Post Falls REALTOR® compares Oregon vs. Idaho taxes (9.9% & $1M estate vs. 5.3% & $0 estate tax), snow, and all 5 North Idaho towns.',
     images: [ogImageUrl],
   },
 }

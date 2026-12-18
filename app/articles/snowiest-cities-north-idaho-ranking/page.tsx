@@ -8,14 +8,14 @@ import { LICENSE_NUMBER } from '@/lib/business'
 export const metadata: Metadata = {
   title: 'Snowiest Cities in North Idaho (2026 Ranked): Post Falls (40") vs. Sandpoint (70") to Priest Lake (120")',
   description:
-    'Annual snowfall ranked across 10 North Idaho towns using NOAA & SNOTEL data: Post Falls (40"), Rathdrum (41"), Coeur d’Alene & Hayden (~45–55"), Sandpoint (70.3"), Wallace (82"), and Priest Lake (120").',
+    'NOAA & SNOTEL snowfall ranked across 10 North Idaho towns: Post Falls (40"), Rathdrum (41"), CdA & Hayden (45–55"), Sandpoint (70.3"), and Priest Lake (120").',
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/snowiest-cities-north-idaho-ranking',
   },
   openGraph: {
     title: 'Snowiest Cities in North Idaho Ranked: Post Falls (40") vs. Sandpoint (70") to Priest Lake (120")',
     description:
-      'Post Falls gets 40 inches. Sandpoint gets 70.3 inches. Priest Lake gets 120. A NOAA data-backed snowfall ranking of 10 North Idaho towns and what each winter zone means for buyers.',
+      'NOAA & SNOTEL snowfall ranked across 10 North Idaho towns: Post Falls (40"), Rathdrum (41"), CdA & Hayden (45–55"), Sandpoint (70.3"), and Priest Lake (120").',
     url: 'https://www.realestatewithshirin.com/articles/snowiest-cities-north-idaho-ranking',
     type: 'article',
     publishedTime: '2026-05-27T00:00:00-07:00',
@@ -668,7 +668,23 @@ export default function SnowestCitiesArticlePage() {
                 Snowfall is one of those factors that&apos;s easy to dismiss during a July listing tour and impossible to ignore in February. I&apos;ve worked with buyers who bought in Zone 3 with Zone 1 expectations — and while most of them adapted and love their properties, a few found themselves facing costs and logistics they hadn&apos;t budgeted for. A tractor, a roof reinforcement, a private road that wasn&apos;t plowed by anyone they expected — those surprises are avoidable with the right information upfront.
               </p>
               <p className="mb-10">
-                If you&apos;re comparing properties across multiple North Idaho communities, I can pull the historical snowfall data for each address, tell you who plows the road, check the roof&apos;s design load against local building code requirements, and tell you what the current owners actually use for snow removal. That&apos;s the kind of detail that doesn&apos;t show up in a listing description — but it should absolutely be part of your decision.
+                If you&apos;re comparing properties across multiple North Idaho communities, I can pull the historical snowfall data for each address, tell you who plows the road, check the roof&apos;s design load against local building code requirements, and tell you what the current owners actually use for snow removal. If low-maintenance winter living is near the top of your list, start with my{' '}
+                <Link href="/55-plus-single-level-directory" className="text-[#8B5416] hover:underline font-semibold">
+                  North Idaho 55+ &amp; Single-Level Homes Directory
+                </Link>{' '}
+                (where I compare HOA snow-removal triggers across 12 communities), explore{' '}
+                <Link href="/areas/post-falls-idaho" className="text-[#8B5416] hover:underline">
+                  Post Falls real estate
+                </Link>{' '}
+                on the 40-inch prairie versus{' '}
+                <Link href="/areas/sandpoint-idaho" className="text-[#8B5416] hover:underline">
+                  Sandpoint real estate
+                </Link>{' '}
+                in Bonner County, or tell me what you&apos;re looking for on my{' '}
+                <Link href="/buyers" className="text-[#8B5416] hover:underline">
+                  North Idaho Home Buyer Hub
+                </Link>
+                .
               </p>
 
               {/* FAQ */}
@@ -779,6 +795,18 @@ export default function SnowestCitiesArticlePage() {
                         <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">How Much Do Homes Cost in Post Falls?</p>
                         <p className="font-dm-sans text-xs text-[#66605A] mt-1">Price breakdown by budget, 2026</p>
                       </a>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/55-plus-single-level-directory" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">North Idaho 55+ &amp; Single-Level Directory</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">HOA snow-removal triggers across 12 communities</p>
+                      </Link>
+                    </div>
+                    <div className="border-t border-[#E8DDD0] pt-4">
+                      <Link href="/areas/sandpoint-idaho" className="block group">
+                        <p className="font-dm-sans text-sm font-semibold text-[#1C1A17] group-hover:text-[#8B5416] transition-colors leading-snug">Sandpoint, Idaho Real Estate Guide</p>
+                        <p className="font-dm-sans text-xs text-[#66605A] mt-1">Lake Pend Oreille, Schweitzer &amp; Bonner snow zones</p>
+                      </Link>
                     </div>
                   </div>
                 </div>

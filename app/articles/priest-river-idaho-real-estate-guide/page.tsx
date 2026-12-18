@@ -14,15 +14,15 @@ const sources = [
   { label: 'Land.com: land market insights for Bonner County, Idaho (median price per acre $37,063 for current listings, checked October 2026; a county listing figure, not a Priest River city figure)', url: 'https://www.land.com/Bonner-County-ID/' },
 ]
 export const metadata: Metadata = {
-title: "Priest River, Idaho Real Estate 2026: The Affordable Gateway to Pend Oreille",
+title: 'Priest River, ID Real Estate Guide: Prices, River & Acreage',
 description:
-    "The median Priest River home sold for $409,000 over the last 12 months (Homes.com, October 2026), about $210,000 below Sandpoint. What that buys, how Priest River differs from Priest Lake, and what to check before you buy, from a local REALTOR.",
+    'Priest River, ID homes averaged a $409,000 median (~$210K below Sandpoint). See what your budget buys, Priest River vs. Priest Lake, and Bonner rural checks.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
-title: "Priest River, Idaho Real Estate in 2026 (What Buyers Pay)",
-description: "What does a home actually cost in Priest River right now? A local REALTOR breaks down 2026 prices by budget, the Priest River versus Priest Lake distinction, and how the town compares to Sandpoint and the other North Idaho cities.",
+title: 'Priest River, ID Real Estate Guide: Prices, River & Acreage',
+description: 'Priest River, ID homes averaged a $409,000 median (~$210K below Sandpoint). See what your budget buys, Priest River vs. Priest Lake, and Bonner rural checks.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-10-24T00:00:00-07:00',

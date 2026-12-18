@@ -65,17 +65,17 @@ const sources = [
 
 export const metadata: Metadata = {
   title:
-    'New Construction Homes in Coeur d’Alene, ID (2026): $449,995 Pinewood, Spokane River Grand Mill & Builders',
+    "New Construction Homes in Coeur d'Alene: Pinewood & Grand Mill",
   description:
-    'On-site buyer’s guide to new construction homes in Coeur d’Alene, Idaho (57 live 2025+ builds): tour D.R. Horton Pinewood ($449,995+ Downtown/Midtown border) & Grand Mill ($639,995+ Spokane River beach & trail), Architerra, Greenstone & custom builders.',
+    "Tour new construction homes in Coeur d'Alene, ID: D.R. Horton Pinewood ($449,995+ Midtown), Grand Mill ($639,995+ Spokane River), Architerra & Greenstone.",
   alternates: {
     canonical: articleUrl,
   },
   openGraph: {
     title:
-      'New Construction Homes in Coeur d’Alene, Idaho (2026): $449,995 Pinewood vs. Spokane River Grand Mill & All CdA Builders',
+      "New Construction Homes in Coeur d'Alene: Pinewood & Grand Mill",
     description:
-      'Tour 35 on-site photos and video walkthroughs across Coeur d’Alene’s new construction pockets — from $449,995 Downtown/Midtown 2-car-garage builds to Spokane River beach residences and luxury custom infill.',
+      "Tour new construction homes in Coeur d'Alene, ID: D.R. Horton Pinewood ($449,995+ Midtown), Grand Mill ($639,995+ Spokane River), Architerra & Greenstone.",
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-12-13T07:30:00-08:00',
@@ -93,9 +93,9 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title:
-      'New Construction Homes in Coeur d’Alene, ID (2026): $449,995 Pinewood, Grand Mill & Builders',
+      "New Construction Homes in Coeur d'Alene: Pinewood & Grand Mill",
     description:
-      'Why portals miss active CdA new builds + on-site tours of Pinewood ($449,995+), Grand Mill ($639,995+ on the Spokane River & Centennial Trail), Architerra, Greenstone & custom builders.',
+      "Tour new construction homes in Coeur d'Alene, ID: D.R. Horton Pinewood ($449,995+ Midtown), Grand Mill ($639,995+ Spokane River), Architerra & Greenstone.",
     images: [ogImageUrl],
   },
 }

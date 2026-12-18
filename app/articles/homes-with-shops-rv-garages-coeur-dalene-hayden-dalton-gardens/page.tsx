@@ -81,7 +81,7 @@ export const metadata: Metadata = {
   title:
     'Homes with Shops & RV Garages in Coeur d’Alene, Dalton Gardens & Hayden, ID (2026 Guide)',
   description:
-    'On-site Sprinter 170 EXT tape-measure fit test inside two Hayden new-construction RV shops (Wyoming Estates), plus Dalton Gardens 1–2.5 acre no-HOA shop rules, Trail Creek Estates, and Coeur d’Alene HOA parking limits.',
+    "Tour measured Hayden RV-shop builds (Sprinter 170 EXT fit test), Dalton Gardens 1–2.5 acre no-HOA shop lots, and Coeur d'Alene HOA RV parking rules.",
   alternates: {
     canonical: articleUrl,
   },
@@ -89,7 +89,7 @@ export const metadata: Metadata = {
     title:
       'Homes with Shops & RV Garages in Coeur d’Alene, Dalton Gardens & Hayden, ID (2026 Guide)',
     description:
-      'Real-world 24-ft Sprinter 170 EXT fit test & tape-measured interior dimensions inside two active Hayden detached RV shops, plus Dalton Gardens & Coeur d’Alene shop rules.',
+      "Tour measured Hayden RV-shop builds (Sprinter 170 EXT fit test), Dalton Gardens 1–2.5 acre no-HOA shop lots, and Coeur d'Alene HOA RV parking rules.",
     url: articleUrl,
     type: 'article',
     publishedTime: '2026-11-30T00:00:00-08:00',

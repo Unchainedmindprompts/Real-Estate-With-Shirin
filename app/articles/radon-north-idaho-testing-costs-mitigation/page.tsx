@@ -16,13 +16,13 @@ const sources = [
 export const metadata: Metadata = {
 title: "Radon in North Idaho: What Buyers Should Test, What It Costs, and How Mitigation Works",
 description:
-    "Kootenai, Bonner, and Boundary Counties are EPA Zone 1, and about 2 in 5 tested Idaho homes came back above 4.0 pCi/L. A zone is not a result: testing can be free through Idaho DHW when kits are in stock, and professional mitigation runs $1,500 to $3,500 in DHW published ranges.",
+    'Kootenai, Bonner & Boundary Counties are EPA Radon Zone 1 (~40% test above 4.0 pCi/L). Learn Idaho DHW test kits, RE-21 contingencies, and $1.5K–$3.5K fixes.',
 alternates: {
 canonical: articleUrl,
   },
 openGraph: {
 title: "Radon in North Idaho: What Buyers Should Test, What It Costs, and How Mitigation Works",
-description: "Zone 1 ground, a 4.0 pCi/L action level, free or low cost testing through Idaho DHW, and a proven pipe and fan fix. What North Idaho buyers should test, what it costs, and how mitigation works.",
+description: 'Kootenai, Bonner & Boundary Counties are EPA Radon Zone 1 (~40% test above 4.0 pCi/L). Learn Idaho DHW test kits, RE-21 contingencies, and $1.5K–$3.5K fixes.',
 url: articleUrl,
 type: 'article',
 publishedTime: '2026-11-11T00:00:00-08:00',

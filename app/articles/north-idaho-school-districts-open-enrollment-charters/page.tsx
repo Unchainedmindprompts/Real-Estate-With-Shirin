@@ -6,16 +6,16 @@ import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 import { LICENSE_NUMBER } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'North Idaho School Districts: Open Enrollment, Charters & District Boundaries | Shirin Abplanalp',
+  title: 'North Idaho School Districts: CdA 271, Post Falls & Lakeland',
   description:
-    "A Realtor's guide to Kootenai County schools for relocating families: how CdA 271, Post Falls 273, and Lakeland 272 compare, how Idaho's 2023 open enrollment law works, and what charter and private options exist.",
+    "Relocating family guide to Kootenai County schools: compare Coeur d'Alene 271, Post Falls 273 & Lakeland 272, Idaho open enrollment rules, and top charters.",
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/north-idaho-school-districts-open-enrollment-charters',
   },
   openGraph: {
-    title: "A Parent's Guide to North Idaho Education: Open-Enrollment, Charter Paths, and District Boundaries",
+    title: 'North Idaho School Districts: CdA 271, Post Falls & Lakeland',
     description:
-      "Which school district your address falls into matters far less than it used to — but knowing the lay of the land before you make an offer still saves real headaches later.",
+      "Relocating family guide to Kootenai County schools: compare Coeur d'Alene 271, Post Falls 273 & Lakeland 272, Idaho open enrollment rules, and top charters.",
     url: 'https://www.realestatewithshirin.com/articles/north-idaho-school-districts-open-enrollment-charters',
     type: 'article',
     publishedTime: '2026-05-21T00:00:00-07:00',

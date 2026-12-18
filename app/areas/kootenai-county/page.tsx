@@ -19,9 +19,9 @@ import HandPickedListCard from '@/components/editorial/HandPickedListCard'
 
 const PAGE_URL = `${BASE_URL}/areas/kootenai-county`
 const PAGE_TITLE =
-  'Kootenai County, Idaho Real Estate (2026): Cities ($520K–$601K Medians), 0.452% Taxes, Acreage & Shop Tour'
+  'Kootenai County, ID Real Estate: Cities, Taxes & Acreage'
 const PAGE_DESCRIPTION =
-  'Explore Kootenai County, Idaho homes for sale (~$569,900 county median): compare Coeur d’Alene, Post Falls, Hayden & Rathdrum, 0.452% property taxes, watch our 5-acre Bunco Ranch barndominium + 2,300 sq ft RV shop fit-test video, and browse verified directories.'
+  "Explore Kootenai County, ID homes (~$569.9K median): compare Coeur d'Alene, Post Falls, Hayden & Rathdrum, 0.452% property taxes, barndos, and RV shops."
 
 export const metadata = heroMetadata(
   '/areas/kootenai-county',

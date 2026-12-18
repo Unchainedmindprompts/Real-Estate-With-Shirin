@@ -17,9 +17,9 @@ import {
 const PAGE_PATH = '/areas/post-falls-idaho/new-construction'
 const PAGE_URL = `${BASE_URL}${PAGE_PATH}`
 const PAGE_TITLE =
-  'Post Falls New Construction Homes (2026): Sub-$400K to 5-Bed Floor Plans, 10 Communities & Prices'
+  'Post Falls New Construction Homes: 10 Communities & Prices'
 const PAGE_DESCRIPTION =
-  'Compare new construction homes for sale in Post Falls, Idaho ($375,556 twin homes to 3-, 4- & 5-bedroom floor plans): all 10 communities, Greenstone, Hayden, Lennar, Architerra, Trutina 55+ & RV bays.'
+  'Compare new construction homes in Post Falls, ID ($375.6K twins to 5-bed & RV-bay plans) across 10 communities: Greenstone, Hayden, Lennar & Architerra.'
 
 export const metadata = heroMetadata(PAGE_PATH, PAGE_TITLE, PAGE_DESCRIPTION, postFallsPrairieCard)
 

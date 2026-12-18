@@ -29,14 +29,14 @@ const sources = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Best Places to Live in North Idaho for People Leaving California (2026 Relocation Guide) | Shirin Abplanalp',
-  description: "A 2026 relocation guide for Californians moving to North Idaho. Compare Coeur d'Alene, Post Falls, Hayden, and Sandpoint for cost, lifestyle, taxes, and community.",
+  title: 'Best Places in North Idaho for Californians Moving in 2026',
+  description: "Relocation guide for Californians moving to North Idaho: compare Coeur d'Alene, Post Falls, Hayden, Rathdrum & Sandpoint on home prices, taxes, and winter.",
   alternates: {
     canonical: 'https://www.realestatewithshirin.com/articles/best-places-to-live-north-idaho-leaving-california',
   },
   openGraph: {
-    title: 'Best Places to Live in North Idaho for People Leaving California (2026 Relocation Guide)',
-    description: "A 2026 relocation guide for Californians moving to North Idaho. Compare Coeur d'Alene, Post Falls, Hayden, and Sandpoint for cost, lifestyle, taxes, and community.",
+    title: 'Best Places in North Idaho for Californians Moving in 2026',
+    description: "Relocation guide for Californians moving to North Idaho: compare Coeur d'Alene, Post Falls, Hayden, Rathdrum & Sandpoint on home prices, taxes, and winter.",
     url: 'https://www.realestatewithshirin.com/articles/best-places-to-live-north-idaho-leaving-california',
     type: 'article',
     publishedTime: '2026-04-22T00:00:00-07:00',
